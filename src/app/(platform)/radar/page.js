@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { TrendRadar } from "@/components/intelligence";
-import { demoMode, getArtists, getTrends } from "@/lib/intelligence";
+import TrendRadar from "@/components/trend-radar";
+import { getArtists, getTrends } from "@/lib/intelligence";
 import { requirePlatformSession } from "@/lib/require-session";
 import Loading from "../loading";
 
@@ -10,7 +10,7 @@ async function RadarData({ searchParams }) {
   await requirePlatformSession();
   const [{ trend }, { status, trends }, artists] = await Promise.all([searchParams, getTrends(), getArtists()]);
   const selectedId = typeof trend === "string" ? trend : undefined;
-  return <TrendRadar key={selectedId} trends={trends} selectedId={selectedId} status={status} artists={artists} demo={demoMode} />;
+  return <TrendRadar key={selectedId} trends={trends} selectedId={selectedId} status={status} artists={artists} />;
 }
 
 export default function RadarPage({ searchParams }) {

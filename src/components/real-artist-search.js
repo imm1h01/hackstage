@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ArrowUpRightIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { Avatar } from "./intelligence";
 
 const providerNames = { local: "VYBE catalog", musicbrainz: "MusicBrainz", wikidata: "Wikidata", collector: "Authorized collector" };
 
@@ -46,19 +48,17 @@ export default function RealArtistSearch({ initialQuery }) {
     ([, status]) => status && !["available", "not_requested"].includes(status),
   );
   return <>
-    <header className="page-intro"><div><p className="eyebrow">REAL ARTIST INTELLIGENCE</p><h1>Find a real artist.</h1>
-      <p>Search VYBE, MusicBrainz and Wikidata for artist identities and available listening or public-interest data.</p></div></header>
-    <form className="panel tool-form" onSubmit={(event) => {
+    <form className="panel discover-search-row" onSubmit={(event) => {
       event.preventDefault();
       if (needle.length >= 2 && (!live || current)) { setOffset(0); setLive(true); setAttempt((value) => value + 1); }
     }}>
-      <label className="search-field">Artist name <input id="artist-search" type="search" value={query} maxLength={100}
+      <label className="search-field"><MagnifyingGlassIcon size={20} aria-hidden="true" /><input id="artist-search" type="search" aria-label="Search real artists" placeholder="Search real artists" value={query} maxLength={100}
         onChange={(event) => { setOffset(0); setLive(false); setQuery(event.target.value); }} /></label>
       <button className="primary-button" disabled={needle.length < 2 || (live && !current)}>Search live providers</button>
     </form>
     <div className="tool-result" aria-live="polite">
       {needle.length < 2 ? <p className="empty">Enter at least two characters to search the local roster.</p> : <>
-              {!current && <p role="status" className="empty">{offset ? "Loading more artists…" : live ? "Searching MusicBrainz and Wikidata…" : "Searching the local roster…"}</p>}
+              {!current && <p role="status" className="empty loading-inline"><i aria-hidden="true" />{offset ? "Loading more artists…" : live ? "Searching MusicBrainz and Wikidata…" : "Searching the local roster…"}</p>}
               {current?.error && <p className="empty">{current.error} <button type="button" className="text-link"
                 onClick={() => setAttempt((value) => value + 1)}>Retry search</button></p>}
               {!!providerFailures.length && <p className="tool-note">{providerFailures.map(([name, status]) =>
@@ -66,23 +66,23 @@ export default function RealArtistSearch({ initialQuery }) {
               {ambiguous && <p className="tool-note">Several identities match. Compare the descriptions, countries and provider IDs.</p>}
               {current && !current.error && !items.length && <p className="empty">{providerFailures.length
                 ? "No matches from the providers that responded." : live ? "No matching artists found." : "No local matches. Search live providers to find more artists."}</p>}
-              {!!items.length && <div className="artist-grid">{items.map(({ artist, capabilities }) =>
+              {!!items.length && <><p className="results-count">{items.length} {items.length === 1 ? "artist found" : "artists found"}</p><div className="artist-grid discover-grid">{items.map(({ artist, capabilities }) =>
                 <article className="panel artist-card" key={artist.artist_id}>
-                  <h2>{artist.name}</h2>
-                  <p>{[artist.artist_type, artist.genre, artist.country, artist.disambiguation].filter(Boolean).join(" · ")}</p>
-                  <p>{[...new Set([artist.identity_source, ...Object.keys(artist.provider_ids)])].map((name) => providerNames[name] ?? name).join(" · ")}</p>
-                  {!!(artist.provider_ids.wikidata || artist.provider_ids.musicbrainz) && <p className="tool-note">
-                    {[artist.provider_ids.wikidata, artist.provider_ids.musicbrainz].filter(Boolean).join(" · ")}</p>}
-                  <ul>
+                  <div className="artist-card-top"><Avatar artist={artist} />
+                    <span className="stage">{artist.match_status === "verified_identity" ? "Verified identity" : "Unverified candidate"}</span>
+                  </div>
+                  <div><h2>{artist.name}</h2><p>{[artist.artist_type, artist.genre, artist.country, artist.disambiguation].filter(Boolean).join(" · ")}</p></div>
+                  <details className="data-details"><summary>Data availability</summary><ul className="analysis-list">
+                    <li>Sources: {[...new Set([artist.identity_source, ...Object.keys(artist.provider_ids)])].map((name) => providerNames[name] ?? name).join(", ")}</li>
                     <li>Wikipedia pageviews {capabilities.public_interest_views?.status === "available" ? "available"
                       : artist.wikipedia_title || artist.provider_ids.wikidata || artist.provider_ids.musicbrainz ? "checked on profile" : "unavailable"}</li>
                     {capabilities.public_interest_forecasting?.status === "available" && <li>Pageview forecast available</li>}
                     <li>ListenBrainz {artist.provider_ids.musicbrainz || artist.provider_ids.wikidata ? "checked on profile" : "unavailable"}</li>
                     <li>Authorized streaming history {capabilities.history?.status === "available" ? "available" : "unavailable"}</li>
                     {capabilities.history?.status === "available" && <li>Streaming forecast {capabilities.streams_forecasting?.status === "available" ? "available" : "unavailable"}</li>}
-                  </ul>
-                  <Link className="text-link" prefetch={false} href={`/discover/${encodeURIComponent(artist.artist_id)}`}>View profile</Link>
-                </article>)}</div>}
+                  </ul></details>
+                  <Link className="text-link" prefetch={false} aria-label={`View ${artist.name} profile`} href={`/discover/${encodeURIComponent(artist.artist_id)}`}>View profile <ArrowUpRightIcon size={15} aria-hidden="true" /></Link>
+                </article>)}</div></>}
               {nextOffset != null && !current?.error && <button className="secondary-button" type="button" disabled={!current}
                 onClick={() => { setOffset(nextOffset); setAttempt((value) => value + 1); }}>Load more artists</button>}
         </>}

@@ -2,16 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRightIcon, CaretDownIcon, FloppyDiskIcon, SparkleIcon } from "@phosphor-icons/react";
+import {
+  ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CaretDownIcon, CheckIcon, FloppyDiskIcon, SparkleIcon,
+} from "@phosphor-icons/react";
 import { CHANNELS } from "@/features/ai-studio/contracts";
 import { handoffKey, makeHandoff } from "@/lib/lab-transfer";
 import { SelectedArtist } from "./artist-selection";
+import styles from "./ai-studio.module.css";
 
 const sectionTitles = {
   identity: "Campaign identity", artist_analysis: "Artist analysis", audience: "Audience",
   creative_direction: "Creative direction", channel_strategy: "Channel strategy", budget: "Budget",
   execution: "Execution timeline", kpis: "KPIs", risks: "Risks and assumptions",
 };
+const primarySections = new Set(["creative_direction", "audience", "channel_strategy", "budget"]);
 const extraActions = {
   content: "Content ideas", calendar: "Release calendar", trends: "Trend intelligence", evaluate: "Campaign evaluation",
 };
@@ -22,6 +26,47 @@ const defaults = {
 const label = (name) => CHANNELS[name]?.label ?? name.replaceAll("_", " ");
 const money = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: 2 });
 const displayMode = (meta) => meta.generation_mode === "ai" ? "AI provider" : "Template fallback";
+const steps = [
+  { title: "Artist & objective", description: "Choose an artist and what you want the release to achieve." },
+  { title: "Budget & timing", description: "Set your spending limit and campaign length." },
+  { title: "Channels", description: "Select the channels you can use for this campaign." },
+  { title: "Review", description: "Check the brief before generating your strategy." },
+];
+const reviewStep = steps.length - 1;
+const sourceNames = { label: "Label catalog", real: "Wikipedia pageviews", discover: "Synthetic Discover" };
+
+function stepError(step, form, artist) {
+  if (step === 0) {
+    if (!artist) return "Choose an artist to continue.";
+    if (!form.objective.trim()) return "Enter a campaign objective.";
+  }
+  if (step === 1) {
+    const budget = Number(form.budget);
+    if (!form.budget || !Number.isInteger(budget) || budget < 0 || budget > 100000) {
+      return "Enter a whole-euro budget from €0 to €100,000.";
+    }
+    const duration = Number(form.duration);
+    if (!Number.isInteger(duration) || duration < 1 || duration > 365) {
+      return "Enter a duration between 1 and 365 days.";
+    }
+  }
+  if (step === 2 && !form.channels.length) return "Select at least one channel.";
+  return "";
+}
+
+function BriefReview({ form, artist, selectedConcept }) {
+  const entries = [
+    ["Artist", artist?.name ?? "—"], ["Release type", form.releaseType],
+    ["Campaign objective", form.objective.trim()], ["Budget", money.format(Number(form.budget))],
+    ["Duration", `${form.duration} ${form.duration === "1" ? "day" : "days"}`],
+    ["Target market", form.market.trim() || "Not specified"], ["Target audience", form.audience.trim() || "Not specified"],
+    ["Channels", form.channels.map(label).join(", ")],
+    ...(selectedConcept ? [["Creative concept", selectedConcept.name]] : []),
+  ];
+  return <dl className={styles.review}>{entries.map(([key, value]) => (
+    <div key={key}><dt>{key}</dt><dd>{value}</dd></div>
+  ))}</dl>;
+}
 
 function Details({ data }) {
   if (typeof data === "number" || typeof data === "string") return <p>{data}</p>;
@@ -47,9 +92,37 @@ function Budget({ budget }) {
   </div>;
 }
 
+function ArtistAnalysis({ analysis, meta }) {
+  if (!analysis) return <p className="lab-muted">No artist analysis is available for this draft.</p>;
+  const { source, data_limitations: limitations, ...assessment } = analysis;
+  return <div className={styles.analysis}>
+    {source && <section>
+      <h3>Artist evidence</h3>
+      <p className="lab-muted">{source.synthetic ? "Synthetic source data" : "Catalog source data"}</p>
+      <Details data={{
+        genre: source.genre, country: source.country, breakout_score: source.breakout_score,
+        observation_date: source.intelligence?.asOf, metrics: source.metrics,
+      }} />
+      <details className={styles.rawEvidence}>
+        <summary>Full evidence and provenance</summary>
+        <Details data={source} />
+      </details>
+    </section>}
+    <section>
+      <h3>{meta.generation_mode === "ai" ? "AI interpretation" : "Template interpretation"}</h3>
+      <Details data={assessment} />
+    </section>
+    {limitations?.length > 0 && <section>
+      <h3>Data limitations</h3>
+      <Details data={limitations} />
+    </section>}
+  </div>;
+}
+
 export default function AIStudio({ artists, initialId, asOf, uid }) {
   const router = useRouter();
   const [form, setForm] = useState({ ...defaults, artistId: artists.some(({ id }) => id === initialId) ? initialId : "" });
+  const [step, setStep] = useState(0);
   const [concepts, setConcepts] = useState(null);
   const [selectedConcept, setSelectedConcept] = useState(null);
   const [result, setResult] = useState(null);
@@ -57,9 +130,26 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
+  const [validation, setValidation] = useState("");
   const handling = useRef(false);
   const activeRequest = useRef(null);
+  const stepHeading = useRef(null);
+  const resultHeading = useRef(null);
+  const moveFocus = useRef(false);
+  const focusResult = useRef(false);
   useEffect(() => () => activeRequest.current?.abort(), []);
+  useEffect(() => {
+    if (moveFocus.current) {
+      moveFocus.current = false;
+      stepHeading.current?.focus();
+    }
+  }, [step]);
+  useEffect(() => {
+    if (focusResult.current) {
+      focusResult.current = false;
+      resultHeading.current?.focus();
+    }
+  }, [result]);
   const currentArtist = artists.find(({ id }) => id === form.artistId);
   const storeKey = `vybe:studio-draft:${uid}`;
   const evidence = result?.strategy?.artist_analysis?.source?.intelligence;
@@ -70,6 +160,7 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
   } : null);
 
   function change(name, value) {
+    setValidation("");
     setForm((previous) => ({ ...previous, [name]: value }));
     setConcepts(null);
     setSelectedConcept(null);
@@ -79,13 +170,16 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
     }
   }
 
+  function goToStep(next) {
+    if (next !== step) moveFocus.current = true;
+    setValidation("");
+    setStep(next);
+  }
+
   function draft() {
-    if (!currentArtist || !form.objective.trim() || !form.channels.length) throw new Error("Choose an artist, enter an objective and select at least one channel.");
-    if (!form.budget || !Number.isInteger(Number(form.budget)) || Number(form.budget) < 0 || Number(form.budget) > 100000) {
-      throw new Error("Enter a whole-euro budget from €0 to €100,000.");
-    }
-    if (!Number.isInteger(Number(form.duration)) || Number(form.duration) < 1 || Number(form.duration) > 365) {
-      throw new Error("Enter a duration between 1 and 365 days.");
+    for (let index = 0; index < reviewStep; index++) {
+      const message = stepError(index, form, currentArtist);
+      if (message) throw new Error(message);
     }
     return {
       artist_ref: { id: currentArtist.id, source: currentArtist.source, asOf: currentArtist.id === initialId ? asOf : undefined },
@@ -123,9 +217,19 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
     }
   }
 
-  function generate(event) {
+  function submit(event) {
     event.preventDefault();
+    const message = stepError(step, form, currentArtist);
+    if (message) {
+      setValidation(message);
+      return;
+    }
+    if (step < reviewStep) {
+      goToStep(step + 1);
+      return;
+    }
     void run("campaign", draft, ({ data, meta }, brief) => {
+      focusResult.current = true;
       setResult({ strategy: data, meta, brief, revisions: {} });
       setExtras({});
     });
@@ -146,20 +250,29 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
   }
 
   function save() {
+    setNotice("");
+    setError("");
     try {
-      localStorage.setItem(storeKey, JSON.stringify({ form, result }));
+      localStorage.setItem(storeKey, JSON.stringify({ form, step, selectedConcept, result }));
       setNotice("Draft saved in this browser.");
     } catch { setError("Local draft storage is unavailable."); }
   }
 
   function restore() {
+    setNotice("");
+    setError("");
     try {
       const saved = JSON.parse(localStorage.getItem(storeKey));
-      if (!saved?.form || !artists.some(({ id }) => id === saved.form.artistId)) throw new Error();
+      const savedArtist = artists.find(({ id }) => id === saved?.form?.artistId);
+      if (!saved?.form || (saved.form.artistId && !savedArtist)) throw new Error();
+      const savedStep = Number.isInteger(saved.step) && saved.step >= 0 && saved.step <= reviewStep
+        ? saved.step : saved.result?.strategy?.identity ? reviewStep : 0;
+      const firstInvalid = steps.findIndex((_, index) => stepError(index, saved.form, savedArtist));
       setForm(saved.form);
+      goToStep(firstInvalid < 0 ? savedStep : Math.min(savedStep, firstInvalid));
       setResult(saved.result?.strategy?.identity ? saved.result : null);
       setConcepts(null);
-      setSelectedConcept(null);
+      setSelectedConcept(saved.selectedConcept ?? null);
       setExtras({});
       setNotice("Draft restored.");
     } catch { setError("No compatible draft is saved for this account and browser."); }
@@ -175,46 +288,80 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
     } catch (failure) { setError(failure.message); }
   }
 
-  return <div className="studio-workbench">
-    {currentArtist && <SelectedArtist context={selection} />}
-    <form className="panel studio-brief" onSubmit={generate}>
-      <h2>Campaign brief</h2>
-      <fieldset disabled={!!busy}>
-        <div className="studio-fields">
-          <label>Artist<select required value={form.artistId} onChange={(event) => change("artistId", event.target.value)}>
-            <option value="">Select an artist</option>{artists.map(({ id, name, genre, source }) => <option value={id} key={id}>{name}{genre && ` · ${genre}`} ({source === "label" ? "Label catalog" : source === "real" ? "Wikipedia pageviews" : "Synthetic Discover"})</option>)}
-          </select></label>
-          <label>Release type<select value={form.releaseType} onChange={(event) => change("releaseType", event.target.value)}>{["Single", "EP", "Album", "Catalog campaign"].map((item) => <option key={item}>{item}</option>)}</select></label>
-          <label>Campaign objective<input required maxLength={460} value={form.objective} onChange={(event) => change("objective", event.target.value)} /></label>
-          <label>Marketing budget (€)<input required type="number" min="0" max="100000" step="1" value={form.budget} onChange={(event) => change("budget", event.target.value)} /></label>
-          <label>Duration (days)<input required type="number" min="1" max="365" value={form.duration} onChange={(event) => change("duration", event.target.value)} /></label>
-          <label>Target market<input maxLength={120} value={form.market} placeholder="Optional" onChange={(event) => change("market", event.target.value)} /></label>
-          <label className="studio-wide">Target audience<input maxLength={300} value={form.audience} placeholder="Listening habits, communities, interests" onChange={(event) => change("audience", event.target.value)} /></label>
+  return <div className={`studio-workbench ${styles.studio}`}>
+    <SelectedArtist context={selection ?? null} />
+    <form className={`panel ${styles.wizard}`} onSubmit={submit} aria-labelledby="campaign-brief-title" aria-busy={!!busy}>
+      <header className={styles.wizardHeader}>
+        <h2 id="campaign-brief-title">Campaign brief</h2>
+        <div className={styles.draftActions}>
+          <button type="button" className="secondary-button" onClick={save} disabled={!!busy}><FloppyDiskIcon size={17} aria-hidden="true" /> Save draft</button>
+          <button type="button" className="text-link" onClick={restore} disabled={!!busy}>Restore draft</button>
         </div>
-        {currentArtist && <p className="tool-note">{currentArtist.name} · Breakout {currentArtist.breakout_score ?? "N/A"} · {currentArtist.synthetic ? "Simulated source data" : "Catalog source data"}</p>}
-        <fieldset className="studio-channels"><legend>Available channels</legend>
+      </header>
+      <ol className={styles.steps} aria-label="Campaign brief progress">{steps.map(({ title }, index) => (
+        <li key={title} aria-current={index === step ? "step" : undefined} data-complete={index < step || undefined}>
+          <span aria-hidden="true">{index < step ? <CheckIcon size={14} weight="bold" /> : index + 1}</span> {title}
+        </li>
+      ))}</ol>
+      <progress className={styles.progress} max={steps.length} value={step + 1} aria-label="Campaign brief progress" />
+      <div className={styles.stepHeader}>
+        <div><h3 ref={stepHeading} tabIndex={-1}>{steps[step].title}</h3><p>{steps[step].description}</p></div>
+        <span>Step {step + 1} of {steps.length}</span>
+      </div>
+      <fieldset className={styles.stepPane} disabled={!!busy} aria-label={steps[step].title}>
+        {step === 0 && <>
+          <div className={styles.fields}>
+            <label>Artist<select required value={form.artistId} onChange={(event) => change("artistId", event.target.value)}>
+              <option value="">Select an artist</option>
+              {artists.map(({ id, name, genre, source }) => <option value={id} key={id}>{name}{genre && ` · ${genre}`} ({sourceNames[source] ?? "Discover"})</option>)}
+            </select></label>
+            <label>Release type<select value={form.releaseType} onChange={(event) => change("releaseType", event.target.value)}>
+              {["Single", "EP", "Album", "Catalog campaign"].map((item) => <option key={item}>{item}</option>)}
+            </select></label>
+            <label className={styles.wide}>Campaign objective<textarea required maxLength={460} rows={2} value={form.objective}
+              placeholder="e.g. Build momentum for a debut single" onChange={(event) => change("objective", event.target.value)} /></label>
+            <label><span>Target market <small>Optional</small></span><input maxLength={120} value={form.market} placeholder="e.g. Romania or Central Europe"
+              onChange={(event) => change("market", event.target.value)} /></label>
+            <label><span>Target audience <small>Optional</small></span><input maxLength={300} value={form.audience} placeholder="e.g. Indie pop listeners and live music fans"
+              onChange={(event) => change("audience", event.target.value)} /></label>
+          </div>
+          {currentArtist && <p className="tool-note">{currentArtist.name} · Breakout {currentArtist.breakout_score ?? "N/A"} · {currentArtist.synthetic ? "Synthetic source data" : sourceNames[currentArtist.source] ?? "Catalog source data"}</p>}
+        </>}
+        {step === 1 && <div className={styles.fields}>
+          <label>Budget (€)<input required type="number" min="0" max="100000" step="1" value={form.budget} onChange={(event) => change("budget", event.target.value)} /></label>
+          <label>Duration (days)<input required type="number" min="1" max="365" step="1" value={form.duration} onChange={(event) => change("duration", event.target.value)} /></label>
+        </div>}
+        {step === 2 && <fieldset className={styles.channels}><legend>Available channels</legend>
           {Object.entries(CHANNELS).map(([id, { label: name }]) => <label key={id}>
-            <input type="checkbox" checked={form.channels.includes(id)} onChange={(event) => change("channels", event.target.checked ? [...form.channels, id] : form.channels.filter((channel) => channel !== id))} />{name}
+            <input type="checkbox" checked={form.channels.includes(id)} onChange={(event) => change("channels", event.target.checked ? [...form.channels, id] : form.channels.filter((channel) => channel !== id))} />
+            {name}
           </label>)}
-        </fieldset>
-        <div className="lab-draft-actions">
-          <button type="submit" className="primary-button"><SparkleIcon size={17} /> Generate strategy</button>
-          <button type="button" className="secondary-button" onClick={() => run("concepts", draft, ({ data, meta }) => setConcepts({ items: data.concepts, meta }))}>Preview concepts</button>
-          <button type="button" className="secondary-button" onClick={save}><FloppyDiskIcon size={17} /> Save draft</button>
-          <button type="button" className="text-link" onClick={restore}>Restore draft</button>
+        </fieldset>}
+        {step === reviewStep && <>
+          <BriefReview form={form} artist={currentArtist} selectedConcept={selectedConcept} />
+          {concepts && <section className={styles.conceptPanel}>
+            <h3>Creative concepts</h3><p className="lab-muted">{displayMode(concepts.meta)} · Select a concept to include it in your strategy.</p>
+            <div className={styles.concepts}>{concepts.items.map((item) => <button type="button" className={styles.concept} key={item.name} aria-pressed={selectedConcept?.name === item.name}
+              onClick={() => setSelectedConcept((current) => current?.name === item.name ? null : item)}>
+              <strong>{item.name}</strong><span>{item.tagline}</span><p>{item.concept}</p>
+            </button>)}</div>
+          </section>}
+        </>}
+        {validation && <p className="tool-note lab-error" role="alert">{validation}</p>}
+        <div className={styles.navigation}>
+          {step > 0 && <button type="button" className="secondary-button" onClick={() => goToStep(step - 1)}><ArrowLeftIcon size={17} aria-hidden="true" /> Back</button>}
+          {step === reviewStep && <button type="button" className="secondary-button" onClick={() => run("concepts", draft, ({ data, meta }) => setConcepts({ items: data.concepts, meta }))}>Preview concepts</button>}
+          <button type="submit" className="primary-button">{step < reviewStep ? <>Continue <ArrowRightIcon size={17} aria-hidden="true" /></>
+            : <><SparkleIcon size={17} aria-hidden="true" /> Generate strategy</>}</button>
         </div>
       </fieldset>
     </form>
-    {busy && <p className="tool-note" role="status">Preparing {extraActions[busy]?.toLowerCase() ?? busy}…</p>}
+    {busy && <p className="tool-note loading-inline" role="status"><i aria-hidden="true" />Preparing {extraActions[busy]?.toLowerCase() ?? (busy === "campaign" ? "campaign strategy" : busy === "regenerate" ? "updated section" : busy)}…</p>}
     {notice && <p className="tool-note" role="status">{notice}</p>}
     {error && <p className="tool-note lab-error" role="alert">{error}</p>}
-    {concepts && <section className="panel"><h2>Creative concepts</h2><p className="lab-muted">{displayMode(concepts.meta)}</p>
-      <div className="lab-grid">{concepts.items.map((item) => <button type="button" className="studio-concept" key={item.name} aria-pressed={selectedConcept?.name === item.name}
-        disabled={!!busy} onClick={() => setSelectedConcept(item)}><strong>{item.name}</strong><span>{item.tagline}</span><p>{item.concept}</p></button>)}</div>
-    </section>}
-    {result && <section className="studio-result">
-      <header className="panel"><p className="eyebrow">{displayMode(result.meta)} · STRATEGIC RECOMMENDATIONS</p>
-        <h2>{result.strategy.identity.name}</h2><p>{result.strategy.identity.tagline}</p>
+    {result && <section className="studio-result" aria-labelledby="strategy-title">
+      <header className={`panel ${styles.resultHeader}`}><p className="eyebrow">STRATEGY SUMMARY · {displayMode(result.meta)}</p>
+        <h2 id="strategy-title" ref={resultHeading} tabIndex={-1}>{result.strategy.identity.name}</h2><p>{result.strategy.identity.tagline}</p>
         {result.meta.disclosure && <p className="tool-note">{result.meta.disclosure}</p>}
         <div className="lab-draft-actions">
           {result.brief.artist_ref.source === "real" ? <span className="tool-note">Simulator transfer is available for synthetic artist plans.</span>
@@ -222,11 +369,12 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
           {Object.entries(extraActions).map(([action, name]) => <button className="secondary-button" type="button" key={action} disabled={!!busy} onClick={() => buildExtra(action)}>{name}</button>)}
         </div>
       </header>
-      <div className="studio-sections">
-        {Object.entries(sectionTitles).map(([section, title]) => <details className="panel studio-section" key={section} open={section === "budget" || undefined}>
+      <div className={styles.resultsGrid}>
+        {Object.entries(sectionTitles).map(([section, title]) => <details className={`panel studio-section ${styles.section}`} data-section={section} key={section} open={primarySections.has(section) || undefined}>
           <summary>{title}<CaretDownIcon size={17} weight="bold" aria-hidden="true" /></summary>
           <div className="studio-section-content">
-            {section === "budget" ? <Budget budget={result.strategy.budget} /> : <Details data={result.strategy[section]} />}
+            {section === "budget" ? <Budget budget={result.strategy.budget} /> : section === "artist_analysis"
+              ? <ArtistAnalysis analysis={result.strategy.artist_analysis} meta={result.revisions[section] ?? result.meta} /> : <Details data={result.strategy[section]} />}
             {result.revisions[section] && <p className="lab-muted">Revision · {displayMode(result.revisions[section])}</p>}
             <button className="secondary-button" type="button" disabled={!!busy} onClick={() => regenerate(section)}>Regenerate {title.toLowerCase()}</button>
           </div>

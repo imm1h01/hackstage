@@ -69,7 +69,7 @@ export function Market({ data }) {
           </div>
           <ul className="analysis-list">{genre.signals.map((row) => <li key={row.category}><strong>{readable(row.category)}</strong> · {row.kind}
             <p>{Object.entries(row.evidence).map(([name, value]) => `${readable(name)} ${displayValue(value)}`).join(" · ")}</p></li>)}</ul>
-          <Link className="primary-button" href={`/discover?genre=${encodeURIComponent(genre.cohort)}`}>Discover {genre.cohort} artists</Link>
+          <Link className="primary-button" href={`/discover?mode=synthetic&genre=${encodeURIComponent(genre.cohort)}`}>Discover {genre.cohort} artists</Link>
         </> : <DataState result={data.detail} href="/market" />}
       </section>}
       <section className="panel"><h2>Observed activity {genre && `· ${genre.cohort}`}</h2>

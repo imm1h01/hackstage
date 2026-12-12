@@ -32,14 +32,19 @@ async function DiscoverData({ searchParams }) {
   };
   return <>
     <DiscoveryMode real={real} />
-    <nav className="profile-actions" aria-label="Artist data mode">
-      {[["niche", "Real Underground Artists"], ["real", "Live Artist Search"], ["synthetic", "Synthetic Demo Catalog"]]
-        .map(([value, name]) => <Link key={value} className={chosen === value ? "primary-button" : "secondary-button"}
-          href={`/discover?mode=${value}`} aria-current={chosen === value ? "page" : undefined}>{name}</Link>)}
+    {chosen !== "niche" && <header className="page-intro"><div>
+      <h1>Discover artists</h1>
+      <p>{real ? "Find artist identities with Wikipedia pageviews or authorized music data."
+        : "Search the synthetic catalog and compare artists by breakout potential."}</p>
+    </div></header>}
+    <nav className="discover-modes" aria-label="Artist catalog">
+      {[["niche", "Real underground artists"], ["real", "Live artist search"], ["synthetic", "Synthetic demo"]]
+        .map(([value, name]) => <Link key={value} href={`/discover?mode=${value}`}
+          aria-current={chosen === value ? "page" : undefined}>{name}</Link>)}
     </nav>
     {chosen === "niche" ? <NicheCatalog page={niche?.data} error={niche?.reason} filters={nicheFilters} />
       : chosen === "real" ? <RealArtistSearch key={query} initialQuery={query} />
-      : <Discover key={JSON.stringify(filters)} {...await getCatalog(filters)} demo={demoMode} initialQuery={query} />}
+      : <Discover key={JSON.stringify(filters)} {...await getCatalog()} demo={demoMode} initialFilters={filters} />}
   </>;
 }
 

@@ -1,38 +1,63 @@
+import { useId } from "react";
 import { chartSegments } from "@/lib/forecast-chart";
+import styles from "./activity-chart.module.css";
 
-const integer = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
+const quantity = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
+const scaled = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+const chartDate = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-export function ActivityChart({ points, cutoff, title, source }) {
+export function ActivityChart({ points, cutoff, title, source, fillObserved = false }) {
+  const fillId = useId();
   const values = points.flatMap(({ actual, predicted, upperBound }) => [actual, predicted, upperBound]).filter(Number.isFinite);
-  if (!values.length) return <p className="empty">No measured values are available for this period.</p>;
+  if (!values.length) return <p className="empty" role="status">No measured values are available for this period.</p>;
   const times = points.map(({ date }) => Date.parse(date));
   const first = times[0];
   const timeRange = (times.at(-1) - first) || 86_400_000;
   const max = Math.max(1, ...values);
-  const x = (date) => 70 + 680 * ((Date.parse(date) - first) / timeRange);
-  const y = (value) => 223 - 198 * (value / max);
+  const x = (date) => 3 + 674 * ((Date.parse(date) - first) / timeRange);
+  const y = (value) => 217 - 214 * (value / max);
   const line = (segment, key) => segment.map((point) => `${x(point.date)},${y(point[key])}`).join(" ");
-  const lineSeries = (key, color) => chartSegments(points, key).map((segment) => segment.length === 1
-    ? <circle key={segment[0].date} cx={x(segment[0].date)} cy={y(segment[0][key])} r="3" fill={color} />
-    : <polyline key={segment[0].date} points={line(segment, key)} fill="none" stroke={color} strokeWidth="2.5"
-      strokeDasharray={key === "predicted" ? "7 5" : undefined} />);
+  const lineSeries = (key, className) => chartSegments(points, key).map((segment) => segment.length === 1
+    ? <circle className={className} key={segment[0].date} cx={x(segment[0].date)} cy={y(segment[0][key])} r="3" fill="currentColor" />
+    : <polyline className={className} key={segment[0].date} points={line(segment, key)} fill="none" stroke="currentColor" strokeWidth="2.5"
+      strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" strokeDasharray={key === "predicted" ? "7 5" : undefined} />);
+  const ticks = [1, .75, .5, .25, 0];
+  const bands = chartSegments(points, "lowerBound", "upperBound");
+  const forecast = points.some((point) => Number.isFinite(point.predicted));
+  const last = points.findLast((point) => Number.isFinite(point.actual));
+  const firstObserved = points.find((point) => Number.isFinite(point.actual));
+  const trend = firstObserved && firstObserved !== last
+    ? ` Observed values went from ${quantity.format(firstObserved.actual)} to ${quantity.format(last.actual)}.` : "";
   const showCutoff = cutoff && Date.parse(cutoff) >= first && Date.parse(cutoff) < times.at(-1);
-  return <figure className="activity-figure">
-    <svg viewBox="0 0 770 255" role="img" aria-label={title}>
-      {[0, 0.25, 0.5, 0.75, 1].map((fraction) => <g key={fraction}>
-        <line x1="70" x2="750" y1={y(max * fraction)} y2={y(max * fraction)} stroke="currentColor" opacity=".16" />
-        <text x="62" y={y(max * fraction) + 4} textAnchor="end" fill="currentColor" fontSize="11">{integer.format(max * fraction)}</text>
-      </g>)}
-      {chartSegments(points, "lowerBound", "upperBound").map((segment) => <polygon key={segment[0].date}
-        points={`${line(segment, "upperBound")} ${line([...segment].reverse(), "lowerBound")}`} fill="#9672ed" opacity=".28" />)}
-      {showCutoff && <line x1={x(cutoff)} x2={x(cutoff)} y1="25" y2="223" stroke="currentColor" strokeDasharray="3 4" opacity=".65" />}
-      {lineSeries("actual", "#507128")}
-      {lineSeries("predicted", "#7049b5")}
-      <text x="70" y="245" fill="currentColor" fontSize="11">{points[0].date}</text>
-      <text x="750" y="245" textAnchor="end" fill="currentColor" fontSize="11">{points.at(-1).date}</text>
-    </svg>
-    <figcaption>{source} · Solid line for observations{points.some((point) => point.predicted !== null) && " · Dashed line for experimental forecasts"}
-      {points.some((point) => point.lowerBound !== null && point.upperBound !== null) && " · Shaded prediction interval"}
-      {cutoff && ` · Cutoff ${cutoff}`}</figcaption>
+  return <figure className={styles.figure}>
+    <div className={styles.chart}>
+      <div className={styles.scale} aria-hidden="true">{ticks.map((fraction) => <span key={fraction}>{scaled.format(max * fraction)}</span>)}</div>
+      <svg className={styles.graphic} viewBox="0 0 680 220" preserveAspectRatio="none" role="img" aria-label={`${title}.${trend}`}>
+        {fillObserved && <defs><linearGradient id={fillId} x2="0" y2="100%">
+          <stop offset="0%" stopColor="currentColor" stopOpacity=".34" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity=".025" />
+        </linearGradient></defs>}
+        {ticks.map((fraction) => <line key={fraction} x1="3" x2="677" y1={y(max * fraction)} y2={y(max * fraction)}
+          className={styles.grid} vectorEffect="non-scaling-stroke" />)}
+        {bands.map((segment) => <polygon key={segment[0].date}
+          points={`${line(segment, "upperBound")} ${line([...segment].reverse(), "lowerBound")}`} className={styles.band} />)}
+        {showCutoff && <line x1={x(cutoff)} x2={x(cutoff)} y1="3" y2="217" stroke="currentColor" strokeDasharray="3 4" opacity=".65" vectorEffect="non-scaling-stroke" />}
+        {fillObserved && chartSegments(points, "actual").filter((segment) => segment.length > 1).map((segment) =>
+          <polygon key={segment[0].date} points={`${x(segment[0].date)},217 ${line(segment, "actual")} ${x(segment.at(-1).date)},217`} fill={`url(#${fillId})`} />)}
+        {lineSeries("actual", styles.observed)}
+        {lineSeries("predicted", styles.forecast)}
+      </svg>
+      <div className={styles.dates}>
+        <time dateTime={points[0].date}>{chartDate.format(first)}</time>
+        {points.length > 1 && <time dateTime={points.at(-1).date}>{chartDate.format(times.at(-1))}</time>}
+      </div>
+    </div>
+    <figcaption className={styles.caption}>
+      {source && <span>{source}</span>}
+      {last && <span className={styles.observedKey}>Observed <strong>{quantity.format(last.actual)}</strong> on <time dateTime={last.date}>{chartDate.format(Date.parse(last.date))}</time></span>}
+      {forecast && <span className={styles.forecastKey}>Experimental forecast (dashed)</span>}
+      {bands.length > 0 && <span className={styles.bandKey}>Prediction interval (shaded)</span>}
+      {cutoff && <span>Cutoff <time dateTime={cutoff}>{cutoff}</time></span>}
+    </figcaption>
   </figure>;
 }

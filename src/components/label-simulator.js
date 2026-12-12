@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
-  ArrowUpRightIcon, CalendarDotsIcon, ChartLineUpIcon, FastForwardIcon, FlagCheckeredIcon,
+  ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CalendarDotsIcon, CaretDownIcon, ChartLineUpIcon, FastForwardIcon, FlagCheckeredIcon,
   GlobeHemisphereWestIcon, MicrophoneStageIcon, MusicNotesIcon, PlusIcon, SpeakerHighIcon,
   SparkleIcon, StackIcon, UsersThreeIcon, WalletIcon, WaveformIcon,
 } from "@phosphor-icons/react";
@@ -23,6 +23,7 @@ const channels = [
 const startA = { social_media: 1800, playlist_promotion: 1200, influencer_marketing: 1000, live_events: 2000, weeks: 12 };
 const startB = { social_media: 0, playlist_promotion: 0, influencer_marketing: 0, live_events: 6000, weeks: 12 };
 const sum = (plan) => channels.reduce((total, [key]) => total + Number(plan[key]), 0);
+const campaignSteps = ["Artist & timing", "Channel budgets", "Review"];
 
 async function request(operation, signal, preferredArtist, asOf) {
   const query = new URLSearchParams();
@@ -99,24 +100,26 @@ function useSimulator(preferredArtist, asOf) {
 }
 
 function SimulatorStatus({ error, loading, reload }) {
-  if (loading) return <div className={styles.state} role="status">Loading the simulator…</div>;
+  if (loading) return <div className={styles.state}><p className="loading-inline" role="status"><i aria-hidden="true" />Loading the simulator…</p></div>;
   return <div className={styles.state} role="alert">
     <WaveformIcon size={28} weight="duotone" /><p>{error || "No simulator data is available."}</p>
     <button className="secondary-button" type="button" onClick={reload}>Try again</button>
   </div>;
 }
 
-function Hero({ label, busy, onAdvance }) {
+function Hero({ label, busy, onAdvance, onPlan }) {
   return <header className={styles.hero}>
     <div className={styles.record} aria-hidden="true"><div><WaveformIcon size={40} weight="duotone" /></div></div>
     <div className={styles.heroCopy}>
-      <p className={styles.eyebrow}><WaveformIcon size={16} weight="bold" /> THE LAB <span> / </span> LABEL SIMULATOR</p>
-      <h1>{label?.name ?? "Label Simulator"}<span>.</span></h1>
-      <p>Sign artists, plan releases and run your label one week at a time.</p>
+      <h1>Label Simulator</h1>
+      <p>{label ? label.name : "Sign artists and plan releases with virtual funds."}</p>
       {label && <div className={styles.heroActions}>
         <button className="primary-button" type="button" disabled={!!busy} onClick={onAdvance}>
           <FastForwardIcon size={18} weight="fill" /> {busy === "advance" ? "Playing week…" : `Play week ${label.game_week}`}
         </button>
+        {label.signed_artists.length > 0 && <button className="secondary-button" type="button" disabled={!!busy} onClick={onPlan}>
+          <PlusIcon size={17} aria-hidden="true" /> Plan campaign
+        </button>}
         <span><CalendarDotsIcon size={16} weight="duotone" /> Season {label.season.number}</span>
       </div>}
     </div>
@@ -124,15 +127,28 @@ function Hero({ label, busy, onAdvance }) {
 }
 
 function MetricRow({ label }) {
+  const funds = label.available_budget + label.total_expenses;
+  const spent = funds ? Math.round((label.total_expenses / funds) * 100) : 0;
   const entries = [
-    ["Cash reserve", euro(label.available_budget), WalletIcon, "lilac"],
-    ["Label profit", signedEuro(label.total_profit), ChartLineUpIcon, "pink"],
-    ["Reputation", `${label.reputation}/100`, SparkleIcon, "lime"],
-    ["Active campaigns", label.active_campaigns.length, WaveformIcon, "blue"],
+    ["Signed artists", quantity.format(label.signed_artists.length), UsersThreeIcon, "blue"],
+    ["Label reputation", `${label.reputation}/100`, SparkleIcon, "green"],
+    ["Active campaigns", quantity.format(label.active_campaigns.length), WaveformIcon, "blue"],
+    ["Label profit", signedEuro(label.total_profit), ChartLineUpIcon, "green"],
   ];
-  return <div className={styles.metrics}>{entries.map(([title, value, Icon, tone]) => (
-    <article key={title} data-tone={tone}><span>{title}<Icon size={19} weight="duotone" /></span><strong>{value}</strong></article>
-  ))}</div>;
+  return <section className={styles.metrics} aria-label="Label overview">
+    <article className={styles.budgetMetric}>
+      <h2>Remaining budget <WalletIcon size={22} weight="duotone" aria-hidden="true" /></h2>
+      <strong>{euro(label.available_budget)}</strong>
+      <div className={styles.budgetTrack}>
+        <progress aria-label="Share of total available funds spent" value={label.total_expenses} max={Math.max(funds, 1)} />
+        <p><b>{spent}% spent</b><span>{euro(label.total_expenses)} of {euro(funds)}</span></p>
+        <small>Starting budget {euro(label.initial_budget)} · Revenue {euro(label.total_revenue)}</small>
+      </div>
+    </article>
+    <div className={styles.metricGrid}>{entries.map(([title, value, Icon, tone]) => (
+      <article key={title} data-tone={tone}><h2>{title}<Icon size={20} weight="duotone" aria-hidden="true" /></h2><strong>{value}</strong></article>
+    ))}</div>
+  </section>;
 }
 
 function SeasonObjectives({ season }) {
@@ -186,17 +202,58 @@ function ArtistMarket({ artists, label, busy, signArtist, planArtist, preferredA
   </section>;
 }
 
-function Plan({ title, plan, onChange, onSchedule, disabled, busy }) {
-  return <fieldset className={styles.plan} disabled={!!busy}>
-    <legend>{title} · {euro(sum(plan))}</legend>
-    <label className={styles.objective}>Objective<input aria-label={`${title} objective`} value={plan.objective ?? ""} maxLength={6000}
-      placeholder="e.g. Grow the audience" onChange={(event) => onChange("objective", event.target.value)} /></label>
-    <label className={styles.duration}>Weeks<input type="number" value={plan.weeks} min="1" max="12" onChange={(event) => onChange("weeks", event.target.value)} /></label>
-    {channels.map(([id, label, Icon]) => <label key={id}><span><Icon size={16} weight="duotone" />{label}</span>
-      <span className={styles.budgetInput}><small>€</small><input type="number" aria-label={`${title} ${label}`} inputMode="numeric" min="0" max="100000" step="1"
-        value={plan[id]} onChange={(event) => onChange(id, event.target.value)} /></span>
-    </label>)}
-    <button type="button" className="secondary-button" disabled={disabled} onClick={onSchedule}>Schedule {title.toLowerCase()}</button>
+function validChannel(value) {
+  const amount = Number(value);
+  return Number.isInteger(amount) && amount >= 0 && amount <= 100000;
+}
+
+function planIssues(plan, available) {
+  const weeks = Number(plan.weeks);
+  const timing = Number.isInteger(weeks) && weeks >= 1 && weeks <= 12 ? "" : "Enter a duration from 1 to 12 weeks.";
+  if (channels.some(([id]) => !validChannel(plan[id]))) {
+    return { timing, budget: "Enter a whole euro amount from €0 to €100,000 per channel." };
+  }
+  const total = sum(plan);
+  const budget = total <= 0 ? "Allocate funds to at least one channel."
+    : total > available ? `Over budget by ${euro(total - available)}.` : "";
+  return { timing, budget };
+}
+
+function CampaignPlan({ id, title, stage, plan, issues, onChange, onSchedule, disabled, busy }) {
+  const invalidTotal = sum(plan) > 0 && !!issues.budget;
+  const timingId = `label-plan-${id}-timing`;
+  const budgetId = `label-plan-${id}-budget`;
+  return <fieldset className={styles.plan} disabled={!!busy} data-invalid={stage > 0 && invalidTotal || undefined}>
+    <legend>{title}</legend>
+    {stage === 0 && <>
+      <label>Objective <input aria-label={`${title} objective`} value={plan.objective ?? ""} maxLength={6000}
+        placeholder="e.g. Grow the audience" onChange={(event) => onChange("objective", event.target.value)} /></label>
+      <label>Duration (weeks) <input aria-label={`${title} duration in weeks`} type="number" value={plan.weeks} min="1" max="12" step="1"
+        aria-invalid={!!issues.timing} aria-describedby={issues.timing ? timingId : undefined}
+        onChange={(event) => onChange("weeks", event.target.value)} /></label>
+      {issues.timing && <p className={styles.fieldError} id={timingId} role="status">{issues.timing}</p>}
+    </>}
+    {stage === 1 && <>
+      {channels.map(([key, label, Icon]) => {
+        const invalid = !validChannel(plan[key]) || invalidTotal;
+        return <label className={styles.channelField} key={key}><span><Icon size={17} weight="duotone" aria-hidden="true" />{label}</span>
+          <span className={styles.budgetInput}><small aria-hidden="true">€</small>
+            <input type="number" aria-label={`${title} ${label} in euros`} inputMode="numeric" min="0" max="100000" step="1"
+              aria-invalid={invalid} aria-describedby={invalid ? budgetId : undefined}
+              value={plan[key]} onChange={(event) => onChange(key, event.target.value)} />
+          </span>
+        </label>;
+      })}
+      <p className={styles.planTotal}><span>Total budget</span><strong>{euro(sum(plan))}</strong></p>
+      {issues.budget && <p className={styles.fieldError} id={budgetId} role="status">{issues.budget}</p>}
+    </>}
+    {stage === 2 && <>
+      <p className={styles.planTotal}><span>Campaign budget</span><strong>{euro(sum(plan))}</strong></p>
+      <p className={styles.muted}>{plan.weeks || 0} weeks{plan.objective?.trim() && ` · ${plan.objective.trim()}`}</p>
+      <dl className={styles.planBreakdown}>{channels.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{euro(Number(plan[key]))}</dd></div>)}</dl>
+      {(issues.timing || issues.budget) && <p className={styles.fieldError}>{issues.timing || issues.budget}</p>}
+      <button type="button" className="secondary-button" disabled={disabled} onClick={onSchedule}>Schedule {title.toLowerCase()}</button>
+    </>}
   </fieldset>;
 }
 
@@ -213,30 +270,45 @@ function Forecast({ report }) {
   </section>;
 }
 
-function CampaignDesk({ label, artistId, setArtistId, busy, act, openMarket, imported }) {
+function CampaignDesk({ label, artistId, setArtistId, busy, act, openMarket, imported, headingRef }) {
+  const [stage, setStage] = useState(0);
   const [firstDefault, setFirstDefault] = useState(startA);
   const [firstImported, setFirstImported] = useState(imported ? { ...imported.plan, objective: imported.objective } : null);
   const [second, setSecond] = useState(startB);
   const [seed, setSeed] = useState("42");
   const [forecast, setForecast] = useState(null);
   const [confirmation, setConfirmation] = useState(null);
+  const stepHeading = useRef(null);
+  const focusStep = useRef(false);
   const artist = label.signed_artists.find(({ id }) => id === artistId) ?? label.signed_artists[0];
   const selectedId = artist?.id;
   const showImported = !!imported && imported.artist_ref.id === selectedId;
   const first = showImported ? firstImported : firstDefault;
   const setFirst = showImported ? setFirstImported : setFirstDefault;
   const locked = selectedId && label.active_campaigns.some((campaign) => campaign.artist_id === selectedId);
-  const amount = (plan) => sum(plan) > 0 && sum(plan) <= label.available_budget;
-  const validPlan = (plan) => amount(plan) && Number.isInteger(Number(plan.weeks)) && Number(plan.weeks) >= 1 && Number(plan.weeks) <= 12
-    && channels.every(([id]) => Number.isInteger(Number(plan[id])) && Number(plan[id]) >= 0 && Number(plan[id]) <= 100000);
+  const firstIssues = planIssues(first, label.available_budget);
+  const secondIssues = planIssues(second, label.available_budget);
   const seedValid = seed === "" || Number.isSafeInteger(Number(seed));
-  const disableA = !artist || !!locked || !!busy || !validPlan(first) || !seedValid;
-  const disableB = !artist || !!locked || !!busy || !validPlan(second) || !seedValid;
+  const disableA = !artist || !!locked || !!busy || !!(firstIssues.timing || firstIssues.budget) || !seedValid;
+  const disableB = !artist || !!locked || !!busy || !!(secondIssues.timing || secondIssues.budget) || !seedValid;
   const canCompare = !disableA && !disableB && sum(first) === sum(second);
   const confirmPlan = confirmation?.artist === selectedId ? confirmation?.plan : null;
   const confirmedPlan = confirmPlan === "a" ? first : second;
   const confirmDisabled = confirmPlan === "a" ? disableA : disableB;
   const labelRevision = `${label.game_week}:${label.signed_artists.length}:${label.active_campaigns.length}:${label.total_expenses}:${label.reputation}:${label.available_budget}`;
+
+  useEffect(() => {
+    if (focusStep.current) {
+      focusStep.current = false;
+      stepHeading.current?.focus();
+    }
+  }, [stage]);
+
+  function changeStage(next) {
+    focusStep.current = true;
+    setConfirmation(null);
+    setStage(next);
+  }
 
   function allocation(plan) {
     return { artist_id: selectedId, weeks: Number(plan.weeks), ...Object.fromEntries(channels.map(([id]) => [id, Number(plan[id])])) };
@@ -263,34 +335,60 @@ function CampaignDesk({ label, artistId, setArtistId, busy, act, openMarket, imp
   }
 
   return <div className={styles.stack}>
-    <section className={styles.panel}>
-      <header className={styles.panelHead}><div><p className={styles.kicker}>RELEASE PLANNER</p><h2>Campaign desk</h2></div><StackIcon size={24} weight="duotone" /></header>
+    <section className={styles.panel} aria-labelledby="label-campaign-heading">
+      <header className={styles.panelHead}><h2 id="label-campaign-heading" ref={headingRef} tabIndex={-1}>Plan a campaign</h2><StackIcon size={24} weight="duotone" aria-hidden="true" /></header>
       {!artist ? <div className={styles.empty}><p>Sign an artist before planning a campaign.</p><button className="secondary-button" type="button" onClick={openMarket}>Open artist market</button></div>
       : <>
-        <div className={styles.planSelect}>
+        <ol className={styles.steps} aria-label="Campaign setup progress">
+          {campaignSteps.map((step, index) => <li key={step} aria-current={index === stage ? "step" : undefined} data-completed={index < stage}>
+            <span>{index + 1}</span> {step}
+          </li>)}
+        </ol>
+        <div className={styles.stepHeader}>
+          <h3 ref={stepHeading} tabIndex={-1}>{campaignSteps[stage]}</h3>
+          <p>Remaining budget <b>{euro(label.available_budget)}</b></p>
+        </div>
+        {stage === 0 ? <div className={styles.planSelect}>
           <label>Artist<select value={artist.id} disabled={!!busy} onChange={(event) => { setArtistId(event.target.value); setForecast(null); setConfirmation(null); }}>
             {label.signed_artists.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
           </select></label>
-          <label>Seed<input type="number" value={seed} step="1" disabled={!!busy} onChange={(event) => { setSeed(event.target.value); setForecast(null); setConfirmation(null); }} /></label>
-        </div>
+          <label>Simulation seed (optional)<input type="number" value={seed} step="1" disabled={!!busy}
+            aria-invalid={!seedValid} aria-describedby={!seedValid ? "label-seed-error" : undefined}
+            onChange={(event) => { setSeed(event.target.value); setForecast(null); setConfirmation(null); }} /></label>
+          {!seedValid && <p className={styles.fieldError} id="label-seed-error" role="status">Enter a whole number or leave the seed blank.</p>}
+        </div> : <p className={styles.muted}>Artist <strong>{artist.name}</strong></p>}
         {showImported && <div className="tool-note"><strong>AI Studio · {imported.title}</strong><p>{imported.objective}</p>
           <p>{imported.concept}</p><p>{imported.duration_days} campaign days → {imported.plan.weeks} simulator weeks. Review and edit Plan A before scheduling.</p></div>}
         <div className={styles.planGrid}>
-          <Plan title="Plan A" plan={first} onChange={(id, value) => update(setFirst, id, value)} onSchedule={() => setConfirmation({ plan: "a", artist: selectedId })} disabled={disableA} busy={busy} />
-          <Plan title="Plan B" plan={second} onChange={(id, value) => update(setSecond, id, value)} onSchedule={() => setConfirmation({ plan: "b", artist: selectedId })} disabled={disableB} busy={busy} />
+          <CampaignPlan id="a" title="Plan A" stage={stage} plan={first} issues={firstIssues} onChange={(id, value) => update(setFirst, id, value)}
+            onSchedule={() => setConfirmation({ plan: "a", artist: selectedId })} disabled={disableA} busy={busy} />
+          <CampaignPlan id="b" title="Plan B" stage={stage} plan={second} issues={secondIssues} onChange={(id, value) => update(setSecond, id, value)}
+            onSchedule={() => setConfirmation({ plan: "b", artist: selectedId })} disabled={disableB} busy={busy} />
         </div>
-        {confirmPlan && <div className="tool-note">
-          <strong>Confirm campaign for {artist.name}</strong><p>{euro(sum(confirmedPlan))} in virtual funds will be deducted now. Duration: {confirmedPlan.weeks} weeks.</p>
+        {stage === 2 && confirmPlan && <section className="tool-note" aria-labelledby="label-confirm-campaign">
+          <strong id="label-confirm-campaign">Confirm campaign for {artist.name}</strong>
+          <p>Spend {euro(sum(confirmedPlan))} in virtual funds over {confirmedPlan.weeks} weeks. Your balance after scheduling will be {euro(label.available_budget - sum(confirmedPlan))}.</p>
           <div className="lab-draft-actions"><button type="button" className="secondary-button" disabled={!!busy} onClick={() => setConfirmation(null)}>Cancel</button>
             <button type="button" className="primary-button" disabled={confirmDisabled} onClick={() => schedule(confirmedPlan)}>Confirm schedule</button></div>
-        </div>}
+        </section>}
         <div className={styles.planActions}>
-          <button type="button" className="primary-button" disabled={!canCompare} onClick={compare}><ChartLineUpIcon size={17} />{busy === "compare" ? "Comparing…" : "Compare plans"}</button>
-          <p className={styles.muted}>{locked ? "This artist already has an active campaign."
-            : Math.max(sum(first), sum(second)) > label.available_budget ? "At least one plan exceeds your cash reserve."
-              : "Compare plans with equal budgets to see the trade-off between growth and profit."}</p>
+          {stage > 0 && <button type="button" className="secondary-button" disabled={!!busy} onClick={() => changeStage(stage - 1)}>
+            <ArrowLeftIcon size={17} aria-hidden="true" /> Back
+          </button>}
+          {stage < 2 ? <button type="button" className="primary-button" disabled={!!busy || !seedValid
+            || (stage === 0 && !!firstIssues.timing && !!secondIssues.timing)
+            || (stage === 1 && !!(firstIssues.timing || firstIssues.budget) && !!(secondIssues.timing || secondIssues.budget))}
+            onClick={() => changeStage(stage + 1)}>
+            {stage === 0 ? "Set channel budgets" : "Review plans"} <ArrowRightIcon size={17} aria-hidden="true" />
+          </button> : <>
+            <button type="button" className="primary-button" disabled={!canCompare} onClick={compare}>
+              <ChartLineUpIcon size={17} aria-hidden="true" />{busy === "compare" ? "Comparing…" : "Compare plans"}
+            </button>
+            <p className={styles.muted}>{locked ? "This artist already has an active campaign."
+              : "Compare two valid plans with the same total budget."}</p>
+          </>}
         </div>
-        {forecast?.revision === labelRevision && <Forecast report={forecast.report} />}
+        {stage === 2 && forecast?.revision === labelRevision && <Forecast report={forecast.report} />}
       </>}
     </section>
     <section className={styles.panel}>
@@ -312,32 +410,64 @@ function AudienceTrace({ campaign }) {
   const range = Math.max(1, Math.max(...values) - min);
   const points = values.map((value, index) => `${index / Math.max(1, values.length - 1) * 280},${61 - (value - min) / range * 52}`).join(" ");
   return <figure className={styles.audience}>
-    <svg viewBox="0 0 280 66" preserveAspectRatio="none" aria-hidden="true"><polyline points={points} fill="none" stroke="#7552bb" strokeWidth="2" vectorEffect="non-scaling-stroke" /></svg>
+    <svg viewBox="0 0 280 66" preserveAspectRatio="none" aria-hidden="true"><polyline points={points} fill="none" stroke="var(--sim-accent)" strokeWidth="2" vectorEffect="non-scaling-stroke" /></svg>
     <figcaption>{quantity.format(campaign.initial_listeners)} → {quantity.format(campaign.final_listeners)} listeners</figcaption>
   </figure>;
 }
 
-function Ledger({ label, busy, reset }) {
+function Roster({ label, busy, openMarket, planArtist }) {
+  const finances = new Map(label.artist_finances.map((row) => [row.artist_id, row]));
+  return <section className={styles.panel}>
+    <header className={styles.panelHead}><h2>Signed artists</h2><UsersThreeIcon size={23} weight="duotone" aria-hidden="true" /></header>
+    {!label.signed_artists.length ? <div className={styles.empty}>
+      <p>No artists signed yet.</p><button className="secondary-button" type="button" onClick={openMarket}>Open artist market</button>
+    </div> : <ul className={styles.rosterList}>{label.signed_artists.map((artist) => {
+      const row = finances.get(artist.id);
+      return <li key={artist.id}>
+        <div className={styles.rosterRow}>
+          <span className={styles.rosterIcon} aria-hidden="true">{Array.from(artist.name)[0]}</span>
+          <div><h3>{artist.name}</h3><p className={styles.muted}>{artist.genre} · {artist.country}</p></div>
+          <button type="button" className="secondary-button" disabled={!!busy} onClick={() => planArtist(artist.id)}>
+            Plan campaign <ArrowUpRightIcon size={15} aria-hidden="true" />
+          </button>
+        </div>
+        {row && <details className={styles.result}><summary>Artist finances <CaretDownIcon size={15} aria-hidden="true" /></summary>
+          <dl className={styles.financeGrid}>
+            {[["Signing", euro(row.signing_cost)], ["Marketing", euro(row.marketing_investment)], ["Revenue", euro(row.total_revenue)],
+              ["Profit", signedEuro(row.profit)], ["To recoup", euro(row.remaining_to_recoup)]].map(([title, value]) => (
+              <div key={title}><dt>{title}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+        </details>}
+      </li>;
+    })}</ul>}
+  </section>;
+}
+
+function CampaignHistory({ campaigns }) {
+  return <section className={styles.panel}>
+    <header className={styles.panelHead}><h2>Campaign history</h2><ChartLineUpIcon size={22} weight="duotone" aria-hidden="true" /></header>
+    {!campaigns.length ? <p className={styles.muted}>Completed campaigns will appear here.</p>
+      : [...campaigns].reverse().map((campaign) => <details className={styles.result} key={campaign.campaign_id}>
+        <summary><span><strong>{campaign.artist_name}</strong><small>Campaign budget {euro(campaign.investment)}</small></span><CaretDownIcon size={16} aria-hidden="true" /></summary>
+        <div className={styles.resultContent}>
+          {campaign.allocation?.objective && <p><b>Objective</b> {campaign.allocation.objective}</p>}
+          {campaign.allocation?.concept && <p><b>Concept</b> {campaign.allocation.concept}</p>}
+          <dl className={styles.financeGrid}>
+            {[["Net profit", signedEuro(campaign.profit)], ["Revenue", euro(campaign.total_revenue)],
+              ["ROI", percent(campaign.roi)], ["Listener growth", percent(campaign.listener_growth_percent)]].map(([title, value]) => (
+              <div key={title}><dt>{title}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+          <AudienceTrace campaign={campaign} />
+        </div>
+      </details>)}
+  </section>;
+}
+
+function SeasonHistory({ label, busy, reset }) {
   const [confirm, setConfirm] = useState(false);
   return <div className={styles.stack}>
-    <section className={styles.panel}>
-      <header className={styles.panelHead}><h2>Artist finances</h2><WalletIcon size={24} weight="duotone" /></header>
-      {label.artist_finances.length ? <div className={styles.table}><table><thead><tr><th>Artist</th><th>Signing</th><th>Marketing</th><th>Revenue</th><th>Profit</th><th>To recoup</th></tr></thead>
-        <tbody>{label.artist_finances.map((row) => <tr key={row.artist_id}><th scope="row">{row.name}</th><td>{euro(row.signing_cost)}</td><td>{euro(row.marketing_investment)}</td>
-          <td>{euro(row.total_revenue)}</td><td>{signedEuro(row.profit)}</td><td>{euro(row.remaining_to_recoup)}</td></tr>)}</tbody></table></div>
-        : <p className={styles.muted}>No artists signed yet.</p>}
-    </section>
-    <section className={styles.panel}>
-      <header className={styles.panelHead}><h2>Campaign history</h2><ChartLineUpIcon size={22} weight="duotone" /></header>
-      {!label.campaign_history.length ? <p className={styles.muted}>Completed campaigns will appear here.</p>
-        : [...label.campaign_history].reverse().map((campaign) => <details className={styles.result} key={campaign.campaign_id}>
-          <summary><strong>{campaign.artist_name}</strong> · {signedEuro(campaign.profit)} · {percent(campaign.listener_growth_percent)} growth</summary>
-          {campaign.allocation?.objective && <p>{campaign.allocation.objective}</p>}
-          {campaign.allocation?.concept && <p>{campaign.allocation.concept}</p>}
-          <p>Marketing {euro(campaign.investment)} · Revenue {euro(campaign.total_revenue)} · ROI {percent(campaign.roi)}</p>
-          <AudienceTrace campaign={campaign} />
-        </details>)}
-    </section>
     <section className={styles.panel}>
       <header className={styles.panelHead}><h2>Season archive</h2><FlagCheckeredIcon size={22} weight="duotone" /></header>
       {!label.season_history.length ? <p className={styles.muted}>Finish a 12-week season to see its results.</p>
@@ -354,6 +484,7 @@ function Ledger({ label, busy, reset }) {
 
 const subscribeHandoff = () => () => {};
 const emptyHandoff = () => "";
+const simulatorViews = [["market", "Artist market"], ["roster", "Roster"], ["campaigns", "Campaigns"], ["seasons", "Seasons"]];
 
 export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid }) {
   const rawHandoff = useSyncExternalStore(subscribeHandoff, () => {
@@ -366,10 +497,31 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
   const [artistId, setArtistId] = useState(preferredArtist ?? "");
   const [imported, setImported] = useState(null);
   const [gameVersion, setGameVersion] = useState(0);
+  const campaignHeading = useRef(null);
+  const focusCampaign = useRef(false);
   const label = game.data?.label;
   const hypothetical = game.data?.hypothetical;
   const week = label?.game_week;
-  const panels = [["market", "Artist market"], ["campaigns", "Campaign desk"], ["ledger", "Roster & history"]];
+
+  useEffect(() => {
+    if (active === "campaigns" && focusCampaign.current) {
+      focusCampaign.current = false;
+      campaignHeading.current?.focus();
+    }
+  }, [active, gameVersion]);
+
+  function showCampaigns() {
+    if (active === "campaigns") campaignHeading.current?.focus();
+    else {
+      focusCampaign.current = true;
+      setActive("campaigns");
+    }
+  }
+
+  function planArtist(id) {
+    setArtistId(id);
+    showCampaigns();
+  }
 
   async function reset() {
     const result = await game.act("reset", {});
@@ -382,13 +534,15 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
   }
 
   return <div className={styles.simulator}>
-    <Hero label={label} busy={game.busy || game.loading} onAdvance={week === undefined ? undefined : () => game.act("advance", { expected_week: week })} />
+    <Hero label={label} busy={game.busy || game.loading} onPlan={showCampaigns}
+      onAdvance={week === undefined ? undefined : () => game.act("advance", { expected_week: week })} />
     {!label ? <SimulatorStatus {...game} /> : <>
       <MetricRow label={label} />
-      <div className={styles.subnav} aria-label="Simulator views">
-        {panels.map(([id, title]) => <button key={id} type="button" aria-pressed={id === active} onClick={() => setActive(id)}>{title}</button>)}
-        <span>Virtual funds · game data</span>
-      </div>
+      <nav className={styles.subnav} aria-label="Simulator views">
+        {simulatorViews.map(([id, title]) => <button key={id} type="button" aria-pressed={id === active}
+          aria-controls={`label-view-${id}`} onClick={() => setActive(id)}>{title}</button>)}
+        <span>Virtual funds</span>
+      </nav>
       {game.error && <p className={styles.error} role="alert">{game.error}</p>}
       {game.notice && <p className={styles.notice} role="status">{game.notice}</p>}
       {game.data.artistNotice && <p className="tool-note">{game.data.artistNotice}</p>}
@@ -420,16 +574,23 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
         <p>{euro(sum(handoff.plan))} in virtual funds · {handoff.plan.weeks} weeks.</p>
         {!label.signed_artists.some(({ id }) => id === preferredArtist) ? <p>Sign the selected artist in the market first.</p>
           : <button type="button" className="secondary-button" disabled={!!game.busy} onClick={() => {
-            setImported(handoff); setArtistId(preferredArtist); setGameVersion((version) => version + 1); setActive("campaigns");
+            setImported(handoff); setArtistId(preferredArtist); setGameVersion((version) => version + 1);
+            focusCampaign.current = true;
+            setActive("campaigns");
           }}>Load into Plan A</button>}
       </div>}
       <div className={styles.tableau}>
-        <div hidden={active !== "market"}><ArtistMarket artists={game.data.artists} label={label} busy={game.busy}
+        <div id="label-view-market" hidden={active !== "market"}><ArtistMarket artists={game.data.artists} label={label} busy={game.busy}
           preferredArtist={preferredArtist} signArtist={(id, source, cutoff) => game.act("sign", { artist_id: id, source, asOf: cutoff })}
-          planArtist={(id) => { setArtistId(id); setActive("campaigns"); }} /></div>
-        <div hidden={active !== "campaigns"}><CampaignDesk key={gameVersion} label={label} artistId={artistId} setArtistId={setArtistId}
-          busy={game.busy} act={game.act} openMarket={() => setActive("market")} imported={imported} /></div>
-        <div hidden={active !== "ledger"}><Ledger label={label} busy={game.busy} reset={reset} /></div>
+          planArtist={planArtist} /></div>
+        <div id="label-view-roster" hidden={active !== "roster"}><Roster label={label} busy={game.busy} openMarket={() => setActive("market")} planArtist={planArtist} /></div>
+        <div id="label-view-campaigns" hidden={active !== "campaigns"}>
+          <div className={styles.stack}><CampaignDesk key={gameVersion} label={label} artistId={artistId} setArtistId={setArtistId}
+            busy={game.busy} act={game.act} openMarket={() => setActive("market")} imported={imported} headingRef={campaignHeading} />
+            <CampaignHistory campaigns={label.campaign_history} />
+          </div>
+        </div>
+        <div id="label-view-seasons" hidden={active !== "seasons"}><SeasonHistory label={label} busy={game.busy} reset={reset} /></div>
         <SeasonObjectives season={label.season} />
       </div>
     </>}
