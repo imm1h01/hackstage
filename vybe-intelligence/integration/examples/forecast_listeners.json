@@ -1,0 +1,325 @@
+{
+  "artist_id": "vybe-001",
+  "artist_name": "Aven Copperline",
+  "metric": "listeners",
+  "metric_unit": "listeners_per_day",
+  "metric_semantics": "Daily listener count on each calendar date. Daily listeners are not additive across days because one person can listen on several days.",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_source": "synthetic",
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "forecasting_version": "forecasting-1.0.0",
+  "experimental": true,
+  "as_of": "2025-06-29",
+  "horizon_days": 14,
+  "forecast_start_date": "2025-06-30",
+  "forecast_end_date": "2025-07-13",
+  "feature_schema_version": "forecast-features-1.0.0",
+  "availability": "available",
+  "unavailable_reason": null,
+  "model_id": "ensemble_ets_xgboost",
+  "model_version": "ensemble-equal-ets-xgboost-1.0.0",
+  "model_family": "ensemble",
+  "training_cutoff": "2025-06-29",
+  "training_cutoff_semantics": "Pooled model trained on targets dated on or before this date; local components were fitted on observations through as_of.",
+  "model_selection": {
+    "scope": "global_per_metric_and_horizon",
+    "selected_model": "ensemble_ets_xgboost",
+    "preferred_model": "ensemble_ets_xgboost",
+    "used_model": "ensemble_ets_xgboost",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "attempted_models": [
+      {
+        "model_id": "ensemble_ets_xgboost",
+        "status": "used",
+        "reason": null
+      }
+    ],
+    "validation_metric": "development_macro_mase",
+    "selection_reason": "lowest_validation_score",
+    "evaluation_cells": 1200,
+    "candidates": [
+      {
+        "model_id": "naive",
+        "development_macro_mase": 2.2267861762353376,
+        "development_coverage": 1.0
+      },
+      {
+        "model_id": "seasonal_naive",
+        "development_macro_mase": 2.4173198569825023,
+        "development_coverage": 1.0
+      },
+      {
+        "model_id": "moving_average_7",
+        "development_macro_mase": 2.25138649810173,
+        "development_coverage": 1.0
+      },
+      {
+        "model_id": "robust_trend",
+        "development_macro_mase": 3.088957170318265,
+        "development_coverage": 1.0
+      },
+      {
+        "model_id": "ets",
+        "development_macro_mase": 1.8902064738405375,
+        "development_coverage": 1.0
+      },
+      {
+        "model_id": "ridge_global",
+        "development_macro_mase": 2.187796821142511,
+        "development_coverage": 1.0
+      },
+      {
+        "model_id": "xgboost_global",
+        "development_macro_mase": 1.7974615254958333,
+        "development_coverage": 1.0
+      },
+      {
+        "model_id": "ensemble_ets_xgboost",
+        "development_macro_mase": 1.6981866914011998,
+        "development_coverage": 1.0
+      }
+    ],
+    "selection_cutoff": "2025-05-30",
+    "rule_version": "dev-macro-mase-1pct-simplest-1.0.0",
+    "explanation": "Chosen from development validation results only; the final holdout and the forecast being issued were not used."
+  },
+  "historical_baseline": {
+    "start_date": "2025-06-23",
+    "end_date": "2025-06-29",
+    "days": 7,
+    "observed_days": 7,
+    "mean_daily_value": 3070.8571428571427,
+    "latest_value": 2672.0,
+    "latest_date": "2025-06-29",
+    "definition": "Mean observed daily value over the 7 calendar days ending at as_of (at least 4 valid days)."
+  },
+  "forecast_points": [
+    {
+      "date": "2025-06-30",
+      "days_ahead": 1,
+      "predicted_value": 2677.0948830168527,
+      "lower_bound": 2211.683519943275,
+      "upper_bound": 3240.3999280949693
+    },
+    {
+      "date": "2025-07-01",
+      "days_ahead": 2,
+      "predicted_value": 2757.961717409539,
+      "lower_bound": 2250.4250934609195,
+      "upper_bound": 3379.911841233116
+    },
+    {
+      "date": "2025-07-02",
+      "days_ahead": 3,
+      "predicted_value": 2945.3037793525077,
+      "lower_bound": 2385.1143458063925,
+      "upper_bound": 3637.0092075148245
+    },
+    {
+      "date": "2025-07-03",
+      "days_ahead": 4,
+      "predicted_value": 3176.361838115765,
+      "lower_bound": 2459.240199523263,
+      "upper_bound": 4102.513247312476
+    },
+    {
+      "date": "2025-07-04",
+      "days_ahead": 5,
+      "predicted_value": 3175.368453391153,
+      "lower_bound": 2429.833171868735,
+      "upper_bound": 4149.559021679883
+    },
+    {
+      "date": "2025-07-05",
+      "days_ahead": 6,
+      "predicted_value": 3059.8240662436365,
+      "lower_bound": 2283.82729786476,
+      "upper_bound": 4099.3729136340025
+    },
+    {
+      "date": "2025-07-06",
+      "days_ahead": 7,
+      "predicted_value": 2818.5071119413033,
+      "lower_bound": 1993.9431572039782,
+      "upper_bound": 3983.885647283009
+    },
+    {
+      "date": "2025-07-07",
+      "days_ahead": 8,
+      "predicted_value": 2694.4927759740485,
+      "lower_bound": 1816.333482401826,
+      "upper_bound": 3996.9901188667905
+    },
+    {
+      "date": "2025-07-08",
+      "days_ahead": 9,
+      "predicted_value": 2764.959903345523,
+      "lower_bound": 1787.1029983575622,
+      "upper_bound": 4277.575783353905
+    },
+    {
+      "date": "2025-07-09",
+      "days_ahead": 10,
+      "predicted_value": 2954.3348425754666,
+      "lower_bound": 1858.1908603971078,
+      "upper_bound": 4696.744711306854
+    },
+    {
+      "date": "2025-07-10",
+      "days_ahead": 11,
+      "predicted_value": 3197.869266831355,
+      "lower_bound": 1760.2408952672424,
+      "upper_bound": 5808.974441188235
+    },
+    {
+      "date": "2025-07-11",
+      "days_ahead": 12,
+      "predicted_value": 3214.347399657006,
+      "lower_bound": 1670.28742172681,
+      "upper_bound": 6184.925153316334
+    },
+    {
+      "date": "2025-07-12",
+      "days_ahead": 13,
+      "predicted_value": 3094.4123895071734,
+      "lower_bound": 1535.7878392083185,
+      "upper_bound": 6233.808486024006
+    },
+    {
+      "date": "2025-07-13",
+      "days_ahead": 14,
+      "predicted_value": 2859.7605907675097,
+      "lower_bound": 1417.6182680947181,
+      "upper_bound": 5767.959375294074
+    }
+  ],
+  "forecast_summary": {
+    "horizon_days": 14,
+    "end_of_horizon_value": 2859.7605907675097,
+    "mean_predicted_daily_value": 2956.4713584377746,
+    "total_predicted_value": null,
+    "total_unavailable_reason": "daily_listeners_are_not_additive_across_days",
+    "end_block_start_date": "2025-07-07",
+    "end_block_end_date": "2025-07-13",
+    "end_block_mean": 2968.596738379726,
+    "end_block_lower": 1739.0000716801153,
+    "end_block_upper": 5067.105991559241,
+    "expected_growth_pct": -3.330028057973189,
+    "growth_lower_pct": -43.37085736062147,
+    "growth_upper_pct": 65.00624274709106,
+    "growth_unavailable_reason": null,
+    "growth_definition": "100 * (A / B - 1), where A is the mean predicted value over the last 7 forecast days and B is the mean observed value over the 7 calendar days ending at as_of. Unavailable when B is missing or below 1."
+  },
+  "prediction_intervals": {
+    "available": true,
+    "nominal_level": 95,
+    "kind": "prediction_interval",
+    "calibration_method": "normalized_split_conformal_absolute_log1p_residuals",
+    "calibration_version": "split-conformal-normalized-log-1.0.0",
+    "calibration_cutoff": "2025-05-30",
+    "calibration_samples_min": 1200,
+    "artist_scale": 0.11748922506438336,
+    "average_width": 2550.000094641255,
+    "holdout_daily_empirical_coverage": 0.9785714285714285,
+    "holdout_end_block_empirical_coverage": 0.9944444444444445,
+    "holdout_mean_relative_width": 1.4599124915092991,
+    "unavailable_reason": null,
+    "interpretation": "Experimental prediction intervals for individual future daily values, not confidence intervals for a mean. Bounds are point * exp(+/- q * s) on the log1p scale, where q is a split-conformal quantile of development residuals divided by each series' trailing 28-day log-change volatility s. Nominal coverage is not guaranteed for dependent, shifting series. Compare nominal levels with the reported holdout empirical coverage."
+  },
+  "evaluation_metrics": {
+    "period": "final_holdout",
+    "scope": "catalog_aggregate",
+    "model_id": "ensemble_ets_xgboost",
+    "horizon_days": 14,
+    "series": 360,
+    "mae": 209.587224605194,
+    "rmse": 343.1640443753062,
+    "wape": 0.1132770521028495,
+    "macro_wape": 0.12846600188216187,
+    "mase": 1.1913186905752118,
+    "directional_accuracy": 0.6194444444444445,
+    "bias": 25.473626725872386,
+    "percentage_bias": 0.0137679066427395,
+    "naive_mase": 1.8030361485681952
+  },
+  "data_quality": {
+    "status": "sufficient",
+    "history_days": 180,
+    "observed_days": 180,
+    "missing_days": 0,
+    "recent_window_days": 28,
+    "recent_observed_days": 28
+  },
+  "warnings": [
+    "synthetic_data",
+    "experimental_forecast"
+  ],
+  "interpretation": "Experimental forecast from synthetic historical data. Values are model predictions, not observations, and carry no real-world accuracy claim.",
+  "reliability": {
+    "reliability_version": "forecast-reliability-1.0.0",
+    "input_data_status": "sufficient",
+    "evidence_timing": {
+      "timing": "available_at_as_of",
+      "evaluation_target_end": "2025-06-29",
+      "explanation": "Final-holdout targets end on or before as_of, so this retrospective evidence existed at as_of."
+    },
+    "historical_accuracy": {
+      "available": true,
+      "unavailable_reason": null,
+      "evaluation_scope": "catalog_aggregate_per_metric_and_horizon",
+      "evaluation_dataset_type": "canonical_synthetic_final_holdout",
+      "model_id": "ensemble_ets_xgboost",
+      "evaluation_origin_count": 3,
+      "evaluation_forecast_count": 360,
+      "wape": 0.1132770521028495,
+      "macro_wape": 0.12846600188216187,
+      "mase": 1.1913186905752118,
+      "median_mase": 0.9794723633270432,
+      "naive_mase": 1.8030361485681952,
+      "relative_mase_reduction_vs_naive": 0.3392707675210799,
+      "directional_accuracy": 0.6194444444444445,
+      "always_flat_directional_accuracy": 0.37222222222222223
+    },
+    "interval_calibration": {
+      "available": true,
+      "unavailable_reason": null,
+      "nominal_interval_level": 95,
+      "empirical_interval_coverage": 0.9785714285714285,
+      "end_block_empirical_coverage": 0.9944444444444445,
+      "evaluated_daily_points": 5040,
+      "interval_relative_width": 1.4599124915092991,
+      "forecast_interval_relative_width": 0.8541460332543558,
+      "coverage_semantics": "Catalog-level share of final-holdout daily actuals inside the band. Marginal per day: it is neither a per-artist confidence nor simultaneous coverage of a whole trajectory. High coverage with a wide band is not necessarily useful."
+    },
+    "historical_ranking": {
+      "available": true,
+      "unavailable_reason": null,
+      "ordering": "predictive_expected_growth",
+      "evaluation_dataset_type": "canonical_synthetic_final_holdout",
+      "evaluation_origin_count": 3,
+      "breakout_event_definition": "Realised end-block growth >= 20% with a 7-day baseline >= 100 per day, fixed before evaluation",
+      "precision_at_10": 0.3666666666666667,
+      "recall_at_10": 0.6851851851851851,
+      "spearman": 0.6004653100909785,
+      "best_reference_ordering": "heuristic_breakout_score",
+      "best_reference_precision_at_10": 0.06666666666666667
+    },
+    "horizon_role": "suggested_discovery_horizon",
+    "suggested_discovery_horizon_days": 14,
+    "point_forecast_semantics": "Daily point forecasts are back-transformed from the log1p scale without a mean bias correction. They approximate conditional medians, not calibrated expected values.",
+    "validation_limitations": [
+      "Evidence comes from one synthetic dataset and is not real-world validation.",
+      "Artist forecasts from the same origin share one calendar period, so they are correlated samples, not independent observations."
+    ],
+    "reliability_warnings": [
+      "synthetic_validation_only"
+    ],
+    "interpretation": "Separate evidence components, not a confidence score. Complete input data does not imply accuracy. Holdout evidence is shown only when it was available at as_of."
+  }
+}

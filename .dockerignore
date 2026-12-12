@@ -1,0 +1,10 @@
+.git
+.idea
+.next
+node_modules
+**/.venv
+**/__pycache__
+**/.progress
+.env*
+**/.env*
+vybe-intelligence

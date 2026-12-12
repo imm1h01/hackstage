@@ -1,0 +1,216 @@
+{
+  "date": "2025-06-29",
+  "current_state": "stable",
+  "candidate_state": "stable",
+  "previous_state": "uncertain",
+  "state_entry_date": "2025-03-07",
+  "state_confirmation_date": "2025-03-09",
+  "days_in_current_state": 115,
+  "left_censored": false,
+  "trend_direction": "flat",
+  "trend_strength": 0.0,
+  "trend_velocity": 0.0,
+  "trend_acceleration": 0.00086918,
+  "activity": {
+    "observed_value": 3243.0,
+    "trailing_mean_7": 3741.28571429,
+    "trailing_median_7": 3654.0,
+    "ewma_7": 3704.32216926
+  },
+  "evidence": {
+    "short_slope": 0.00373125,
+    "medium_slope": 0.0,
+    "long_slope": 0.00107419,
+    "acceleration": 0.00086918,
+    "divergence": 0.00265706,
+    "growth_pct": 2.5648174,
+    "residual_dispersion": 0.01104439,
+    "raw_residual_dispersion": 0.07736888,
+    "positive_persistence": 0.28571429,
+    "negative_persistence": 0.28571429,
+    "consistency": 92.90160582
+  },
+  "data_quality": {
+    "status": "sufficient",
+    "expected": 30,
+    "observed": 30,
+    "missing": 0,
+    "invalid": 0,
+    "duplicate_dates": 0
+  },
+  "rationale": "Short and medium trends are near flat with limited dispersion.",
+  "warnings": [],
+  "artist_id": "vybe-001",
+  "artist_name": "Aven Copperline",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_source": "synthetic",
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "analysis_start_date": "2025-05-31",
+  "analysis_end_date": "2025-06-29",
+  "lifecycle_version": "lifecycle-1.0.0",
+  "feature_version": "trend-dna-1.0.0",
+  "primary_metric": "streams",
+  "metric_unit": "streams_per_day",
+  "analysis_mode": "point_in_time",
+  "transition_count": 4,
+  "last_transition_date": "2025-03-09",
+  "recent_transitions": [
+    {
+      "id": "2025-02-10-stable-peak",
+      "previous_state": "stable",
+      "new_state": "peak",
+      "onset_date": "2025-02-10",
+      "confirmation_date": "2025-02-10",
+      "triggering_metrics": "streams",
+      "evidence": {
+        "short_slope": -0.00359693,
+        "medium_slope": 0.0,
+        "long_slope": 0.0,
+        "acceleration": -0.00214066,
+        "divergence": -0.00359693,
+        "growth_pct": -2.5343189,
+        "residual_dispersion": 0.02666404,
+        "raw_residual_dispersion": 0.04055542,
+        "positive_persistence": 0.5,
+        "negative_persistence": 0.42857143,
+        "consistency": 83.71430959
+      },
+      "rationale": "A recent local maximum has been confirmed with trailing observations.",
+      "data_quality": {
+        "status": "sufficient",
+        "expected": 30,
+        "observed": 30,
+        "missing": 0,
+        "invalid": 0,
+        "duplicate_dates": 0
+      }
+    },
+    {
+      "id": "2025-02-17-peak-stable",
+      "previous_state": "peak",
+      "new_state": "stable",
+      "onset_date": "2025-02-15",
+      "confirmation_date": "2025-02-17",
+      "triggering_metrics": "streams",
+      "evidence": {
+        "short_slope": 0.0,
+        "medium_slope": 0.0,
+        "long_slope": 0.0,
+        "acceleration": 0.00051385,
+        "divergence": 0.0,
+        "growth_pct": -0.51462622,
+        "residual_dispersion": 0.0,
+        "raw_residual_dispersion": 0.06682095,
+        "positive_persistence": 0.21428571,
+        "negative_persistence": 0.35714286,
+        "consistency": 100.0
+      },
+      "rationale": "Short and medium trends are near flat with limited dispersion.",
+      "data_quality": {
+        "status": "sufficient",
+        "expected": 30,
+        "observed": 30,
+        "missing": 0,
+        "invalid": 0,
+        "duplicate_dates": 0
+      }
+    },
+    {
+      "id": "2025-02-28-stable-uncertain",
+      "previous_state": "stable",
+      "new_state": "uncertain",
+      "onset_date": "2025-02-24",
+      "confirmation_date": "2025-02-28",
+      "triggering_metrics": "streams",
+      "evidence": {
+        "short_slope": -0.0175894,
+        "medium_slope": -0.00822459,
+        "long_slope": -0.00046905,
+        "acceleration": -0.00267566,
+        "divergence": -0.01712035,
+        "growth_pct": -8.41905793,
+        "residual_dispersion": 0.04690444,
+        "raw_residual_dispersion": 0.12845601,
+        "positive_persistence": 0.21428571,
+        "negative_persistence": 0.28571429,
+        "consistency": 73.1472029
+      },
+      "rationale": "Available indicators have mixed direction or high dispersion.",
+      "data_quality": {
+        "status": "sufficient",
+        "expected": 30,
+        "observed": 30,
+        "missing": 0,
+        "invalid": 0,
+        "duplicate_dates": 0
+      }
+    },
+    {
+      "id": "2025-03-09-uncertain-stable",
+      "previous_state": "uncertain",
+      "new_state": "stable",
+      "onset_date": "2025-03-07",
+      "confirmation_date": "2025-03-09",
+      "triggering_metrics": "streams",
+      "evidence": {
+        "short_slope": 0.0,
+        "medium_slope": 0.00330168,
+        "long_slope": 0.0,
+        "acceleration": 0.0,
+        "divergence": 0.0,
+        "growth_pct": -1.43865364,
+        "residual_dispersion": 0.04456969,
+        "raw_residual_dispersion": 0.09806994,
+        "positive_persistence": 0.35714286,
+        "negative_persistence": 0.42857143,
+        "consistency": 74.29464899
+      },
+      "rationale": "Short and medium trends are near flat with limited dispersion.",
+      "data_quality": {
+        "status": "sufficient",
+        "expected": 30,
+        "observed": 30,
+        "missing": 0,
+        "invalid": 0,
+        "duplicate_dates": 0
+      }
+    }
+  ],
+  "recent_change_points": [],
+  "running_max_date": "2025-02-07",
+  "running_max_activity": 4699.0,
+  "peak_candidate": null,
+  "confirmed_peaks": [
+    {
+      "peak_date": "2025-02-07",
+      "confirmation_date": "2025-02-10",
+      "observed_value": 4699.0,
+      "baseline": 3667.0,
+      "prominence": 1032.0,
+      "peak_to_baseline_ratio": 1.28142896,
+      "subsequent_decline_fraction": 0.2196212,
+      "status": "confirmed"
+    }
+  ],
+  "viral_event_summary": [],
+  "repeated_viral_events": false,
+  "drawdown": {
+    "basis": "trailing_median_7",
+    "peak_date": "2025-03-31",
+    "peak_activity": 3928.0,
+    "current_fraction": 0.0697556,
+    "maximum_fraction": 0.16700611,
+    "maximum_date": "2025-04-15",
+    "days_below_peak": 86,
+    "distance_from_peak": 274.0,
+    "decline_persistence": 0.28571429
+  },
+  "recovery": null
+}

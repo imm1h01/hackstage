@@ -1,0 +1,99 @@
+{
+  "metric": "public_interest_views",
+  "artist": {
+    "artist_id": "vybe-real-29034778a3dd5ffc89f6fa62ecaea152",
+    "name": "Shakira",
+    "provider_ids": {
+      "wikidata": "Q34424"
+    },
+    "aliases": [],
+    "genre": null,
+    "country": null,
+    "identity_source": "wikidata",
+    "match_status": "verified_identity"
+  },
+  "provenance": {
+    "source": "Wikimedia Analytics API",
+    "license": "CC0-1.0",
+    "project": "en.wikipedia",
+    "access": "all-access",
+    "agent": "user",
+    "article_title": "Shakira",
+    "collected_at": "2026-12-12T16:49:01Z",
+    "period_start": "2026-06-15",
+    "period_end": "2026-12-11",
+    "revision": "eccf44ca40977a79d3868e3e384b985041a1b289c44eaad73a5cb79038da6f83",
+    "observed_days": 180,
+    "expected_days": 180
+  },
+  "availability": {
+    "status": "available",
+    "reason": null
+  },
+  "limitations": [
+    "Daily human pageviews of one English Wikipedia article: public interest, not listening.",
+    "These values do not measure or predict streams, listeners or saves.",
+    "Views of redirects and earlier article titles are not included.",
+    "Forecasts are experimental, without calibrated intervals."
+  ],
+  "source": "derived",
+  "as_of": "2026-12-11",
+  "window_days": 30,
+  "observed_view_days": 30,
+  "momentum_pct": 11.742424242424242,
+  "acceleration_pct_of_median_per_day": 1.656020818547433,
+  "consistency": 0.25433783724968206,
+  "anomaly_eligible_days": 30,
+  "anomalies": [
+    {
+      "date": "2026-12-01",
+      "observed_views": 10767.0,
+      "expected_views": 4753.5,
+      "robust_z": 12.655382783502356
+    },
+    {
+      "date": "2026-12-02",
+      "observed_views": 8992.0,
+      "expected_views": 4796.5,
+      "robust_z": 7.164116408567229
+    }
+  ],
+  "capabilities": {
+    "momentum": {
+      "status": "available",
+      "reason": null
+    },
+    "acceleration": {
+      "status": "available",
+      "reason": null
+    },
+    "consistency": {
+      "status": "available",
+      "reason": null
+    },
+    "anomaly_detection": {
+      "status": "available",
+      "reason": null
+    },
+    "lifecycle": {
+      "status": "unavailable",
+      "reason": "lifecycle_thresholds_calibrated_for_stream_activity"
+    },
+    "breakout": {
+      "status": "unavailable",
+      "reason": "no_validated_public_interest_method"
+    },
+    "similarity": {
+      "status": "unavailable",
+      "reason": "no_validated_public_interest_method"
+    },
+    "market": {
+      "status": "unavailable",
+      "reason": "no_validated_public_interest_method"
+    },
+    "recommendations": {
+      "status": "unavailable",
+      "reason": "no_validated_public_interest_method"
+    }
+  }
+}

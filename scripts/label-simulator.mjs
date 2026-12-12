@@ -38,7 +38,7 @@ async function isSimulatorRunning(origin) {
 function startSimulator(port) {
   const cwd = fileURLToPath(new URL("../services/label-simulator/", import.meta.url));
   const child = spawn("uv", [
-    "run", "--no-project", "--python", "3.14", "--with-requirements", "requirements.txt",
+    "run", "--no-project", "--python", "3.13", "--with-requirements", "requirements.txt",
     "uvicorn", "app.main:app", "--host", host, "--port", String(port),
   ], { cwd, stdio: "inherit", windowsHide: true });
 

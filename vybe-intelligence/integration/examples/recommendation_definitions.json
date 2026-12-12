@@ -1,0 +1,636 @@
+{
+  "methodology_version": "strategic-recommendations-1.0.0",
+  "rules": [
+    {
+      "rule_id": "observed_discovery",
+      "rule_version": "1.0.0",
+      "category": "artist_discovery",
+      "kind": "opportunity",
+      "title": "Review sustained observed growth",
+      "description": "Momentum, persistence and descriptive Breakout evidence support a discovery review.",
+      "suggested_action": {
+        "code": "review_artist",
+        "instruction": "Review the artist's recent activity and validate growth across another window.",
+        "requires_validation": true
+      },
+      "priority": "high",
+      "urgency": "next_review",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "momentum",
+          "operator": "gte",
+          "threshold": 56.0
+        },
+        {
+          "metric": "trend_persistence",
+          "operator": "gte",
+          "threshold": 58.0
+        },
+        {
+          "metric": "breakout_score",
+          "operator": "gte",
+          "threshold": 48.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "monitor_growth",
+      "rule_version": "1.0.0",
+      "category": "growth_monitoring",
+      "kind": "monitoring",
+      "title": "Track positive activity",
+      "description": "Positive momentum and acceleration justify a monitoring checkpoint.",
+      "suggested_action": {
+        "code": "monitor_activity",
+        "instruction": "Check whether momentum and acceleration persist over the next seven days.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "next_review",
+      "time_horizon_days": 7,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "momentum",
+          "operator": "gte",
+          "threshold": 54.0
+        },
+        {
+          "metric": "acceleration",
+          "operator": "gte",
+          "threshold": 53.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "validate_momentum",
+      "rule_version": "1.0.0",
+      "category": "momentum_validation",
+      "kind": "risk",
+      "title": "Validate whether the growth persists",
+      "description": "Momentum is positive while trend persistence is weak.",
+      "suggested_action": {
+        "code": "validate_persistence",
+        "instruction": "Recheck the trend across another window before considering additional exposure.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "soon",
+      "time_horizon_days": 7,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "momentum",
+          "operator": "gte",
+          "threshold": 55.0
+        },
+        {
+          "metric": "trend_persistence",
+          "operator": "lte",
+          "threshold": 50.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "engagement_gap",
+      "rule_version": "1.0.0",
+      "category": "audience_engagement",
+      "kind": "monitoring",
+      "title": "Investigate the gap between activity and engagement",
+      "description": "Positive momentum coincides with a low save-rate score.",
+      "suggested_action": {
+        "code": "audit_engagement",
+        "instruction": "Track saves per listener-day as activity changes and investigate the gap.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "next_review",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "momentum",
+          "operator": "gte",
+          "threshold": 55.0
+        },
+        {
+          "metric": "engagement_quality",
+          "operator": "lte",
+          "threshold": 30.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "engaged_low_growth",
+      "rule_version": "1.0.0",
+      "category": "audience_engagement",
+      "kind": "monitoring",
+      "title": "Study strong engagement with flat or declining activity",
+      "description": "The save-rate score is high and the momentum score is neutral or below.",
+      "suggested_action": {
+        "code": "audit_engagement",
+        "instruction": "Review whether the observed save rate holds across additional observations.",
+        "requires_validation": true
+      },
+      "priority": "low",
+      "urgency": "routine",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "engagement_quality",
+          "operator": "gte",
+          "threshold": 65.0
+        },
+        {
+          "metric": "momentum",
+          "operator": "lte",
+          "threshold": 50.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "repeat_activity_gap",
+      "rule_version": "1.0.0",
+      "category": "audience_engagement",
+      "kind": "monitoring",
+      "title": "Check repeat-activity evidence",
+      "description": "Positive momentum coincides with a low streams-per-listener proxy.",
+      "suggested_action": {
+        "code": "audit_engagement",
+        "instruction": "Collect evidence about repeat activity before drawing retention conclusions.",
+        "requires_validation": true
+      },
+      "priority": "low",
+      "urgency": "routine",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "momentum",
+          "operator": "gte",
+          "threshold": 55.0
+        },
+        {
+          "metric": "audience_loyalty_proxy",
+          "operator": "lte",
+          "threshold": 15.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity.",
+        "The loyalty proxy measures streams per listener-day. Individual retention requires user-level data."
+      ]
+    },
+    {
+      "rule_id": "recent_viral_followup",
+      "rule_version": "1.0.0",
+      "category": "viral_event_followup",
+      "kind": "risk",
+      "title": "Review post-event activity",
+      "description": "The latest recent viral event is ongoing, isolated or followed by a material decline.",
+      "suggested_action": {
+        "code": "review_post_event",
+        "instruction": "Review stream and engagement evidence after the event before increasing exposure.",
+        "requires_validation": true
+      },
+      "priority": "high",
+      "urgency": "soon",
+      "time_horizon_days": 7,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "viral_followup_evidence",
+          "operator": "eq",
+          "threshold": true
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "viral_persistence_gap",
+      "rule_version": "1.0.0",
+      "category": "growth_sustainability",
+      "kind": "risk",
+      "title": "Validate viral growth sustainability",
+      "description": "A strong viral score coincides with weak persistence and sustainability.",
+      "suggested_action": {
+        "code": "validate_persistence",
+        "instruction": "Watch whether activity and engagement persist across an additional window.",
+        "requires_validation": true
+      },
+      "priority": "high",
+      "urgency": "soon",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "virality",
+          "operator": "gte",
+          "threshold": 55.0
+        },
+        {
+          "metric": "trend_persistence",
+          "operator": "lte",
+          "threshold": 50.0
+        },
+        {
+          "metric": "growth_sustainability",
+          "operator": "lte",
+          "threshold": 40.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "breakout_fragility",
+      "rule_version": "1.0.0",
+      "category": "growth_sustainability",
+      "kind": "risk",
+      "title": "Review the Breakout fragility adjustment",
+      "description": "The existing Breakout score carries a material fragility penalty.",
+      "suggested_action": {
+        "code": "validate_persistence",
+        "instruction": "Inspect persistence and viral-event evidence before allocating additional exposure.",
+        "requires_validation": true
+      },
+      "priority": "high",
+      "urgency": "soon",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "fragility_penalty",
+          "operator": "gte",
+          "threshold": 5.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "confirmed_decline",
+      "rule_version": "1.0.0",
+      "category": "risk_management",
+      "kind": "risk",
+      "title": "Investigate a confirmed decline",
+      "description": "The causal lifecycle state is declining.",
+      "suggested_action": {
+        "code": "investigate_decline",
+        "instruction": "Review the activity series and engagement to identify hypotheses for the decline.",
+        "requires_validation": true
+      },
+      "priority": "high",
+      "urgency": "soon",
+      "time_horizon_days": 7,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "lifecycle_state",
+          "operator": "eq",
+          "threshold": "declining"
+        },
+        {
+          "metric": "lifecycle_confirmed",
+          "operator": "eq",
+          "threshold": true
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "drawdown_monitor",
+      "rule_version": "1.0.0",
+      "category": "risk_management",
+      "kind": "risk",
+      "title": "Investigate the drawdown",
+      "description": "Activity is substantially below its tracked peak and observed momentum is negative.",
+      "suggested_action": {
+        "code": "investigate_decline",
+        "instruction": "Review the timing and persistence of decline and check for measurement changes.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "soon",
+      "time_horizon_days": 7,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "drawdown_fraction",
+          "operator": "gte",
+          "threshold": 0.25
+        },
+        {
+          "metric": "momentum",
+          "operator": "lte",
+          "threshold": 45.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "downward_shift",
+      "rule_version": "1.0.0",
+      "category": "risk_management",
+      "kind": "risk",
+      "title": "Investigate a detected downward shift",
+      "description": "A recently detected sequential change shows a lower activity baseline.",
+      "suggested_action": {
+        "code": "investigate_decline",
+        "instruction": "Check the change against subsequent observations and available measurement context.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "soon",
+      "time_horizon_days": 7,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "change_magnitude_pct",
+          "operator": "lte",
+          "threshold": -20.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "confirmed_recovery",
+      "rule_version": "1.0.0",
+      "category": "recovery_monitoring",
+      "kind": "monitoring",
+      "title": "Monitor a confirmed recovery",
+      "description": "The current lifecycle state and confirmed recovery evidence support monitoring.",
+      "suggested_action": {
+        "code": "monitor_recovery",
+        "instruction": "Check whether the recovered activity persists over another two weeks.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "next_review",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "lifecycle_state",
+          "operator": "eq",
+          "threshold": "recovery"
+        },
+        {
+          "metric": "recovery_status",
+          "operator": "eq",
+          "threshold": "confirmed"
+        },
+        {
+          "metric": "recovered_fraction",
+          "operator": "gte",
+          "threshold": 0.3
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "collect_missing_streams",
+      "rule_version": "1.0.0",
+      "category": "data_collection",
+      "kind": "evidence",
+      "title": "Collect missing stream observations",
+      "description": "Stream coverage is below the minimum for evidence-backed actions.",
+      "suggested_action": {
+        "code": "collect_observations",
+        "instruction": "Collect more daily stream observations and rerun the analysis.",
+        "requires_validation": true
+      },
+      "priority": "high",
+      "urgency": "soon",
+      "time_horizon_days": 7,
+      "minimum_stream_coverage": 0.0,
+      "required_conditions": [
+        {
+          "metric": "stream_coverage",
+          "operator": "lt",
+          "threshold": 0.75
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "collect_core_evidence",
+      "rule_version": "1.0.0",
+      "category": "data_collection",
+      "kind": "evidence",
+      "title": "Check missing analytical evidence",
+      "description": "The stream window is covered but key growth or Breakout evidence is missing.",
+      "suggested_action": {
+        "code": "collect_observations",
+        "instruction": "Review metric inputs and collect the observations needed for a comparable window.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "next_review",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "core_evidence_available",
+          "operator": "eq",
+          "threshold": false
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ]
+    },
+    {
+      "rule_id": "experimental_forecast_followup",
+      "rule_version": "1.0.0",
+      "category": "growth_monitoring",
+      "kind": "opportunity",
+      "title": "Validate an experimental growth projection",
+      "description": "The eligible 14-day forecast has positive projected growth and a positive lower bound.",
+      "suggested_action": {
+        "code": "validate_forecast",
+        "instruction": "Compare the projected end-block growth with new observations over the next 14 days.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "next_review",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "forecast_eligible",
+          "operator": "eq",
+          "threshold": true
+        },
+        {
+          "metric": "predicted_growth_pct",
+          "operator": "gte",
+          "threshold": 10.0
+        },
+        {
+          "metric": "forecast_growth_lower_pct",
+          "operator": "gte",
+          "threshold": 1.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity.",
+        "Forecast intervals and reliability evidence describe synthetic model projections."
+      ]
+    },
+    {
+      "rule_id": "forecast_observed_divergence",
+      "rule_version": "1.0.0",
+      "category": "risk_management",
+      "kind": "risk",
+      "title": "Review forecast and observed momentum together",
+      "description": "The eligible projection is positive while observed momentum is below neutral.",
+      "suggested_action": {
+        "code": "validate_forecast",
+        "instruction": "Check new observations before acting on the positive projection.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "soon",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "forecast_eligible",
+          "operator": "eq",
+          "threshold": true
+        },
+        {
+          "metric": "predicted_growth_pct",
+          "operator": "gte",
+          "threshold": 10.0
+        },
+        {
+          "metric": "forecast_growth_lower_pct",
+          "operator": "gte",
+          "threshold": 1.0
+        },
+        {
+          "metric": "momentum",
+          "operator": "lt",
+          "threshold": 50.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity.",
+        "The projection and observed Trend DNA summarize different periods."
+      ]
+    },
+    {
+      "rule_id": "genre_growth_context",
+      "rule_version": "1.0.0",
+      "category": "genre_opportunity",
+      "kind": "opportunity",
+      "title": "Review an artist within a growing genre cohort",
+      "description": "The comparable genre cohort has positive aggregate activity, broad growth and sufficient opportunity evidence.",
+      "suggested_action": {
+        "code": "review_genre",
+        "instruction": "Compare the artist with the cohort before forming an opportunity hypothesis.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "next_review",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "genre_opportunity_score",
+          "operator": "gte",
+          "threshold": 55.0
+        },
+        {
+          "metric": "genre_aggregate_growth_pct",
+          "operator": "gte",
+          "threshold": 5.0
+        },
+        {
+          "metric": "genre_positive_growth_breadth",
+          "operator": "gte",
+          "threshold": 0.6
+        },
+        {
+          "metric": "momentum",
+          "operator": "gte",
+          "threshold": 50.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity.",
+        "The genre cohort describes this catalog."
+      ]
+    },
+    {
+      "rule_id": "observed_comparable_research",
+      "rule_version": "1.0.0",
+      "category": "comparable_artist_research",
+      "kind": "opportunity",
+      "title": "Research comparable observed trajectories",
+      "description": "A discovery candidate has a strong same-genre hybrid match.",
+      "suggested_action": {
+        "code": "compare_artists",
+        "instruction": "Review shared indicators and differences before proposing a transferable tactic.",
+        "requires_validation": true
+      },
+      "priority": "low",
+      "urgency": "routine",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "top_comparable_similarity",
+          "operator": "gte",
+          "threshold": 80.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity.",
+        "Comparable scores describe observed activity. Audio and verified fan overlap are unavailable."
+      ]
+    }
+  ],
+  "priority_policy": "Sort by priority, urgency, finding kind (risk, evidence, opportunity, monitoring), then rule ID. Priorities are ordinal review guidance.",
+  "conflict_policy": "Preserve risk findings across category filters. When opportunities coexist with risks, condition their actions on reviewing those risks.",
+  "forecast_policy": "Require a compatible 14-day, 80% snapshot forecast at the dataset end, sufficient data, no fallback, available holdout accuracy and intervals, and no reliability warning except synthetic_validation_only.",
+  "limitations": [
+    "Current evidence describes synthetic artist activity.",
+    "Suggested actions are hypotheses. Campaign effectiveness requires separate validation.",
+    "Scores and priorities express descriptive evidence and review order."
+  ]
+}

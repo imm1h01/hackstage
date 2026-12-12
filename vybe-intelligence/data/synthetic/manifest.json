@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "provenance": {
+      "source": "synthetic",
+      "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+      "generator_version": "1",
+      "description": "Fictional artists and simulated daily metrics. No real artist data."
+    },
+    "artist_count": 120,
+    "observation_count": 21600,
+    "days_per_artist": 180,
+    "profile_count": 8,
+    "start_date": "2025-01-01",
+    "end_date": "2025-06-29"
+  },
+  "seed": 20261212,
+  "schema_version": 1,
+  "sha256": {
+    "artists.json": "379860bee2fee78211a14e4e40a86d55c57c66ea4a26a882285c858d564095af",
+    "metrics.parquet": "1a4db531b3212274e0dd79248ec7f05e2c9e00ee649eb20c0ee3d0f785a36ea3",
+    "evaluation.parquet": "7d79c934e85d60336aab9569ae322a07a556f31f008bc8a922e0e9108d0769e6"
+  }
+}

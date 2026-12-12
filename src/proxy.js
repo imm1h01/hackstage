@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { authHref, isPlatformPath } from "./lib/auth-routes";
 import { SessionCookie, sessionCookieOptions, verifyFirebaseSession } from "./lib/firebase-session";
+import { appOrigin } from "./lib/request-origin";
 
 export async function proxy(request) {
   const { pathname, search } = request.nextUrl;
@@ -14,7 +15,7 @@ export async function proxy(request) {
     return response;
   }
 
-  const target = new URL(authHref({ next: pathname + search }), request.url);
+  const target = new URL(authHref({ next: pathname + search }), appOrigin(request));
   const response = NextResponse.redirect(target);
   response.headers.set("Cache-Control", "private, no-store");
   if (token) response.cookies.set(SessionCookie, "", { ...sessionCookieOptions, maxAge: 0 });

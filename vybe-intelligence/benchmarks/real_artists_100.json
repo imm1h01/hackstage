@@ -1,0 +1,1810 @@
+{
+  "source": "wikidata_cc0",
+  "retrieved_at": "2026-12-12T16:10:03.040900+00:00",
+  "metric": "wikidata_wikipedia_sitelink_count_visibility_proxy",
+  "method": "Provisional cohorts from a curated candidate pool. Descending Wikipedia-language sitelink counts, ascending numeric QID ties, top 50 and bottom 50. Measures coverage, not audience popularity or historical metric access.",
+  "candidate_titles": 190,
+  "verified_candidate_pool": 185,
+  "artists": [
+    {
+      "artist_id": "vybe-real-fe9e6bd2ee105250ade4bcaeec768c05",
+      "artist_name": "Michael Jackson",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q2831"
+      },
+      "english_wikipedia_title": "Michael Jackson",
+      "popularity_measurement": 281,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-29034778a3dd5ffc89f6fa62ecaea152",
+      "artist_name": "Shakira",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q34424"
+      },
+      "english_wikipedia_title": "Shakira",
+      "popularity_measurement": 224,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-6eef505c7b245421a3e35f60d9bd7ae2",
+      "artist_name": "The Beatles",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q1299"
+      },
+      "english_wikipedia_title": "The Beatles",
+      "popularity_measurement": 219,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-2c89d0e6dd525752a2c7b0bf58d954dd",
+      "artist_name": "Queen",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q15862"
+      },
+      "english_wikipedia_title": "Queen (band)",
+      "popularity_measurement": 178,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-98af6013bf1851d7b89247d7603c6982",
+      "artist_name": "Lady Gaga",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q19848"
+      },
+      "english_wikipedia_title": "Lady Gaga",
+      "popularity_measurement": 173,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-924ee731535352beb07dea8cce86c6a2",
+      "artist_name": "Justin Bieber",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q34086"
+      },
+      "english_wikipedia_title": "Justin Bieber",
+      "popularity_measurement": 163,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-81f7bac4314c5a62b6bce7bcf1130f4d",
+      "artist_name": "Beyoncé",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q36153"
+      },
+      "english_wikipedia_title": "Beyoncé",
+      "popularity_measurement": 159,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-252a78434c20587598370d2a0eeea6d9",
+      "artist_name": "Selena Gomez",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q83287"
+      },
+      "english_wikipedia_title": "Selena Gomez",
+      "popularity_measurement": 159,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-d4a2971df3f85827b93b4045e51221c5",
+      "artist_name": "Madonna",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q1744"
+      },
+      "english_wikipedia_title": "Madonna",
+      "popularity_measurement": 158,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-64f7b3518e01582da04f812a175f3a3b",
+      "artist_name": "Eminem",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q5608"
+      },
+      "english_wikipedia_title": "Eminem",
+      "popularity_measurement": 158,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-0d9abbd728665d81a192cd3c56e1a739",
+      "artist_name": "Taylor Swift",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q26876"
+      },
+      "english_wikipedia_title": "Taylor Swift",
+      "popularity_measurement": 158,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-c9d628a1ffdb5bfcb97abb214eb2c2ec",
+      "artist_name": "ABBA",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q18233"
+      },
+      "english_wikipedia_title": "ABBA",
+      "popularity_measurement": 154,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-5b2b2ad90ad65a58b8b8dae43ce055cb",
+      "artist_name": "Lana Del Rey",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q37150"
+      },
+      "english_wikipedia_title": "Lana Del Rey",
+      "popularity_measurement": 149,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-03d32e40e712571091f7b35dd499e1d1",
+      "artist_name": "Céline Dion",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q5105"
+      },
+      "english_wikipedia_title": "Celine Dion",
+      "popularity_measurement": 145,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-8b22fecb68a05d9e951976804b8dd384",
+      "artist_name": "Rihanna",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q36844"
+      },
+      "english_wikipedia_title": "Rihanna",
+      "popularity_measurement": 139,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-6d43f4e079ea5d68baeb2a50471fd8ab",
+      "artist_name": "Bob Marley",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q409"
+      },
+      "english_wikipedia_title": "Bob Marley",
+      "popularity_measurement": 136,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-7d145953a9ab51ae956806a761a151da",
+      "artist_name": "The Rolling Stones",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q11036"
+      },
+      "english_wikipedia_title": "The Rolling Stones",
+      "popularity_measurement": 127,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-a8a4a0915ef05453a80fff63f1e82b58",
+      "artist_name": "Ariana Grande",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q151892"
+      },
+      "english_wikipedia_title": "Ariana Grande",
+      "popularity_measurement": 127,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-b27b1809e7b65d85b508843b2388b775",
+      "artist_name": "Whitney Houston",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q34389"
+      },
+      "english_wikipedia_title": "Whitney Houston",
+      "popularity_measurement": 125,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-d47b31a82b2f5fd4b2f9727339005dea",
+      "artist_name": "Metallica",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q15920"
+      },
+      "english_wikipedia_title": "Metallica",
+      "popularity_measurement": 121,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-2970e686acf853dfb92712cf285e703c",
+      "artist_name": "BTS",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q13580495"
+      },
+      "english_wikipedia_title": "BTS",
+      "popularity_measurement": 121,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-6a883a3a9a7756459467096a75bc7010",
+      "artist_name": "Miley",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q4235"
+      },
+      "english_wikipedia_title": "Miley Cyrus",
+      "popularity_measurement": 120,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-e35b41e48b1459b1858732cf1b102704",
+      "artist_name": "David Bowie",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q5383"
+      },
+      "english_wikipedia_title": "David Bowie",
+      "popularity_measurement": 118,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-e4962eb0ae2f56ccbb2f14aab19950b6",
+      "artist_name": "Adele",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q23215"
+      },
+      "english_wikipedia_title": "Adele",
+      "popularity_measurement": 118,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-d46c415c2d025091a9825adb64960e2e",
+      "artist_name": "Mariah Carey",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q41076"
+      },
+      "english_wikipedia_title": "Mariah Carey",
+      "popularity_measurement": 113,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-333d43ff74925dec9ef00350da4082e6",
+      "artist_name": "Pink Floyd",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q2306"
+      },
+      "english_wikipedia_title": "Pink Floyd",
+      "popularity_measurement": 112,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-b9c167ac0a755b00873b490e07338613",
+      "artist_name": "Linkin Park",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q261"
+      },
+      "english_wikipedia_title": "Linkin Park",
+      "popularity_measurement": 111,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-21609889324c5496af141bcb8cdc4d37",
+      "artist_name": "Blackpink",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q25056945"
+      },
+      "english_wikipedia_title": "Blackpink",
+      "popularity_measurement": 111,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-7f791d5d4a9f5d1397f42dcfee220f0f",
+      "artist_name": "Billie Eillish",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q29564107"
+      },
+      "english_wikipedia_title": "Billie Eilish",
+      "popularity_measurement": 109,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-eb85dc93f0e45f5d8790794a51d05b06",
+      "artist_name": "Nirvana",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q11649"
+      },
+      "english_wikipedia_title": "Nirvana (band)",
+      "popularity_measurement": 107,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-8ec09a45e65d5739a845651c1b5f17ea",
+      "artist_name": "U2",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q396"
+      },
+      "english_wikipedia_title": "U2",
+      "popularity_measurement": 106,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-1ee6b4558cb957388bb35044078ef614",
+      "artist_name": "Prince",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q7542"
+      },
+      "english_wikipedia_title": "Prince (musician)",
+      "popularity_measurement": 104,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-9bf0fa171eb4515f9cb00d22e7268c20",
+      "artist_name": "Nicki Minaj",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q162202"
+      },
+      "english_wikipedia_title": "Nicki Minaj",
+      "popularity_measurement": 104,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-b4ce5250a0a559218d384a5c474099e9",
+      "artist_name": "Bruno Mars",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q1450"
+      },
+      "english_wikipedia_title": "Bruno Mars",
+      "popularity_measurement": 102,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-89cfbcbb16a05e289726c3bd7ef00239",
+      "artist_name": "Dua Lipa",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q21914464"
+      },
+      "english_wikipedia_title": "Dua Lipa",
+      "popularity_measurement": 102,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-1029f15315e8567986bd67c522829c09",
+      "artist_name": "Elton John",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q2808"
+      },
+      "english_wikipedia_title": "Elton John",
+      "popularity_measurement": 101,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-de1b5aa6e19e58d3a16d659b0ef72900",
+      "artist_name": "Psy",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q20150"
+      },
+      "english_wikipedia_title": "Psy",
+      "popularity_measurement": 96,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-e9deaf4b6bce5293ab8cf50552cd2f01",
+      "artist_name": "Coldplay",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q45188"
+      },
+      "english_wikipedia_title": "Coldplay",
+      "popularity_measurement": 95,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-956d0b5b20105a37ae83e12a3bc7b469",
+      "artist_name": "Snoop Dogg",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q6096"
+      },
+      "english_wikipedia_title": "Snoop Dogg",
+      "popularity_measurement": 90,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-bb1b562240b4545aa3e860014f5d321a",
+      "artist_name": "Enrique Iglesias",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q47122"
+      },
+      "english_wikipedia_title": "Enrique Iglesias",
+      "popularity_measurement": 90,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-bb81a9f5f39b56409272d525662a640f",
+      "artist_name": "Ed Sheeran",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q47447"
+      },
+      "english_wikipedia_title": "Ed Sheeran",
+      "popularity_measurement": 90,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-1ae85a72d3565b688942027380e13b9f",
+      "artist_name": "James Brown",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q5950"
+      },
+      "english_wikipedia_title": "James Brown",
+      "popularity_measurement": 88,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-6d668bb2d7ed518782cac208fd789b4b",
+      "artist_name": "Alicia Keys",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q121507"
+      },
+      "english_wikipedia_title": "Alicia Keys",
+      "popularity_measurement": 87,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-1290cd0b1b0154ada059259ed1769eae",
+      "artist_name": "Stevie Wonder",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q714"
+      },
+      "english_wikipedia_title": "Stevie Wonder",
+      "popularity_measurement": 86,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-475e43ea7f945acdb3bafd0d4f3ab106",
+      "artist_name": "Drake",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q33240"
+      },
+      "english_wikipedia_title": "Drake (musician)",
+      "popularity_measurement": 84,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-3e3b3b337d86564ebe83cbfaca3a6190",
+      "artist_name": "Radiohead",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q44190"
+      },
+      "english_wikipedia_title": "Radiohead",
+      "popularity_measurement": 82,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-f8da5a2a809d51e19ccdc90b0739ac0b",
+      "artist_name": "Ricky Martin",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q128799"
+      },
+      "english_wikipedia_title": "Ricky Martin",
+      "popularity_measurement": 80,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-0f14203c6345514aad77c37bfc55f477",
+      "artist_name": "Olivia Rodrigo",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q63243883"
+      },
+      "english_wikipedia_title": "Olivia Rodrigo",
+      "popularity_measurement": 80,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-3278bbe2270a5e2cbd04423c95596236",
+      "artist_name": "Cardi B",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q29033668"
+      },
+      "english_wikipedia_title": "Cardi B",
+      "popularity_measurement": 79,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-5e90b0e0d2ae5b1b8c41c43bad6f777d",
+      "artist_name": "Harry Styles",
+      "cohort": "mainstream",
+      "provider_identifiers": {
+        "wikidata": "Q3626966"
+      },
+      "english_wikipedia_title": "Harry Styles",
+      "popularity_measurement": 75,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Top 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-a015a103889c5beaa595307a3a929db7",
+      "artist_name": "Kokoroko",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q104870323"
+      },
+      "english_wikipedia_title": "Kokoroko",
+      "popularity_measurement": 5,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-dc0b433141415597aa4157af1b3aa04a",
+      "artist_name": "Nala Sinephro",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q109615751"
+      },
+      "english_wikipedia_title": "Nala Sinephro",
+      "popularity_measurement": 5,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-12d1893ec70c57b48b4c4c0634f6fb49",
+      "artist_name": "Terre Thaemlitz",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q1648958"
+      },
+      "english_wikipedia_title": "Terre Thaemlitz",
+      "popularity_measurement": 4,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-4a2ae02d5db55a8f8911a133eea927b1",
+      "artist_name": "Songhoy Blues",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q23541226"
+      },
+      "english_wikipedia_title": "Songhoy Blues",
+      "popularity_measurement": 4,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-3dc3ab01ebc35de7a3cc174b30157355",
+      "artist_name": "Moor Mother",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q28450408"
+      },
+      "english_wikipedia_title": "Moor Mother",
+      "popularity_measurement": 4,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-2bcf6aba719254e09e14f41824911d09",
+      "artist_name": "Helado Negro",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q46305646"
+      },
+      "english_wikipedia_title": "Helado Negro",
+      "popularity_measurement": 4,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-0a50cb1708f8559da67b780ec23b66b9",
+      "artist_name": "Kelsey Lu",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q67085047"
+      },
+      "english_wikipedia_title": "Kelsey Lu",
+      "popularity_measurement": 4,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-66443c0feda1537abd5541fe1761977c",
+      "artist_name": "Porridge Radio",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q81228302"
+      },
+      "english_wikipedia_title": "Porridge Radio",
+      "popularity_measurement": 4,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-af7ea6e2a49e5e1db9260f981d1932d7",
+      "artist_name": "Chat Pile",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q113511441"
+      },
+      "english_wikipedia_title": "Chat Pile",
+      "popularity_measurement": 4,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-01f92291837856f68dec51edfa93c6a1",
+      "artist_name": "Jeff Parker",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q268805"
+      },
+      "english_wikipedia_title": "Jeff Parker (musician)",
+      "popularity_measurement": 3,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-9be203f3a7ff5c1aba3b68c25ec2d8e9",
+      "artist_name": "A Winged Victory for the Sullen",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q4660666"
+      },
+      "english_wikipedia_title": "A Winged Victory for the Sullen",
+      "popularity_measurement": 3,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-445fdef3c6c05fe08354517d8f9efddd",
+      "artist_name": "The Weather Station",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q20687557"
+      },
+      "english_wikipedia_title": "The Weather Station",
+      "popularity_measurement": 3,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-e8fdc6c9ebcc56a7a842ff60e3711cb4",
+      "artist_name": "Pinegrove",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q21189689"
+      },
+      "english_wikipedia_title": "Pinegrove (band)",
+      "popularity_measurement": 3,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-b0e7cb1dabab55d1a7a6c0ed0bd2a482",
+      "artist_name": "Julie Byrne",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q28681311"
+      },
+      "english_wikipedia_title": "Julie Byrne",
+      "popularity_measurement": 3,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-4d5a7154a7565118966e04bc76fff7f3",
+      "artist_name": "Say Sue Me",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q61847417"
+      },
+      "english_wikipedia_title": "Say Sue Me",
+      "popularity_measurement": 3,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-a46d3a64d4be5b08a07a1ef017ac24cb",
+      "artist_name": "Skee Mask",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q66441624"
+      },
+      "english_wikipedia_title": "Skee Mask",
+      "popularity_measurement": 3,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-1e5fe8b7b4475f629a95a0cbc2ea5d02",
+      "artist_name": "Angel Bat Dawid",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q69626278"
+      },
+      "english_wikipedia_title": "Angel Bat Dawid",
+      "popularity_measurement": 3,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-5bc2c61e94af5cb8a704147a725bc67f",
+      "artist_name": "Wednesday",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q108581813"
+      },
+      "english_wikipedia_title": "Wednesday (American band)",
+      "popularity_measurement": 3,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-3c68eac07437526bb2d6fb97bb271a4b",
+      "artist_name": "Model/Actriz",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q117708383"
+      },
+      "english_wikipedia_title": "Model/Actriz",
+      "popularity_measurement": 3,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-abee0083a1eb5a488c4f1c3aaf429b08",
+      "artist_name": "Kara-Lis Coverdale",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q20740744"
+      },
+      "english_wikipedia_title": "Kara-Lis Coverdale",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-23c5bdf481e754a7b40ea59651d0cd23",
+      "artist_name": "Katie Von Schleicher",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q26702566"
+      },
+      "english_wikipedia_title": "Katie Von Schleicher",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-c19f9f72a3cf55e1ab96030524974427",
+      "artist_name": "Florist",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q30600342"
+      },
+      "english_wikipedia_title": "Florist (band)",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-40be0a764418581496e1eb5de06f2596",
+      "artist_name": "Pendant",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q55641410"
+      },
+      "english_wikipedia_title": "Brian Leeds",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-3877998425fe587f9f4ae5f1e7d330ac",
+      "artist_name": "Kelly Moran",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q56686036"
+      },
+      "english_wikipedia_title": "Kelly Moran (musician)",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-2635d5aacbae5be38f99cdf488f4c65a",
+      "artist_name": "Loraine James",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q96620298"
+      },
+      "english_wikipedia_title": "Loraine James",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-899ae26b909c5a23a14fe9f72227ed4b",
+      "artist_name": "Crack Cloud",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q104901792"
+      },
+      "english_wikipedia_title": "Crack Cloud",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-8a983cc78d68577f873c0473723021c6",
+      "artist_name": "Lucrecia Dalt",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q111154368"
+      },
+      "english_wikipedia_title": "Lucrecia Dalt",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-533a441d5fc259ec8917d6c9202f89b6",
+      "artist_name": "Alabaster DePlume",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q111670883"
+      },
+      "english_wikipedia_title": "Alabaster DePlume",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-527ca607404754f1922074b97f335905",
+      "artist_name": "Mas Amable",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q111992956"
+      },
+      "english_wikipedia_title": "Mas Amable",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-21ebebe250195734aca0779960abdc02",
+      "artist_name": "MJ Lenderman",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q118994568"
+      },
+      "english_wikipedia_title": "MJ Lenderman",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-9371897b2be15b6cad49a896fbcb5c4b",
+      "artist_name": "Re-TROS",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q137214161"
+      },
+      "english_wikipedia_title": "Re-Tros",
+      "popularity_measurement": 2,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-0153ae57c30f5cb4a2a0224a278a4255",
+      "artist_name": "Planning for Burial",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q18388905"
+      },
+      "english_wikipedia_title": "Planning for Burial",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-beb6c598d1e5500e95e4bfac29e5ee80",
+      "artist_name": "Leon Vynehall",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q19664759"
+      },
+      "english_wikipedia_title": "Leon Vynehall",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-b78ab177f5625c99907e77dcce23a8ec",
+      "artist_name": "Field Medic",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q43901028"
+      },
+      "english_wikipedia_title": "Field Medic",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-6c10d013f1ee5ab3a712e6905c79a801",
+      "artist_name": "Tomberlin",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q60736190"
+      },
+      "english_wikipedia_title": "Tomberlin",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-e39d6004b1635db78054321428450c07",
+      "artist_name": "Young Jesus",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q60750895"
+      },
+      "english_wikipedia_title": "Young Jesus",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-9964a6b4b98854dca5039ff3f4a31324",
+      "artist_name": "Meg Duffy",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q61992310"
+      },
+      "english_wikipedia_title": "Meg Duffy",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-fd67393f441c551d888f8b0f48ad1e0a",
+      "artist_name": "Tirzah",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q66691971"
+      },
+      "english_wikipedia_title": "Tirzah (musician)",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-10155e9f6fe75e698671e0d98bdd49dc",
+      "artist_name": "Hovvdy",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q85767506"
+      },
+      "english_wikipedia_title": "Hovvdy",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-763f2df0ed645050ab1b2985a46c1c38",
+      "artist_name": "Y La Bamba",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q85816507"
+      },
+      "english_wikipedia_title": "Y La Bamba",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-721e22bba5535f308c72c6fe93e342a5",
+      "artist_name": "Lotic",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q104839629"
+      },
+      "english_wikipedia_title": "Lotic (musician)",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-b5bb9b378af35daa9169b43ac444b10f",
+      "artist_name": "Buscabulla",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q105452769"
+      },
+      "english_wikipedia_title": "Buscabulla",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-9841691248e85df5910d04d3c02763ce",
+      "artist_name": "Special Interest",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q106670261"
+      },
+      "english_wikipedia_title": "Special Interest (band)",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-062f46d24a63518ea698343ede268ab4",
+      "artist_name": "Katy Kirby",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q106696091"
+      },
+      "english_wikipedia_title": "Katy Kirby",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-ba2fdc0db520548da0967a1a518e0572",
+      "artist_name": "Indigo De Souza",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q108408461"
+      },
+      "english_wikipedia_title": "Indigo De Souza",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-0cb18d1270685952a22695c61ffc6e8d",
+      "artist_name": "Irreversible Entanglements",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q113461712"
+      },
+      "english_wikipedia_title": "Irreversible Entanglements",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-ffdbdde388ef59ac8d298d8c97916793",
+      "artist_name": "Water from Your Eyes",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q116482745"
+      },
+      "english_wikipedia_title": "Water from Your Eyes",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-d889a8192a475b3689e5fc4299383be6",
+      "artist_name": "Rachika Nayar",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q117317929"
+      },
+      "english_wikipedia_title": "Rachika Nayar",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-c2d2ec690604577ea655bb989aed9af6",
+      "artist_name": "Mandy, Indiana",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q119036137"
+      },
+      "english_wikipedia_title": "Mandy, Indiana",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    },
+    {
+      "artist_id": "vybe-real-3fda9c7ab76a54f681fd877bbebefe55",
+      "artist_name": "Duval Timothy",
+      "cohort": "niche",
+      "provider_identifiers": {
+        "wikidata": "Q119882625"
+      },
+      "english_wikipedia_title": "Duval Timothy",
+      "popularity_measurement": 1,
+      "popularity_measurement_date": "2026-12-12",
+      "classification_evidence": "Bottom 50 in candidate pool by Wikipedia language sitelinks",
+      "identity_resolution_status": "verified_wikidata_sitelink",
+      "historical_acquisition_status": "authorized_history_not_supplied",
+      "available_metrics": [],
+      "observed_history_days": 0,
+      "forecasting_eligible": false,
+      "failure_reason": "no_authorized_historical_export"
+    }
+  ]
+}

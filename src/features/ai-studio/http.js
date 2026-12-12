@@ -84,7 +84,9 @@ export function createApiHandler({
     inFlight += 1;
     clients.set(client, count + 1);
     try {
-      return response({ success: true, ...await handler(await prepareInput(await parseRequest(request), accountId)) });
+      return response({ success: true, ...await handler(
+        await prepareInput(await parseRequest(request), accountId, request.signal), request.signal,
+      ) });
     } catch (error) {
       if (error instanceof InputError) {
         return response({ success: false, error: { code: 'INVALID_INPUT', message: error.message } }, 400);

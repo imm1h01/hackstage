@@ -1,0 +1,44 @@
+{
+  "artist_id": "vybe-010",
+  "artist_name": "Brindle Driftglass",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_source": "synthetic",
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "analysis_start_date": "2025-05-31",
+  "analysis_end_date": "2025-06-29",
+  "lifecycle_version": "lifecycle-1.0.0",
+  "feature_version": "trend-dna-1.0.0",
+  "primary_metric": "streams",
+  "metric_unit": "streams_per_day",
+  "analysis_mode": "point_in_time",
+  "change_points": [
+    {
+      "id": "sequential-2025-03-31",
+      "artist_id": "vybe-010",
+      "estimated_change_date": "2025-03-31",
+      "detection_date": "2025-04-06",
+      "method": "sequential_robust_level_shift_v1",
+      "metric": "streams",
+      "previous_baseline": 1999.5,
+      "subsequent_baseline": 5104.0,
+      "magnitude_pct": 155.26381595,
+      "direction": "increase",
+      "evidence": {
+        "robust_level_delta": 17.0240371,
+        "post_agreement": 0.85714286,
+        "boundary_jump": 2710.0,
+        "pre_observations": 14.0,
+        "post_observations": 7.0
+      },
+      "analysis_mode": "point_in_time",
+      "data_quality": "sufficient"
+    }
+  ]
+}

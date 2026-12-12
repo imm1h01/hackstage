@@ -551,3 +551,18 @@ button { cursor: pointer; }
   .workspace-nav .site-nav__auth span { display: none; }
   .workspace-nav .icon-btn, .workspace-nav .site-nav__auth { width: 33px; height: 36px; min-height: 36px; padding: 0; }
 }
+.activity-figure {
+  margin: 1rem 0;
+  min-width: 0;
+}
+
+.activity-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.activity-figure figcaption {
+  font-size: .85rem;
+  line-height: 1.5;
+}

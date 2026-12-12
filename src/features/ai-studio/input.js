@@ -196,6 +196,7 @@ export function normalizeInput(raw, action) {
     campaign: campaignData(campaign, simulator, requiresCampaign && action !== 'channels' && action !== 'calendar', channels),
     trends: trendData(input.trends, input.synthetic === true),
     synthetic: input.synthetic === true,
+    source_evidence: isObject(input.source_evidence) ? input.source_evidence : null,
     simulator: simulatorData(simulator),
     platforms: choiceList(input.platforms ?? PLATFORMS, 'Platforms', PLATFORMS),
     selected_concept: selectedConcept,

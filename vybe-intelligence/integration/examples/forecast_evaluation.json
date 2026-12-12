@@ -1,0 +1,330 @@
+{
+  "artist_id": "vybe-001",
+  "artist_name": "Aven Copperline",
+  "metric": "streams",
+  "metric_unit": "streams_per_day",
+  "metric_semantics": "Daily additive stream count on each calendar date. Not cumulative.",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_source": "synthetic",
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "forecasting_version": "forecasting-1.0.0",
+  "experimental": true,
+  "horizon_days": 7,
+  "period": "final_holdout",
+  "analysis_mode": "retrospective",
+  "availability": "available",
+  "unavailable_reason": null,
+  "selected_model": "ensemble_ets_xgboost",
+  "origins": [
+    {
+      "forecast_origin": "2025-05-30",
+      "model_id": "ensemble_ets_xgboost",
+      "baseline_mean_daily_value": 3686.4285714285716,
+      "points": [
+        {
+          "date": "2025-05-31",
+          "days_ahead": 1,
+          "predicted_value": 3822.247533913699,
+          "lower_bound": 3456.2194015470086,
+          "upper_bound": 4227.028368415487,
+          "actual_value": 3533.0
+        },
+        {
+          "date": "2025-06-01",
+          "days_ahead": 2,
+          "predicted_value": 3498.449137387329,
+          "lower_bound": 3153.787862336784,
+          "upper_bound": 3880.7647333314158,
+          "actual_value": 3198.0
+        },
+        {
+          "date": "2025-06-02",
+          "days_ahead": 3,
+          "predicted_value": 3363.7875181616246,
+          "lower_bound": 3025.9838670113095,
+          "upper_bound": 3739.2891920777956,
+          "actual_value": 3200.0
+        },
+        {
+          "date": "2025-06-03",
+          "days_ahead": 4,
+          "predicted_value": 3460.558968895379,
+          "lower_bound": 3070.5082841936987,
+          "upper_bound": 3900.142170705725,
+          "actual_value": 3430.0
+        },
+        {
+          "date": "2025-06-04",
+          "days_ahead": 5,
+          "predicted_value": 3674.5653997549725,
+          "lower_bound": 3232.8604428552003,
+          "upper_bound": 4176.601738418877,
+          "actual_value": 4104.0
+        },
+        {
+          "date": "2025-06-05",
+          "days_ahead": 6,
+          "predicted_value": 4047.5271104318917,
+          "lower_bound": 3560.944805043764,
+          "upper_bound": 4600.579378965314,
+          "actual_value": 3781.0
+        },
+        {
+          "date": "2025-06-06",
+          "days_ahead": 7,
+          "predicted_value": 4067.588932710676,
+          "lower_bound": 3545.323499237773,
+          "upper_bound": 4666.768156778051,
+          "actual_value": 4403.0
+        }
+      ],
+      "mae": 259.3451337606107,
+      "wape": 0.07077920918259092,
+      "mase": 0.7533958185711137,
+      "naive_mae": 676.7142857142857,
+      "naive_mase": 1.9658503162626693,
+      "predicted_direction": "flat",
+      "actual_direction": "flat",
+      "interval_level": 80,
+      "interval_hits": 7
+    },
+    {
+      "forecast_origin": "2025-06-06",
+      "model_id": "ensemble_ets_xgboost",
+      "baseline_mean_daily_value": 3664.1428571428573,
+      "points": [
+        {
+          "date": "2025-06-07",
+          "days_ahead": 1,
+          "predicted_value": 3908.933011135117,
+          "lower_bound": 3475.1188869454045,
+          "upper_bound": 4396.886450022399,
+          "actual_value": 3972.0
+        },
+        {
+          "date": "2025-06-08",
+          "days_ahead": 2,
+          "predicted_value": 3605.742372300716,
+          "lower_bound": 3194.1638114115017,
+          "upper_bound": 4070.337592673443,
+          "actual_value": 3530.0
+        },
+        {
+          "date": "2025-06-09",
+          "days_ahead": 3,
+          "predicted_value": 3480.507748355106,
+          "lower_bound": 3075.6108836934895,
+          "upper_bound": 3938.6909976816573,
+          "actual_value": 2998.0
+        },
+        {
+          "date": "2025-06-10",
+          "days_ahead": 4,
+          "predicted_value": 3622.6235510471824,
+          "lower_bound": 3150.1475902623397,
+          "upper_bound": 4165.941491499809,
+          "actual_value": 3234.0
+        },
+        {
+          "date": "2025-06-11",
+          "days_ahead": 5,
+          "predicted_value": 3832.9562336686467,
+          "lower_bound": 3300.178578212277,
+          "upper_bound": 4451.718946712322,
+          "actual_value": 3577.0
+        },
+        {
+          "date": "2025-06-12",
+          "days_ahead": 6,
+          "predicted_value": 4178.29061194269,
+          "lower_bound": 3597.456649267021,
+          "upper_bound": 4852.878126510175,
+          "actual_value": 3982.0
+        },
+        {
+          "date": "2025-06-13",
+          "days_ahead": 7,
+          "predicted_value": 4221.820112749076,
+          "lower_bound": 3595.473544368198,
+          "upper_bound": 4957.248541147198,
+          "actual_value": 3682.0
+        }
+      ],
+      "mae": 286.0010884183285,
+      "wape": 0.08016046522235433,
+      "mase": 0.8222663065473507,
+      "naive_mae": 835.1428571428571,
+      "naive_mase": 2.401074193038808,
+      "predicted_direction": "flat",
+      "actual_direction": "flat",
+      "interval_level": 80,
+      "interval_hits": 6
+    },
+    {
+      "forecast_origin": "2025-06-13",
+      "model_id": "ensemble_ets_xgboost",
+      "baseline_mean_daily_value": 3567.8571428571427,
+      "points": [
+        {
+          "date": "2025-06-14",
+          "days_ahead": 1,
+          "predicted_value": 3783.2772237591403,
+          "lower_bound": 3364.550968058396,
+          "upper_bound": 4254.099459843844,
+          "actual_value": 3807.0
+        },
+        {
+          "date": "2025-06-15",
+          "days_ahead": 2,
+          "predicted_value": 3480.031343962211,
+          "lower_bound": 3083.880499130667,
+          "upper_bound": 3927.054659187649,
+          "actual_value": 3613.0
+        },
+        {
+          "date": "2025-06-16",
+          "days_ahead": 3,
+          "predicted_value": 3355.3480458058957,
+          "lower_bound": 2966.0694202329305,
+          "upper_bound": 3795.699911288451,
+          "actual_value": 3163.0
+        },
+        {
+          "date": "2025-06-17",
+          "days_ahead": 4,
+          "predicted_value": 3474.8890462818176,
+          "lower_bound": 3022.8991433324236,
+          "upper_bound": 3994.4390306640403,
+          "actual_value": 3562.0
+        },
+        {
+          "date": "2025-06-18",
+          "days_ahead": 5,
+          "predicted_value": 3682.3379282535357,
+          "lower_bound": 3171.8652129545967,
+          "upper_bound": 4274.9390592193995,
+          "actual_value": 3869.0
+        },
+        {
+          "date": "2025-06-19",
+          "days_ahead": 6,
+          "predicted_value": 4054.919762376749,
+          "lower_bound": 3492.7455568297246,
+          "upper_bound": 4707.552712626746,
+          "actual_value": 3530.0
+        },
+        {
+          "date": "2025-06-20",
+          "days_ahead": 7,
+          "predicted_value": 4101.051492433729,
+          "lower_bound": 3494.242697639765,
+          "upper_bound": 4813.208311754844,
+          "actual_value": 3936.0
+        }
+      ],
+      "mae": 187.54053690852425,
+      "wape": 0.051522125524319846,
+      "mase": 0.5367804090693331,
+      "naive_mae": 203.71428571428572,
+      "naive_mase": 0.5830730754083228,
+      "predicted_direction": "flat",
+      "actual_direction": "flat",
+      "interval_level": 80,
+      "interval_hits": 7
+    },
+    {
+      "forecast_origin": "2025-06-20",
+      "model_id": "ensemble_ets_xgboost",
+      "baseline_mean_daily_value": 3640.0,
+      "points": [
+        {
+          "date": "2025-06-21",
+          "days_ahead": 1,
+          "predicted_value": 3791.7516246574614,
+          "lower_bound": 3377.5870142102995,
+          "upper_bound": 4256.686667781175,
+          "actual_value": 3586.0
+        },
+        {
+          "date": "2025-06-22",
+          "days_ahead": 2,
+          "predicted_value": 3484.989068949066,
+          "lower_bound": 3093.4633445999293,
+          "upper_bound": 3926.0524273744404,
+          "actual_value": 3286.0
+        },
+        {
+          "date": "2025-06-23",
+          "days_ahead": 3,
+          "predicted_value": 3380.387824340493,
+          "lower_bound": 2993.328698824146,
+          "upper_bound": 3817.4797891721423,
+          "actual_value": 3729.0
+        },
+        {
+          "date": "2025-06-24",
+          "days_ahead": 4,
+          "predicted_value": 3492.433631441817,
+          "lower_bound": 3044.049408030176,
+          "upper_bound": 4006.842534543145,
+          "actual_value": 3515.0
+        },
+        {
+          "date": "2025-06-25",
+          "days_ahead": 5,
+          "predicted_value": 3741.6449375359207,
+          "lower_bound": 3229.64137777479,
+          "upper_bound": 4334.79264626125,
+          "actual_value": 3654.0
+        },
+        {
+          "date": "2025-06-26",
+          "days_ahead": 6,
+          "predicted_value": 4063.3933135501966,
+          "lower_bound": 3507.3088958951894,
+          "upper_bound": 4707.619878528808,
+          "actual_value": 4088.0
+        },
+        {
+          "date": "2025-06-27",
+          "days_ahead": 7,
+          "predicted_value": 4122.128212930784,
+          "lower_bound": 3520.0232846343793,
+          "upper_bound": 4827.194784866659,
+          "actual_value": 3622.0
+        }
+      ],
+      "mae": 198.3284392486751,
+      "wape": 0.05448583495842722,
+      "mase": 0.5698226211745131,
+      "naive_mae": 339.42857142857144,
+      "naive_mase": 0.9752210979204844,
+      "predicted_direction": "flat",
+      "actual_direction": "flat",
+      "interval_level": 80,
+      "interval_hits": 7
+    }
+  ],
+  "catalog_metrics": {
+    "period": "final_holdout",
+    "scope": "catalog_aggregate",
+    "model_id": "ensemble_ets_xgboost",
+    "horizon_days": 7,
+    "series": 480,
+    "mae": 276.39937943538735,
+    "rmse": 445.53284910097904,
+    "wape": 0.09976825868736756,
+    "macro_wape": 0.11366513170818493,
+    "mase": 1.0595728114061023,
+    "directional_accuracy": 0.5854166666666667,
+    "bias": 10.5123135278211,
+    "percentage_bias": 0.0037944919326113797,
+    "naive_mase": 1.6550035759240695
+  },
+  "interpretation": "Retrospective holdout evaluation. Each forecast used only data available at its origin, with frozen development selection and calibration. Actual values were observed after the origin and were not available when the forecast was issued."
+}

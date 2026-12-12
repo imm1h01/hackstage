@@ -1,0 +1,52 @@
+{
+  "artist_id": "vybe-001",
+  "artist_name": "Aven Copperline",
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "analysis_start_date": "2025-05-31",
+  "analysis_end_date": "2025-06-29",
+  "feature_version": "trend-dna-1.0.0",
+  "data_source": "synthetic",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_quality": {
+    "status": "sufficient",
+    "expected_days": 30,
+    "observed_days": 30,
+    "missing_days": 0,
+    "anomaly_baselines": 30,
+    "metrics": {
+      "streams": {
+        "valid": 30,
+        "missing": 0,
+        "invalid": 0,
+        "constant": false
+      },
+      "listeners": {
+        "valid": 30,
+        "missing": 0,
+        "invalid": 0,
+        "constant": false
+      },
+      "saves": {
+        "valid": 30,
+        "missing": 0,
+        "invalid": 0,
+        "constant": false
+      }
+    }
+  },
+  "warnings": [],
+  "signals": [
+    {
+      "id": "high_volatility",
+      "severity": "warning",
+      "supporting_features": [
+        "consistency"
+      ],
+      "values": {
+        "consistency": 0.1170604811
+      },
+      "explanation": "Daily stream changes showed high dispersion or frequent reversals."
+    }
+  ]
+}

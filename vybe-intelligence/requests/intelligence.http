@@ -1,0 +1,35 @@
+### Health
+GET {{vybeServiceUrl}}{{vybeApiPrefix}}/health
+Accept: application/json
+
+### System information
+GET {{vybeServiceUrl}}{{vybeApiPrefix}}/system/info
+Accept: application/json
+
+### Artist list
+GET {{vybeServiceUrl}}{{vybeApiPrefix}}/artists?limit=3
+Accept: application/json
+
+### Artist profile
+GET {{vybeServiceUrl}}{{vybeApiPrefix}}/artists/vybe-001
+Accept: application/json
+
+### Artist history
+GET {{vybeServiceUrl}}{{vybeApiPrefix}}/artists/vybe-001/history?limit=3
+Accept: application/json
+
+### Dataset summary
+GET {{vybeServiceUrl}}{{vybeApiPrefix}}/dataset/summary
+Accept: application/json
+
+### Artist export
+GET {{vybeServiceUrl}}{{vybeApiPrefix}}/exports/artists.json
+Accept: application/json
+
+### Metrics export
+GET {{vybeServiceUrl}}{{vybeApiPrefix}}/exports/metrics.csv
+Accept: text/csv
+
+### OpenAPI schema
+GET {{vybeServiceUrl}}/openapi.json
+Accept: application/json

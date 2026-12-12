@@ -1,0 +1,132 @@
+{
+  "metric": "streams",
+  "metric_unit": "streams_per_day",
+  "horizon_days": 14,
+  "as_of": "2025-06-29",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_source": "synthetic",
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "forecasting_version": "forecasting-1.0.0",
+  "ranking_version": "predictive-breakout-1.0.0",
+  "order_by": "expected_growth",
+  "minimum_activity": 100.0,
+  "interval_level": 80,
+  "items": [
+    {
+      "rank": 1,
+      "artist": {
+        "artist_id": "vybe-075",
+        "name": "Juno Echowood",
+        "genre": "Electronic",
+        "country": "RO"
+      },
+      "model_id": "ensemble_ets_xgboost",
+      "ranking_value": 94.11543461026324,
+      "expected_growth_pct": 94.11543461026324,
+      "conservative_growth_pct": 56.03764609955035,
+      "baseline_mean_daily_value": 1698.5714285714287,
+      "predicted_end_block_mean": 3297.1893107371857,
+      "end_block_lower": 2650.4108744623627,
+      "end_block_upper": 4101.741236462201,
+      "predicted_total": 43523.81599244618,
+      "descriptive_breakout_score": 32.49825187150495,
+      "descriptive_breakout_category": "low_potential",
+      "data_quality": "sufficient",
+      "explanation": "ensemble_ets_xgboost predicts a mean of 3297.2 streams_per_day over 2025-07-07 to 2025-07-13, versus 1698.6 over the 7 days ending at 2025-06-29 (+94.1%). The 80% lower end-block bound implies +56.0%.",
+      "warnings": []
+    },
+    {
+      "rank": 2,
+      "artist": {
+        "artist_id": "vybe-049",
+        "name": "Glim Copperline",
+        "genre": "R&B",
+        "country": "US"
+      },
+      "model_id": "ensemble_ets_xgboost",
+      "ranking_value": 91.93983397404477,
+      "expected_growth_pct": 91.93983397404477,
+      "conservative_growth_pct": 52.28116037031336,
+      "baseline_mean_daily_value": 1838.142857142857,
+      "predicted_end_block_mean": 3528.128348205763,
+      "end_block_lower": 2799.1452721211745,
+      "end_block_upper": 4446.893122586029,
+      "predicted_total": 46576.56683437006,
+      "descriptive_breakout_score": 35.951907571024016,
+      "descriptive_breakout_category": "low_potential",
+      "data_quality": "sufficient",
+      "explanation": "ensemble_ets_xgboost predicts a mean of 3528.1 streams_per_day over 2025-07-07 to 2025-07-13, versus 1838.1 over the 7 days ending at 2025-06-29 (+91.9%). The 80% lower end-block bound implies +52.3%.",
+      "warnings": []
+    },
+    {
+      "rank": 3,
+      "artist": {
+        "artist_id": "vybe-120",
+        "name": "Orla Starhollow",
+        "genre": "Hip-hop",
+        "country": "BR"
+      },
+      "model_id": "ensemble_ets_xgboost",
+      "ranking_value": 86.13709743245015,
+      "expected_growth_pct": 86.13709743245015,
+      "conservative_growth_pct": 38.518348553672666,
+      "baseline_mean_daily_value": 212.71428571428572,
+      "predicted_end_block_mean": 395.9401972527404,
+      "end_block_lower": 294.6483157091694,
+      "end_block_upper": 531.9356259551247,
+      "predicted_total": 5282.0842535745605,
+      "descriptive_breakout_score": 36.752320954831205,
+      "descriptive_breakout_category": "low_potential",
+      "data_quality": "sufficient",
+      "explanation": "ensemble_ets_xgboost predicts a mean of 395.9 streams_per_day over 2025-07-07 to 2025-07-13, versus 212.7 over the 7 days ending at 2025-06-29 (+86.1%). The 80% lower end-block bound implies +38.5%.",
+      "warnings": []
+    }
+  ],
+  "eligible_count": 120,
+  "matching_count": 120,
+  "excluded_count": 0,
+  "exclusion_counts": {},
+  "limit": 3,
+  "offset": 0,
+  "ranking_definition": "expected_growth orders by forecast end-block growth versus the 7-day observed baseline. conservative_growth orders by the growth implied by the lower end-block prediction bound. Ties order by artist ID. Artists below minimum_activity per day are excluded.",
+  "experimental": true,
+  "interpretation": "A forecast-driven ordering that is separate from the descriptive Breakout score shown alongside it. Ranking values are growth estimates, not probabilities of success.",
+  "reliability": {
+    "reliability_version": "forecast-reliability-1.0.0",
+    "evidence_timing": {
+      "timing": "available_at_as_of",
+      "evaluation_target_end": "2025-06-29",
+      "explanation": "Final-holdout targets end on or before as_of, so this retrospective evidence existed at as_of."
+    },
+    "historical_ranking": {
+      "available": true,
+      "unavailable_reason": null,
+      "ordering": "predictive_expected_growth",
+      "evaluation_dataset_type": "canonical_synthetic_final_holdout",
+      "evaluation_origin_count": 3,
+      "breakout_event_definition": "Realised end-block growth >= 20% with a 7-day baseline >= 100 per day, fixed before evaluation",
+      "precision_at_10": 0.3666666666666667,
+      "recall_at_10": 0.6923076923076923,
+      "spearman": 0.6177049332129546,
+      "best_reference_ordering": "recent_relative_growth",
+      "best_reference_precision_at_10": 0.06666666666666667
+    },
+    "horizon_role": "suggested_discovery_horizon",
+    "suggested_discovery_horizon_days": 14,
+    "ranking_value_semantics": "A growth estimate used for ordering. Not a probability of breakout.",
+    "validation_limitations": [
+      "Evidence comes from one synthetic dataset and is not real-world validation.",
+      "Artist forecasts from the same origin share one calendar period, so they are correlated samples, not independent observations.",
+      "Ranking evidence covers the eligible catalog at the standard activity floor. The holdout does not evaluate filtered subgroups or custom activity thresholds."
+    ],
+    "reliability_warnings": [
+      "synthetic_validation_only"
+    ],
+    "interpretation": "Separate evidence components, not a confidence score. Complete input data does not imply accuracy. Holdout evidence is shown only when it was available at as_of."
+  }
+}

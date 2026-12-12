@@ -1,0 +1,312 @@
+{
+  "as_of": "2025-06-29",
+  "catalog_event_precision_recall": null,
+  "daily_accuracy_by_artist_label": null,
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "final_distribution": {
+    "declining": 26,
+    "peak": 10,
+    "rising": 9,
+    "stable": 53,
+    "uncertain": 21,
+    "viral": 1
+  },
+  "independent_constructed_evaluation": {
+    "cases": [
+      {
+        "change_onset_detection_days": [],
+        "confirmed_peak_count": 0,
+        "confirmed_recovery": false,
+        "expected_change_days": [],
+        "expected_viral_days": [],
+        "final_state": "stable",
+        "scenario": "constant",
+        "viral_onset_detection_days": []
+      },
+      {
+        "change_onset_detection_days": [],
+        "confirmed_peak_count": 0,
+        "confirmed_recovery": false,
+        "expected_change_days": [],
+        "expected_viral_days": [],
+        "final_state": "rising",
+        "scenario": "linear",
+        "viral_onset_detection_days": []
+      },
+      {
+        "change_onset_detection_days": [],
+        "confirmed_peak_count": 0,
+        "confirmed_recovery": false,
+        "expected_change_days": [],
+        "expected_viral_days": [],
+        "final_state": "uncertain",
+        "scenario": "volatile",
+        "viral_onset_detection_days": []
+      },
+      {
+        "change_onset_detection_days": [
+          [
+            64,
+            70
+          ]
+        ],
+        "confirmed_peak_count": 0,
+        "confirmed_recovery": false,
+        "expected_change_days": [
+          65
+        ],
+        "expected_viral_days": [
+          65
+        ],
+        "final_state": "stable",
+        "scenario": "step_up",
+        "viral_onset_detection_days": [
+          [
+            65,
+            65
+          ]
+        ]
+      },
+      {
+        "change_onset_detection_days": [
+          [
+            64,
+            70
+          ]
+        ],
+        "confirmed_peak_count": 0,
+        "confirmed_recovery": false,
+        "expected_change_days": [
+          65
+        ],
+        "expected_viral_days": [],
+        "final_state": "stable",
+        "scenario": "step_down",
+        "viral_onset_detection_days": []
+      },
+      {
+        "change_onset_detection_days": [],
+        "confirmed_peak_count": 2,
+        "confirmed_recovery": false,
+        "expected_change_days": [],
+        "expected_viral_days": [
+          58,
+          79
+        ],
+        "final_state": "stable",
+        "scenario": "two_spikes",
+        "viral_onset_detection_days": [
+          [
+            58,
+            58
+          ],
+          [
+            79,
+            79
+          ]
+        ]
+      },
+      {
+        "change_onset_detection_days": [],
+        "confirmed_peak_count": 1,
+        "confirmed_recovery": false,
+        "expected_change_days": [],
+        "expected_viral_days": [
+          70
+        ],
+        "final_state": "stable",
+        "scenario": "decay",
+        "viral_onset_detection_days": [
+          [
+            70,
+            70
+          ]
+        ]
+      },
+      {
+        "change_onset_detection_days": [],
+        "confirmed_peak_count": 0,
+        "confirmed_recovery": true,
+        "expected_change_days": [],
+        "expected_viral_days": [],
+        "final_state": "recovery",
+        "scenario": "recovery",
+        "viral_onset_detection_days": []
+      }
+    ],
+    "sequential_change_points": {
+      "expected": 2,
+      "f1": 1.0,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "matched": 2,
+      "median_boundary_error_days": 1.0,
+      "median_detection_delay_days": 5.0,
+      "onset_matching_tolerance_days": 3,
+      "precision": 1.0,
+      "predicted": 2,
+      "recall": 1.0
+    },
+    "viral_bursts_or_elevation_onsets": {
+      "expected": 4,
+      "f1": 1.0,
+      "false_negatives": 0,
+      "false_positives": 0,
+      "matched": 4,
+      "median_boundary_error_days": 0.0,
+      "median_detection_delay_days": 0.0,
+      "onset_matching_tolerance_days": 2,
+      "precision": 1.0,
+      "predicted": 4,
+      "recall": 1.0
+    }
+  },
+  "lifecycle_version": "lifecycle-1.0.0",
+  "limitation": "Catalog labels describe artist-level generators without dated event truth.",
+  "offline_grouped_description": {
+    "cyclic": {
+      "artists": 15,
+      "artists_with_confirmed_recovery_transition": 15,
+      "artists_with_positive_event": 0,
+      "classifiable_artist_days": 2340,
+      "median_transitions_per_artist": 21,
+      "negative_direction_days": 1154,
+      "positive_direction_days": 1041,
+      "sequential_change_count": 70,
+      "state_days": {
+        "declining": 700,
+        "peak": 219,
+        "recovery": 387,
+        "rising": 55,
+        "uncertain": 979
+      }
+    },
+    "declining": {
+      "artists": 15,
+      "artists_with_confirmed_recovery_transition": 0,
+      "artists_with_positive_event": 0,
+      "classifiable_artist_days": 2302,
+      "median_transitions_per_artist": 10,
+      "negative_direction_days": 1375,
+      "positive_direction_days": 16,
+      "sequential_change_count": 0,
+      "state_days": {
+        "declining": 653,
+        "peak": 33,
+        "stable": 1039,
+        "uncertain": 577
+      }
+    },
+    "flash_spike": {
+      "artists": 15,
+      "artists_with_confirmed_recovery_transition": 0,
+      "artists_with_positive_event": 15,
+      "classifiable_artist_days": 2310,
+      "median_transitions_per_artist": 8,
+      "negative_direction_days": 523,
+      "positive_direction_days": 496,
+      "sequential_change_count": 15,
+      "state_days": {
+        "accelerating": 3,
+        "declining": 252,
+        "peak": 99,
+        "rising": 59,
+        "stable": 1257,
+        "uncertain": 383,
+        "viral": 257
+      }
+    },
+    "late_surge": {
+      "artists": 15,
+      "artists_with_confirmed_recovery_transition": 0,
+      "artists_with_positive_event": 9,
+      "classifiable_artist_days": 2331,
+      "median_transitions_per_artist": 9,
+      "negative_direction_days": 172,
+      "positive_direction_days": 979,
+      "sequential_change_count": 15,
+      "state_days": {
+        "accelerating": 130,
+        "peak": 60,
+        "rising": 511,
+        "stable": 1143,
+        "uncertain": 358,
+        "viral": 129
+      }
+    },
+    "rising": {
+      "artists": 15,
+      "artists_with_confirmed_recovery_transition": 0,
+      "artists_with_positive_event": 0,
+      "classifiable_artist_days": 2316,
+      "median_transitions_per_artist": 13,
+      "negative_direction_days": 28,
+      "positive_direction_days": 1510,
+      "sequential_change_count": 0,
+      "state_days": {
+        "accelerating": 163,
+        "peak": 182,
+        "rising": 1004,
+        "stable": 697,
+        "uncertain": 270
+      }
+    },
+    "steady": {
+      "artists": 15,
+      "artists_with_confirmed_recovery_transition": 0,
+      "artists_with_positive_event": 0,
+      "classifiable_artist_days": 2300,
+      "median_transitions_per_artist": 6,
+      "negative_direction_days": 324,
+      "positive_direction_days": 301,
+      "sequential_change_count": 0,
+      "state_days": {
+        "declining": 8,
+        "peak": 111,
+        "rising": 58,
+        "stable": 1675,
+        "uncertain": 448
+      }
+    },
+    "step_change": {
+      "artists": 15,
+      "artists_with_confirmed_recovery_transition": 0,
+      "artists_with_positive_event": 15,
+      "classifiable_artist_days": 2276,
+      "median_transitions_per_artist": 8,
+      "negative_direction_days": 284,
+      "positive_direction_days": 502,
+      "sequential_change_count": 15,
+      "state_days": {
+        "declining": 5,
+        "peak": 109,
+        "rising": 74,
+        "stable": 1453,
+        "uncertain": 357,
+        "viral": 278
+      }
+    },
+    "volatile": {
+      "artists": 15,
+      "artists_with_confirmed_recovery_transition": 0,
+      "artists_with_positive_event": 9,
+      "classifiable_artist_days": 2306,
+      "median_transitions_per_artist": 18,
+      "negative_direction_days": 639,
+      "positive_direction_days": 668,
+      "sequential_change_count": 0,
+      "state_days": {
+        "accelerating": 27,
+        "declining": 105,
+        "peak": 1124,
+        "rising": 5,
+        "stable": 90,
+        "uncertain": 923,
+        "viral": 32
+      }
+    }
+  },
+  "source": "synthetic",
+  "total_confirmed_transitions": 1419,
+  "window_days": 30
+}

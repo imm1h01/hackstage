@@ -208,7 +208,8 @@ function envelope(data, ai, context, detailed = false) {
  * Public methods accept the brief documented in AI_STUDIO_INTEGRATION.md and return structured data and metadata.
  */
 export function createStudio(options = {}) {
-  async function run(action, raw) {
+  async function run(action, raw, signal) {
+    signal?.throwIfAborted();
     const context = normalizeInput(raw, action);
     if (['campaign', 'calendar', 'regenerate'].includes(action)) requireSchedule(context);
     if (action === 'regenerate') checkExisting(context);
@@ -229,8 +230,9 @@ export function createStudio(options = {}) {
         try {
           response = await callProvider(provider, {
             action, context: { instructions, brief: context, baseline }, schema, correction,
-          });
+          }, signal);
         } catch {
+          signal?.throwIfAborted();
           break;
         }
         try {
@@ -249,18 +251,18 @@ export function createStudio(options = {}) {
   }
 
   return {
-    generateCampaignStrategy: (input) => run('campaign', input),
-    generateCampaignConcepts: (input) => run('concepts', input),
-    generateContentIdeas: (input) => run('content', input),
-    generateReleaseCalendar: (input) => run('calendar', input),
-    analyzeArtistForCampaign: (input) => run('artist', input),
-    generateTrendInsights: (input) => run('trends', input),
-    generateAudiencePositioning: (input) => run('audience', input),
-    generateChannelRecommendations: (input) => run('channels', input),
-    evaluateCampaign: (input) => run('evaluate', input),
-    regenerateCampaignSection: (input) => run('regenerate', input),
-    async analyze(input) {
-      const [artist, trends] = await Promise.all([run('artist', input), run('trends', input)]);
+    generateCampaignStrategy: (input, signal) => run('campaign', input, signal),
+    generateCampaignConcepts: (input, signal) => run('concepts', input, signal),
+    generateContentIdeas: (input, signal) => run('content', input, signal),
+    generateReleaseCalendar: (input, signal) => run('calendar', input, signal),
+    analyzeArtistForCampaign: (input, signal) => run('artist', input, signal),
+    generateTrendInsights: (input, signal) => run('trends', input, signal),
+    generateAudiencePositioning: (input, signal) => run('audience', input, signal),
+    generateChannelRecommendations: (input, signal) => run('channels', input, signal),
+    evaluateCampaign: (input, signal) => run('evaluate', input, signal),
+    regenerateCampaignSection: (input, signal) => run('regenerate', input, signal),
+    async analyze(input, signal) {
+      const [artist, trends] = await Promise.all([run('artist', input, signal), run('trends', input, signal)]);
       const modes = { artist: artist.meta.generation_mode, trends: trends.meta.generation_mode };
       const mixed = modes.artist !== modes.trends;
       return {

@@ -1,0 +1,59 @@
+{
+  "artist_id": "vybe-010",
+  "artist_name": "Brindle Driftglass",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_source": "synthetic",
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "analysis_start_date": "2025-05-31",
+  "analysis_end_date": "2025-06-29",
+  "lifecycle_version": "lifecycle-1.0.0",
+  "feature_version": "trend-dna-1.0.0",
+  "primary_metric": "streams",
+  "metric_unit": "streams_per_day",
+  "analysis_mode": "retrospective",
+  "regimes": [
+    {
+      "start_date": "2025-01-01",
+      "end_date": "2025-04-03",
+      "duration_days": 93,
+      "observation_count": 93,
+      "mean_activity": 2112.02150538,
+      "median_activity": 2030.0,
+      "trend_slope": 0.00013677,
+      "relative_growth_pct": 1.91066998,
+      "dispersion": 0.10713872,
+      "classification": "stable",
+      "evidence": {
+        "coverage": 1.0,
+        "change_vs_previous_fraction": 0.0
+      },
+      "change_point_ids": []
+    },
+    {
+      "start_date": "2025-04-04",
+      "end_date": "2025-06-29",
+      "duration_days": 87,
+      "observation_count": 87,
+      "mean_activity": 5384.54022989,
+      "median_activity": 5344.0,
+      "trend_slope": -0.0002876,
+      "relative_growth_pct": -2.84447728,
+      "dispersion": 0.0747545,
+      "classification": "elevated_activity",
+      "evidence": {
+        "coverage": 1.0,
+        "change_vs_previous_fraction": 1.63251232
+      },
+      "change_point_ids": [
+        "retrospective-2025-04-04"
+      ]
+    }
+  ]
+}

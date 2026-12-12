@@ -1,21 +1,18 @@
 import "server-only";
+import { cache } from "react";
+import { requestIntelligence } from "./intelligence-http.js";
 
-const config = process.env.INTELLIGENCE_API_URL || process.env.NEXT_PUBLIC_INTELLIGENCE_API_URL;
-const base = config?.trim().replace(/\/+$/, "");
+export { artistPath } from "./intelligence-http.js";
+export const demoMode = true;
 
-export const demoMode = !base;
-export const artistPath = (id, section = "") => `/artists/${encodeURIComponent(id)}${section ? `/${section}` : ""}`;
-
-export async function intelligenceRequest(path) {
-  const response = await fetch(`${base}${path}`, { signal: AbortSignal.timeout(6000), cache: "no-store" });
-  if ([404, 501].includes(response.status)) return { status: "unavailable", code: response.status };
-  if (!response.ok) throw new Error(`Intelligence API returned HTTP ${response.status} for ${path}.`);
-  return { status: "ready", data: await response.json() };
+function request(path, query, options) {
+  return requestIntelligence(path, query, { base: process.env.INTELLIGENCE_API_URL, ...options });
 }
 
-export async function optionalIntelligence(path) {
-  try { return await intelligenceRequest(path); }
-  catch { return { status: "error" }; }
+// Request-scoped memoization keeps results isolated across dataset revisions.
+const memoized = cache((path, query) => request(path, JSON.parse(query)));
+export function intelligenceRequest(path, query = {}, options) {
+  return options ? request(path, query, options) : memoized(path, JSON.stringify(query));
 }
 
 export function payload(value) {
@@ -58,7 +55,7 @@ export function normalizeHistory(value) {
 
 export function normalizeArtist(value) {
   const entry = payload(value);
-  const profile = entry?.artist ?? entry?.profile ?? entry;
+  const profile = entry?.artist?.artist ?? entry?.artist ?? entry;
   const id = stableId(profile?.artist_id ?? entry?.artist_id ?? profile?.id);
   if (!id) return null;
   const metricSource = { ...profile?.metrics, ...entry?.metrics };
@@ -66,7 +63,7 @@ export function normalizeArtist(value) {
   for (const name of ["momentum", "acceleration", "consistency", "virality"]) {
     metrics[name] ??= score(entry?.[name] ?? profile?.[name]);
   }
-  const source = text(profile?.data_source ?? entry?.data_source);
+  const source = text(profile?.data_source ?? entry?.provenance?.source ?? entry?.data_source);
   return {
     id, artist_id: id,
     name: text(profile?.name ?? profile?.artist_name) ?? id,
@@ -74,7 +71,7 @@ export function normalizeArtist(value) {
     country: text(profile?.country),
     image_url: text(profile?.image_url),
     description: text(profile?.description),
-    trend_stage: text(entry?.lifecycle?.stage ?? profile?.trend_stage)?.toLowerCase(),
+    trend_stage: text(entry?.lifecycle?.current_state ?? entry?.artist?.lifecycle_state ?? profile?.trend_stage)?.toLowerCase(),
     breakout_score: score(entry?.breakout_score ?? profile?.breakout_score ?? entry?.breakout?.final_score),
     monthly_listeners: number(profile?.monthly_listeners ?? profile?.monthly_listener_estimate),
     metrics,
@@ -88,7 +85,7 @@ export function normalizeArtist(value) {
   };
 }
 
-export function normalizeRankings(value, kind) {
+export function normalizeRankings(value) {
   const data = payload(value);
   return (records(data, "rankings", "entries", "artists") ?? []).flatMap((entry) => {
     const artist = normalizeArtist(entry);
@@ -96,7 +93,9 @@ export function normalizeRankings(value, kind) {
     return [{
       ...artist,
       rank: number(entry.rank ?? entry.position),
-      rankingScore: score(entry.score ?? (kind === "breakout" ? artist.breakout_score : artist.metrics.momentum)),
+      rankingScore: score(entry.score ?? entry.ranking_value),
+      breakout_score: score(entry.final_score ?? entry.descriptive_breakout_score) ?? artist.breakout_score,
+      explanation: text(entry.explanation),
       as_of: artist.as_of ?? text(data?.as_of),
       window: artist.window ?? number(data?.window_days),
     }];
@@ -105,16 +104,16 @@ export function normalizeRankings(value, kind) {
 
 export function normalizeTrends(value) {
   return (records(value, "trends", "genres") ?? []).flatMap((row) => {
-    const genre = text(row?.genre ?? row?.name);
+    const genre = text(row?.cohort ?? row?.genre ?? row?.name);
     const id = stableId(row?.trend_id ?? row?.id) ?? genre;
     if (!id) return [];
     return [{
       id, genre: genre ?? id, name: text(row.name) ?? genre ?? id,
       stage: text(row.lifecycle_stage ?? row.stage)?.toLowerCase(),
-      momentum: score(row.momentum), acceleration: score(row.acceleration),
+      momentum: score(row.median_momentum), acceleration: score(row.median_acceleration),
       saturation_risk: score(row.saturation_risk),
       synthetic: row.synthetic === true || /synthetic|fictional/i.test(text(row.data_source) ?? ""),
-      history: normalizeHistory(row.history), description: text(row.description),
+      history: [], description: text(row.description), market: row,
     }];
   });
 }
@@ -122,8 +121,8 @@ export function normalizeTrends(value) {
 export function normalizeNotes(value, ...keys) {
   return (records(value, ...keys) ?? []).flatMap((entry) => {
     if (typeof entry === "string") return [{ title: entry }];
-    const title = text(entry?.title ?? entry?.label ?? entry?.category ?? entry?.metric ?? entry?.signal_id);
-    const detail = text(entry?.suggested_action ?? entry?.explanation ?? entry?.description ?? entry?.message);
+    const title = text(entry?.title ?? entry?.label ?? entry?.category ?? entry?.id ?? entry?.metric);
+    const detail = text(entry?.suggested_action?.instruction ?? entry?.explanation ?? entry?.description ?? entry?.message);
     if (!title && !detail) return [];
     return [{
       title: title ?? detail,

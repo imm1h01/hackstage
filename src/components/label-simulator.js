@@ -24,9 +24,10 @@ const startA = { social_media: 1800, playlist_promotion: 1200, influencer_market
 const startB = { social_media: 0, playlist_promotion: 0, influencer_marketing: 0, live_events: 6000, weeks: 12 };
 const sum = (plan) => channels.reduce((total, [key]) => total + Number(plan[key]), 0);
 
-async function request(operation, signal, preferredArtist) {
+async function request(operation, signal, preferredArtist, asOf) {
   const query = new URLSearchParams();
   if (preferredArtist) query.set("artist", preferredArtist);
+  if (asOf) query.set("asOf", asOf);
   const response = await fetch(`/api/simulator${query.size ? "?" + query : ""}`, {
     cache: "no-store",
     method: operation ? "POST" : "GET",
@@ -39,7 +40,7 @@ async function request(operation, signal, preferredArtist) {
   return result;
 }
 
-function useSimulator(preferredArtist) {
+function useSimulator(preferredArtist, asOf) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -50,7 +51,7 @@ function useSimulator(preferredArtist) {
 
   useEffect(() => {
     const controller = new AbortController();
-    request(null, controller.signal, preferredArtist).then((result) => {
+    request(null, controller.signal, preferredArtist, asOf).then((result) => {
       if (!controller.signal.aborted) { setData(result); setError(""); }
     }).catch((failure) => {
       if (!controller.signal.aborted) setError(failure.message);
@@ -58,7 +59,7 @@ function useSimulator(preferredArtist) {
       if (!controller.signal.aborted) setLoading(false);
     });
     return () => controller.abort();
-  }, [attempt, preferredArtist]);
+  }, [attempt, preferredArtist, asOf]);
 
   function reload() {
     setLoading(true);
@@ -84,7 +85,7 @@ function useSimulator(preferredArtist) {
       return result;
     } catch (failure) {
       if (failure.status === 409) {
-        try { setData(await request(null, undefined, preferredArtist)); } catch {}
+        try { setData(await request(null, undefined, preferredArtist, asOf)); } catch {}
       }
       setError(failure.message);
       return null;
@@ -168,13 +169,15 @@ function ArtistMarket({ artists, label, busy, signArtist, planArtist, preferredA
         </div>
         <div className={styles.artistBody}>
           <h3>{artist.name}</h3><p className={styles.muted}>{artist.genre} · {artist.country}</p>
-          <span className={styles.listeners}><UsersThreeIcon size={16} weight="duotone" /> {compact.format(artist.monthly_listeners)} monthly listeners</span>
+          <span className={styles.listeners}><UsersThreeIcon size={16} weight="duotone" /> {compact.format(artist.monthly_listeners)}
+            {artist.source === "discover" ? " starting virtual listeners" : " monthly listeners"}</span>
+          {artist.listenerDate && <p className={styles.muted}>Scenario seed from {artist.listenerDate}</p>}
           <details className={styles.artistMetrics}><summary>Scouting metrics</summary><dl>{Object.entries(artist.metrics).map(([metric, value]) => (
             <div key={metric}><dt>{metric.replaceAll("_", " ")}</dt><dd>{value}/100</dd></div>
           ))}</dl></details>
           {signed ? <button className="secondary-button" type="button" disabled={!!busy} onClick={() => planArtist(artist.id)}>Plan campaign <ArrowUpRightIcon size={15} /></button>
             : <button className="primary-button" type="button" disabled={!!busy || !affordable}
-              aria-label={`Sign ${artist.name} for ${euro(artist.signing_cost)}`} onClick={() => signArtist(artist.id, artist.source)}>
+              aria-label={`Sign ${artist.name} for ${euro(artist.signing_cost)}`} onClick={() => signArtist(artist.id, artist.source, artist.asOf)}>
               <PlusIcon size={16} /> {affordable ? `Sign · ${euro(artist.signing_cost)}` : "Insufficient budget"}
             </button>}
         </div>
@@ -352,13 +355,13 @@ function Ledger({ label, busy, reset }) {
 const subscribeHandoff = () => () => {};
 const emptyHandoff = () => "";
 
-export default function LabelSimulator({ preferredArtist, fromStudio, uid }) {
+export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid }) {
   const rawHandoff = useSyncExternalStore(subscribeHandoff, () => {
     try { return fromStudio ? sessionStorage.getItem(handoffKey(uid)) ?? "" : ""; } catch { return ""; }
   }, emptyHandoff);
   const candidate = readHandoff(rawHandoff);
-  const handoff = candidate?.artist_ref.id === preferredArtist ? candidate : null;
-  const game = useSimulator(preferredArtist);
+  const handoff = candidate?.artist_ref.id === preferredArtist && candidate?.artist_ref.asOf === asOf ? candidate : null;
+  const game = useSimulator(preferredArtist, asOf);
   const [active, setActive] = useState("market");
   const [artistId, setArtistId] = useState(preferredArtist ?? "");
   const [imported, setImported] = useState(null);
@@ -399,7 +402,7 @@ export default function LabelSimulator({ preferredArtist, fromStudio, uid }) {
       </div>}
       <div className={styles.tableau}>
         <div hidden={active !== "market"}><ArtistMarket artists={game.data.artists} label={label} busy={game.busy}
-          preferredArtist={preferredArtist} signArtist={(id, source) => game.act("sign", { artist_id: id, source })}
+          preferredArtist={preferredArtist} signArtist={(id, source, cutoff) => game.act("sign", { artist_id: id, source, asOf: cutoff })}
           planArtist={(id) => { setArtistId(id); setActive("campaigns"); }} /></div>
         <div hidden={active !== "campaigns"}><CampaignDesk key={gameVersion} label={label} artistId={artistId} setArtistId={setArtistId}
           busy={game.busy} act={game.act} openMarket={() => setActive("market")} imported={imported} /></div>

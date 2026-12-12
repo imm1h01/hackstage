@@ -1,0 +1,19 @@
+{
+  "metric": "public_interest_views",
+  "status": "available",
+  "source": "Wikimedia Analytics API",
+  "license": "CC0-1.0",
+  "revision": "eccf44ca40977a79d3868e3e384b985041a1b289c44eaad73a5cb79038da6f83",
+  "period_start": "2026-06-15",
+  "period_end": "2026-12-11",
+  "requested_artists": 100,
+  "artists_with_observations": 100,
+  "observed_artist_days": 17995,
+  "expected_artist_days": 18000,
+  "limitations": [
+    "Daily human pageviews of one English Wikipedia article: public interest, not listening.",
+    "These values do not measure or predict streams, listeners or saves.",
+    "Views of redirects and earlier article titles are not included.",
+    "Forecasts are experimental, without calibrated intervals."
+  ]
+}

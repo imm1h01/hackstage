@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "openai.chatgpt",
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "charliermarsh.ruff",
+    "humao.rest-client",
+    "usernamehw.errorlens",
+    "eamodio.gitlens",
+    "ms-toolsai.jupyter"
+  ]
+}

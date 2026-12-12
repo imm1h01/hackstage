@@ -1,0 +1,58 @@
+{
+  "metric": "public_interest_views",
+  "artist": {
+    "artist_id": "vybe-real-29034778a3dd5ffc89f6fa62ecaea152",
+    "name": "Shakira",
+    "provider_ids": {
+      "wikidata": "Q34424"
+    },
+    "aliases": [],
+    "genre": null,
+    "country": null,
+    "identity_source": "wikidata",
+    "match_status": "verified_identity"
+  },
+  "provenance": {
+    "source": "Wikimedia Analytics API",
+    "license": "CC0-1.0",
+    "project": "en.wikipedia",
+    "access": "all-access",
+    "agent": "user",
+    "article_title": "Shakira",
+    "collected_at": "2026-12-12T16:49:01Z",
+    "period_start": "2026-06-15",
+    "period_end": "2026-12-11",
+    "revision": "eccf44ca40977a79d3868e3e384b985041a1b289c44eaad73a5cb79038da6f83",
+    "observed_days": 180,
+    "expected_days": 180
+  },
+  "availability": {
+    "status": "available",
+    "reason": null
+  },
+  "limitations": [
+    "Daily human pageviews of one English Wikipedia article: public interest, not listening.",
+    "These values do not measure or predict streams, listeners or saves.",
+    "Views of redirects and earlier article titles are not included.",
+    "Forecasts are experimental, without calibrated intervals."
+  ],
+  "source": "observed_public_interest",
+  "as_of": "2026-12-11",
+  "items": [
+    {
+      "date": "2026-06-15",
+      "public_interest_views": 35447
+    },
+    {
+      "date": "2026-06-16",
+      "public_interest_views": 33369
+    },
+    {
+      "date": "2026-06-17",
+      "public_interest_views": 33573
+    }
+  ],
+  "total": 180,
+  "limit": 3,
+  "offset": 0
+}

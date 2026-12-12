@@ -1,0 +1,15 @@
+{
+  "source": "real_observed",
+  "artist_id": "vybe-real-29034778a3dd5ffc89f6fa62ecaea152",
+  "dataset_id": null,
+  "as_of": null,
+  "availability": {
+    "status": "unavailable",
+    "reason": "no_authorized_descriptive_history_at_cutoff"
+  },
+  "metrics": {},
+  "items": [],
+  "total": 0,
+  "limit": 30,
+  "offset": 0
+}

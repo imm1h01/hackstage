@@ -1,0 +1,27 @@
+{
+  "dataset": {
+    "status": "not_configured",
+    "dataset_id": null,
+    "revision": null,
+    "collected_at": null,
+    "period_start": null,
+    "period_end": null,
+    "imported_artists": 0,
+    "metadata_only_artists": 100,
+    "exposed_artist_days": 0,
+    "history_metrics": [],
+    "forecast_metrics": [],
+    "forecastable_artists": 0,
+    "limitations": [
+      "Wikidata provides identity metadata. Daily counts require an authorized collector export.",
+      "Real histories are isolated from the synthetic catalog and its models.",
+      "Real local forecasts have no calibrated intervals or established real-world reliability."
+    ]
+  },
+  "artists": {
+    "items": [],
+    "total": 0,
+    "limit": 1,
+    "offset": 0
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "methodology_version": "artist-similarity-1.0.0",
+  "feature_version": "trend-dna-1.0.0",
+  "modes": {
+    "behavioral": "100 minus weighted RMS distance between usable Trend DNA scores.",
+    "trajectory": "100 times the sum of 0.7*((Pearson+1)/2) and 0.3*exp(-centered_log_rmse/0.25), using paired calendar days.",
+    "hybrid": "0.6 times behavioral plus 0.4 times trajectory. Both must be available."
+  },
+  "hybrid_weights": {
+    "behavioral": 0.6,
+    "trajectory": 0.4
+  },
+  "behavioral_features": [
+    {
+      "name": "momentum",
+      "weight": 0.1,
+      "score_direction": "higher_is_stronger"
+    },
+    {
+      "name": "acceleration",
+      "weight": 0.1,
+      "score_direction": "higher_is_stronger"
+    },
+    {
+      "name": "trend_persistence",
+      "weight": 0.1,
+      "score_direction": "higher_is_stronger"
+    },
+    {
+      "name": "consistency",
+      "weight": 0.2,
+      "score_direction": "higher_is_stronger"
+    },
+    {
+      "name": "virality",
+      "weight": 0.15,
+      "score_direction": "higher_is_stronger"
+    },
+    {
+      "name": "engagement_quality",
+      "weight": 0.18,
+      "score_direction": "higher_is_stronger"
+    },
+    {
+      "name": "audience_loyalty_proxy",
+      "weight": 0.17,
+      "score_direction": "higher_is_stronger"
+    }
+  ],
+  "minimum_comparable_features": 4,
+  "minimum_feature_coverage": 0.6,
+  "minimum_paired_days": 5,
+  "minimum_trajectory_coverage": 0.75,
+  "trajectory_metric": "streams",
+  "trajectory_correlation_weight": 0.7,
+  "trajectory_log_distance_scale": 0.25,
+  "trajectory_minimum_log_std": 1e-08,
+  "score_interpretation": "Descriptive similarity on a bounded 0–100 scale. Higher values indicate closer measured behavior or shape.",
+  "map_method": "Complete-case PCA of weighted standardized behavioral scores. The 2D projection approximates behavioral differences and has no geographic meaning.",
+  "limitations": [
+    "All observations are synthetic. The scores do not estimate probabilities or outcomes.",
+    "Audio, verified audience overlap, cross-platform spread, saturation and market fit are unavailable.",
+    "Trajectory similarity measures paired stream shape. Median levels are context only.",
+    "Lifecycle, Breakout, genre, country and identity are excluded from numerical scores."
+  ]
+}

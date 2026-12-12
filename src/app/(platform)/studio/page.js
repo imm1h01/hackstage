@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { ToolHeader } from "@/components/intelligence-tools";
 import AIStudio from "@/components/ai-studio";
 import { artistId, sharedLabCatalog } from "@/lib/lab-catalog";
+import { asOfDate, getRealProfile } from "@/lib/intelligence";
+import { realId } from "@/lib/intelligence-http";
 import { requirePlatformSession } from "@/lib/require-session";
 import Loading from "../loading";
 
@@ -10,9 +12,14 @@ export const instant = false;
 async function CampaignBrief({ searchParams }) {
   const [session, query] = await Promise.all([requirePlatformSession(), searchParams]);
   const initialId = artistId(query.artist);
+  const asOf = asOfDate(query.asOf);
   const artists = (await sharedLabCatalog(session.uid)).map(({ id, name, genre, source, synthetic, breakout_score }) =>
     ({ id, name, genre, source, synthetic, breakout_score }));
-  return <AIStudio key={initialId} artists={artists} initialId={initialId} uid={session.uid} />;
+  const real = realId(initialId) ? await getRealProfile(initialId) : null;
+  if (real?.capabilities.public_interest_views?.status === "available") {
+    artists.unshift({ id: initialId, name: real.artist.name, genre: real.artist.genre, source: "real" });
+  }
+  return <AIStudio key={`${initialId}:${asOf}`} artists={artists} initialId={initialId} asOf={asOf} uid={session.uid} />;
 }
 
 export default function StudioPage({ searchParams }) {

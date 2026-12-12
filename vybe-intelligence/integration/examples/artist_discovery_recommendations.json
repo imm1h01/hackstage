@@ -1,0 +1,564 @@
+{
+  "artist": {
+    "artist_id": "vybe-076",
+    "name": "Juno Flintlight",
+    "genre": "Electronic",
+    "country": "JP"
+  },
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "methodology_version": "strategic-recommendations-1.0.0",
+  "data_quality": "sufficient",
+  "observed_evidence": [
+    {
+      "metric": "stream_coverage",
+      "value": 1.0,
+      "unit": "fraction",
+      "source": "coverage",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "momentum",
+      "value": 58.2714124803,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "momentum_raw",
+      "value": 12.2739515198,
+      "unit": "percent",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "acceleration",
+      "value": 52.5206527992,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "consistency",
+      "value": 31.2424663409,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "virality",
+      "value": 0.0,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "engagement_quality",
+      "value": 50.0244558572,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "engagement_quality_raw",
+      "value": 0.1250611396,
+      "unit": "saves_per_listener_day",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "audience_loyalty_proxy",
+      "value": 15.4828503302,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "audience_loyalty_proxy_raw",
+      "value": 1.3096570066,
+      "unit": "streams_per_listener_day",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "growth_sustainability",
+      "value": 65.62123317,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "trend_persistence",
+      "value": 100.0,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "anomaly_score",
+      "value": 0.0,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "breakout_score",
+      "value": 58.46011582778798,
+      "unit": "score_0_to_100",
+      "source": "breakout",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "fragility_penalty",
+      "value": 0.0,
+      "unit": "score_points",
+      "source": "breakout",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "core_evidence_available",
+      "value": true,
+      "unit": "boolean",
+      "source": "coverage",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "lifecycle_state",
+      "value": "stable",
+      "unit": "state",
+      "source": "lifecycle",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "lifecycle_confirmed",
+      "value": true,
+      "unit": "boolean",
+      "source": "lifecycle",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "drawdown_fraction",
+      "value": 0.0,
+      "unit": "fraction",
+      "source": "lifecycle",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_cohort",
+      "value": "Electronic",
+      "unit": "genre",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_opportunity_score",
+      "value": 35.14761056040011,
+      "unit": "score_0_to_100",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_aggregate_growth_pct",
+      "value": -12.584127198395556,
+      "unit": "percent",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_median_artist_growth",
+      "value": -3.990240128544653,
+      "unit": "percent",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_positive_growth_breadth",
+      "value": 0.35294117647058826,
+      "unit": "fraction",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_eligible_artists",
+      "value": 17.0,
+      "unit": "artists",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_hhi",
+      "value": 0.07454780446932545,
+      "unit": "fraction",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "top_comparable_similarity",
+      "value": 85.32885676553116,
+      "unit": "score_0_to_100",
+      "source": "similarity",
+      "reference_date": "2025-06-29"
+    }
+  ],
+  "forecast_evidence": {
+    "horizon_days": 14,
+    "as_of": "2025-06-29",
+    "model_id": "ensemble_ets_xgboost",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "interval_level": 80,
+    "predicted_growth_pct": 4.631923330089771,
+    "growth_lower_pct": -12.897420121498914,
+    "growth_upper_pct": 25.687754904884443,
+    "reliable_for_rule": true,
+    "reliability_warnings": [
+      "synthetic_validation_only"
+    ],
+    "limitations": [
+      "Evidence comes from one synthetic dataset and is not real-world validation.",
+      "Artist forecasts from the same origin share one calendar period, so they are correlated samples, not independent observations."
+    ]
+  },
+  "forecast_unavailable_reason": null,
+  "comparables": [
+    {
+      "artist_id": "vybe-003",
+      "similarity": 85.32885676553116,
+      "methodology_version": "artist-similarity-1.0.0",
+      "shared_characteristics": [
+        {
+          "name": "virality",
+          "weight": 0.15,
+          "score_direction": "higher_is_stronger",
+          "left_score": 0.0,
+          "right_score": 0.0,
+          "left_raw_value": 0.0,
+          "right_raw_value": 0.0,
+          "raw_unit": "robust_z",
+          "score_difference": 0.0,
+          "absolute_score_difference": 0.0,
+          "explanation": "Virality scores are 0.0 and 0.0 out of 100 (0.0 points apart)."
+        },
+        {
+          "name": "momentum",
+          "weight": 0.1,
+          "score_direction": "higher_is_stronger",
+          "left_score": 58.2714124803,
+          "right_score": 54.9964743741,
+          "left_raw_value": 12.2739515198,
+          "right_raw_value": 7.199448846,
+          "raw_unit": "percent",
+          "score_difference": 3.274938106199997,
+          "absolute_score_difference": 3.274938106199997,
+          "explanation": "Momentum scores are 58.3 and 55.0 out of 100 (3.3 points apart)."
+        },
+        {
+          "name": "consistency",
+          "weight": 0.2,
+          "score_direction": "higher_is_stronger",
+          "left_score": 31.2424663409,
+          "right_score": 25.3148010307,
+          "left_raw_value": 0.3124246634,
+          "right_raw_value": 0.2531480103,
+          "raw_unit": "fraction",
+          "score_difference": 5.927665310199998,
+          "absolute_score_difference": 5.927665310199998,
+          "explanation": "Consistency scores are 31.2 and 25.3 out of 100 (5.9 points apart)."
+        }
+      ],
+      "important_differences": [
+        {
+          "name": "engagement_quality",
+          "weight": 0.18,
+          "score_direction": "higher_is_stronger",
+          "left_score": 50.0244558572,
+          "right_score": 32.0400344046,
+          "left_raw_value": 0.1250611396,
+          "right_raw_value": 0.080100086,
+          "raw_unit": "saves_per_listener_day",
+          "score_difference": 17.984421452600003,
+          "absolute_score_difference": 17.984421452600003,
+          "explanation": "Engagement quality scores are 50.0 and 32.0 out of 100 (18.0 points apart)."
+        },
+        {
+          "name": "trend_persistence",
+          "weight": 0.1,
+          "score_direction": "higher_is_stronger",
+          "left_score": 100.0,
+          "right_score": 83.3333333333,
+          "left_raw_value": 1.0,
+          "right_raw_value": 0.6666666667,
+          "raw_unit": "signed_fraction",
+          "score_difference": 16.666666666699996,
+          "absolute_score_difference": 16.666666666699996,
+          "explanation": "Trend persistence scores are 100.0 and 83.3 out of 100 (16.7 points apart)."
+        }
+      ]
+    },
+    {
+      "artist_id": "vybe-064",
+      "similarity": 81.92515531771296,
+      "methodology_version": "artist-similarity-1.0.0",
+      "shared_characteristics": [
+        {
+          "name": "virality",
+          "weight": 0.15,
+          "score_direction": "higher_is_stronger",
+          "left_score": 0.0,
+          "right_score": 0.0,
+          "left_raw_value": 0.0,
+          "right_raw_value": 0.0,
+          "raw_unit": "robust_z",
+          "score_difference": 0.0,
+          "absolute_score_difference": 0.0,
+          "explanation": "Virality scores are 0.0 and 0.0 out of 100 (0.0 points apart)."
+        },
+        {
+          "name": "momentum",
+          "weight": 0.1,
+          "score_direction": "higher_is_stronger",
+          "left_score": 58.2714124803,
+          "right_score": 54.0305771682,
+          "left_raw_value": 12.2739515198,
+          "right_raw_value": 5.7605936341,
+          "raw_unit": "percent",
+          "score_difference": 4.240835312100003,
+          "absolute_score_difference": 4.240835312100003,
+          "explanation": "Momentum scores are 58.3 and 54.0 out of 100 (4.2 points apart)."
+        },
+        {
+          "name": "engagement_quality",
+          "weight": 0.18,
+          "score_direction": "higher_is_stronger",
+          "left_score": 50.0244558572,
+          "right_score": 44.3401872768,
+          "left_raw_value": 0.1250611396,
+          "right_raw_value": 0.1108504682,
+          "raw_unit": "saves_per_listener_day",
+          "score_difference": 5.684268580400001,
+          "absolute_score_difference": 5.684268580400001,
+          "explanation": "Engagement quality scores are 50.0 and 44.3 out of 100 (5.7 points apart)."
+        }
+      ],
+      "important_differences": [
+        {
+          "name": "trend_persistence",
+          "weight": 0.1,
+          "score_direction": "higher_is_stronger",
+          "left_score": 100.0,
+          "right_score": 66.6666666667,
+          "left_raw_value": 1.0,
+          "right_raw_value": 0.3333333333,
+          "raw_unit": "signed_fraction",
+          "score_difference": 33.333333333300004,
+          "absolute_score_difference": 33.333333333300004,
+          "explanation": "Trend persistence scores are 100.0 and 66.7 out of 100 (33.3 points apart)."
+        },
+        {
+          "name": "consistency",
+          "weight": 0.2,
+          "score_direction": "higher_is_stronger",
+          "left_score": 31.2424663409,
+          "right_score": 17.6795133391,
+          "left_raw_value": 0.3124246634,
+          "right_raw_value": 0.1767951334,
+          "raw_unit": "fraction",
+          "score_difference": 13.562953001799997,
+          "absolute_score_difference": 13.562953001799997,
+          "explanation": "Consistency scores are 31.2 and 17.7 out of 100 (13.6 points apart)."
+        },
+        {
+          "name": "audience_loyalty_proxy",
+          "weight": 0.17,
+          "score_direction": "higher_is_stronger",
+          "left_score": 15.4828503302,
+          "right_score": 26.5904044792,
+          "left_raw_value": 1.3096570066,
+          "right_raw_value": 1.5318080896,
+          "raw_unit": "streams_per_listener_day",
+          "score_difference": -11.107554149,
+          "absolute_score_difference": 11.107554149,
+          "explanation": "Audience loyalty proxy scores are 15.5 and 26.6 out of 100 (11.1 points apart)."
+        }
+      ]
+    }
+  ],
+  "risks": [],
+  "assumptions": [
+    "Compare observations through the inclusive cutoff in the requested analysis window.",
+    "Treat forecast and similarity signals as supporting research evidence.",
+    "The source of the market context is the artist's primary genre cohort."
+  ],
+  "limitations": [
+    "Current evidence describes synthetic artist activity.",
+    "Suggested actions are hypotheses. Campaign effectiveness requires separate validation.",
+    "Scores and priorities express descriptive evidence and review order."
+  ],
+  "items": [
+    {
+      "rule_id": "observed_discovery",
+      "rule_version": "1.0.0",
+      "category": "artist_discovery",
+      "kind": "opportunity",
+      "title": "Review sustained observed growth",
+      "description": "Momentum, persistence and descriptive Breakout evidence support a discovery review.",
+      "suggested_action": {
+        "code": "review_artist",
+        "instruction": "Review the artist's recent activity and validate growth across another window.",
+        "requires_validation": true
+      },
+      "priority": "high",
+      "urgency": "next_review",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "momentum",
+          "operator": "gte",
+          "threshold": 56.0
+        },
+        {
+          "metric": "trend_persistence",
+          "operator": "gte",
+          "threshold": 58.0
+        },
+        {
+          "metric": "breakout_score",
+          "operator": "gte",
+          "threshold": 48.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ],
+      "recommendation_id": "vybe-076:observed_discovery:1.0.0:2025-06-29:30",
+      "artist_id": "vybe-076",
+      "rationale": "Momentum 58.27. Trend persistence 100. Breakout score 58.46. Lifecycle state stable. Acceleration 52.52. Fragility penalty 0. Stream coverage 1.",
+      "evidence": [
+        {
+          "metric": "momentum",
+          "value": 58.2714124803,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "trend_persistence",
+          "value": 100.0,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "breakout_score",
+          "value": 58.46011582778798,
+          "unit": "score_0_to_100",
+          "source": "breakout",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "lifecycle_state",
+          "value": "stable",
+          "unit": "state",
+          "source": "lifecycle",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "acceleration",
+          "value": 52.5206527992,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "fragility_penalty",
+          "value": 0.0,
+          "unit": "score_points",
+          "source": "breakout",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "stream_coverage",
+          "value": 1.0,
+          "unit": "fraction",
+          "source": "coverage",
+          "reference_date": "2025-06-29"
+        }
+      ],
+      "related_signals": [
+        "positive_momentum",
+        "high_volatility"
+      ],
+      "related_risks": [],
+      "related_artist_ids": [],
+      "data_quality": "sufficient",
+      "availability": "available"
+    },
+    {
+      "rule_id": "observed_comparable_research",
+      "rule_version": "1.0.0",
+      "category": "comparable_artist_research",
+      "kind": "opportunity",
+      "title": "Research comparable observed trajectories",
+      "description": "A discovery candidate has a strong same-genre hybrid match.",
+      "suggested_action": {
+        "code": "compare_artists",
+        "instruction": "Review shared indicators and differences before proposing a transferable tactic.",
+        "requires_validation": true
+      },
+      "priority": "low",
+      "urgency": "routine",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "top_comparable_similarity",
+          "operator": "gte",
+          "threshold": 80.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity.",
+        "Comparable scores describe observed activity. Audio and verified fan overlap are unavailable."
+      ],
+      "recommendation_id": "vybe-076:observed_comparable_research:1.0.0:2025-06-29:30",
+      "artist_id": "vybe-076",
+      "rationale": "Top comparable similarity 85.33. Stream coverage 1.",
+      "evidence": [
+        {
+          "metric": "top_comparable_similarity",
+          "value": 85.32885676553116,
+          "unit": "score_0_to_100",
+          "source": "similarity",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "stream_coverage",
+          "value": 1.0,
+          "unit": "fraction",
+          "source": "coverage",
+          "reference_date": "2025-06-29"
+        }
+      ],
+      "related_signals": [
+        "positive_momentum",
+        "high_volatility"
+      ],
+      "related_risks": [],
+      "related_artist_ids": [
+        "vybe-003",
+        "vybe-064"
+      ],
+      "data_quality": "sufficient",
+      "availability": "available"
+    }
+  ],
+  "matched_count": 2,
+  "limit": 10
+}

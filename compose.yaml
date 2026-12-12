@@ -1,0 +1,80 @@
+name: vybe
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: deploy/frontend.Dockerfile
+      args:
+        NEXT_PUBLIC_FIREBASE_API_KEY: ${NEXT_PUBLIC_FIREBASE_API_KEY:?Set the Firebase web API key}
+        NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN:?Set the Firebase auth domain}
+        NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${NEXT_PUBLIC_FIREBASE_PROJECT_ID:?Set the Firebase project ID}
+        NEXT_PUBLIC_FIREBASE_APP_ID: ${NEXT_PUBLIC_FIREBASE_APP_ID:?Set the Firebase web app ID}
+        NEXT_PUBLIC_FIREBASE_DATABASE_URL: ${NEXT_PUBLIC_FIREBASE_DATABASE_URL:?Set the Firebase database URL}
+    environment:
+      NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${NEXT_PUBLIC_FIREBASE_PROJECT_ID:?Set the Firebase project ID}
+      NEXT_PUBLIC_FIREBASE_DATABASE_URL: ${NEXT_PUBLIC_FIREBASE_DATABASE_URL:?Set the Firebase database URL}
+      VYBE_PUBLIC_ORIGIN: "https://${VYBE_DOMAIN:?Set the public hostname}"
+      INTELLIGENCE_API_URL: http://intelligence:8000/api/v1/intelligence
+      LABEL_SIMULATOR_API_URL: http://simulator:8001
+      LABEL_SIMULATOR_TOKEN: ${LABEL_SIMULATOR_TOKEN:?Generate a simulator token}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    depends_on:
+      intelligence:
+        condition: service_healthy
+      simulator:
+        condition: service_healthy
+    restart: unless-stopped
+
+  intelligence:
+    build:
+      context: ./vybe-intelligence
+    environment:
+      APP_ENV: production
+      HOST: 0.0.0.0
+      PORT: 8000
+      CORS_ORIGINS: '[]'
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/intelligence/health', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    restart: unless-stopped
+
+  simulator:
+    build:
+      context: ./services/label-simulator
+    environment:
+      LABEL_SIMULATOR_TOKEN: ${LABEL_SIMULATOR_TOKEN:?Generate a simulator token}
+      VYBE_SIMULATOR_DATA_DIR: /data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 5
+    volumes:
+      - simulator_data:/data
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    environment:
+      VYBE_DOMAIN: ${VYBE_DOMAIN:?Set the public hostname}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  simulator_data:
+  caddy_data:
+  caddy_config:

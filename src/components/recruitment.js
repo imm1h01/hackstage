@@ -3,15 +3,8 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { ArrowUpRightIcon, BookmarkSimpleIcon, MagnifyingGlassIcon, ScalesIcon, UsersThreeIcon } from "@phosphor-icons/react";
+import { rankCandidates, readPipeline, recruitmentSignals as signals, recruitmentStages as stages, toggleComparison, updatePipeline } from "@/lib/recruitment";
 
-const stages = ["To review", "Contacted", "In discussion", "Offer sent", "Signed", "Passed"];
-const signals = [
-  ["Breakout", (artist) => artist.breakout_score],
-  ["Momentum", (artist) => artist.metrics.momentum],
-  ["Consistency", (artist) => artist.metrics.consistency],
-  ["Audience fit", (artist) => artist.metrics.audience_fit],
-  ["Saturation risk", (artist) => artist.metrics.saturation_risk],
-];
 const format = (value) => Number.isFinite(value) ? `${value}/100` : "—";
 const storageEvent = "vybe:recruitment-change";
 const emptySnapshot = () => "[]";
@@ -24,18 +17,6 @@ function subscribe(callback) {
     window.removeEventListener("storage", callback);
     window.removeEventListener(storageEvent, callback);
   };
-}
-
-function readPipeline(raw) {
-  try {
-    const records = new Map(JSON.parse(raw));
-    for (const [id, entry] of records) {
-      if (typeof id !== "string" || !stages.includes(entry?.stage) || typeof entry.note !== "string") records.delete(id);
-    }
-    return records;
-  } catch {
-    return new Map();
-  }
 }
 
 function Comparison({ artists, onClear }) {
@@ -100,31 +81,20 @@ export default function Recruitment({ artists, initialId, uid }) {
   const pipeline = readPipeline(useSyncExternalStore(subscribe, snapshot, emptySnapshot));
   const shortlisted = artists.filter(({ id }) => pipeline.has(id));
   const comparison = selection.map((id) => artists.find((artist) => artist.id === id)).filter(Boolean);
-  const search = query.trim().toLowerCase();
-  const [, score] = signals[Number(sort)];
-  const direction = sort === "4" ? 1 : -1;
-  const priority = (artist) => Number.isFinite(score(artist)) ? score(artist) * direction : Infinity;
-  const results = (filter === "all" ? artists : shortlisted)
-    .filter(({ name, genre, country }) => [name, genre, country].some((value) => value?.toLowerCase().includes(search)))
-    .filter(({ id }) => filter === "all" || filter === "shortlist" || pipeline.get(id)?.stage === filter)
-    .sort((a, b) => priority(a) - priority(b) || a.name.localeCompare(b.name));
+  const results = rankCandidates(artists, pipeline, { query, sort, filter });
   const pages = Math.max(1, Math.ceil(results.length / pageSize));
   const currentPage = Math.min(page, pages);
 
   function update(id, change) {
-    const saved = readPipeline(snapshot());
-    if (change) saved.set(id, { stage: stages[0], note: "", ...saved.get(id), ...change });
-    else saved.delete(id);
     try {
-      localStorage.setItem(key, JSON.stringify([...saved]));
+      localStorage.setItem(key, updatePipeline(localStorage.getItem(key) ?? emptySnapshot(), id, change));
       window.dispatchEvent(new Event(storageEvent));
       setError("");
     } catch { setError("Shortlist changes could not be saved in this browser."); }
   }
 
   function compare(id) {
-    setSelection((selected) => selected.includes(id) ? selected.filter((item) => item !== id)
-      : selected.length < 3 ? [...selected, id] : selected);
+    setSelection((selected) => toggleComparison(selected, id));
   }
 
   return <div className="recruitment-workspace">

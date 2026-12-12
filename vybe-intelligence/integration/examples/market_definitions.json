@@ -1,0 +1,41 @@
+{
+  "methodology_version": "market-radar-1.0.0",
+  "minimum_score_artists": 5,
+  "minimum_cohort_coverage": 0.8,
+  "score_weights": {
+    "aggregate_growth": 0.3,
+    "positive_growth_breadth": 0.3,
+    "median_breakout": 0.4
+  },
+  "metrics": {
+    "streams": "Observed daily stream events, additive across catalog artist rows.",
+    "listeners_and_saves": "Artist observations used by Trend DNA. The radar publishes stream totals only.",
+    "artist_country": "Roster country metadata for the artist.",
+    "trend_dna_and_breakout": "Artist-level descriptive scores at the same cutoff."
+  },
+  "unavailable_metrics": {
+    "cross_platform_spread": "Comparable channel observations are unavailable.",
+    "market_saturation_risk": "Independent market saturation observations are unavailable.",
+    "market_fit": "Independent genre-market interest and market activity are unavailable.",
+    "market_region": "The roster only identifies artist country.",
+    "audience_demand_and_industry_share": "Audience location, deduplicated listeners and the industry denominator are unavailable.",
+    "forecast_context": "Catalog forecasts are outside the current radar methodology."
+  },
+  "methods": {
+    "cohort": "Each artist has one primary genre and one country. The same complete-window artists contribute to both comparison halves.",
+    "growth": "Compare total daily mean streams over equal first and last halves, omitting the center day of odd windows. Individual growth requires a positive previous mean.",
+    "trends": "Daily observed totals include all contributors. Comparable totals use the fixed complete-window cohort. Missing observations stay missing.",
+    "catalog_concentration": "Sum of squared stream shares among complete-window artists over the full window, on a 0–1 scale.",
+    "opportunity_score": "Weighted mean of 50 + 50*tanh(growth_pct/25), 100 times positive growth breadth, and median Breakout score. All three are required.",
+    "score_eligibility": "At least five complete artists, 80% complete roster coverage, five positive growth baselines and five Breakout scores covering at least 80% of complete artists.",
+    "interpretation": "Descriptive opportunity and risk signals for the observed catalog. The 0–100 opportunity score describes relative evidence within that catalog."
+  },
+  "signal_rules": {
+    "broad_catalog_growth": "Aggregate growth >= 10% and positive growth breadth >= 70%.",
+    "broad_positive_momentum": "Positive growth breadth >= 70%.",
+    "promising_artist_cohort": "Median descriptive Breakout score >= 50.",
+    "concentrated_growth": "Aggregate growth > 0% and the largest artist contributes at least 50% of summed positive changes in average daily streams.",
+    "declining_catalog_segment": "Aggregate stream growth <= -10%.",
+    "insufficient_evidence": "At least one eligibility rule for the opportunity score failed."
+  }
+}

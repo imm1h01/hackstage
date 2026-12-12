@@ -1,0 +1,231 @@
+{
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "methodology_version": "artist-similarity-1.0.0",
+  "feature_version": "trend-dna-1.0.0",
+  "left": {
+    "artist": {
+      "artist_id": "vybe-001",
+      "name": "Aven Copperline",
+      "genre": "Indie",
+      "country": "US"
+    },
+    "data_quality": "sufficient",
+    "lifecycle_state": "stable",
+    "breakout_score": 44.2457326958925
+  },
+  "right": {
+    "artist": {
+      "artist_id": "vybe-002",
+      "name": "Aven Driftglass",
+      "genre": "Jazz",
+      "country": "RO"
+    },
+    "data_quality": "sufficient",
+    "lifecycle_state": "rising",
+    "breakout_score": 47.055104651408406
+  },
+  "similarity": {
+    "mode": "hybrid",
+    "overall_similarity": 77.82937754477683,
+    "behavioral_similarity": 85.54137804208098,
+    "trajectory_similarity": 66.26137679882062,
+    "comparable_feature_count": 7,
+    "feature_coverage": 1.0,
+    "trajectory": {
+      "metric": "streams",
+      "expected_days": 30,
+      "paired_days": 30,
+      "coverage": 1.0,
+      "pearson_correlation": 0.36544637798327934,
+      "centered_log_rmse": 0.12125219716007722,
+      "left_median_streams": 3599.5,
+      "right_median_streams": 1210.0
+    },
+    "strongest_shared_characteristics": [
+      {
+        "name": "virality",
+        "weight": 0.15,
+        "score_direction": "higher_is_stronger",
+        "left_score": 0.0,
+        "right_score": 0.0,
+        "left_raw_value": 0.0,
+        "right_raw_value": 0.0,
+        "raw_unit": "robust_z",
+        "score_difference": 0.0,
+        "absolute_score_difference": 0.0,
+        "explanation": "Virality scores are 0.0 and 0.0 out of 100 (0.0 points apart)."
+      },
+      {
+        "name": "momentum",
+        "weight": 0.1,
+        "score_direction": "higher_is_stronger",
+        "left_score": 50.72210573,
+        "right_score": 55.711322912,
+        "left_raw_value": 1.0064299692,
+        "right_raw_value": 8.2840236686,
+        "raw_unit": "percent",
+        "score_difference": -4.989217181999997,
+        "absolute_score_difference": 4.989217181999997,
+        "explanation": "Momentum scores are 50.7 and 55.7 out of 100 (5.0 points apart)."
+      },
+      {
+        "name": "acceleration",
+        "weight": 0.1,
+        "score_direction": "higher_is_stronger",
+        "left_score": 48.4729094745,
+        "right_score": 54.4678202877,
+        "left_raw_value": -0.1527565616,
+        "right_raw_value": 0.4479768786,
+        "raw_unit": "percent_of_window_median_per_day",
+        "score_difference": -5.994910813200001,
+        "absolute_score_difference": 5.994910813200001,
+        "explanation": "Acceleration scores are 48.5 and 54.5 out of 100 (6.0 points apart)."
+      }
+    ],
+    "largest_observed_differences": [
+      {
+        "name": "engagement_quality",
+        "weight": 0.18,
+        "score_direction": "higher_is_stronger",
+        "left_score": 25.5692509826,
+        "right_score": 50.9082003347,
+        "left_raw_value": 0.0639231275,
+        "right_raw_value": 0.1272705008,
+        "raw_unit": "saves_per_listener_day",
+        "score_difference": -25.3389493521,
+        "absolute_score_difference": 25.3389493521,
+        "explanation": "Engagement quality scores are 25.6 and 50.9 out of 100 (25.3 points apart)."
+      },
+      {
+        "name": "trend_persistence",
+        "weight": 0.1,
+        "score_direction": "higher_is_stronger",
+        "left_score": 66.6666666667,
+        "right_score": 50.0,
+        "left_raw_value": 0.3333333333,
+        "right_raw_value": 0.0,
+        "raw_unit": "signed_fraction",
+        "score_difference": 16.666666666699996,
+        "absolute_score_difference": 16.666666666699996,
+        "explanation": "Trend persistence scores are 66.7 and 50.0 out of 100 (16.7 points apart)."
+      },
+      {
+        "name": "audience_loyalty_proxy",
+        "weight": 0.17,
+        "score_direction": "higher_is_stronger",
+        "left_score": 10.774849406,
+        "right_score": 27.0051838851,
+        "left_raw_value": 1.2154969881,
+        "right_raw_value": 1.5401036777,
+        "raw_unit": "streams_per_listener_day",
+        "score_difference": -16.2303344791,
+        "absolute_score_difference": 16.2303344791,
+        "explanation": "Audience loyalty proxy scores are 10.8 and 27.0 out of 100 (16.2 points apart)."
+      }
+    ],
+    "unavailable_reason": null,
+    "warnings": [
+      "synthetic_data"
+    ]
+  },
+  "comparable_features": [
+    {
+      "name": "momentum",
+      "weight": 0.1,
+      "score_direction": "higher_is_stronger",
+      "left_score": 50.72210573,
+      "right_score": 55.711322912,
+      "left_raw_value": 1.0064299692,
+      "right_raw_value": 8.2840236686,
+      "raw_unit": "percent",
+      "score_difference": -4.989217181999997,
+      "absolute_score_difference": 4.989217181999997,
+      "explanation": "Momentum scores are 50.7 and 55.7 out of 100 (5.0 points apart)."
+    },
+    {
+      "name": "acceleration",
+      "weight": 0.1,
+      "score_direction": "higher_is_stronger",
+      "left_score": 48.4729094745,
+      "right_score": 54.4678202877,
+      "left_raw_value": -0.1527565616,
+      "right_raw_value": 0.4479768786,
+      "raw_unit": "percent_of_window_median_per_day",
+      "score_difference": -5.994910813200001,
+      "absolute_score_difference": 5.994910813200001,
+      "explanation": "Acceleration scores are 48.5 and 54.5 out of 100 (6.0 points apart)."
+    },
+    {
+      "name": "trend_persistence",
+      "weight": 0.1,
+      "score_direction": "higher_is_stronger",
+      "left_score": 66.6666666667,
+      "right_score": 50.0,
+      "left_raw_value": 0.3333333333,
+      "right_raw_value": 0.0,
+      "raw_unit": "signed_fraction",
+      "score_difference": 16.666666666699996,
+      "absolute_score_difference": 16.666666666699996,
+      "explanation": "Trend persistence scores are 66.7 and 50.0 out of 100 (16.7 points apart)."
+    },
+    {
+      "name": "consistency",
+      "weight": 0.2,
+      "score_direction": "higher_is_stronger",
+      "left_score": 11.7060481074,
+      "right_score": 20.3192891523,
+      "left_raw_value": 0.1170604811,
+      "right_raw_value": 0.2031928915,
+      "raw_unit": "fraction",
+      "score_difference": -8.613241044900002,
+      "absolute_score_difference": 8.613241044900002,
+      "explanation": "Consistency scores are 11.7 and 20.3 out of 100 (8.6 points apart)."
+    },
+    {
+      "name": "virality",
+      "weight": 0.15,
+      "score_direction": "higher_is_stronger",
+      "left_score": 0.0,
+      "right_score": 0.0,
+      "left_raw_value": 0.0,
+      "right_raw_value": 0.0,
+      "raw_unit": "robust_z",
+      "score_difference": 0.0,
+      "absolute_score_difference": 0.0,
+      "explanation": "Virality scores are 0.0 and 0.0 out of 100 (0.0 points apart)."
+    },
+    {
+      "name": "engagement_quality",
+      "weight": 0.18,
+      "score_direction": "higher_is_stronger",
+      "left_score": 25.5692509826,
+      "right_score": 50.9082003347,
+      "left_raw_value": 0.0639231275,
+      "right_raw_value": 0.1272705008,
+      "raw_unit": "saves_per_listener_day",
+      "score_difference": -25.3389493521,
+      "absolute_score_difference": 25.3389493521,
+      "explanation": "Engagement quality scores are 25.6 and 50.9 out of 100 (25.3 points apart)."
+    },
+    {
+      "name": "audience_loyalty_proxy",
+      "weight": 0.17,
+      "score_direction": "higher_is_stronger",
+      "left_score": 10.774849406,
+      "right_score": 27.0051838851,
+      "left_raw_value": 1.2154969881,
+      "right_raw_value": 1.5401036777,
+      "raw_unit": "streams_per_listener_day",
+      "score_difference": -16.2303344791,
+      "absolute_score_difference": 16.2303344791,
+      "explanation": "Audience loyalty proxy scores are 10.8 and 27.0 out of 100 (16.2 points apart)."
+    }
+  ]
+}

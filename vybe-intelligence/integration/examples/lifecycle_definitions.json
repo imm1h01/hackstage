@@ -1,0 +1,51 @@
+{
+  "lifecycle_version": "lifecycle-1.0.0",
+  "feature_version": "trend-dna-1.0.0",
+  "thresholds": {
+    "confirmation_days": 3.0,
+    "uncertainty_confirmation_days": 5.0,
+    "coverage_fraction": 0.75,
+    "level_floor": 25.0,
+    "dormant_level": 10.0,
+    "flat_slope": 0.004,
+    "rising_slope": 0.004,
+    "decline_slope": -0.008,
+    "fast_slope": 0.017,
+    "acceleration_floor": 0.004,
+    "persistence_floor": 0.6,
+    "stable_dispersion": 0.15,
+    "emerging_lift": 0.3,
+    "viral_z": 5.0,
+    "viral_override_z": 8.0,
+    "viral_ratio": 1.6,
+    "viral_close_ratio": 1.25,
+    "viral_state_days": 14.0,
+    "change_fraction": 0.35,
+    "change_z": 3.0,
+    "peak_lift": 0.25,
+    "peak_decline": 0.2,
+    "recovery_drawdown": 0.2,
+    "recovery_fraction": 0.25,
+    "recovery_max_raw_dispersion": 0.18,
+    "regime_penalty": 0.6
+  },
+  "descriptions": {
+    "dormant": "Low sustained activity with near-flat multi-day direction.",
+    "emerging": "Early sustained growth from a previously quiet or flat state.",
+    "rising": "Positive short and medium trends with persistent improvement.",
+    "accelerating": "Strong short-term gains with an increase in trend velocity.",
+    "viral": "Activity is within a detected high-amplitude positive event.",
+    "peak": "A recent local maximum has been confirmed with trailing observations.",
+    "stable": "Short and medium trends are near flat with limited dispersion.",
+    "declining": "Negative short and medium trends with persistent deterioration.",
+    "recovery": "A persistent rebound has been confirmed against a previous peak and trough.",
+    "insufficient_data": "Required recent activity or trend evidence is unavailable.",
+    "uncertain": "Available indicators have mixed direction or high dispersion."
+  },
+  "methods": {
+    "trend": "Theil–Sen slopes of trailing median log activity, in log units per day.",
+    "states": "Causal classification with consecutive confirmation and hysteresis.",
+    "change_points": "Robust causal level windows or penalized retrospective segments.",
+    "interpretation": "Describes synthetic activity available at the cutoff."
+  }
+}

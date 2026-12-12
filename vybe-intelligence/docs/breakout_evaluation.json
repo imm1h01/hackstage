@@ -1,0 +1,346 @@
+{
+  "cohort": "Same eligible artists for all four methods at every cutoff",
+  "data_source": "synthetic",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "feature_version": "trend-dna-1.0.0",
+  "popularity_baseline": "Mean daily streams on days -6 through 0",
+  "recent_growth_baseline": "Percent change from days -13 through -7 to days -6 through 0",
+  "results": [
+    {
+      "as_of": "2025-03-16",
+      "breakout_by_private_synthetic_profile": {
+        "cyclic": {
+          "artists": 15,
+          "median_score": 57.30538106168086,
+          "scored": 15
+        },
+        "declining": {
+          "artists": 15,
+          "median_score": 35.88034356029753,
+          "scored": 15
+        },
+        "flash_spike": {
+          "artists": 15,
+          "median_score": 69.45328310576113,
+          "scored": 15
+        },
+        "late_surge": {
+          "artists": 15,
+          "median_score": 41.980554397646785,
+          "scored": 15
+        },
+        "rising": {
+          "artists": 15,
+          "median_score": 53.68038498357559,
+          "scored": 15
+        },
+        "steady": {
+          "artists": 15,
+          "median_score": 42.96707118604068,
+          "scored": 15
+        },
+        "step_change": {
+          "artists": 15,
+          "median_score": 44.80044837492011,
+          "scored": 15
+        },
+        "volatile": {
+          "artists": 15,
+          "median_score": 38.752670758452425,
+          "scored": 15
+        }
+      },
+      "cohort_positive_fraction": 0.475,
+      "eligible": 120,
+      "excluded": 0,
+      "exclusion_counts": {
+        "incomplete_estimates": 0,
+        "unavailable_target": 0
+      },
+      "mean_cohort_growth_pct": 14.498823583199954,
+      "methods": {
+        "breakout": {
+          "mean_top_growth_pct": -68.93059869638458,
+          "spearman": -0.14441975137162302,
+          "top_k_lift_percentage_points": -83.42942227958453,
+          "top_k_positive_growth_enrichment": 0.0,
+          "top_k_used": 10
+        },
+        "current_popularity": {
+          "mean_top_growth_pct": -58.235517579903146,
+          "spearman": -0.48774914924647533,
+          "top_k_lift_percentage_points": -72.7343411631031,
+          "top_k_positive_growth_enrichment": 0.0,
+          "top_k_used": 10
+        },
+        "momentum": {
+          "mean_top_growth_pct": -29.465666594602062,
+          "spearman": -0.15308381325777165,
+          "top_k_lift_percentage_points": -43.96449017780202,
+          "top_k_positive_growth_enrichment": 0.2105263157894737,
+          "top_k_used": 10
+        },
+        "recent_growth": {
+          "mean_top_growth_pct": -69.03268638185195,
+          "spearman": -0.12821029238141535,
+          "top_k_lift_percentage_points": -83.5315099650519,
+          "top_k_positive_growth_enrichment": 0.0,
+          "top_k_used": 10
+        }
+      }
+    },
+    {
+      "as_of": "2025-04-15",
+      "breakout_by_private_synthetic_profile": {
+        "cyclic": {
+          "artists": 15,
+          "median_score": 54.509350240212804,
+          "scored": 15
+        },
+        "declining": {
+          "artists": 15,
+          "median_score": 36.82581632473121,
+          "scored": 15
+        },
+        "flash_spike": {
+          "artists": 15,
+          "median_score": 25.590757860063043,
+          "scored": 15
+        },
+        "late_surge": {
+          "artists": 15,
+          "median_score": 45.02313957180586,
+          "scored": 15
+        },
+        "rising": {
+          "artists": 15,
+          "median_score": 52.39803735260229,
+          "scored": 15
+        },
+        "steady": {
+          "artists": 15,
+          "median_score": 41.737093533512,
+          "scored": 15
+        },
+        "step_change": {
+          "artists": 15,
+          "median_score": 55.350217061784356,
+          "scored": 15
+        },
+        "volatile": {
+          "artists": 15,
+          "median_score": 40.130094109745876,
+          "scored": 15
+        }
+      },
+      "cohort_positive_fraction": 0.5583333333333333,
+      "eligible": 120,
+      "excluded": 0,
+      "exclusion_counts": {
+        "incomplete_estimates": 0,
+        "unavailable_target": 0
+      },
+      "mean_cohort_growth_pct": 8.085443747395894,
+      "methods": {
+        "breakout": {
+          "mean_top_growth_pct": -4.548536004994012,
+          "spearman": 0.068886728245017,
+          "top_k_lift_percentage_points": -12.633979752389905,
+          "top_k_positive_growth_enrichment": 0.5373134328358209,
+          "top_k_used": 10
+        },
+        "current_popularity": {
+          "mean_top_growth_pct": 0.7206255040359739,
+          "spearman": -0.21728592263351618,
+          "top_k_lift_percentage_points": -7.36481824335992,
+          "top_k_positive_growth_enrichment": 0.8955223880597015,
+          "top_k_used": 10
+        },
+        "momentum": {
+          "mean_top_growth_pct": 0.2540161047590469,
+          "spearman": 0.10084728106118479,
+          "top_k_lift_percentage_points": -7.831427642636847,
+          "top_k_positive_growth_enrichment": 1.0746268656716418,
+          "top_k_used": 10
+        },
+        "recent_growth": {
+          "mean_top_growth_pct": 10.132646068070077,
+          "spearman": 0.24431557747065766,
+          "top_k_lift_percentage_points": 2.0472023206741827,
+          "top_k_positive_growth_enrichment": 1.0746268656716418,
+          "top_k_used": 10
+        }
+      }
+    },
+    {
+      "as_of": "2025-05-15",
+      "breakout_by_private_synthetic_profile": {
+        "cyclic": {
+          "artists": 15,
+          "median_score": 52.7609212549789,
+          "scored": 15
+        },
+        "declining": {
+          "artists": 15,
+          "median_score": 33.061840831827105,
+          "scored": 15
+        },
+        "flash_spike": {
+          "artists": 15,
+          "median_score": 43.88578000552588,
+          "scored": 15
+        },
+        "late_surge": {
+          "artists": 15,
+          "median_score": 67.49869871099132,
+          "scored": 15
+        },
+        "rising": {
+          "artists": 15,
+          "median_score": 52.36459303551099,
+          "scored": 15
+        },
+        "steady": {
+          "artists": 15,
+          "median_score": 45.457055259606975,
+          "scored": 15
+        },
+        "step_change": {
+          "artists": 15,
+          "median_score": 43.430953799645216,
+          "scored": 15
+        },
+        "volatile": {
+          "artists": 15,
+          "median_score": 39.32558730820362,
+          "scored": 15
+        }
+      },
+      "cohort_positive_fraction": 0.5166666666666667,
+      "eligible": 120,
+      "excluded": 0,
+      "exclusion_counts": {
+        "incomplete_estimates": 0,
+        "unavailable_target": 0
+      },
+      "mean_cohort_growth_pct": 13.909400042448768,
+      "methods": {
+        "breakout": {
+          "mean_top_growth_pct": 117.86734121108614,
+          "spearman": 0.5375303840544482,
+          "top_k_lift_percentage_points": 103.95794116863738,
+          "top_k_positive_growth_enrichment": 1.9354838709677418,
+          "top_k_used": 10
+        },
+        "current_popularity": {
+          "mean_top_growth_pct": 6.341503697906967,
+          "spearman": 0.04134322061125165,
+          "top_k_lift_percentage_points": -7.567896344541801,
+          "top_k_positive_growth_enrichment": 0.7741935483870968,
+          "top_k_used": 10
+        },
+        "momentum": {
+          "mean_top_growth_pct": -6.312965662490226,
+          "spearman": 0.383693312035558,
+          "top_k_lift_percentage_points": -20.222365704938994,
+          "top_k_positive_growth_enrichment": 0.1935483870967742,
+          "top_k_used": 10
+        },
+        "recent_growth": {
+          "mean_top_growth_pct": 76.28648835245819,
+          "spearman": 0.5070699354121813,
+          "top_k_lift_percentage_points": 62.37708831000943,
+          "top_k_positive_growth_enrichment": 1.354838709677419,
+          "top_k_used": 10
+        }
+      }
+    },
+    {
+      "as_of": "2025-05-30",
+      "breakout_by_private_synthetic_profile": {
+        "cyclic": {
+          "artists": 15,
+          "median_score": 31.659197608517534,
+          "scored": 15
+        },
+        "declining": {
+          "artists": 15,
+          "median_score": 35.97851208520908,
+          "scored": 15
+        },
+        "flash_spike": {
+          "artists": 15,
+          "median_score": 44.77608628762118,
+          "scored": 15
+        },
+        "late_surge": {
+          "artists": 15,
+          "median_score": 69.1232758505007,
+          "scored": 15
+        },
+        "rising": {
+          "artists": 15,
+          "median_score": 48.138069197489315,
+          "scored": 15
+        },
+        "steady": {
+          "artists": 15,
+          "median_score": 41.233352643186244,
+          "scored": 15
+        },
+        "step_change": {
+          "artists": 15,
+          "median_score": 42.126147419433806,
+          "scored": 15
+        },
+        "volatile": {
+          "artists": 15,
+          "median_score": 40.919606136011495,
+          "scored": 15
+        }
+      },
+      "cohort_positive_fraction": 0.6416666666666667,
+      "eligible": 120,
+      "excluded": 0,
+      "exclusion_counts": {
+        "incomplete_estimates": 0,
+        "unavailable_target": 0
+      },
+      "mean_cohort_growth_pct": 3.740941052111439,
+      "methods": {
+        "breakout": {
+          "mean_top_growth_pct": 20.064337378854713,
+          "spearman": 0.3058754080144454,
+          "top_k_lift_percentage_points": 16.323396326743275,
+          "top_k_positive_growth_enrichment": 1.5584415584415583,
+          "top_k_used": 10
+        },
+        "current_popularity": {
+          "mean_top_growth_pct": 18.146401160040075,
+          "spearman": 0.20547990395180624,
+          "top_k_lift_percentage_points": 14.405460107928636,
+          "top_k_positive_growth_enrichment": 1.4025974025974026,
+          "top_k_used": 10
+        },
+        "momentum": {
+          "mean_top_growth_pct": 21.230937070348688,
+          "spearman": 0.4403222446003194,
+          "top_k_lift_percentage_points": 17.48999601823725,
+          "top_k_positive_growth_enrichment": 1.5584415584415583,
+          "top_k_used": 10
+        },
+        "recent_growth": {
+          "mean_top_growth_pct": 17.128306672281894,
+          "spearman": 0.41429265921244524,
+          "top_k_lift_percentage_points": 13.387365620170456,
+          "top_k_positive_growth_enrichment": 1.5584415584415583,
+          "top_k_used": 10
+        }
+      }
+    }
+  ],
+  "scoring_version": "breakout-1.0.0",
+  "target": "Percent change from mean streams on days -7 through -1 to days +24 through +30",
+  "top_k_requested": 10,
+  "window_days": 30
+}

@@ -1,0 +1,18 @@
+{
+  "source": "forecast",
+  "artist_id": "vybe-real-29034778a3dd5ffc89f6fa62ecaea152",
+  "dataset_id": null,
+  "as_of": null,
+  "metric": "streams",
+  "horizon_days": 14,
+  "availability": {
+    "status": "unavailable",
+    "reason": "authorized_history_not_supplied"
+  },
+  "model": null,
+  "ets_configuration": null,
+  "fallback_used": false,
+  "fallback_reason": null,
+  "points": [],
+  "prediction_interval_reason": "no_real_data_calibration"
+}

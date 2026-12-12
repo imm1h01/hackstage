@@ -1,0 +1,203 @@
+{
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "methodology_version": "market-radar-1.0.0",
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "start_date": "2025-05-31",
+  "items": [
+    {
+      "dimension": "genre",
+      "cohort": "Electronic",
+      "artist_count": 17,
+      "eligible_artist_count": 17,
+      "observation_coverage": 1.0,
+      "cohort_coverage": 1.0,
+      "observed_streams": 1554982.0,
+      "observed_day_count": 30,
+      "average_daily_observed_streams": 51832.73333333333,
+      "previous_daily_streams": 55313.066666666666,
+      "recent_daily_streams": 48352.4,
+      "aggregate_growth_pct": -12.584127198395556,
+      "artist_growth_pct": {
+        "count": 17,
+        "p25": -42.559540566409545,
+        "median": -3.990240128544653,
+        "p75": 2.420264175257736
+      },
+      "positive_growth_breadth": 0.35294117647058826,
+      "growing_artists": 6,
+      "declining_artists": 11,
+      "median_momentum": 49.3984012586,
+      "median_acceleration": 50.3648904386,
+      "median_trend_persistence": 50.0,
+      "breakout_scores": {
+        "count": 17,
+        "p25": 33.39870920157663,
+        "median": 41.32691956735236,
+        "p75": 45.9339391299567
+      },
+      "top_positive_change_share": 0.3338674884437597,
+      "catalog_concentration": {
+        "eligible_artists": 17,
+        "eligible_streams": 1554982.0,
+        "top_artist_share": 0.14308204210723982,
+        "top_three_share": 0.32985333592285954,
+        "hhi": 0.07454780446932545
+      },
+      "opportunity_score": {
+        "base_score": 35.14761056040011,
+        "final_score": 35.14761056040011,
+        "coverage": 1.0,
+        "eligible_artists": 17,
+        "contributions": [
+          {
+            "feature": "aggregate_growth",
+            "raw_value": -12.584127198395556,
+            "score": 26.762024797805076,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "contribution": 8.028607439341522
+          },
+          {
+            "feature": "positive_growth_breadth",
+            "raw_value": 0.35294117647058826,
+            "score": 35.294117647058826,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "contribution": 10.588235294117647
+          },
+          {
+            "feature": "median_breakout",
+            "raw_value": 41.32691956735236,
+            "score": 41.32691956735236,
+            "configured_weight": 0.4,
+            "effective_weight": 0.4,
+            "contribution": 16.530767826940945
+          }
+        ],
+        "unavailable_reason": null
+      },
+      "signals": [
+        {
+          "category": "declining_catalog_segment",
+          "kind": "risk",
+          "evidence": {
+            "aggregate_growth_pct": -12.584127198395556,
+            "positive_growth_breadth": 0.35294117647058826
+          },
+          "representative_artist_ids": [
+            "vybe-016",
+            "vybe-082",
+            "vybe-033"
+          ]
+        }
+      ],
+      "warnings": [
+        "synthetic_catalog"
+      ],
+      "genre_artist_counts": {
+        "Electronic": 17
+      },
+      "lifecycle_distribution": {
+        "declining": 5,
+        "rising": 1,
+        "stable": 7,
+        "uncertain": 4
+      }
+    },
+    {
+      "dimension": "genre",
+      "cohort": "Hip-hop",
+      "artist_count": 23,
+      "eligible_artist_count": 23,
+      "observation_coverage": 1.0,
+      "cohort_coverage": 1.0,
+      "observed_streams": 1564549.0,
+      "observed_day_count": 30,
+      "average_daily_observed_streams": 52151.63333333333,
+      "previous_daily_streams": 53146.799999999996,
+      "recent_daily_streams": 51156.46666666667,
+      "aggregate_growth_pct": -3.7449730432186468,
+      "artist_growth_pct": {
+        "count": 23,
+        "p25": -9.81765468525539,
+        "median": -0.2585296580854157,
+        "p75": 2.405172633037367
+      },
+      "positive_growth_breadth": 0.43478260869565216,
+      "growing_artists": 10,
+      "declining_artists": 13,
+      "median_momentum": 49.7400570082,
+      "median_acceleration": 46.3216023036,
+      "median_trend_persistence": 50.0,
+      "breakout_scores": {
+        "count": 23,
+        "p25": 36.37031451495311,
+        "median": 42.621040210743665,
+        "p75": 45.952256486597186
+      },
+      "top_positive_change_share": 0.35418682757442904,
+      "catalog_concentration": {
+        "eligible_artists": 23,
+        "eligible_streams": 1564549.0,
+        "top_artist_share": 0.17952074367757098,
+        "top_three_share": 0.38545165411885474,
+        "hhi": 0.08166300064806983
+      },
+      "opportunity_score": {
+        "base_score": 42.861568244357926,
+        "final_score": 42.861568244357926,
+        "coverage": 1.0,
+        "eligible_artists": 23,
+        "contributions": [
+          {
+            "feature": "aggregate_growth",
+            "raw_value": -3.7449730432186468,
+            "score": 42.565579663969636,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "contribution": 12.76967389919089
+          },
+          {
+            "feature": "positive_growth_breadth",
+            "raw_value": 0.43478260869565216,
+            "score": 43.47826086956522,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "contribution": 13.043478260869565
+          },
+          {
+            "feature": "median_breakout",
+            "raw_value": 42.621040210743665,
+            "score": 42.621040210743665,
+            "configured_weight": 0.4,
+            "effective_weight": 0.4,
+            "contribution": 17.048416084297468
+          }
+        ],
+        "unavailable_reason": null
+      },
+      "signals": [],
+      "warnings": [
+        "synthetic_catalog"
+      ],
+      "genre_artist_counts": {
+        "Hip-hop": 23
+      },
+      "lifecycle_distribution": {
+        "declining": 5,
+        "rising": 1,
+        "stable": 13,
+        "uncertain": 4
+      }
+    }
+  ],
+  "total": 6,
+  "limit": 2,
+  "offset": 0
+}

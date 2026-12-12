@@ -8,6 +8,7 @@
     "start": "next start",
     "simulator": "node scripts/label-simulator.mjs",
     "lint": "eslint",
+    "typecheck": "node node_modules/typescript/bin/tsc --ignoreConfig --strict --allowJs --checkJs --noEmit --target es2022 --module nodenext src/lib/intelligence-http.js src/lib/forecast-chart.js src/lib/intelligence-handoff.js src/lib/contracts/intelligence.d.ts",
     "test": "node --test"
   },
   "dependencies": {
@@ -24,5 +25,10 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3"
+  },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "1.13.6"
+    }
   }
 }

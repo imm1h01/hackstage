@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VYBE authorized collector handoff proposal",
+  "description": "Review specification for a future adapter. The current backend does not ingest this format. Validate date formats, referential integrity, uniqueness and permissions separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dataset_id", "revision", "source", "rights", "metric_sources", "artists", "observations"],
+  "properties": {
+    "dataset_id": {"type": "string", "minLength": 1},
+    "revision": {"type": "string", "minLength": 1, "description": "Immutable content revision. Change when public inputs, semantics or provenance change."},
+    "source": {"const": "authorized_real"},
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorization_reference", "permitted_uses"],
+      "properties": {
+        "authorization_reference": {"type": "string", "minLength": 1},
+        "permitted_uses": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"enum": ["analytics", "display", "redistribution", "ml_training", "ml_serving"]}
+        }
+      }
+    },
+    "metric_sources": {
+      "type": "object",
+      "required": ["streams"],
+      "additionalProperties": false,
+      "properties": {
+        "streams": {"$ref": "#/$defs/streams_source"},
+        "listeners": {"$ref": "#/$defs/listeners_source"},
+        "saves": {"$ref": "#/$defs/saves_source"}
+      }
+    },
+    "artists": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/artist"}},
+    "observations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/observation"}}
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "required": ["provider", "source_reference", "collected_at", "calendar_timezone", "measurement_definition"],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "source_reference": {"type": "string", "minLength": 1},
+        "collected_at": {"type": "string", "format": "date-time"},
+        "calendar_timezone": {"type": "string", "minLength": 1},
+        "measurement_definition": {"type": "string", "minLength": 1}
+      }
+    },
+    "streams_source": {
+      "allOf": [{"$ref": "#/$defs/provenance"}],
+      "required": ["unit"],
+      "properties": {"unit": {"const": "stream_events_per_artist_per_day"}},
+      "unevaluatedProperties": false
+    },
+    "listeners_source": {
+      "allOf": [{"$ref": "#/$defs/provenance"}],
+      "required": ["unit"],
+      "properties": {"unit": {"const": "counted_listeners_per_artist_per_day"}},
+      "unevaluatedProperties": false
+    },
+    "saves_source": {
+      "allOf": [{"$ref": "#/$defs/provenance"}],
+      "required": ["unit"],
+      "properties": {"unit": {"const": "save_events_per_artist_per_day"}},
+      "unevaluatedProperties": false
+    },
+    "artist": {
+      "type": "object",
+      "required": ["artist_id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "artist_id": {"type": "string", "minLength": 1, "description": "Stable provider-scoped identity."},
+        "name": {"type": "string", "minLength": 1},
+        "primary_genre": {"type": ["string", "null"], "minLength": 1},
+        "artist_country": {"type": ["string", "null"], "pattern": "^[A-Z]{2}$"}
+      }
+    },
+    "observation": {
+      "type": "object",
+      "required": ["artist_id", "date", "streams"],
+      "additionalProperties": false,
+      "properties": {
+        "artist_id": {"type": "string", "minLength": 1},
+        "date": {"type": "string", "format": "date"},
+        "streams": {"type": ["integer", "null"], "minimum": 0},
+        "listeners": {"type": ["integer", "null"], "minimum": 0},
+        "saves": {"type": ["integer", "null"], "minimum": 0}
+      }
+    }
+  }
+}

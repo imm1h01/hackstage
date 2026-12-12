@@ -1,0 +1,789 @@
+{
+  "artist": {
+    "artist_id": "vybe-016",
+    "name": "Brindle Starhollow",
+    "genre": "Electronic",
+    "country": "JP"
+  },
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-02-11",
+  "window_days": 30,
+  "methodology_version": "strategic-recommendations-1.0.0",
+  "data_quality": "sufficient",
+  "observed_evidence": [
+    {
+      "metric": "stream_coverage",
+      "value": 1.0,
+      "unit": "fraction",
+      "source": "coverage",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "momentum",
+      "value": 85.1363707335,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "momentum_raw",
+      "value": 83.137254902,
+      "unit": "percent",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "acceleration",
+      "value": 97.0576829135,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "consistency",
+      "value": 23.5401556831,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "virality",
+      "value": 0.0,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "engagement_quality",
+      "value": 32.8060636019,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "engagement_quality_raw",
+      "value": 0.082015159,
+      "unit": "saves_per_listener_day",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "audience_loyalty_proxy",
+      "value": 32.9756412369,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "audience_loyalty_proxy_raw",
+      "value": 1.6595128247,
+      "unit": "streams_per_listener_day",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "growth_sustainability",
+      "value": 41.1800518933,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "trend_persistence",
+      "value": 66.6666666667,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "anomaly_score",
+      "value": 0.0,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "breakout_score",
+      "value": 69.29660492859857,
+      "unit": "score_0_to_100",
+      "source": "breakout",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "fragility_penalty",
+      "value": 0.0,
+      "unit": "score_points",
+      "source": "breakout",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "core_evidence_available",
+      "value": true,
+      "unit": "boolean",
+      "source": "coverage",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "lifecycle_state",
+      "value": "recovery",
+      "unit": "state",
+      "source": "lifecycle",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "lifecycle_confirmed",
+      "value": true,
+      "unit": "boolean",
+      "source": "lifecycle",
+      "reference_date": "2025-02-10"
+    },
+    {
+      "metric": "drawdown_fraction",
+      "value": 0.0,
+      "unit": "fraction",
+      "source": "lifecycle",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "recovery_status",
+      "value": "confirmed",
+      "unit": "state",
+      "source": "lifecycle",
+      "reference_date": "2025-02-10"
+    },
+    {
+      "metric": "recovered_fraction",
+      "value": 1.0177883190038541,
+      "unit": "fraction",
+      "source": "lifecycle",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "change_magnitude_pct",
+      "value": 83.36657359393698,
+      "unit": "percent",
+      "source": "lifecycle",
+      "reference_date": "2025-02-04"
+    },
+    {
+      "metric": "genre_cohort",
+      "value": "Electronic",
+      "unit": "genre",
+      "source": "market",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "genre_opportunity_score",
+      "value": 66.74600591562546,
+      "unit": "score_0_to_100",
+      "source": "market",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "genre_aggregate_growth_pct",
+      "value": 18.481375358166186,
+      "unit": "percent",
+      "source": "market",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "genre_median_artist_growth",
+      "value": 3.9282091835857624,
+      "unit": "percent",
+      "source": "market",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "genre_positive_growth_breadth",
+      "value": 0.7647058823529411,
+      "unit": "fraction",
+      "source": "market",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "genre_eligible_artists",
+      "value": 17.0,
+      "unit": "artists",
+      "source": "market",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "genre_hhi",
+      "value": 0.07238244915723788,
+      "unit": "fraction",
+      "source": "market",
+      "reference_date": "2025-02-11"
+    },
+    {
+      "metric": "top_comparable_similarity",
+      "value": 93.30528579002223,
+      "unit": "score_0_to_100",
+      "source": "similarity",
+      "reference_date": "2025-02-11"
+    }
+  ],
+  "forecast_evidence": null,
+  "forecast_unavailable_reason": "forecast_context_requires_latest_cutoff",
+  "comparables": [
+    {
+      "artist_id": "vybe-033",
+      "similarity": 93.30528579002223,
+      "methodology_version": "artist-similarity-1.0.0",
+      "shared_characteristics": [
+        {
+          "name": "trend_persistence",
+          "weight": 0.1,
+          "score_direction": "higher_is_stronger",
+          "left_score": 66.6666666667,
+          "right_score": 66.6666666667,
+          "left_raw_value": 0.3333333333,
+          "right_raw_value": 0.3333333333,
+          "raw_unit": "signed_fraction",
+          "score_difference": 0.0,
+          "absolute_score_difference": 0.0,
+          "explanation": "Trend persistence scores are 66.7 and 66.7 out of 100 (0.0 points apart)."
+        },
+        {
+          "name": "virality",
+          "weight": 0.15,
+          "score_direction": "higher_is_stronger",
+          "left_score": 0.0,
+          "right_score": 0.0,
+          "left_raw_value": 0.0,
+          "right_raw_value": 0.0,
+          "raw_unit": "robust_z",
+          "score_difference": 0.0,
+          "absolute_score_difference": 0.0,
+          "explanation": "Virality scores are 0.0 and 0.0 out of 100 (0.0 points apart)."
+        },
+        {
+          "name": "acceleration",
+          "weight": 0.1,
+          "score_direction": "higher_is_stronger",
+          "left_score": 97.0576829135,
+          "right_score": 98.2459360961,
+          "left_raw_value": 8.7402701884,
+          "right_raw_value": 10.0638464012,
+          "raw_unit": "percent_of_window_median_per_day",
+          "score_difference": -1.1882531825999934,
+          "absolute_score_difference": 1.1882531825999934,
+          "explanation": "Acceleration scores are 97.1 and 98.2 out of 100 (1.2 points apart)."
+        }
+      ],
+      "important_differences": [
+        {
+          "name": "engagement_quality",
+          "weight": 0.18,
+          "score_direction": "higher_is_stronger",
+          "left_score": 32.8060636019,
+          "right_score": 45.6411550194,
+          "left_raw_value": 0.082015159,
+          "right_raw_value": 0.1141028875,
+          "raw_unit": "saves_per_listener_day",
+          "score_difference": -12.835091417500003,
+          "absolute_score_difference": 12.835091417500003,
+          "explanation": "Engagement quality scores are 32.8 and 45.6 out of 100 (12.8 points apart)."
+        }
+      ]
+    },
+    {
+      "artist_id": "vybe-082",
+      "similarity": 92.07046132338913,
+      "methodology_version": "artist-similarity-1.0.0",
+      "shared_characteristics": [
+        {
+          "name": "trend_persistence",
+          "weight": 0.1,
+          "score_direction": "higher_is_stronger",
+          "left_score": 66.6666666667,
+          "right_score": 66.6666666667,
+          "left_raw_value": 0.3333333333,
+          "right_raw_value": 0.3333333333,
+          "raw_unit": "signed_fraction",
+          "score_difference": 0.0,
+          "absolute_score_difference": 0.0,
+          "explanation": "Trend persistence scores are 66.7 and 66.7 out of 100 (0.0 points apart)."
+        },
+        {
+          "name": "virality",
+          "weight": 0.15,
+          "score_direction": "higher_is_stronger",
+          "left_score": 0.0,
+          "right_score": 0.0,
+          "left_raw_value": 0.0,
+          "right_raw_value": 0.0,
+          "raw_unit": "robust_z",
+          "score_difference": 0.0,
+          "absolute_score_difference": 0.0,
+          "explanation": "Virality scores are 0.0 and 0.0 out of 100 (0.0 points apart)."
+        },
+        {
+          "name": "acceleration",
+          "weight": 0.1,
+          "score_direction": "higher_is_stronger",
+          "left_score": 97.0576829135,
+          "right_score": 97.0699791085,
+          "left_raw_value": 8.7402701884,
+          "right_raw_value": 8.7510564983,
+          "raw_unit": "percent_of_window_median_per_day",
+          "score_difference": -0.012296194999990462,
+          "absolute_score_difference": 0.012296194999990462,
+          "explanation": "Acceleration scores are 97.1 and 97.1 out of 100 (0.0 points apart)."
+        }
+      ],
+      "important_differences": []
+    }
+  ],
+  "risks": [],
+  "assumptions": [
+    "Compare observations through the inclusive cutoff in the requested analysis window.",
+    "Treat forecast and similarity signals as supporting research evidence.",
+    "The source of the market context is the artist's primary genre cohort."
+  ],
+  "limitations": [
+    "Current evidence describes synthetic artist activity.",
+    "Suggested actions are hypotheses. Campaign effectiveness requires separate validation.",
+    "Scores and priorities express descriptive evidence and review order."
+  ],
+  "items": [
+    {
+      "rule_id": "observed_discovery",
+      "rule_version": "1.0.0",
+      "category": "artist_discovery",
+      "kind": "opportunity",
+      "title": "Review sustained observed growth",
+      "description": "Momentum, persistence and descriptive Breakout evidence support a discovery review.",
+      "suggested_action": {
+        "code": "review_artist",
+        "instruction": "Review the artist's recent activity and validate growth across another window.",
+        "requires_validation": true
+      },
+      "priority": "high",
+      "urgency": "next_review",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "momentum",
+          "operator": "gte",
+          "threshold": 56.0
+        },
+        {
+          "metric": "trend_persistence",
+          "operator": "gte",
+          "threshold": 58.0
+        },
+        {
+          "metric": "breakout_score",
+          "operator": "gte",
+          "threshold": 48.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ],
+      "recommendation_id": "vybe-016:observed_discovery:1.0.0:2025-02-11:30",
+      "artist_id": "vybe-016",
+      "rationale": "Momentum 85.14. Trend persistence 66.67. Breakout score 69.3. Lifecycle state recovery. Acceleration 97.06. Fragility penalty 0. Stream coverage 1.",
+      "evidence": [
+        {
+          "metric": "momentum",
+          "value": 85.1363707335,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "trend_persistence",
+          "value": 66.6666666667,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "breakout_score",
+          "value": 69.29660492859857,
+          "unit": "score_0_to_100",
+          "source": "breakout",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "lifecycle_state",
+          "value": "recovery",
+          "unit": "state",
+          "source": "lifecycle",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "acceleration",
+          "value": 97.0576829135,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "fragility_penalty",
+          "value": 0.0,
+          "unit": "score_points",
+          "source": "breakout",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "stream_coverage",
+          "value": 1.0,
+          "unit": "fraction",
+          "source": "coverage",
+          "reference_date": "2025-02-11"
+        }
+      ],
+      "related_signals": [
+        "positive_momentum",
+        "accelerating_growth",
+        "high_volatility"
+      ],
+      "related_risks": [],
+      "related_artist_ids": [],
+      "data_quality": "sufficient",
+      "availability": "available"
+    },
+    {
+      "rule_id": "genre_growth_context",
+      "rule_version": "1.0.0",
+      "category": "genre_opportunity",
+      "kind": "opportunity",
+      "title": "Review an artist within a growing genre cohort",
+      "description": "The comparable genre cohort has positive aggregate activity, broad growth and sufficient opportunity evidence.",
+      "suggested_action": {
+        "code": "review_genre",
+        "instruction": "Compare the artist with the cohort before forming an opportunity hypothesis.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "next_review",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "genre_opportunity_score",
+          "operator": "gte",
+          "threshold": 55.0
+        },
+        {
+          "metric": "genre_aggregate_growth_pct",
+          "operator": "gte",
+          "threshold": 5.0
+        },
+        {
+          "metric": "genre_positive_growth_breadth",
+          "operator": "gte",
+          "threshold": 0.6
+        },
+        {
+          "metric": "momentum",
+          "operator": "gte",
+          "threshold": 50.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity.",
+        "The genre cohort describes this catalog."
+      ],
+      "recommendation_id": "vybe-016:genre_growth_context:1.0.0:2025-02-11:30",
+      "artist_id": "vybe-016",
+      "rationale": "Genre opportunity score 66.75. Genre aggregate growth pct 18.48. Genre positive growth breadth 0.7647. Momentum 85.14. Genre median artist growth 3.928. Genre eligible artists 17. Genre hhi 0.07238. Stream coverage 1.",
+      "evidence": [
+        {
+          "metric": "genre_opportunity_score",
+          "value": 66.74600591562546,
+          "unit": "score_0_to_100",
+          "source": "market",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "genre_aggregate_growth_pct",
+          "value": 18.481375358166186,
+          "unit": "percent",
+          "source": "market",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "genre_positive_growth_breadth",
+          "value": 0.7647058823529411,
+          "unit": "fraction",
+          "source": "market",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "momentum",
+          "value": 85.1363707335,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "genre_median_artist_growth",
+          "value": 3.9282091835857624,
+          "unit": "percent",
+          "source": "market",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "genre_eligible_artists",
+          "value": 17.0,
+          "unit": "artists",
+          "source": "market",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "genre_hhi",
+          "value": 0.07238244915723788,
+          "unit": "fraction",
+          "source": "market",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "stream_coverage",
+          "value": 1.0,
+          "unit": "fraction",
+          "source": "coverage",
+          "reference_date": "2025-02-11"
+        }
+      ],
+      "related_signals": [
+        "positive_momentum",
+        "accelerating_growth",
+        "high_volatility"
+      ],
+      "related_risks": [],
+      "related_artist_ids": [],
+      "data_quality": "sufficient",
+      "availability": "available"
+    },
+    {
+      "rule_id": "confirmed_recovery",
+      "rule_version": "1.0.0",
+      "category": "recovery_monitoring",
+      "kind": "monitoring",
+      "title": "Monitor a confirmed recovery",
+      "description": "The current lifecycle state and confirmed recovery evidence support monitoring.",
+      "suggested_action": {
+        "code": "monitor_recovery",
+        "instruction": "Check whether the recovered activity persists over another two weeks.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "next_review",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "lifecycle_state",
+          "operator": "eq",
+          "threshold": "recovery"
+        },
+        {
+          "metric": "recovery_status",
+          "operator": "eq",
+          "threshold": "confirmed"
+        },
+        {
+          "metric": "recovered_fraction",
+          "operator": "gte",
+          "threshold": 0.3
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ],
+      "recommendation_id": "vybe-016:confirmed_recovery:1.0.0:2025-02-11:30",
+      "artist_id": "vybe-016",
+      "rationale": "Lifecycle state recovery. Recovery status confirmed. Recovered fraction 1.018. Momentum 85.14. Drawdown fraction 0. Stream coverage 1.",
+      "evidence": [
+        {
+          "metric": "lifecycle_state",
+          "value": "recovery",
+          "unit": "state",
+          "source": "lifecycle",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "recovery_status",
+          "value": "confirmed",
+          "unit": "state",
+          "source": "lifecycle",
+          "reference_date": "2025-02-10"
+        },
+        {
+          "metric": "recovered_fraction",
+          "value": 1.0177883190038541,
+          "unit": "fraction",
+          "source": "lifecycle",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "momentum",
+          "value": 85.1363707335,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "drawdown_fraction",
+          "value": 0.0,
+          "unit": "fraction",
+          "source": "lifecycle",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "stream_coverage",
+          "value": 1.0,
+          "unit": "fraction",
+          "source": "coverage",
+          "reference_date": "2025-02-11"
+        }
+      ],
+      "related_signals": [
+        "positive_momentum",
+        "accelerating_growth",
+        "high_volatility"
+      ],
+      "related_risks": [],
+      "related_artist_ids": [],
+      "data_quality": "sufficient",
+      "availability": "available"
+    },
+    {
+      "rule_id": "monitor_growth",
+      "rule_version": "1.0.0",
+      "category": "growth_monitoring",
+      "kind": "monitoring",
+      "title": "Track positive activity",
+      "description": "Positive momentum and acceleration justify a monitoring checkpoint.",
+      "suggested_action": {
+        "code": "monitor_activity",
+        "instruction": "Check whether momentum and acceleration persist over the next seven days.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "next_review",
+      "time_horizon_days": 7,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "momentum",
+          "operator": "gte",
+          "threshold": 54.0
+        },
+        {
+          "metric": "acceleration",
+          "operator": "gte",
+          "threshold": 53.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ],
+      "recommendation_id": "vybe-016:monitor_growth:1.0.0:2025-02-11:30",
+      "artist_id": "vybe-016",
+      "rationale": "Momentum 85.14. Acceleration 97.06. Stream coverage 1.",
+      "evidence": [
+        {
+          "metric": "momentum",
+          "value": 85.1363707335,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "acceleration",
+          "value": 97.0576829135,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "stream_coverage",
+          "value": 1.0,
+          "unit": "fraction",
+          "source": "coverage",
+          "reference_date": "2025-02-11"
+        }
+      ],
+      "related_signals": [
+        "positive_momentum",
+        "accelerating_growth",
+        "high_volatility"
+      ],
+      "related_risks": [],
+      "related_artist_ids": [],
+      "data_quality": "sufficient",
+      "availability": "available"
+    },
+    {
+      "rule_id": "observed_comparable_research",
+      "rule_version": "1.0.0",
+      "category": "comparable_artist_research",
+      "kind": "opportunity",
+      "title": "Research comparable observed trajectories",
+      "description": "A discovery candidate has a strong same-genre hybrid match.",
+      "suggested_action": {
+        "code": "compare_artists",
+        "instruction": "Review shared indicators and differences before proposing a transferable tactic.",
+        "requires_validation": true
+      },
+      "priority": "low",
+      "urgency": "routine",
+      "time_horizon_days": 14,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "top_comparable_similarity",
+          "operator": "gte",
+          "threshold": 80.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity.",
+        "Comparable scores describe observed activity. Audio and verified fan overlap are unavailable."
+      ],
+      "recommendation_id": "vybe-016:observed_comparable_research:1.0.0:2025-02-11:30",
+      "artist_id": "vybe-016",
+      "rationale": "Top comparable similarity 93.31. Stream coverage 1.",
+      "evidence": [
+        {
+          "metric": "top_comparable_similarity",
+          "value": 93.30528579002223,
+          "unit": "score_0_to_100",
+          "source": "similarity",
+          "reference_date": "2025-02-11"
+        },
+        {
+          "metric": "stream_coverage",
+          "value": 1.0,
+          "unit": "fraction",
+          "source": "coverage",
+          "reference_date": "2025-02-11"
+        }
+      ],
+      "related_signals": [
+        "positive_momentum",
+        "accelerating_growth",
+        "high_volatility"
+      ],
+      "related_risks": [],
+      "related_artist_ids": [
+        "vybe-033",
+        "vybe-082"
+      ],
+      "data_quality": "sufficient",
+      "availability": "available"
+    }
+  ],
+  "matched_count": 5,
+  "limit": 10
+}

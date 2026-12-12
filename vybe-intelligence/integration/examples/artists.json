@@ -1,0 +1,31 @@
+{
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "items": [
+    {
+      "artist_id": "vybe-001",
+      "name": "Aven Copperline",
+      "genre": "Indie",
+      "country": "US"
+    },
+    {
+      "artist_id": "vybe-002",
+      "name": "Aven Driftglass",
+      "genre": "Jazz",
+      "country": "RO"
+    },
+    {
+      "artist_id": "vybe-003",
+      "name": "Aven Echowood",
+      "genre": "Electronic",
+      "country": "US"
+    }
+  ],
+  "total": 120,
+  "limit": 3,
+  "offset": 0
+}

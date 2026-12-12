@@ -1,24 +1,14 @@
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
-import { displayValue } from "@/lib/intelligence-values";
+import { displayValue, percent, readable } from "@/lib/intelligence-values";
+import { ActivityChart } from "./activity-chart";
+import { DataState, ForecastEvidence, RecommendationDetails } from "./analysis-details";
+import { SelectedArtist } from "./artist-selection";
 
 export function ToolHeader({ title, description, demo, label }) {
   return <header className="page-intro"><div><p className="eyebrow">{label ?? "BREAKOUT INTELLIGENCE"}</p><h1>{title}</h1><p>{description}</p></div>
-    {demo && <span className="demo-label"><i /> Simulated data</span>}
+    {demo && <span className="demo-label"><i /> Synthetic music intelligence</span>}
   </header>;
-}
-
-function ModuleState({ status, empty = "No data returned." }) {
-  return <p className="empty">{status === "error" ? "This data could not be loaded." : status === "unavailable" ? "This API endpoint is not available yet." : empty}</p>;
-}
-
-export function Notes({ rows, status }) {
-  if (!rows.length) return <ModuleState status={status} />;
-  return <ul className="analysis-list">{rows.map((entry, index) => (
-    <li key={entry.title + index}><strong>{entry.title}</strong>{entry.flag && <span className="stage">{entry.flag}</span>}
-      {entry.detail && <p>{entry.detail}</p>}{entry.limitation && <small>{entry.limitation}</small>}
-    </li>
-  ))}</ul>;
 }
 
 function ArtistLink({ row }) {
@@ -29,59 +19,95 @@ function Table({ headers, children }) {
   return <div className="tool-table" tabIndex={0}><table><thead><tr>{headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead><tbody>{children}</tbody></table></div>;
 }
 
-export function Rankings({ data, demo }) {
+export function Rankings({ data }) {
   return <>
-    <ToolHeader title="Artist rankings" description="Explore standout artists by breakout score and momentum. Breakout score is a descriptive heuristic." demo={demo} />
+    <ToolHeader title="Artist rankings" description="Explore standout artists by Breakout and momentum. Breakout is a descriptive heuristic scored out of 100." demo />
     <div className="tools-stack">
-      {[["breakout", "Breakout potential"], ["momentum", "Momentum"]].map(([key, title]) => {
-        const { rows, status } = data[key];
+      {[["breakout", "Breakout potential"], ["momentum", "Momentum"], ["predictive", "Predictive discovery · 14 days"]].map(([key, title]) => {
+        const result = data[key];
         return <section className="panel" key={key}><h2>{title}</h2>
-          {!!rows.length ? <Table headers={["Rank", "Artist", "Genre", "Score", "As of", "Window"]}>{rows.map((row) => (
-            <tr key={row.id}><td>{displayValue(row.rank)}</td><td><ArtistLink row={row} /></td><td>{displayValue(row.genre)}</td>
-              <td><strong>{displayValue(row.rankingScore)}</strong></td><td>{displayValue(row.as_of)}</td><td>{displayValue(row.window, " days")}</td></tr>
-          ))}</Table> : <ModuleState status={status} />}
+          {key === "predictive" && <p className="tool-note">Ranked by experimental projected growth in simulated daily streams.</p>}
+          {!result ? <Link className="secondary-button" prefetch={false} href="/rankings?predictive=1">Load predictive ranking</Link>
+            : result.rows.length ? <Table headers={["Rank", "Artist", "Genre", key === "predictive" ? "Projected growth" : "Score", "As of"]}>
+              {result.rows.map((row) => <tr key={row.id}><td>{displayValue(row.rank)}</td><td><ArtistLink row={row} /></td>
+                <td>{displayValue(row.genre)}</td><td><strong>{displayValue(row.rankingScore, key === "predictive" ? "%" : "/100")}</strong>
+                  {row.explanation && <details><summary>Evidence</summary><p>{row.explanation}</p></details>}</td><td>{displayValue(row.as_of)}</td>
+              </tr>)}
+            </Table> : <DataState result={result} href={key === "predictive" ? "/rankings?predictive=1" : "/rankings"} />}
         </section>;
       })}
-      {!!data.definitions.rows?.length && <section className="panel"><h2>Scoring definitions</h2><Notes {...data.definitions} /></section>}
     </div>
   </>;
 }
 
-export function Market({ data, demo }) {
+function CohortTable({ result, countries }) {
+  return result.data?.items.length ? <Table headers={[countries ? "Artist country" : "Genre", "Artists", "Opportunity", "Aggregate growth", "Median artist growth", "Growth breadth", "HHI"]}>
+    {result.data.items.map((row) => <tr key={row.cohort}>
+      <th scope="row">{countries ? row.cohort : <Link className="text-link" prefetch={false} href={`/market?genre=${encodeURIComponent(row.cohort)}`}>{row.cohort}</Link>}</th>
+      <td>{row.artist_count}</td><td>{displayValue(row.opportunity_score?.final_score, "/100")}</td>
+      <td>{displayValue(row.aggregate_growth_pct, "%")}</td><td>{displayValue(row.artist_growth_pct.median, "%")}</td>
+      <td>{percent(row.positive_growth_breadth)}</td><td>{displayValue(row.catalog_concentration.hhi)}</td>
+    </tr>)}
+  </Table> : <DataState result={result} href="/market" />;
+}
+
+export function Market({ data }) {
+  const genre = data.detail?.data?.item;
+  const trend = data.trends.data;
   return <>
-    <ToolHeader title="Market opportunities" description="Explore genre momentum and opportunities. Market analysis is synthetic until validated against real-world data." demo={demo} />
+    <ToolHeader title="Market Opportunity Radar" description="Compare genre opportunities within the fictional catalog and inspect the underlying activity." demo />
     <div className="tools-stack">
-      {[["genres", "Genre momentum"], ["trends", "Trend overview"]].map(([id, title]) => (
-        <section className="panel" key={id}><h2>{title}</h2>
-          {data[id].rows.length ? <Table headers={["Genre", "Stage", "Momentum", "Acceleration", "Saturation risk"]}>{data[id].rows.map((row) => (
-            <tr key={row.id}><td>{row.genre}</td><td>{displayValue(row.stage)}</td><td>{displayValue(row.momentum)}</td><td>{displayValue(row.acceleration)}</td><td>{displayValue(row.saturation_risk)}</td></tr>
-          ))}</Table> : <ModuleState status={data[id].status} />}
-        </section>
-      ))}
-      <section className="panel"><h2>Opportunities</h2><Notes {...data.opportunities} /></section>
+      {data.detail && <section className="panel"><h2>{genre?.cohort ?? "Genre detail"}</h2>
+        {genre ? <>
+          <p>As of {data.detail.data.as_of} · {data.detail.data.window_days}-day window · Catalog coverage {percent(genre.observation_coverage)}</p>
+          <div className="profile-metrics">
+            <span><strong>{displayValue(genre.opportunity_score?.final_score, "/100")}</strong>Relative opportunity</span>
+            <span><strong>{displayValue(genre.aggregate_growth_pct, "%")}</strong>Comparable aggregate growth</span>
+            <span><strong>{displayValue(genre.artist_growth_pct.median, "%")}</strong>Median artist growth</span>
+            <span><strong>{genre.growing_artists} / {genre.artist_count}</strong>Growing artists</span>
+            <span><strong>{percent(genre.catalog_concentration.top_artist_share)}</strong>Largest artist share</span>
+          </div>
+          <ul className="analysis-list">{genre.signals.map((row) => <li key={row.category}><strong>{readable(row.category)}</strong> · {row.kind}
+            <p>{Object.entries(row.evidence).map(([name, value]) => `${readable(name)} ${displayValue(value)}`).join(" · ")}</p></li>)}</ul>
+          <Link className="primary-button" href={`/discover?genre=${encodeURIComponent(genre.cohort)}`}>Discover {genre.cohort} artists</Link>
+        </> : <DataState result={data.detail} href="/market" />}
+      </section>}
+      <section className="panel"><h2>Observed activity {genre && `· ${genre.cohort}`}</h2>
+        {trend ? <ActivityChart cutoff={trend.as_of} title="Observed synthetic streams" source="Synthetic streams per day"
+          points={trend.points.map(({ date, observed_streams }) => ({ date, actual: observed_streams, predicted: null, lowerBound: null, upperBound: null }))} />
+          : <DataState result={data.trends} href="/market" />}</section>
+      <section className="panel"><h2>Leading genre opportunities</h2><CohortTable result={data.opportunities} /></section>
+      <section className="panel"><h2>Genre cohorts</h2><CohortTable result={data.genres} /></section>
+      <section className="panel"><h2>Artist countries</h2><p className="tool-note">Groups use each artist’s country in the catalog.</p>
+        <CohortTable result={data.countries} countries /></section>
     </div>
   </>;
 }
 
-function ChooseArtist({ artists, action, selected }) {
+function ChooseArtist({ artists, action, selected, children }) {
   return <form action={action} className="panel tool-form">
     <label htmlFor="tool-artist">Select an artist</label>
     <select name="artist" id="tool-artist" required defaultValue={selected ?? ""}>
       <option value="" disabled>Choose an artist</option>
       {artists.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
     </select>
+    {children}
     <button className="primary-button" type="submit">Show data</button>
+    {!artists.length && <DataState result={{ status: "unavailable", reason: "The artist catalog could not be loaded." }} href={action} />}
   </form>;
 }
 
-export function Compare({ artists, selected, rows, demo }) {
+export function Compare({ artists, selected, rows, result, map, demo }) {
   const ready = rows.length >= 2 && rows.length === selected.length;
-  const sameWindow = demo || (ready && rows[0].as_of != null && rows[0].window != null
-    && rows.every((artist) => artist.as_of === rows[0].as_of && artist.window === rows[0].window));
   const metrics = [
     ["Breakout score", (row) => row.breakout_score], ["Momentum", (row) => row.metrics.momentum],
     ["Acceleration", (row) => row.metrics.acceleration], ["Consistency", (row) => row.metrics.consistency],
   ];
+  const plot = map?.data;
+  const coordinates = plot?.items ?? [];
+  const bound = (key) => Math.max(0.01, ...coordinates.map((point) => Math.abs(point[key])));
+  const x = bound("x");
+  const y = bound("y");
   return <>
     <ToolHeader title="Compare artists" description="Compare two to five artists over the same analysis window." demo={demo} />
     <form action="/compare" className="panel tool-form tool-form--wide">
@@ -93,44 +119,70 @@ export function Compare({ artists, selected, rows, demo }) {
       <button className="primary-button" type="submit">Compare selected</button>
     </form>
     <section className="panel tool-result"><h2>Comparison</h2>
-      {!ready ? <ModuleState status="ready" empty="Choose at least two distinct artists available in the catalog." /> : <>
-        {!sameWindow && <p className="tool-note">Analytical scores require a shared analysis date and window. Artist metadata is available below.</p>}
+      {!ready ? <DataState result={result} href="/compare" empty="Choose at least two distinct artists available in the catalog." /> : <>
+        <p className="tool-note">{result.data.window_days} days ending {result.data.as_of}</p>
         <Table headers={["Metric", ...rows.map(({ name }) => name)]}>
           <tr><th scope="row">Genre</th>{rows.map((artist) => <td key={artist.id}>{displayValue(artist.genre)}</td>)}</tr>
           <tr><th scope="row">Country</th>{rows.map((artist) => <td key={artist.id}>{displayValue(artist.country)}</td>)}</tr>
-          {sameWindow && metrics.map(([label, read]) => <tr key={label}><th scope="row">{label}</th>{rows.map((artist) => (
-            <td key={artist.id}>{displayValue(read(artist))}</td>
+          {metrics.map(([label, read]) => <tr key={label}><th scope="row">{label}</th>{rows.map((artist) => (
+            <td key={artist.id}>{displayValue(read(artist), "/100")}</td>
           ))}</tr>)}
         </Table>
       </>}
     </section>
+    <section className="panel tool-result"><h2>Behavioral PCA map</h2>
+      {!map ? <Link className="secondary-button" prefetch={false} href={`/compare?${new URLSearchParams([["map", "1"], ...selected.map((id) => ["artist", id])])}`}>Load map</Link>
+        : coordinates.length ? <>
+          <p className="tool-note">Two principal components of synthetic behavioral data · Explained variance {plot.explained_variance_ratio.map(percent).join(" and ")}</p>
+          <figure className="activity-figure"><svg viewBox="0 0 640 330" role="group" aria-label="Behavioral PCA scatter plot">
+            <path d="M30 165H610M320 25V305" stroke="currentColor" opacity=".25" />
+            {coordinates.map((point) => <a key={point.artist.artist_id} href={`/discover/${point.artist.artist_id}`} aria-label={point.artist.name}>
+              <circle cx={320 + 285 * point.x / x} cy={165 - 138 * point.y / y} r={selected.includes(point.artist.artist_id) ? 7 : 4} fill="#9867dc">
+                <title>{point.artist.name}</title></circle></a>)}
+          </svg></figure>
+        </> : <DataState result={map} href="/compare?map=1" empty={readable(plot?.unavailable_reason) || "No eligible map points."} />}
+    </section>
   </>;
 }
 
-export function Forecast({ artists, selected, data, demo }) {
+export function Forecast({ artists, selected, history, forecast, points, cutoff, horizon, interval, context }) {
+  const href = `/forecast?${new URLSearchParams({ artist: selected ?? "", horizon, interval, ...(cutoff ? { asOf: cutoff } : {}) })}`;
   return <>
-    <ToolHeader title="Forecast explorer" description="Inspect historical observations and experimental forecasts from the Intelligence API." demo={demo} />
-    <ChooseArtist artists={artists} selected={selected} action="/forecast" />
-    {selected && <div className="tools-stack tool-result">
-      <section className="panel"><h2>Historical observations</h2>
-        {data.history.rows.length ? <Table headers={["Date", "Momentum", "Daily streams"]}>{data.history.rows.map(({ date, momentum, streams }, index) => (
-          <tr key={date + index}><td>{date}</td><td>{displayValue(momentum)}</td><td>{displayValue(streams)}</td></tr>
-        ))}</Table> : <ModuleState status={data.history.status} />}
-      </section>
-      <section className="panel"><h2>Experimental forecast</h2>
-        {data.forecast.metric && <p className="tool-note">Metric: {data.forecast.metric}{data.forecast.unit && ` · ${data.forecast.unit}`}</p>}
-        {data.forecast.rows.length ? <Table headers={["Date", "Prediction", "Lower bound", "Upper bound"]}>{data.forecast.rows.map((row, index) => (
-          <tr key={row.date + index}><td>{row.date}</td><td>{displayValue(row.value)}</td><td>{displayValue(row.lower)}</td><td>{displayValue(row.upper)}</td></tr>
-        ))}</Table> : <ModuleState status={data.forecast.status} />}
-      </section>
-    </div>}
+    <ToolHeader title="Forecast explorer" description="Inspect historical observations and experimental forecasts from the Intelligence API." demo />
+    {context && <SelectedArtist context={context} />}
+    <ChooseArtist artists={artists} selected={selected} action="/forecast">
+      <label>Horizon <select name="horizon" defaultValue={horizon}>{[7, 14, 30].map((days) => <option key={days} value={days}>{days} days</option>)}</select></label>
+      <label>Interval <select name="interval" defaultValue={interval}><option value="80">80%</option><option value="95">95%</option></select></label>
+      <label>Historical cutoff <input type="date" name="asOf" defaultValue={cutoff ?? ""} /></label>
+    </ChooseArtist>
+    {selected && <section className="panel tool-result">
+      <h2>Observations and experimental forecast</h2>
+      {history?.status !== "ready" && <DataState result={history} href={href} />}
+      <ForecastEvidence result={forecast} series={points} cutoff={cutoff} source="Synthetic streams per day" href={href} />
+      {!!points.length && <details className="data-details"><summary>Daily values</summary>
+        <Table headers={["Date", "Observed", "Prediction", "Lower bound", "Upper bound"]}>
+          {points.map((row) => <tr key={row.date}><td>{row.date}</td><td>{displayValue(row.actual)}</td><td>{displayValue(row.predicted)}</td>
+            <td>{displayValue(row.lowerBound)}</td><td>{displayValue(row.upperBound)}</td></tr>)}
+        </Table>
+      </details>}
+      <Link className="text-link" href={`/discover/${selected}${cutoff ? `?asOf=${cutoff}` : ""}`}>Artist profile</Link>
+    </section>}
   </>;
 }
 
-export function Recommendations({ artists, selected, data, demo }) {
+export function Recommendations({ artists, selected, result, context, priority }) {
+  const href = `/recommendations?${new URLSearchParams({ artist: selected ?? "", ...(priority ? { priority } : {}),
+    ...(context?.asOf ? { asOf: context.asOf } : {}) })}`;
   return <>
-    <ToolHeader title="Recommendations" description="Review suggested actions, priorities and supporting context for an artist." demo={demo} />
-    <ChooseArtist artists={artists} selected={selected} action="/recommendations" />
-    {selected && <section className="panel tool-result"><h2>Suggested actions</h2><Notes {...data} /></section>}
+    <ToolHeader title="Recommendations" description="Review suggested actions, priorities and supporting context for an artist." demo />
+    {context && <SelectedArtist context={context} />}
+    <ChooseArtist artists={artists} selected={selected} action="/recommendations">
+      {context?.asOf && <input type="hidden" name="asOf" value={context.asOf} />}
+      <label>Priority <select name="priority" defaultValue={priority ?? ""}>
+        <option value="">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+    </ChooseArtist>
+    {selected && <section className="panel tool-result"><h2>Suggested actions</h2><RecommendationDetails result={result} href={href} />
+      <Link className="primary-button" prefetch={false} href={`/studio?artist=${selected}${context?.asOf ? `&asOf=${context.asOf}` : ""}`}>Build an AI Studio strategy</Link>
+    </section>}
   </>;
 }

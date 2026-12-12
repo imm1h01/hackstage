@@ -1,0 +1,98 @@
+{
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "methodology_version": "market-radar-1.0.0",
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "start_date": "2025-05-31",
+  "item": {
+    "dimension": "genre",
+    "cohort": "Indie",
+    "artist_count": 21,
+    "eligible_artist_count": 21,
+    "observation_coverage": 1.0,
+    "cohort_coverage": 1.0,
+    "observed_streams": 1505433.0,
+    "observed_day_count": 30,
+    "average_daily_observed_streams": 50181.1,
+    "previous_daily_streams": 51468.53333333333,
+    "recent_daily_streams": 48893.666666666664,
+    "aggregate_growth_pct": -5.002797825985594,
+    "artist_growth_pct": {
+      "count": 21,
+      "p25": -4.152572867938109,
+      "median": -1.6666666666666718,
+      "p75": 1.9951729686243036
+    },
+    "positive_growth_breadth": 0.47619047619047616,
+    "growing_artists": 10,
+    "declining_artists": 11,
+    "median_momentum": 48.9138858492,
+    "median_acceleration": 48.0549159174,
+    "median_trend_persistence": 50.0,
+    "breakout_scores": {
+      "count": 21,
+      "p25": 34.319674596979866,
+      "median": 41.028991462607,
+      "p75": 44.76601275184769
+    },
+    "top_positive_change_share": 0.3278381046396836,
+    "catalog_concentration": {
+      "eligible_artists": 21,
+      "eligible_streams": 1505433.0,
+      "top_artist_share": 0.14360519531589916,
+      "top_three_share": 0.3590369016754648,
+      "hhi": 0.07447622869874568
+    },
+    "opportunity_score": {
+      "base_score": 42.73506780440681,
+      "final_score": 42.73506780440681,
+      "coverage": 1.0,
+      "eligible_artists": 21,
+      "contributions": [
+        {
+          "feature": "aggregate_growth",
+          "raw_value": -5.002797825985594,
+          "score": 40.12585644549908,
+          "configured_weight": 0.3,
+          "effective_weight": 0.3,
+          "contribution": 12.037756933649725
+        },
+        {
+          "feature": "positive_growth_breadth",
+          "raw_value": 0.47619047619047616,
+          "score": 47.61904761904761,
+          "configured_weight": 0.3,
+          "effective_weight": 0.3,
+          "contribution": 14.285714285714283
+        },
+        {
+          "feature": "median_breakout",
+          "raw_value": 41.028991462607,
+          "score": 41.028991462607,
+          "configured_weight": 0.4,
+          "effective_weight": 0.4,
+          "contribution": 16.4115965850428
+        }
+      ],
+      "unavailable_reason": null
+    },
+    "signals": [],
+    "warnings": [
+      "synthetic_catalog"
+    ],
+    "genre_artist_counts": {
+      "Indie": 21
+    },
+    "lifecycle_distribution": {
+      "declining": 3,
+      "peak": 2,
+      "stable": 12,
+      "uncertain": 4
+    }
+  }
+}

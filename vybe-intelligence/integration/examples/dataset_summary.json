@@ -1,0 +1,14 @@
+{
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "artist_count": 120,
+  "observation_count": 21600,
+  "days_per_artist": 180,
+  "profile_count": 8,
+  "start_date": "2025-01-01",
+  "end_date": "2025-06-29"
+}

@@ -1,0 +1,158 @@
+{
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "methodology_version": "market-radar-1.0.0",
+  "as_of": "2025-06-29",
+  "window_days": 14,
+  "start_date": "2025-06-16",
+  "genre": "Indie",
+  "country": null,
+  "artist_count": 21,
+  "comparable_artist_count": 21,
+  "points": [
+    {
+      "date": "2025-06-16",
+      "contributing_artists": 21,
+      "observed_streams": 44575.0,
+      "average_streams_per_contributing_artist": 2122.6190476190477,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 44575.0
+    },
+    {
+      "date": "2025-06-17",
+      "contributing_artists": 21,
+      "observed_streams": 46139.0,
+      "average_streams_per_contributing_artist": 2197.095238095238,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 46139.0
+    },
+    {
+      "date": "2025-06-18",
+      "contributing_artists": 21,
+      "observed_streams": 45604.0,
+      "average_streams_per_contributing_artist": 2171.6190476190477,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 45604.0
+    },
+    {
+      "date": "2025-06-19",
+      "contributing_artists": 21,
+      "observed_streams": 52371.0,
+      "average_streams_per_contributing_artist": 2493.8571428571427,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 52371.0
+    },
+    {
+      "date": "2025-06-20",
+      "contributing_artists": 21,
+      "observed_streams": 53113.0,
+      "average_streams_per_contributing_artist": 2529.190476190476,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 53113.0
+    },
+    {
+      "date": "2025-06-21",
+      "contributing_artists": 21,
+      "observed_streams": 54266.0,
+      "average_streams_per_contributing_artist": 2584.095238095238,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 54266.0
+    },
+    {
+      "date": "2025-06-22",
+      "contributing_artists": 21,
+      "observed_streams": 44946.0,
+      "average_streams_per_contributing_artist": 2140.285714285714,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 44946.0
+    },
+    {
+      "date": "2025-06-23",
+      "contributing_artists": 21,
+      "observed_streams": 48328.0,
+      "average_streams_per_contributing_artist": 2301.3333333333335,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 48328.0
+    },
+    {
+      "date": "2025-06-24",
+      "contributing_artists": 21,
+      "observed_streams": 43282.0,
+      "average_streams_per_contributing_artist": 2061.0476190476193,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 43282.0
+    },
+    {
+      "date": "2025-06-25",
+      "contributing_artists": 21,
+      "observed_streams": 52890.0,
+      "average_streams_per_contributing_artist": 2518.5714285714284,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 52890.0
+    },
+    {
+      "date": "2025-06-26",
+      "contributing_artists": 21,
+      "observed_streams": 47423.0,
+      "average_streams_per_contributing_artist": 2258.2380952380954,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 47423.0
+    },
+    {
+      "date": "2025-06-27",
+      "contributing_artists": 21,
+      "observed_streams": 47776.0,
+      "average_streams_per_contributing_artist": 2275.0476190476193,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 47776.0
+    },
+    {
+      "date": "2025-06-28",
+      "contributing_artists": 21,
+      "observed_streams": 51205.0,
+      "average_streams_per_contributing_artist": 2438.3333333333335,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 51205.0
+    },
+    {
+      "date": "2025-06-29",
+      "contributing_artists": 21,
+      "observed_streams": 53225.0,
+      "average_streams_per_contributing_artist": 2534.5238095238096,
+      "coverage": 1.0,
+      "missing_observations": 0,
+      "incomplete": false,
+      "comparable_streams": 53225.0
+    }
+  ]
+}

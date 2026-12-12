@@ -1,0 +1,7 @@
+{
+ "feature_store_s": 78.45927529999972,
+ "development_local_models_s": 126.92326039999898,
+ "development_global_models_s": 302.82963830000153,
+ "serving_fit_s": 48.70720770000116,
+ "training_total_s": 564.5717948000001
+}

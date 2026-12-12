@@ -1,6 +1,6 @@
 # VYBE frontend integration
 
-Run `npm run dev` and open `http://localhost:3000`. Use `npm run lint`, `npm test` and `npm run build` before merging.
+The [root startup guide](README.md) runs the consolidated source tree. Use the [deployment guide](DEPLOY.md) for the public site and the [final audit](FINAL_AUDIT_REPORT.md) for current test results.
 
 | Route | Current behavior |
 | --- | --- |
@@ -19,32 +19,27 @@ Run `npm run dev` and open `http://localhost:3000`. Use `npm run lint`, `npm tes
 
 `src/components/site-header.js` contains the responsive header and sidebar. The dashboard, artist catalog, artist profile, radar and shared visual components are in `src/components/intelligence.js`. Each team can replace its route's `page.js` and keep the shared shell.
 
-## Data adapter
+## Intelligence data
 
-Set `INTELLIGENCE_API_URL=http://127.0.0.1:8000/api/v1/intelligence` in the frontend's ignored `.env.local` and restart the app. Server components communicate directly with FastAPI. `NEXT_PUBLIC_INTELLIGENCE_API_URL` is accepted as an alternative configuration name and requests still run on the server. With neither variable set the UI uses 12 fictional artists and simulated history. A configured server returns its own data, loading failures and unavailable modules separately.
+Follow the [shared startup guide](README.md) to start the services. The Next.js server uses `INTELLIGENCE_API_URL`, which defaults to `http://127.0.0.1:8000/api/v1/intelligence`. The app displays service errors when the backend cannot be reached. The frontend consumes the backend's generated contracts under `src/lib/contracts`.
 
-Paths below follow the integration guides. All are GET requests relative to the configured base. `src/lib/intelligence-api.js` owns response normalization and `src/lib/intelligence.js` combines modules for the UI. Match the provisional aliases against the final OpenAPI and JSON examples when available.
-
-| Routes | API calls |
+| View | Intelligence API requests |
 | --- | --- |
-| Dashboard | `/datasets/summary`, `/artists`, `/rankings/breakout`, `/rankings/momentum`, `/market/trends`, `/market/opportunities` |
-| Discover / Lab artist picker | `/artists`, plus `/features/summary` and `/rankings/breakout` for Discover |
-| Artist profile | `/artists/{artist_id}` and `/artists/{artist_id}/intelligence`. Missing modules are requested individually via `history`, `trend-dna`, `signals`, `anomalies`, `breakout`, `lifecycle`, `similar`, and `recommendations` |
-| Rankings | `/rankings/breakout`, `/rankings/momentum`, `/scoring/definitions` |
-| Compare | `/artists`, then individual artist profiles |
-| Radar and Market | `/market/trends`; Market additionally requests `/market/genres` and `/market/opportunities` |
-| Forecast | `/artists/{artist_id}/history`, `/artists/{artist_id}/forecast` |
-| Recommendations | `/artists/{artist_id}/recommendations` |
+| Overview | `/catalog/overview`, optional breakout, market and lifecycle sections, `/market/trends`, `/system/capabilities` |
+| Synthetic Discover | `/artists`, `/features/summary`, `/rankings/breakout`, `/lifecycle/summary` |
+| Synthetic artist | `/artists/{id}/intelligence` and `/history`, with signals and similarity available on demand |
+| Real artist | `/real/artists/search`, `/real/artists/{id}`, public-interest history, intelligence and forecast, plus authorized streaming routes when enabled |
+| Rankings / Compare | `/rankings/breakout`, `/rankings/momentum`, 14-day `/rankings/predictive-breakout`, `/artists/compare`, `/similarity/map` |
+| Market / Trend Radar | `/market/genres`, `/market/genres/{genre}`, `/market/opportunities`, `/market/trends`, `/market/countries` |
+| Forecast / Recommendations | `/artists/{id}/history`, `/artists/{id}/forecast`, `/artists/{id}/recommendations` |
 
-- `artist_id` is the canonical identifier. The adapter also recognizes legacy `id` and wrapped list or profile payloads. Normalized scores only come from response values. Missing values render as `N/A`.
-- Catalog filtering, sorting and pagination operate on the records returned by the API. Server-side pagination and the `/artists/compare` request await the final query schema. Comparisons show analytical metrics only when the analysis window and date match.
-- Forecasts are experimental. The view displays supplied predictions and bounds. Score sensitivity, forecast query controls and dedicated breakout history require the final backend contract.
+Synthetic observations come from the fictional Intelligence catalog. Real public-interest views come from Wikimedia Analytics and carry article, period and license provenance. Real streaming views depend on the artist's authorized metrics. Forecasts are experimental, and interval bands render only for supplied bounds.
 
-The watchlist is stored in the browser. Studio draft keys are scoped to the signed-in account in that browser.
+The watchlist is stored in the browser. The workspace shares the selected artist and analysis cutoff through supported navigation. Studio drafts are scoped to the signed-in account in that browser.
 
 ## AI Studio
 
-Set `GEMINI_API_KEY` or `OPENAI_API_KEY` in the server environment to enable external generation. The Studio API loads the selected artist and available trend evidence from the server. It validates structured provider output and applies deterministic budget calculations. If credentials or a valid provider response are unavailable, the UI labels the result as a template fallback. Demo catalog inputs are visibly marked as simulated.
+Set `GEMINI_API_KEY` or `OPENAI_API_KEY` in the server environment to enable external generation. The Studio API loads the selected artist and same-cutoff Intelligence evidence on the server. It supports Wikipedia public-interest interpretation without a simulator transfer. It validates structured provider output and applies deterministic budget calculations. If credentials or a valid provider response are unavailable, the UI labels the result as a template fallback. Demo catalog inputs are visibly marked as simulated.
 
 Use **Review in Label Simulator** to transfer the artist, objective, concept, budget and duration in the same tab. The simulator accepts whole euros and up to 84 campaign days, rounded up to whole weeks. The user signs the artist if needed, reviews and edits Plan A, then confirms the transaction. Studio channels without a simulator equivalent, such as Press and PR, must have zero allocation before transfer.
 
@@ -56,7 +51,7 @@ The launcher reuses an existing VYBE simulator on the requested port. If a diffe
 
 Configure the same random `LABEL_SIMULATOR_TOKEN` in the Next.js server and the engine. With the local launcher both read it from the ignored `.env.local`. Keep the engine on a private interface. The Next.js gateway verifies the VYBE session, forwards approved game operations and maps each Firebase account to a separate save. Saves are stored under the ignored `services/label-simulator/.progress` directory by default. Override `VYBE_SIMULATOR_DATA_DIR` on deployments that use a persistent disk.
 
-Amounts are virtual. Forecasts and weekly results come from the deterministic Python engine. Signing a Discover artist requires a country, monthly listener baseline, breakout score and all six normalized metrics. Discover demo listener baselines are synthetic. Imported campaign objectives and concepts are saved with the allocation and visible in campaign history.
+Amounts are virtual. Forecasts and weekly results come from the deterministic Python engine. Signing a synthetic Discover artist seeds a hypothetical game audience from the latest observed simulated daily listeners. Unsupported platform diversity, audience fit and saturation risk use the disclosed neutral game baseline of 50/100. The simulator preserves its built-in label catalog and campaign mechanics. Imported campaign objectives and concepts are saved with the allocation and visible in campaign history.
 
 ## Recruitment
 
@@ -102,7 +97,7 @@ firebase emulators:exec --only database --project demo-vybe-profile "node script
 
 ## Production release
 
-1. Get the final Intelligence API base URL, OpenAPI definition and credentials if required from the backend team. Set `INTELLIGENCE_API_URL` on the Next.js server. Verify response fields and pagination, then test Discover, rankings, trends and Lab handoffs against real data.
+1. Set the deployed `INTELLIGENCE_API_URL` on the Next.js server. Verify the service OpenAPI and test the synthetic and public-interest journeys against that instance.
 2. Deploy Next.js and the Intelligence API over HTTPS. Configure the production domain in Firebase Authentication and register the public Firebase settings at build time. Store a rotated `GEMINI_API_KEY` and any private API credentials as hosting secrets.
 3. If Label Simulator ships with the release, deploy its FastAPI service on a private network. Configure `LABEL_SIMULATOR_API_URL`, the shared `LABEL_SIMULATOR_TOKEN` and a persistent `VYBE_SIMULATOR_DATA_DIR`.
 4. On the deployed URL, verify email and Google sign-in, password reset, first-time profile setup, profile access from two accounts, Gemini generation and its fallback, and the Studio-to-Simulator flow.

@@ -1,0 +1,77 @@
+{
+  "artist_id": "vybe-002",
+  "artist_name": "Aven Driftglass",
+  "as_of": "2025-06-29",
+  "window_days": 90,
+  "analysis_start_date": "2025-04-01",
+  "analysis_end_date": "2025-06-29",
+  "feature_version": "trend-dna-1.0.0",
+  "data_source": "synthetic",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_quality": {
+    "status": "sufficient",
+    "expected_days": 90,
+    "observed_days": 90,
+    "missing_days": 0,
+    "anomaly_baselines": 90,
+    "metrics": {
+      "streams": {
+        "valid": 90,
+        "missing": 0,
+        "invalid": 0,
+        "constant": false
+      },
+      "listeners": {
+        "valid": 90,
+        "missing": 0,
+        "invalid": 0,
+        "constant": false
+      },
+      "saves": {
+        "valid": 90,
+        "missing": 0,
+        "invalid": 0,
+        "constant": false
+      }
+    }
+  },
+  "warnings": [],
+  "anomalies": [
+    {
+      "artist_id": "vybe-002",
+      "date": "2025-04-01",
+      "metric": "streams",
+      "observed_value": 1012.0,
+      "expected_baseline": 733.5,
+      "deviation": 278.5,
+      "robust_z": 4.7555867472,
+      "severity": 44.813307706,
+      "direction": "positive",
+      "detection_method": "trailing_median_mad_v1",
+      "provenance": {
+        "source": "synthetic",
+        "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+        "generator_version": "1",
+        "description": "Fictional artists and simulated daily metrics. No real artist data."
+      }
+    },
+    {
+      "artist_id": "vybe-002",
+      "date": "2025-04-02",
+      "metric": "streams",
+      "observed_value": 1028.0,
+      "expected_baseline": 741.5,
+      "deviation": 286.5,
+      "robust_z": 4.2009044041,
+      "severity": 40.8511507493,
+      "direction": "positive",
+      "detection_method": "trailing_median_mad_v1",
+      "provenance": {
+        "source": "synthetic",
+        "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+        "generator_version": "1",
+        "description": "Fictional artists and simulated daily metrics. No real artist data."
+      }
+    }
+  ]
+}

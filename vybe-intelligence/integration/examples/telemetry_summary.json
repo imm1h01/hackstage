@@ -1,0 +1,127 @@
+{
+  "uptime_seconds": 0.4102577999983623,
+  "request_count": 2,
+  "error_count": 0,
+  "error_rate": 0.0,
+  "http_latency": {
+    "count": 2,
+    "mean_ms": 15.421099999002763,
+    "max_ms": 29.601099999126745
+  },
+  "requests_by_route": {
+    "/artists/{artist_id}/breakout": 2
+  },
+  "operations": {
+    "trend_dna_uncached": {
+      "count": 1,
+      "mean_ms": 8.046499999181833,
+      "max_ms": 8.046499999181833
+    },
+    "breakout_uncached": {
+      "count": 1,
+      "mean_ms": 8.71730000289972,
+      "max_ms": 8.71730000289972
+    }
+  },
+  "caches": {
+    "trend_dna": {
+      "hits": 0,
+      "misses": 1,
+      "hit_rate": 0.0,
+      "entries": 1,
+      "capacity": 512
+    },
+    "breakout": {
+      "hits": 1,
+      "misses": 1,
+      "hit_rate": 0.5,
+      "entries": 1,
+      "capacity": 512
+    },
+    "lifecycle": {
+      "hits": 0,
+      "misses": 0,
+      "hit_rate": null,
+      "entries": 0,
+      "capacity": 192
+    },
+    "lifecycle_segments": {
+      "hits": 0,
+      "misses": 0,
+      "hit_rate": null,
+      "entries": 0,
+      "capacity": 192
+    },
+    "forecast": {
+      "hits": 0,
+      "misses": 0,
+      "hit_rate": null,
+      "entries": 0,
+      "capacity": 1024
+    },
+    "forecast_snapshot": {
+      "hits": 0,
+      "misses": 0,
+      "hit_rate": null,
+      "entries": 240,
+      "capacity": 240
+    },
+    "similarity_features": {
+      "hits": 0,
+      "misses": 0,
+      "hit_rate": null,
+      "entries": 0,
+      "capacity": 768
+    },
+    "market_stream_grid": {
+      "hits": 0,
+      "misses": 0,
+      "hit_rate": null,
+      "entries": 0,
+      "capacity": 12
+    },
+    "market_cohort": {
+      "hits": 0,
+      "misses": 0,
+      "hit_rate": null,
+      "entries": 0,
+      "capacity": 128
+    },
+    "recommendations": {
+      "hits": 0,
+      "misses": 0,
+      "hit_rate": null,
+      "entries": 0,
+      "capacity": 384
+    },
+    "unified_artist": {
+      "hits": 0,
+      "misses": 0,
+      "hit_rate": null,
+      "entries": 0,
+      "capacity": 96
+    }
+  },
+  "lifecycle_outcomes": {
+    "classified": 0,
+    "unavailable": 0,
+    "error": 0
+  },
+  "dataset_status": "validated_public_snapshot",
+  "dataset_load_ms": 37.514800002099946,
+  "feature_version": "trend-dna-1.0.0",
+  "scoring_version": "breakout-1.0.0",
+  "forecasting_version": "forecasting-1.0.0",
+  "forecast_outcomes": {
+    "selected_model": 0,
+    "a_priori_default": 0,
+    "fallback": 0,
+    "unavailable": 0,
+    "error": 0
+  },
+  "forecast_artifact_status": "available",
+  "forecast_artifact_load_ms": 93.29990000333055,
+  "active_forecast_models": [
+    "ensemble-equal-ets-xgboost-1.0.0"
+  ]
+}

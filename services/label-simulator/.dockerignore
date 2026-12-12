@@ -1,0 +1,6 @@
+.env*
+.venv
+.progress
+.pytest_cache
+**/__pycache__
+tests

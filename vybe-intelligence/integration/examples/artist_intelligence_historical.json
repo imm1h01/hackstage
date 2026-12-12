@@ -1,0 +1,807 @@
+{
+  "intelligence_version": "unified-intelligence-1.0.0",
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "dataset_revision": "2544374459f56745666654a39016f3f5580e9ca08270e304079c0d252f16a99f",
+  "data_source": "synthetic",
+  "as_of": "2025-04-01",
+  "window_days": 30,
+  "artist": {
+    "artist_id": "vybe-001",
+    "name": "Aven Copperline",
+    "genre": "Indie",
+    "country": "US"
+  },
+  "artist_id": "vybe-001",
+  "artist_name": "Aven Copperline",
+  "forecast_horizon_days": 14,
+  "interval_level": 80,
+  "availability": "available",
+  "requested_sections": [
+    "activity",
+    "lifecycle",
+    "forecast",
+    "recommendations"
+  ],
+  "sections": {
+    "activity": {
+      "status": "available",
+      "reason": null,
+      "data": {
+        "start_date": "2025-03-03",
+        "end_date": "2025-04-01",
+        "expected_observations": 30,
+        "observed_observations": 30,
+        "coverage": 1.0,
+        "observed_streams": 109272.0,
+        "average_daily_observed_streams": 3642.4,
+        "latest_observed_date": "2025-04-01",
+        "latest_observed_streams": 3296.0
+      }
+    },
+    "trend_dna": {
+      "status": "not_requested",
+      "reason": null,
+      "data": null
+    },
+    "breakout": {
+      "status": "not_requested",
+      "reason": null,
+      "data": null
+    },
+    "lifecycle": {
+      "status": "available",
+      "reason": null,
+      "data": {
+        "date": "2025-04-01",
+        "current_state": "stable",
+        "candidate_state": "stable",
+        "previous_state": "uncertain",
+        "state_entry_date": "2025-03-07",
+        "state_confirmation_date": "2025-03-09",
+        "days_in_current_state": 26,
+        "left_censored": false,
+        "trend_direction": "flat",
+        "trend_strength": 0.0,
+        "trend_velocity": 0.0,
+        "trend_acceleration": 0.0,
+        "activity": {
+          "observed_value": 3296.0,
+          "trailing_mean_7": 3865.42857143,
+          "trailing_median_7": 3928.0,
+          "ewma_7": 3727.21408089
+        },
+        "evidence": {
+          "short_slope": 0.0,
+          "medium_slope": 0.0,
+          "long_slope": 0.0,
+          "acceleration": 0.0,
+          "divergence": 0.0,
+          "growth_pct": 7.79929097,
+          "residual_dispersion": 0.00446079,
+          "raw_residual_dispersion": 0.12914101,
+          "positive_persistence": 0.64285714,
+          "negative_persistence": 0.07142857,
+          "consistency": 97.06992394
+        },
+        "data_quality": {
+          "status": "sufficient",
+          "expected": 30,
+          "observed": 30,
+          "missing": 0,
+          "invalid": 0,
+          "duplicate_dates": 0
+        },
+        "rationale": "Short and medium trends are near flat with limited dispersion.",
+        "warnings": [],
+        "artist_id": "vybe-001",
+        "artist_name": "Aven Copperline",
+        "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+        "data_source": "synthetic",
+        "provenance": {
+          "source": "synthetic",
+          "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+          "generator_version": "1",
+          "description": "Fictional artists and simulated daily metrics. No real artist data."
+        },
+        "as_of": "2025-04-01",
+        "window_days": 30,
+        "analysis_start_date": "2025-03-03",
+        "analysis_end_date": "2025-04-01",
+        "lifecycle_version": "lifecycle-1.0.0",
+        "feature_version": "trend-dna-1.0.0",
+        "primary_metric": "streams",
+        "metric_unit": "streams_per_day",
+        "analysis_mode": "point_in_time",
+        "transition_count": 4,
+        "last_transition_date": "2025-03-09",
+        "recent_transitions": [
+          {
+            "id": "2025-02-10-stable-peak",
+            "previous_state": "stable",
+            "new_state": "peak",
+            "onset_date": "2025-02-10",
+            "confirmation_date": "2025-02-10",
+            "triggering_metrics": "streams",
+            "evidence": {
+              "short_slope": -0.00359693,
+              "medium_slope": 0.0,
+              "long_slope": 0.0,
+              "acceleration": -0.00214066,
+              "divergence": -0.00359693,
+              "growth_pct": -2.5343189,
+              "residual_dispersion": 0.02666404,
+              "raw_residual_dispersion": 0.04055542,
+              "positive_persistence": 0.5,
+              "negative_persistence": 0.42857143,
+              "consistency": 83.71430959
+            },
+            "rationale": "A recent local maximum has been confirmed with trailing observations.",
+            "data_quality": {
+              "status": "sufficient",
+              "expected": 30,
+              "observed": 30,
+              "missing": 0,
+              "invalid": 0,
+              "duplicate_dates": 0
+            }
+          },
+          {
+            "id": "2025-02-17-peak-stable",
+            "previous_state": "peak",
+            "new_state": "stable",
+            "onset_date": "2025-02-15",
+            "confirmation_date": "2025-02-17",
+            "triggering_metrics": "streams",
+            "evidence": {
+              "short_slope": 0.0,
+              "medium_slope": 0.0,
+              "long_slope": 0.0,
+              "acceleration": 0.00051385,
+              "divergence": 0.0,
+              "growth_pct": -0.51462622,
+              "residual_dispersion": 0.0,
+              "raw_residual_dispersion": 0.06682095,
+              "positive_persistence": 0.21428571,
+              "negative_persistence": 0.35714286,
+              "consistency": 100.0
+            },
+            "rationale": "Short and medium trends are near flat with limited dispersion.",
+            "data_quality": {
+              "status": "sufficient",
+              "expected": 30,
+              "observed": 30,
+              "missing": 0,
+              "invalid": 0,
+              "duplicate_dates": 0
+            }
+          },
+          {
+            "id": "2025-02-28-stable-uncertain",
+            "previous_state": "stable",
+            "new_state": "uncertain",
+            "onset_date": "2025-02-24",
+            "confirmation_date": "2025-02-28",
+            "triggering_metrics": "streams",
+            "evidence": {
+              "short_slope": -0.0175894,
+              "medium_slope": -0.00822459,
+              "long_slope": -0.00046905,
+              "acceleration": -0.00267566,
+              "divergence": -0.01712035,
+              "growth_pct": -8.41905793,
+              "residual_dispersion": 0.04690444,
+              "raw_residual_dispersion": 0.12845601,
+              "positive_persistence": 0.21428571,
+              "negative_persistence": 0.28571429,
+              "consistency": 73.1472029
+            },
+            "rationale": "Available indicators have mixed direction or high dispersion.",
+            "data_quality": {
+              "status": "sufficient",
+              "expected": 30,
+              "observed": 30,
+              "missing": 0,
+              "invalid": 0,
+              "duplicate_dates": 0
+            }
+          },
+          {
+            "id": "2025-03-09-uncertain-stable",
+            "previous_state": "uncertain",
+            "new_state": "stable",
+            "onset_date": "2025-03-07",
+            "confirmation_date": "2025-03-09",
+            "triggering_metrics": "streams",
+            "evidence": {
+              "short_slope": 0.0,
+              "medium_slope": 0.00330168,
+              "long_slope": 0.0,
+              "acceleration": 0.0,
+              "divergence": 0.0,
+              "growth_pct": -1.43865364,
+              "residual_dispersion": 0.04456969,
+              "raw_residual_dispersion": 0.09806994,
+              "positive_persistence": 0.35714286,
+              "negative_persistence": 0.42857143,
+              "consistency": 74.29464899
+            },
+            "rationale": "Short and medium trends are near flat with limited dispersion.",
+            "data_quality": {
+              "status": "sufficient",
+              "expected": 30,
+              "observed": 30,
+              "missing": 0,
+              "invalid": 0,
+              "duplicate_dates": 0
+            }
+          }
+        ],
+        "recent_change_points": [],
+        "running_max_date": "2025-02-07",
+        "running_max_activity": 4699.0,
+        "peak_candidate": null,
+        "confirmed_peaks": [
+          {
+            "peak_date": "2025-02-07",
+            "confirmation_date": "2025-02-10",
+            "observed_value": 4699.0,
+            "baseline": 3667.0,
+            "prominence": 1032.0,
+            "peak_to_baseline_ratio": 1.28142896,
+            "subsequent_decline_fraction": 0.2196212,
+            "status": "confirmed"
+          }
+        ],
+        "viral_event_summary": [],
+        "repeated_viral_events": false,
+        "drawdown": {
+          "basis": "trailing_median_7",
+          "peak_date": "2025-03-31",
+          "peak_activity": 3928.0,
+          "current_fraction": 0.0,
+          "maximum_fraction": 0.13475908,
+          "maximum_date": "2025-02-25",
+          "days_below_peak": 0,
+          "distance_from_peak": 0.0,
+          "decline_persistence": 0.07142857
+        },
+        "recovery": null
+      }
+    },
+    "signals": {
+      "status": "not_requested",
+      "reason": null,
+      "data": null
+    },
+    "anomalies": {
+      "status": "not_requested",
+      "reason": null,
+      "data": null
+    },
+    "forecast": {
+      "status": "available",
+      "reason": null,
+      "data": {
+        "artist_id": "vybe-001",
+        "artist_name": "Aven Copperline",
+        "metric": "streams",
+        "metric_unit": "streams_per_day",
+        "metric_semantics": "Daily additive stream count on each calendar date. Not cumulative.",
+        "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+        "data_source": "synthetic",
+        "provenance": {
+          "source": "synthetic",
+          "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+          "generator_version": "1",
+          "description": "Fictional artists and simulated daily metrics. No real artist data."
+        },
+        "forecasting_version": "forecasting-1.0.0",
+        "experimental": true,
+        "as_of": "2025-04-01",
+        "horizon_days": 14,
+        "forecast_start_date": "2025-04-02",
+        "forecast_end_date": "2025-04-15",
+        "feature_schema_version": "forecast-features-1.0.0",
+        "availability": "available",
+        "unavailable_reason": null,
+        "model_id": "ets",
+        "model_version": "ets-aicc-log1p-1.0.0",
+        "model_family": "statistical",
+        "training_cutoff": "2025-04-01",
+        "training_cutoff_semantics": "Fitted on this artist's observations dated on or before as_of.",
+        "model_selection": {
+          "scope": "a_priori_default",
+          "selected_model": null,
+          "preferred_model": "ets",
+          "used_model": "ets",
+          "fallback_used": false,
+          "fallback_reason": null,
+          "attempted_models": [
+            {
+              "model_id": "ets",
+              "status": "used",
+              "reason": null
+            }
+          ],
+          "validation_metric": null,
+          "selection_reason": null,
+          "evaluation_cells": null,
+          "candidates": [],
+          "selection_cutoff": "2025-05-30",
+          "rule_version": "dev-macro-mase-1pct-simplest-1.0.0",
+          "explanation": "Development selection evidence is dated after this as_of or the artifacts are unavailable, so the pre-declared default model is used."
+        },
+        "historical_baseline": {
+          "start_date": "2025-03-26",
+          "end_date": "2025-04-01",
+          "days": 7,
+          "observed_days": 7,
+          "mean_daily_value": 3865.4285714285716,
+          "latest_value": 3296.0,
+          "latest_date": "2025-04-01",
+          "definition": "Mean observed daily value over the 7 calendar days ending at as_of (at least 4 valid days)."
+        },
+        "forecast_points": [
+          {
+            "date": "2025-04-02",
+            "days_ahead": 1,
+            "predicted_value": 3663.841397291797,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-03",
+            "days_ahead": 2,
+            "predicted_value": 3939.0883922693906,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-04",
+            "days_ahead": 3,
+            "predicted_value": 3886.4058423324786,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-05",
+            "days_ahead": 4,
+            "predicted_value": 3838.7569542372094,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-06",
+            "days_ahead": 5,
+            "predicted_value": 3506.42777504336,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-07",
+            "days_ahead": 6,
+            "predicted_value": 3364.875854334916,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-08",
+            "days_ahead": 7,
+            "predicted_value": 3388.816045553256,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-09",
+            "days_ahead": 8,
+            "predicted_value": 3663.841397291797,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-10",
+            "days_ahead": 9,
+            "predicted_value": 3939.0883922693906,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-11",
+            "days_ahead": 10,
+            "predicted_value": 3886.4058423324786,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-12",
+            "days_ahead": 11,
+            "predicted_value": 3838.7569542372094,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-13",
+            "days_ahead": 12,
+            "predicted_value": 3506.42777504336,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-14",
+            "days_ahead": 13,
+            "predicted_value": 3364.875854334916,
+            "lower_bound": null,
+            "upper_bound": null
+          },
+          {
+            "date": "2025-04-15",
+            "days_ahead": 14,
+            "predicted_value": 3388.816045553256,
+            "lower_bound": null,
+            "upper_bound": null
+          }
+        ],
+        "forecast_summary": {
+          "horizon_days": 14,
+          "end_of_horizon_value": 3388.816045553256,
+          "mean_predicted_daily_value": 3655.4588944374873,
+          "total_predicted_value": 51176.42452212482,
+          "total_unavailable_reason": null,
+          "end_block_start_date": "2025-04-09",
+          "end_block_end_date": "2025-04-15",
+          "end_block_mean": 3655.458894437487,
+          "end_block_lower": null,
+          "end_block_upper": null,
+          "expected_growth_pct": -5.431989574017271,
+          "growth_lower_pct": null,
+          "growth_upper_pct": null,
+          "growth_unavailable_reason": null,
+          "growth_definition": "100 * (A / B - 1), where A is the mean predicted value over the last 7 forecast days and B is the mean observed value over the 7 calendar days ending at as_of. Unavailable when B is missing or below 1."
+        },
+        "prediction_intervals": {
+          "available": false,
+          "nominal_level": 80,
+          "kind": "prediction_interval",
+          "calibration_method": "normalized_split_conformal_absolute_log1p_residuals",
+          "calibration_version": "split-conformal-normalized-log-1.0.0",
+          "calibration_cutoff": "2025-05-30",
+          "calibration_samples_min": null,
+          "artist_scale": 0.1089960364937633,
+          "average_width": null,
+          "holdout_daily_empirical_coverage": null,
+          "holdout_end_block_empirical_coverage": null,
+          "holdout_mean_relative_width": null,
+          "unavailable_reason": "calibration_evidence_postdates_as_of",
+          "interpretation": "Experimental prediction intervals for individual future daily values, not confidence intervals for a mean. Bounds are point * exp(+/- q * s) on the log1p scale, where q is a split-conformal quantile of development residuals divided by each series' trailing 28-day log-change volatility s. Nominal coverage is not guaranteed for dependent, shifting series. Compare nominal levels with the reported holdout empirical coverage."
+        },
+        "evaluation_metrics": null,
+        "data_quality": {
+          "status": "sufficient",
+          "history_days": 91,
+          "observed_days": 91,
+          "missing_days": 0,
+          "recent_window_days": 28,
+          "recent_observed_days": 28
+        },
+        "warnings": [
+          "synthetic_data",
+          "experimental_forecast",
+          "selection_evidence_unavailable_at_as_of",
+          "holdout_evaluation_postdates_as_of",
+          "prediction_intervals_unavailable"
+        ],
+        "interpretation": "Experimental forecast from synthetic historical data. Values are model predictions, not observations, and carry no real-world accuracy claim.",
+        "reliability": {
+          "reliability_version": "forecast-reliability-1.0.0",
+          "input_data_status": "sufficient",
+          "evidence_timing": {
+            "timing": "postdates_as_of",
+            "evaluation_target_end": "2025-06-29",
+            "explanation": "Final-holdout targets end after as_of. The evidence is withheld because it was not available when this forecast would have been issued."
+          },
+          "historical_accuracy": {
+            "available": false,
+            "unavailable_reason": "holdout_evaluation_postdates_as_of",
+            "evaluation_scope": "catalog_aggregate_per_metric_and_horizon",
+            "evaluation_dataset_type": "canonical_synthetic_final_holdout",
+            "model_id": "ets",
+            "evaluation_origin_count": null,
+            "evaluation_forecast_count": null,
+            "wape": null,
+            "macro_wape": null,
+            "mase": null,
+            "median_mase": null,
+            "naive_mase": null,
+            "relative_mase_reduction_vs_naive": null,
+            "directional_accuracy": null,
+            "always_flat_directional_accuracy": null
+          },
+          "interval_calibration": {
+            "available": false,
+            "unavailable_reason": "holdout_evaluation_postdates_as_of",
+            "nominal_interval_level": 80,
+            "empirical_interval_coverage": null,
+            "end_block_empirical_coverage": null,
+            "evaluated_daily_points": null,
+            "interval_relative_width": null,
+            "forecast_interval_relative_width": null,
+            "coverage_semantics": "Catalog-level share of final-holdout daily actuals inside the band. Marginal per day: it is neither a per-artist confidence nor simultaneous coverage of a whole trajectory. High coverage with a wide band is not necessarily useful."
+          },
+          "historical_ranking": {
+            "available": false,
+            "unavailable_reason": "holdout_evaluation_postdates_as_of",
+            "ordering": "predictive_expected_growth",
+            "evaluation_dataset_type": "canonical_synthetic_final_holdout",
+            "evaluation_origin_count": null,
+            "breakout_event_definition": "Realised end-block growth >= 20% with a 7-day baseline >= 100 per day, fixed before evaluation",
+            "precision_at_10": null,
+            "recall_at_10": null,
+            "spearman": null,
+            "best_reference_ordering": null,
+            "best_reference_precision_at_10": null
+          },
+          "horizon_role": "suggested_discovery_horizon",
+          "suggested_discovery_horizon_days": 14,
+          "point_forecast_semantics": "Daily point forecasts are back-transformed from the log1p scale without a mean bias correction. They approximate conditional medians, not calibrated expected values.",
+          "validation_limitations": [
+            "Evidence comes from one synthetic dataset and is not real-world validation.",
+            "Artist forecasts from the same origin share one calendar period, so they are correlated samples, not independent observations."
+          ],
+          "reliability_warnings": [
+            "synthetic_validation_only",
+            "evaluation_unavailable",
+            "holdout_evaluation_postdates_as_of"
+          ],
+          "interpretation": "Separate evidence components, not a confidence score. Complete input data does not imply accuracy. Holdout evidence is shown only when it was available at as_of."
+        }
+      }
+    },
+    "similarity": {
+      "status": "not_requested",
+      "reason": null,
+      "data": null
+    },
+    "market": {
+      "status": "not_requested",
+      "reason": null,
+      "data": null
+    },
+    "recommendations": {
+      "status": "available",
+      "reason": null,
+      "data": {
+        "artist": {
+          "artist_id": "vybe-001",
+          "name": "Aven Copperline",
+          "genre": "Indie",
+          "country": "US"
+        },
+        "provenance": {
+          "source": "synthetic",
+          "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+          "generator_version": "1",
+          "description": "Fictional artists and simulated daily metrics. No real artist data."
+        },
+        "as_of": "2025-04-01",
+        "window_days": 30,
+        "methodology_version": "strategic-recommendations-1.0.0",
+        "data_quality": "sufficient",
+        "observed_evidence": [
+          {
+            "metric": "stream_coverage",
+            "value": 1.0,
+            "unit": "fraction",
+            "source": "coverage",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "momentum",
+            "value": 52.9675985185,
+            "unit": "score_0_to_100",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "momentum_raw",
+            "value": 4.2060085837,
+            "unit": "percent",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "acceleration",
+            "value": 59.0579464344,
+            "unit": "score_0_to_100",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "consistency",
+            "value": 15.0810388625,
+            "unit": "score_0_to_100",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "virality",
+            "value": 0.0,
+            "unit": "score_0_to_100",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "engagement_quality",
+            "value": 25.750939369,
+            "unit": "score_0_to_100",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "engagement_quality_raw",
+            "value": 0.0643773484,
+            "unit": "saves_per_listener_day",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "audience_loyalty_proxy",
+            "value": 10.7377103853,
+            "unit": "score_0_to_100",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "audience_loyalty_proxy_raw",
+            "value": 1.2147542077,
+            "unit": "streams_per_listener_day",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "growth_sustainability",
+            "value": 38.3603462867,
+            "unit": "score_0_to_100",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "trend_persistence",
+            "value": 66.6666666667,
+            "unit": "score_0_to_100",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "anomaly_score",
+            "value": 0.0,
+            "unit": "score_0_to_100",
+            "source": "trend_dna",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "breakout_score",
+            "value": 47.98875415565066,
+            "unit": "score_0_to_100",
+            "source": "breakout",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "fragility_penalty",
+            "value": 0.0,
+            "unit": "score_points",
+            "source": "breakout",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "core_evidence_available",
+            "value": true,
+            "unit": "boolean",
+            "source": "coverage",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "lifecycle_state",
+            "value": "stable",
+            "unit": "state",
+            "source": "lifecycle",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "lifecycle_confirmed",
+            "value": true,
+            "unit": "boolean",
+            "source": "lifecycle",
+            "reference_date": "2025-03-09"
+          },
+          {
+            "metric": "drawdown_fraction",
+            "value": 0.0,
+            "unit": "fraction",
+            "source": "lifecycle",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "genre_cohort",
+            "value": "Indie",
+            "unit": "genre",
+            "source": "market",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "genre_opportunity_score",
+            "value": 41.575958059355614,
+            "unit": "score_0_to_100",
+            "source": "market",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "genre_aggregate_growth_pct",
+            "value": -4.413581346390528,
+            "unit": "percent",
+            "source": "market",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "genre_median_artist_growth",
+            "value": -2.1943731440938086,
+            "unit": "percent",
+            "source": "market",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "genre_positive_growth_breadth",
+            "value": 0.47619047619047616,
+            "unit": "fraction",
+            "source": "market",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "genre_eligible_artists",
+            "value": 21.0,
+            "unit": "artists",
+            "source": "market",
+            "reference_date": "2025-04-01"
+          },
+          {
+            "metric": "genre_hhi",
+            "value": 0.06538994951499214,
+            "unit": "fraction",
+            "source": "market",
+            "reference_date": "2025-04-01"
+          }
+        ],
+        "forecast_evidence": null,
+        "forecast_unavailable_reason": "forecast_context_requires_latest_cutoff",
+        "comparables": [],
+        "risks": [],
+        "assumptions": [
+          "Compare observations through the inclusive cutoff in the requested analysis window.",
+          "Treat forecast and similarity signals as supporting research evidence.",
+          "The source of the market context is the artist's primary genre cohort."
+        ],
+        "limitations": [
+          "Current evidence describes synthetic artist activity.",
+          "Suggested actions are hypotheses. Campaign effectiveness requires separate validation.",
+          "Scores and priorities express descriptive evidence and review order."
+        ],
+        "items": [],
+        "matched_count": 0,
+        "limit": 10
+      }
+    }
+  },
+  "warnings": [
+    "synthetic_catalog"
+  ],
+  "limitations": [
+    "Catalog evidence is synthetic. Forecasts are experimental model outputs.",
+    "Activity totals count stream events. Artist country is roster metadata.",
+    "Recommendations use their own 14-day, 80% snapshot forecast policy."
+  ]
+}

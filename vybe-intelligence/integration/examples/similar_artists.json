@@ -1,0 +1,321 @@
+{
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "methodology_version": "artist-similarity-1.0.0",
+  "feature_version": "trend-dna-1.0.0",
+  "query_artist": {
+    "artist": {
+      "artist_id": "vybe-001",
+      "name": "Aven Copperline",
+      "genre": "Indie",
+      "country": "US"
+    },
+    "data_quality": "sufficient",
+    "lifecycle_state": "stable",
+    "breakout_score": 44.2457326958925
+  },
+  "mode": "hybrid",
+  "items": [
+    {
+      "rank": 1,
+      "artist": {
+        "artist": {
+          "artist_id": "vybe-030",
+          "name": "Demi Juniperfall",
+          "genre": "Electronic",
+          "country": "DE"
+        },
+        "data_quality": "sufficient",
+        "lifecycle_state": "stable",
+        "breakout_score": 45.9339391299567
+      },
+      "similarity": {
+        "mode": "hybrid",
+        "overall_similarity": 87.7074355492844,
+        "behavioral_similarity": 94.00306855649612,
+        "trajectory_similarity": 78.26398603846681,
+        "comparable_feature_count": 7,
+        "feature_coverage": 1.0,
+        "trajectory": {
+          "metric": "streams",
+          "expected_days": 30,
+          "paired_days": 30,
+          "coverage": 1.0,
+          "pearson_correlation": 0.610185041741775,
+          "centered_log_rmse": 0.07859197513377993,
+          "left_median_streams": 3599.5,
+          "right_median_streams": 3755.0
+        },
+        "strongest_shared_characteristics": [
+          {
+            "name": "trend_persistence",
+            "weight": 0.1,
+            "score_direction": "higher_is_stronger",
+            "left_score": 66.6666666667,
+            "right_score": 66.6666666667,
+            "left_raw_value": 0.3333333333,
+            "right_raw_value": 0.3333333333,
+            "raw_unit": "signed_fraction",
+            "score_difference": 0.0,
+            "absolute_score_difference": 0.0,
+            "explanation": "Trend persistence scores are 66.7 and 66.7 out of 100 (0.0 points apart)."
+          },
+          {
+            "name": "virality",
+            "weight": 0.15,
+            "score_direction": "higher_is_stronger",
+            "left_score": 0.0,
+            "right_score": 0.0,
+            "left_raw_value": 0.0,
+            "right_raw_value": 0.0,
+            "raw_unit": "robust_z",
+            "score_difference": 0.0,
+            "absolute_score_difference": 0.0,
+            "explanation": "Virality scores are 0.0 and 0.0 out of 100 (0.0 points apart)."
+          },
+          {
+            "name": "momentum",
+            "weight": 0.1,
+            "score_direction": "higher_is_stronger",
+            "left_score": 50.72210573,
+            "right_score": 50.2683704479,
+            "left_raw_value": 1.0064299692,
+            "right_raw_value": 0.3728362184,
+            "raw_unit": "percent",
+            "score_difference": 0.4537352821000056,
+            "absolute_score_difference": 0.4537352821000056,
+            "explanation": "Momentum scores are 50.7 and 50.3 out of 100 (0.5 points apart)."
+          }
+        ],
+        "largest_observed_differences": [
+          {
+            "name": "consistency",
+            "weight": 0.2,
+            "score_direction": "higher_is_stronger",
+            "left_score": 11.7060481074,
+            "right_score": 24.0445106819,
+            "left_raw_value": 0.1170604811,
+            "right_raw_value": 0.2404451068,
+            "raw_unit": "fraction",
+            "score_difference": -12.338462574500001,
+            "absolute_score_difference": 12.338462574500001,
+            "explanation": "Consistency scores are 11.7 and 24.0 out of 100 (12.3 points apart)."
+          }
+        ],
+        "unavailable_reason": null,
+        "warnings": [
+          "synthetic_data"
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "artist": {
+        "artist": {
+          "artist_id": "vybe-080",
+          "name": "Juno Starhollow",
+          "genre": "R&B",
+          "country": "RO"
+        },
+        "data_quality": "sufficient",
+        "lifecycle_state": "stable",
+        "breakout_score": 49.58541554840824
+      },
+      "similarity": {
+        "mode": "hybrid",
+        "overall_similarity": 87.31056965727963,
+        "behavioral_similarity": 93.65293943628487,
+        "trajectory_similarity": 77.79701498877178,
+        "comparable_feature_count": 7,
+        "feature_coverage": 1.0,
+        "trajectory": {
+          "metric": "streams",
+          "expected_days": 30,
+          "paired_days": 30,
+          "coverage": 1.0,
+          "pearson_correlation": 0.6051328132681887,
+          "centered_log_rmse": 0.08192509606323856,
+          "left_median_streams": 3599.5,
+          "right_median_streams": 3882.5
+        },
+        "strongest_shared_characteristics": [
+          {
+            "name": "virality",
+            "weight": 0.15,
+            "score_direction": "higher_is_stronger",
+            "left_score": 0.0,
+            "right_score": 0.0,
+            "left_raw_value": 0.0,
+            "right_raw_value": 0.0,
+            "raw_unit": "robust_z",
+            "score_difference": 0.0,
+            "absolute_score_difference": 0.0,
+            "explanation": "Virality scores are 0.0 and 0.0 out of 100 (0.0 points apart)."
+          },
+          {
+            "name": "audience_loyalty_proxy",
+            "weight": 0.17,
+            "score_direction": "higher_is_stronger",
+            "left_score": 10.774849406,
+            "right_score": 10.7319889,
+            "left_raw_value": 1.2154969881,
+            "right_raw_value": 1.214639778,
+            "raw_unit": "streams_per_listener_day",
+            "score_difference": 0.04286050600000024,
+            "absolute_score_difference": 0.04286050600000024,
+            "explanation": "Audience loyalty proxy scores are 10.8 and 10.7 out of 100 (0.0 points apart)."
+          },
+          {
+            "name": "momentum",
+            "weight": 0.1,
+            "score_direction": "higher_is_stronger",
+            "left_score": 50.72210573,
+            "right_score": 51.8757505544,
+            "left_raw_value": 1.0064299692,
+            "right_raw_value": 2.6363873662,
+            "raw_unit": "percent",
+            "score_difference": -1.153644824399997,
+            "absolute_score_difference": 1.153644824399997,
+            "explanation": "Momentum scores are 50.7 and 51.9 out of 100 (1.2 points apart)."
+          }
+        ],
+        "largest_observed_differences": [
+          {
+            "name": "trend_persistence",
+            "weight": 0.1,
+            "score_direction": "higher_is_stronger",
+            "left_score": 66.6666666667,
+            "right_score": 83.3333333333,
+            "left_raw_value": 0.3333333333,
+            "right_raw_value": 0.6666666667,
+            "raw_unit": "signed_fraction",
+            "score_difference": -16.66666666660001,
+            "absolute_score_difference": 16.66666666660001,
+            "explanation": "Trend persistence scores are 66.7 and 83.3 out of 100 (16.7 points apart)."
+          }
+        ],
+        "unavailable_reason": null,
+        "warnings": [
+          "synthetic_data"
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "artist": {
+        "artist": {
+          "artist_id": "vybe-074",
+          "name": "Juno Driftglass",
+          "genre": "Electronic",
+          "country": "BR"
+        },
+        "data_quality": "sufficient",
+        "lifecycle_state": "stable",
+        "breakout_score": 43.265578772747574
+      },
+      "similarity": {
+        "mode": "hybrid",
+        "overall_similarity": 87.14687190109656,
+        "behavioral_similarity": 91.29979758288407,
+        "trajectory_similarity": 80.9174833784153,
+        "comparable_feature_count": 7,
+        "feature_coverage": 1.0,
+        "trajectory": {
+          "metric": "streams",
+          "expected_days": 30,
+          "paired_days": 30,
+          "coverage": 1.0,
+          "pearson_correlation": 0.6760192482867556,
+          "centered_log_rmse": 0.07463734161610298,
+          "left_median_streams": 3599.5,
+          "right_median_streams": 4018.0
+        },
+        "strongest_shared_characteristics": [
+          {
+            "name": "virality",
+            "weight": 0.15,
+            "score_direction": "higher_is_stronger",
+            "left_score": 0.0,
+            "right_score": 0.0,
+            "left_raw_value": 0.0,
+            "right_raw_value": 0.0,
+            "raw_unit": "robust_z",
+            "score_difference": 0.0,
+            "absolute_score_difference": 0.0,
+            "explanation": "Virality scores are 0.0 and 0.0 out of 100 (0.0 points apart)."
+          },
+          {
+            "name": "momentum",
+            "weight": 0.1,
+            "score_direction": "higher_is_stronger",
+            "left_score": 50.72210573,
+            "right_score": 50.1076636626,
+            "left_raw_value": 1.0064299692,
+            "right_raw_value": 0.1494023904,
+            "raw_unit": "percent",
+            "score_difference": 0.614442067400006,
+            "absolute_score_difference": 0.614442067400006,
+            "explanation": "Momentum scores are 50.7 and 50.1 out of 100 (0.6 points apart)."
+          },
+          {
+            "name": "acceleration",
+            "weight": 0.1,
+            "score_direction": "higher_is_stronger",
+            "left_score": 48.4729094745,
+            "right_score": 50.0138232282,
+            "left_raw_value": -0.1527565616,
+            "right_raw_value": 0.0013823229,
+            "raw_unit": "percent_of_window_median_per_day",
+            "score_difference": -1.5409137537000035,
+            "absolute_score_difference": 1.5409137537000035,
+            "explanation": "Acceleration scores are 48.5 and 50.0 out of 100 (1.5 points apart)."
+          }
+        ],
+        "largest_observed_differences": [
+          {
+            "name": "trend_persistence",
+            "weight": 0.1,
+            "score_direction": "higher_is_stronger",
+            "left_score": 66.6666666667,
+            "right_score": 50.0,
+            "left_raw_value": 0.3333333333,
+            "right_raw_value": 0.0,
+            "raw_unit": "signed_fraction",
+            "score_difference": 16.666666666699996,
+            "absolute_score_difference": 16.666666666699996,
+            "explanation": "Trend persistence scores are 66.7 and 50.0 out of 100 (16.7 points apart)."
+          },
+          {
+            "name": "audience_loyalty_proxy",
+            "weight": 0.17,
+            "score_direction": "higher_is_stronger",
+            "left_score": 10.774849406,
+            "right_score": 22.2958437823,
+            "left_raw_value": 1.2154969881,
+            "right_raw_value": 1.4459168756,
+            "raw_unit": "streams_per_listener_day",
+            "score_difference": -11.520994376300001,
+            "absolute_score_difference": 11.520994376300001,
+            "explanation": "Audience loyalty proxy scores are 10.8 and 22.3 out of 100 (11.5 points apart)."
+          }
+        ],
+        "unavailable_reason": null,
+        "warnings": [
+          "synthetic_data"
+        ]
+      }
+    }
+  ],
+  "matching_count": 119,
+  "eligible_count": 119,
+  "excluded_count": 0,
+  "exclusion_counts": {},
+  "limit": 3,
+  "offset": 0
+}

@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# VYBE — The Breakout Lab
 
-## Getting Started
+Run everything from the `vybe-frontend` directory. The Next.js app and embedded AI Studio are under `src/`, Intelligence is under `vybe-intelligence/` and the Label Simulator is under `services/label-simulator/`. Install Node.js 24 or newer and [uv](https://docs.astral.sh/uv/). Both Python services use Python 3.13.
 
-First, run the development server:
+## Start the workspace
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+In `vybe-frontend`, install the Node dependencies and create the local environment file.
+
+```powershell
+npm.cmd ci
+if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set the Firebase web app values in `.env.local` and enable the team's sign-in providers in Firebase. Set `LABEL_SIMULATOR_TOKEN` to a shared random secret. The local launcher and Next.js read the same file. Set a server-side Gemini or OpenAI key to enable provider generation. Studio displays its template generation mode when running offline.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Start each process in a separate terminal.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Folder | Command | Address |
+| --- | --- | --- |
+| `vybe-frontend/vybe-intelligence` | `uv sync --locked` then `uv run --locked python -m app` | [Intelligence Swagger](http://127.0.0.1:8000/docs) |
+| `vybe-frontend` | `npm.cmd run simulator` | [Label Simulator](http://127.0.0.1:8001) |
+| `vybe-frontend` | `npm.cmd run dev -- --hostname localhost` | [VYBE](http://localhost:3000) |
 
-## Learn More
+Use `INTELLIGENCE_API_URL` and `LABEL_SIMULATOR_API_URL` to select the service instances. Use the actual trusted-network address if a teammate runs a service on another computer. The browser calls the Next.js application. Firebase stays required for the workspace and API gateways.
 
-To learn more about Next.js, take a look at the following resources:
+Optional warm-up from `vybe-intelligence` after the API starts.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```powershell
+uv run --locked python -m scripts.warmup_demo --base-url http://127.0.0.1:8000/api/v1/intelligence
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Verify
 
-## Deploy on Vercel
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See the [final audit](FINAL_AUDIT_REPORT.md), [demo checklist](DEMO_CHECKLIST.md) and [deployment guide](DEPLOY.md).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run `node scripts/verify-intelligence.mjs` to check the live contract and sample journeys. Set `VYBE_VERIFY_SIMULATOR=1` and provide the simulator token in the environment to also sign an artist and schedule a campaign in an isolated test save. Set `VYBE_VERIFY_WIKIDATA=1` to check the live identity provider.

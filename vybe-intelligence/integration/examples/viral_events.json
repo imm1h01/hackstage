@@ -1,0 +1,43 @@
+{
+  "artist_id": "vybe-012",
+  "artist_name": "Brindle Flintlight",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_source": "synthetic",
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "analysis_start_date": "2025-05-31",
+  "analysis_end_date": "2025-06-29",
+  "lifecycle_version": "lifecycle-1.0.0",
+  "feature_version": "trend-dna-1.0.0",
+  "primary_metric": "streams",
+  "metric_unit": "streams_per_day",
+  "events": [
+    {
+      "onset_date": "2025-06-29",
+      "detection_date": "2025-06-29",
+      "end_date": null,
+      "peak_date": "2025-06-29",
+      "peak_activity": 9001.0,
+      "baseline": 2208.0,
+      "peak_to_baseline_ratio": 4.07653986,
+      "initial_robust_z": 7.84557488,
+      "duration_days": 1,
+      "excess_activity": 6793.0,
+      "observed_days_above_baseline": 1,
+      "status": "ongoing",
+      "kind": "isolated_spike",
+      "post_peak_observations": 0,
+      "observed_peak_decline_fraction": null,
+      "retention_ratio": null,
+      "observed_decay_slope": null,
+      "observed_half_life_days": null,
+      "fitted_decay_r_squared": null
+    }
+  ]
+}

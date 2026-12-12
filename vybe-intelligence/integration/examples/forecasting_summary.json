@@ -1,0 +1,31 @@
+{
+  "metric": "streams",
+  "horizon_days": 30,
+  "as_of": "2025-06-29",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_source": "synthetic",
+  "forecasting_version": "forecasting-1.0.0",
+  "artifact_status": "available",
+  "artist_count": 120,
+  "available_count": 120,
+  "unavailable_count": 0,
+  "unavailable_reasons": {},
+  "models_used": {
+    "ensemble_ets_xgboost": 120
+  },
+  "fallback_count": 0,
+  "interval_available_count": 120,
+  "expected_growth_pct": {
+    "minimum": -24.651145423400045,
+    "lower_quartile": -0.3069401190497756,
+    "median": 7.303504631938118,
+    "upper_quartile": 13.242437975865084,
+    "maximum": 84.55954300726577
+  },
+  "growth_direction_counts": {
+    "up": 68,
+    "flat": 30,
+    "down": 22
+  },
+  "experimental": true
+}

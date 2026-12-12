@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowUpRightIcon, CaretDownIcon, FloppyDiskIcon, SparkleIcon } from "@phosphor-icons/react";
 import { CHANNELS } from "@/features/ai-studio/contracts";
 import { handoffKey, makeHandoff } from "@/lib/lab-transfer";
+import { SelectedArtist } from "./artist-selection";
 
 const sectionTitles = {
   identity: "Campaign identity", artist_analysis: "Artist analysis", audience: "Audience",
@@ -46,7 +47,7 @@ function Budget({ budget }) {
   </div>;
 }
 
-export default function AIStudio({ artists, initialId, uid }) {
+export default function AIStudio({ artists, initialId, asOf, uid }) {
   const router = useRouter();
   const [form, setForm] = useState({ ...defaults, artistId: artists.some(({ id }) => id === initialId) ? initialId : "" });
   const [concepts, setConcepts] = useState(null);
@@ -57,13 +58,24 @@ export default function AIStudio({ artists, initialId, uid }) {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const handling = useRef(false);
+  const activeRequest = useRef(null);
+  useEffect(() => () => activeRequest.current?.abort(), []);
   const currentArtist = artists.find(({ id }) => id === form.artistId);
   const storeKey = `vybe:studio-draft:${uid}`;
+  const evidence = result?.strategy?.artist_analysis?.source?.intelligence;
+  const selection = evidence ?? (currentArtist && currentArtist.source !== "label" ? {
+    artistId: currentArtist.id, dataMode: currentArtist.source === "real" ? "real_public_interest" : "synthetic",
+    asOf: currentArtist.id === initialId ? asOf : undefined,
+  } : null);
 
   function change(name, value) {
     setForm((previous) => ({ ...previous, [name]: value }));
     setConcepts(null);
     setSelectedConcept(null);
+    if (name === "artistId") {
+      setResult(null);
+      setExtras({});
+    }
   }
 
   function draft() {
@@ -75,7 +87,7 @@ export default function AIStudio({ artists, initialId, uid }) {
       throw new Error("Enter a duration between 1 and 365 days.");
     }
     return {
-      artist_ref: { id: currentArtist.id, source: currentArtist.source },
+      artist_ref: { id: currentArtist.id, source: currentArtist.source, asOf: currentArtist.id === initialId ? asOf : undefined },
       campaign: {
         objective: `${form.releaseType}: ${form.objective.trim()}`, budget: Number(form.budget), currency: "EUR",
         duration_days: Number(form.duration), target_market: form.market.trim() || undefined,
@@ -89,19 +101,21 @@ export default function AIStudio({ artists, initialId, uid }) {
   async function run(action, body, accept) {
     if (handling.current) return;
     handling.current = true;
+    const controller = new AbortController();
+    activeRequest.current = controller;
     setBusy(action);
     setNotice("");
     setError("");
     try {
       const request = typeof body === "function" ? body() : body;
       const response = await fetch(`/api/ai-studio/${action}`, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(request),
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(request), signal: controller.signal,
       });
       const payload = await response.json();
       if (!response.ok || !payload.success) throw new Error(payload.error?.message ?? "Could not generate this section.");
-      accept(payload, request);
+      if (!controller.signal.aborted) accept(payload, request);
     } catch (failure) {
-      setError(failure.message);
+      if (!controller.signal.aborted) setError(failure.message);
     } finally {
       handling.current = false;
       setBusy("");
@@ -154,17 +168,20 @@ export default function AIStudio({ artists, initialId, uid }) {
     try {
       const handoff = makeHandoff(result.strategy, result.brief);
       sessionStorage.setItem(handoffKey(uid), JSON.stringify(handoff));
-      router.push(`/label?artist=${encodeURIComponent(handoff.artist_ref.id)}&from=studio`);
+      const params = new URLSearchParams({ artist: handoff.artist_ref.id, from: "studio" });
+      if (handoff.artist_ref.asOf) params.set("asOf", handoff.artist_ref.asOf);
+      router.push(`/label?${params}`);
     } catch (failure) { setError(failure.message); }
   }
 
   return <div className="studio-workbench">
+    {currentArtist && <SelectedArtist context={selection} />}
     <form className="panel studio-brief" onSubmit={generate}>
       <h2>Campaign brief</h2>
       <fieldset disabled={!!busy}>
         <div className="studio-fields">
           <label>Artist<select required value={form.artistId} onChange={(event) => change("artistId", event.target.value)}>
-            <option value="">Select an artist</option>{artists.map(({ id, name, genre, source }) => <option value={id} key={id}>{name} · {genre} ({source === "label" ? "Label catalog" : "Discover"})</option>)}
+            <option value="">Select an artist</option>{artists.map(({ id, name, genre, source }) => <option value={id} key={id}>{name}{genre && ` · ${genre}`} ({source === "label" ? "Label catalog" : source === "real" ? "Wikipedia pageviews" : "Synthetic Discover"})</option>)}
           </select></label>
           <label>Release type<select value={form.releaseType} onChange={(event) => change("releaseType", event.target.value)}>{["Single", "EP", "Album", "Catalog campaign"].map((item) => <option key={item}>{item}</option>)}</select></label>
           <label>Campaign objective<input required maxLength={460} value={form.objective} onChange={(event) => change("objective", event.target.value)} /></label>
@@ -199,7 +216,8 @@ export default function AIStudio({ artists, initialId, uid }) {
         <h2>{result.strategy.identity.name}</h2><p>{result.strategy.identity.tagline}</p>
         {result.meta.disclosure && <p className="tool-note">{result.meta.disclosure}</p>}
         <div className="lab-draft-actions">
-          <button type="button" className="primary-button" onClick={transfer} disabled={!!busy}>Review in Label Simulator <ArrowUpRightIcon size={16} /></button>
+          {result.brief.artist_ref.source === "real" ? <span className="tool-note">Simulator transfer is available for synthetic artist plans.</span>
+            : <button type="button" className="primary-button" onClick={transfer} disabled={!!busy}>Review in Label Simulator <ArrowUpRightIcon size={16} /></button>}
           {Object.entries(extraActions).map(([action, name]) => <button className="secondary-button" type="button" key={action} disabled={!!busy} onClick={() => buildExtra(action)}>{name}</button>)}
         </div>
       </header>

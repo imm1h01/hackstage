@@ -27,6 +27,7 @@ export function artistLimitations(context) {
   if (!artist.history.length) limitations.push('Historical artist metrics were not supplied.');
   if (!artist.positioning) limitations.push('Existing artist positioning was not supplied.');
   if (synthetic) limitations.push('Artist analysis uses simulated demonstration data.');
+  if (context.source_evidence?.metric === 'public_interest_views') limitations.push('Wikimedia measures English Wikipedia article attention. The brief has no authorized listening evidence.');
   return limitations;
 }
 
@@ -63,6 +64,13 @@ export function analyzeArtist(context) {
     const indicator = Object.keys(simulator.performance)[0];
     if (indicator) opportunities.push('Include the simulated ' + indicator + ' indicator in the pilot review if a comparable live measure is available.');
   }
+  for (const action of context.source_evidence?.actions?.slice(0, 3) ?? []) {
+    if (action.suggested_action?.instruction) opportunities.push(action.suggested_action.instruction);
+  }
+  for (const risk of context.source_evidence?.risks?.slice(0, 3) ?? []) if (risk.title) risks.push(risk.title);
+  if (context.source_evidence?.metric === 'public_interest_views') {
+    opportunities.unshift('Review the dates of Wikipedia pageview changes and validate any release hypothesis with a campaign measurement.');
+  }
   if (!opportunities.length) opportunities.push('Review the opening of two artist-owned clips with listeners of ' + artist.genre + ' to establish a baseline.');
   return {
     overall_assessment: artist.name + ' can use ' + (artist.positioning ?? 'its ' + artist.genre + ' identity') +
@@ -72,11 +80,11 @@ export function analyzeArtist(context) {
   };
 }
 
-export function artistSource({ artist, synthetic, simulator }) {
+export function artistSource({ artist, synthetic, simulator, source_evidence }) {
   return {
     id: artist.id, genre: artist.genre, country: artist.country, positioning: artist.positioning,
     metrics: artist.metrics, breakout_score: artist.breakout_score, history: artist.history,
-    synthetic, simulator: simulator ? { ...simulator, simulated: true } : null,
+    synthetic, intelligence: source_evidence ?? null, simulator: simulator ? { ...simulator, simulated: true } : null,
   };
 }
 

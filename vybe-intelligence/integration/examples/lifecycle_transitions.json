@@ -1,0 +1,202 @@
+{
+  "artist_id": "vybe-010",
+  "artist_name": "Brindle Driftglass",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_source": "synthetic",
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "analysis_start_date": "2025-05-31",
+  "analysis_end_date": "2025-06-29",
+  "lifecycle_version": "lifecycle-1.0.0",
+  "feature_version": "trend-dna-1.0.0",
+  "primary_metric": "streams",
+  "metric_unit": "streams_per_day",
+  "transitions": [
+    {
+      "id": "2025-02-21-stable-uncertain",
+      "previous_state": "stable",
+      "new_state": "uncertain",
+      "onset_date": "2025-02-17",
+      "confirmation_date": "2025-02-21",
+      "triggering_metrics": "streams",
+      "evidence": {
+        "short_slope": 0.01380543,
+        "medium_slope": 0.0,
+        "long_slope": -0.00065738,
+        "acceleration": 0.00382492,
+        "divergence": 0.01446281,
+        "growth_pct": 6.38080653,
+        "residual_dispersion": 0.04377847,
+        "raw_residual_dispersion": 0.12915251,
+        "positive_persistence": 0.28571429,
+        "negative_persistence": 0.64285714,
+        "consistency": 74.68757198
+      },
+      "rationale": "Available indicators have mixed direction or high dispersion.",
+      "data_quality": {
+        "status": "sufficient",
+        "expected": 30,
+        "observed": 30,
+        "missing": 0,
+        "invalid": 0,
+        "duplicate_dates": 0
+      }
+    },
+    {
+      "id": "2025-03-02-uncertain-stable",
+      "previous_state": "uncertain",
+      "new_state": "stable",
+      "onset_date": "2025-02-28",
+      "confirmation_date": "2025-03-02",
+      "triggering_metrics": "streams",
+      "evidence": {
+        "short_slope": 0.00236799,
+        "medium_slope": 0.00119248,
+        "long_slope": 0.00016823,
+        "acceleration": -0.00163392,
+        "divergence": 0.00219976,
+        "growth_pct": 1.43953935,
+        "residual_dispersion": 0.00882726,
+        "raw_residual_dispersion": 0.09518018,
+        "positive_persistence": 0.64285714,
+        "negative_persistence": 0.07142857,
+        "consistency": 94.28497063
+      },
+      "rationale": "Short and medium trends are near flat with limited dispersion.",
+      "data_quality": {
+        "status": "sufficient",
+        "expected": 30,
+        "observed": 30,
+        "missing": 0,
+        "invalid": 0,
+        "duplicate_dates": 0
+      }
+    },
+    {
+      "id": "2025-04-01-stable-viral",
+      "previous_state": "stable",
+      "new_state": "viral",
+      "onset_date": "2025-04-01",
+      "confirmation_date": "2025-04-01",
+      "triggering_metrics": "streams",
+      "evidence": {
+        "short_slope": -0.01059916,
+        "medium_slope": -0.00501714,
+        "long_slope": 0.0,
+        "acceleration": -0.00151417,
+        "divergence": -0.01059916,
+        "growth_pct": -5.16160154,
+        "residual_dispersion": 0.01855418,
+        "raw_residual_dispersion": 0.10441305,
+        "positive_persistence": 0.5,
+        "negative_persistence": 0.35714286,
+        "consistency": 88.36497225
+      },
+      "rationale": "Activity is within a detected high-amplitude positive event.",
+      "data_quality": {
+        "status": "sufficient",
+        "expected": 30,
+        "observed": 30,
+        "missing": 0,
+        "invalid": 0,
+        "duplicate_dates": 0
+      }
+    },
+    {
+      "id": "2025-04-15-viral-peak",
+      "previous_state": "viral",
+      "new_state": "peak",
+      "onset_date": "2025-04-15",
+      "confirmation_date": "2025-04-15",
+      "triggering_metrics": "streams",
+      "evidence": {
+        "short_slope": -0.00578391,
+        "medium_slope": 0.00203471,
+        "long_slope": 0.0326664,
+        "acceleration": -0.01403594,
+        "divergence": -0.03845031,
+        "growth_pct": -2.85053929,
+        "residual_dispersion": 0.02897973,
+        "raw_residual_dispersion": 0.09188344,
+        "positive_persistence": 0.64285714,
+        "negative_persistence": 0.35714286,
+        "consistency": 82.43185769
+      },
+      "rationale": "A recent local maximum has been confirmed with trailing observations.",
+      "data_quality": {
+        "status": "sufficient",
+        "expected": 30,
+        "observed": 30,
+        "missing": 0,
+        "invalid": 0,
+        "duplicate_dates": 0
+      }
+    },
+    {
+      "id": "2025-04-24-peak-uncertain",
+      "previous_state": "peak",
+      "new_state": "uncertain",
+      "onset_date": "2025-04-20",
+      "confirmation_date": "2025-04-24",
+      "triggering_metrics": "streams",
+      "evidence": {
+        "short_slope": 0.01221697,
+        "medium_slope": 0.00870114,
+        "long_slope": 0.01221697,
+        "acceleration": 0.00174528,
+        "divergence": 0.0,
+        "growth_pct": 7.60552422,
+        "residual_dispersion": 0.01126047,
+        "raw_residual_dispersion": 0.07218397,
+        "positive_persistence": 0.5,
+        "negative_persistence": 0.28571429,
+        "consistency": 92.76787341
+      },
+      "rationale": "Available indicators have mixed direction or high dispersion.",
+      "data_quality": {
+        "status": "sufficient",
+        "expected": 30,
+        "observed": 30,
+        "missing": 0,
+        "invalid": 0,
+        "duplicate_dates": 0
+      }
+    },
+    {
+      "id": "2025-05-03-uncertain-stable",
+      "previous_state": "uncertain",
+      "new_state": "stable",
+      "onset_date": "2025-05-01",
+      "confirmation_date": "2025-05-03",
+      "triggering_metrics": "streams",
+      "evidence": {
+        "short_slope": 0.00036134,
+        "medium_slope": 0.000271,
+        "long_slope": 0.00362483,
+        "acceleration": -0.00010324,
+        "divergence": -0.0032635,
+        "growth_pct": 1.53485013,
+        "residual_dispersion": 0.00120537,
+        "raw_residual_dispersion": 0.0521995,
+        "positive_persistence": 0.71428571,
+        "negative_persistence": 0.07142857,
+        "consistency": 99.19964274
+      },
+      "rationale": "Short and medium trends are near flat with limited dispersion.",
+      "data_quality": {
+        "status": "sufficient",
+        "expected": 30,
+        "observed": 30,
+        "missing": 0,
+        "invalid": 0,
+        "duplicate_dates": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "artist": {
+    "artist_id": "vybe-012",
+    "name": "Brindle Flintlight",
+    "genre": "Indie",
+    "country": "JP"
+  },
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "methodology_version": "strategic-recommendations-1.0.0",
+  "data_quality": "sufficient",
+  "observed_evidence": [
+    {
+      "metric": "stream_coverage",
+      "value": 1.0,
+      "unit": "fraction",
+      "source": "coverage",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "momentum",
+      "value": 25.605104028,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "momentum_raw",
+      "value": -30.9135977337,
+      "unit": "percent",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "acceleration",
+      "value": 80.4133849979,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "consistency",
+      "value": 0.2114773729,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "virality",
+      "value": 62.4950349268,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "engagement_quality",
+      "value": 17.7932691494,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "engagement_quality_raw",
+      "value": 0.0444831729,
+      "unit": "saves_per_listener_day",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "audience_loyalty_proxy",
+      "value": 24.2990812338,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "audience_loyalty_proxy_raw",
+      "value": 1.4859816247,
+      "unit": "streams_per_listener_day",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "growth_sustainability",
+      "value": 30.8255338467,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "trend_persistence",
+      "value": 66.6666666667,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "anomaly_score",
+      "value": 62.4950349268,
+      "unit": "score_0_to_100",
+      "source": "trend_dna",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "breakout_score",
+      "value": 41.028991462607,
+      "unit": "score_0_to_100",
+      "source": "breakout",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "fragility_penalty",
+      "value": 2.1615303391444534,
+      "unit": "score_points",
+      "source": "breakout",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "core_evidence_available",
+      "value": true,
+      "unit": "boolean",
+      "source": "coverage",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "latest_positive_anomaly_z",
+      "value": 7.8455748786,
+      "unit": "robust_z",
+      "source": "anomaly",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "lifecycle_state",
+      "value": "uncertain",
+      "unit": "state",
+      "source": "lifecycle",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "lifecycle_confirmed",
+      "value": true,
+      "unit": "boolean",
+      "source": "lifecycle",
+      "reference_date": "2025-06-27"
+    },
+    {
+      "metric": "drawdown_fraction",
+      "value": 0.30421377183967113,
+      "unit": "fraction",
+      "source": "lifecycle",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "viral_followup_evidence",
+      "value": true,
+      "unit": "boolean",
+      "source": "lifecycle",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "viral_kind",
+      "value": "isolated_spike",
+      "unit": "event_kind",
+      "source": "lifecycle",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "viral_robust_z",
+      "value": 7.845574878637861,
+      "unit": "robust_z",
+      "source": "lifecycle",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "viral_peak_streams",
+      "value": 9001.0,
+      "unit": "streams",
+      "source": "lifecycle",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_cohort",
+      "value": "Indie",
+      "unit": "genre",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_opportunity_score",
+      "value": 42.73506780440681,
+      "unit": "score_0_to_100",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_aggregate_growth_pct",
+      "value": -5.002797825985594,
+      "unit": "percent",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_median_artist_growth",
+      "value": -1.6666666666666718,
+      "unit": "percent",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_positive_growth_breadth",
+      "value": 0.47619047619047616,
+      "unit": "fraction",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_eligible_artists",
+      "value": 21.0,
+      "unit": "artists",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    },
+    {
+      "metric": "genre_hhi",
+      "value": 0.07447622869874568,
+      "unit": "fraction",
+      "source": "market",
+      "reference_date": "2025-06-29"
+    }
+  ],
+  "forecast_evidence": {
+    "horizon_days": 14,
+    "as_of": "2025-06-29",
+    "model_id": "ensemble_ets_xgboost",
+    "fallback_used": false,
+    "fallback_reason": null,
+    "interval_level": 80,
+    "predicted_growth_pct": -23.256189046192212,
+    "growth_lower_pct": -73.76354100828055,
+    "growth_upper_pct": 124.37867253086496,
+    "reliable_for_rule": false,
+    "reliability_warnings": [
+      "synthetic_validation_only",
+      "wide_prediction_interval"
+    ],
+    "limitations": [
+      "Evidence comes from one synthetic dataset and is not real-world validation.",
+      "Artist forecasts from the same origin share one calendar period, so they are correlated samples, not independent observations."
+    ]
+  },
+  "forecast_unavailable_reason": null,
+  "comparables": [],
+  "risks": [
+    {
+      "recommendation_id": "vybe-012:recent_viral_followup:1.0.0:2025-06-29:30",
+      "rule_id": "recent_viral_followup",
+      "title": "Review post-event activity",
+      "priority": "high",
+      "evidence": [
+        {
+          "metric": "viral_followup_evidence",
+          "value": true,
+          "unit": "boolean",
+          "source": "lifecycle",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "viral_peak_streams",
+          "value": 9001.0,
+          "unit": "streams",
+          "source": "lifecycle",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "viral_robust_z",
+          "value": 7.845574878637861,
+          "unit": "robust_z",
+          "source": "lifecycle",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "viral_kind",
+          "value": "isolated_spike",
+          "unit": "event_kind",
+          "source": "lifecycle",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "latest_positive_anomaly_z",
+          "value": 7.8455748786,
+          "unit": "robust_z",
+          "source": "anomaly",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "stream_coverage",
+          "value": 1.0,
+          "unit": "fraction",
+          "source": "coverage",
+          "reference_date": "2025-06-29"
+        }
+      ]
+    },
+    {
+      "recommendation_id": "vybe-012:drawdown_monitor:1.0.0:2025-06-29:30",
+      "rule_id": "drawdown_monitor",
+      "title": "Investigate the drawdown",
+      "priority": "medium",
+      "evidence": [
+        {
+          "metric": "drawdown_fraction",
+          "value": 0.30421377183967113,
+          "unit": "fraction",
+          "source": "lifecycle",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "momentum",
+          "value": 25.605104028,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "stream_coverage",
+          "value": 1.0,
+          "unit": "fraction",
+          "source": "coverage",
+          "reference_date": "2025-06-29"
+        }
+      ]
+    }
+  ],
+  "assumptions": [
+    "Compare observations through the inclusive cutoff in the requested analysis window.",
+    "Treat forecast and similarity signals as supporting research evidence.",
+    "The source of the market context is the artist's primary genre cohort."
+  ],
+  "limitations": [
+    "Current evidence describes synthetic artist activity.",
+    "Suggested actions are hypotheses. Campaign effectiveness requires separate validation.",
+    "Scores and priorities express descriptive evidence and review order."
+  ],
+  "items": [
+    {
+      "rule_id": "recent_viral_followup",
+      "rule_version": "1.0.0",
+      "category": "viral_event_followup",
+      "kind": "risk",
+      "title": "Review post-event activity",
+      "description": "The latest recent viral event is ongoing, isolated or followed by a material decline.",
+      "suggested_action": {
+        "code": "review_post_event",
+        "instruction": "Review stream and engagement evidence after the event before increasing exposure.",
+        "requires_validation": true
+      },
+      "priority": "high",
+      "urgency": "soon",
+      "time_horizon_days": 7,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "viral_followup_evidence",
+          "operator": "eq",
+          "threshold": true
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ],
+      "recommendation_id": "vybe-012:recent_viral_followup:1.0.0:2025-06-29:30",
+      "artist_id": "vybe-012",
+      "rationale": "Viral peak streams 9001. Viral robust z 7.846. Viral kind isolated_spike. Latest positive anomaly z 7.846. Stream coverage 1.",
+      "evidence": [
+        {
+          "metric": "viral_followup_evidence",
+          "value": true,
+          "unit": "boolean",
+          "source": "lifecycle",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "viral_peak_streams",
+          "value": 9001.0,
+          "unit": "streams",
+          "source": "lifecycle",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "viral_robust_z",
+          "value": 7.845574878637861,
+          "unit": "robust_z",
+          "source": "lifecycle",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "viral_kind",
+          "value": "isolated_spike",
+          "unit": "event_kind",
+          "source": "lifecycle",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "latest_positive_anomaly_z",
+          "value": 7.8455748786,
+          "unit": "robust_z",
+          "source": "anomaly",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "stream_coverage",
+          "value": 1.0,
+          "unit": "fraction",
+          "source": "coverage",
+          "reference_date": "2025-06-29"
+        }
+      ],
+      "related_signals": [
+        "high_volatility",
+        "unusual_positive_spike"
+      ],
+      "related_risks": [],
+      "related_artist_ids": [],
+      "data_quality": "sufficient",
+      "availability": "available"
+    },
+    {
+      "rule_id": "drawdown_monitor",
+      "rule_version": "1.0.0",
+      "category": "risk_management",
+      "kind": "risk",
+      "title": "Investigate the drawdown",
+      "description": "Activity is substantially below its tracked peak and observed momentum is negative.",
+      "suggested_action": {
+        "code": "investigate_decline",
+        "instruction": "Review the timing and persistence of decline and check for measurement changes.",
+        "requires_validation": true
+      },
+      "priority": "medium",
+      "urgency": "soon",
+      "time_horizon_days": 7,
+      "minimum_stream_coverage": 0.75,
+      "required_conditions": [
+        {
+          "metric": "drawdown_fraction",
+          "operator": "gte",
+          "threshold": 0.25
+        },
+        {
+          "metric": "momentum",
+          "operator": "lte",
+          "threshold": 45.0
+        }
+      ],
+      "limitations": [
+        "Current evidence describes synthetic artist activity."
+      ],
+      "recommendation_id": "vybe-012:drawdown_monitor:1.0.0:2025-06-29:30",
+      "artist_id": "vybe-012",
+      "rationale": "Drawdown fraction 0.3042. Momentum 25.61. Stream coverage 1.",
+      "evidence": [
+        {
+          "metric": "drawdown_fraction",
+          "value": 0.30421377183967113,
+          "unit": "fraction",
+          "source": "lifecycle",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "momentum",
+          "value": 25.605104028,
+          "unit": "score_0_to_100",
+          "source": "trend_dna",
+          "reference_date": "2025-06-29"
+        },
+        {
+          "metric": "stream_coverage",
+          "value": 1.0,
+          "unit": "fraction",
+          "source": "coverage",
+          "reference_date": "2025-06-29"
+        }
+      ],
+      "related_signals": [
+        "high_volatility",
+        "unusual_positive_spike"
+      ],
+      "related_risks": [],
+      "related_artist_ids": [],
+      "data_quality": "sufficient",
+      "availability": "available"
+    }
+  ],
+  "matched_count": 2,
+  "limit": 10
+}

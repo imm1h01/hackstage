@@ -1,0 +1,265 @@
+{
+  "forecasting_version": "forecasting-1.0.0",
+  "feature_schema_version": "forecast-features-1.0.0",
+  "calibration_version": "split-conformal-normalized-log-1.0.0",
+  "selection_rule_version": "dev-macro-mase-1pct-simplest-1.0.0",
+  "ranking_version": "predictive-breakout-1.0.0",
+  "horizons": [
+    7,
+    14,
+    30
+  ],
+  "interval_levels": [
+    80,
+    95
+  ],
+  "metrics": [
+    {
+      "metric": "streams",
+      "unit": "streams_per_day",
+      "semantics": "Daily additive stream count on each calendar date. Not cumulative.",
+      "additive_total": true
+    },
+    {
+      "metric": "listeners",
+      "unit": "listeners_per_day",
+      "semantics": "Daily listener count on each calendar date. Daily listeners are not additive across days because one person can listen on several days.",
+      "additive_total": false
+    }
+  ],
+  "models": [
+    {
+      "model_id": "naive",
+      "family": "baseline",
+      "version": "naive-1.0.0",
+      "complexity_rank": 0,
+      "description": "Repeats the latest valid daily observation.",
+      "requires_artifact": false,
+      "selected_for": []
+    },
+    {
+      "model_id": "seasonal_naive",
+      "family": "baseline",
+      "version": "seasonal-naive-7-1.0.0",
+      "complexity_rank": 1,
+      "description": "Repeats the most recent observed 7-day weekly cycle.",
+      "requires_artifact": false,
+      "selected_for": []
+    },
+    {
+      "model_id": "moving_average_7",
+      "family": "baseline",
+      "version": "moving-average-7-1.0.0",
+      "complexity_rank": 2,
+      "description": "Repeats the mean of the last 7 calendar days (at least 4 valid values).",
+      "requires_artifact": false,
+      "selected_for": []
+    },
+    {
+      "model_id": "robust_trend",
+      "family": "baseline",
+      "version": "robust-log-trend-1.0.0",
+      "complexity_rank": 3,
+      "description": "Damped Theil-Sen log-scale trend from the last 28 days, anchored at the 7-day mean.",
+      "requires_artifact": false,
+      "selected_for": []
+    },
+    {
+      "model_id": "ets",
+      "family": "statistical",
+      "version": "ets-aicc-log1p-1.0.0",
+      "complexity_rank": 4,
+      "description": "Exponential smoothing state space model on log1p values. AICc picks one of four fixed configurations per fit.",
+      "requires_artifact": false,
+      "selected_for": []
+    },
+    {
+      "model_id": "ridge_global",
+      "family": "machine_learning",
+      "version": "ridge-global-direct-1.0.0",
+      "complexity_rank": 5,
+      "description": "Pooled ridge regression on point-in-time features with one direct row per step.",
+      "requires_artifact": true,
+      "selected_for": []
+    },
+    {
+      "model_id": "xgboost_global",
+      "family": "machine_learning",
+      "version": "xgboost-global-direct-1.0.0",
+      "complexity_rank": 6,
+      "description": "Pooled gradient-boosted trees on point-in-time features with one direct row per step.",
+      "requires_artifact": true,
+      "selected_for": []
+    },
+    {
+      "model_id": "ensemble_ets_xgboost",
+      "family": "ensemble",
+      "version": "ensemble-equal-ets-xgboost-1.0.0",
+      "complexity_rank": 7,
+      "description": "Fixed equal-weight mean of the ETS and XGBoost daily paths.",
+      "requires_artifact": true,
+      "selected_for": [
+        "listeners:14",
+        "listeners:30",
+        "listeners:7",
+        "streams:14",
+        "streams:30",
+        "streams:7"
+      ]
+    }
+  ],
+  "fallback_chain": [
+    "ets",
+    "seasonal_naive",
+    "moving_average_7",
+    "naive"
+  ],
+  "a_priori_default": "ets",
+  "split": {
+    "dataset_start": "2025-01-01",
+    "dataset_end": "2025-06-29",
+    "development_origins": [
+      "2025-03-14",
+      "2025-03-21",
+      "2025-03-28",
+      "2025-04-04",
+      "2025-04-11",
+      "2025-04-18",
+      "2025-04-25",
+      "2025-05-02",
+      "2025-05-09",
+      "2025-05-16",
+      "2025-05-23"
+    ],
+    "development_target_end": "2025-05-30",
+    "holdout_origins": {
+      "7": [
+        "2025-05-30",
+        "2025-06-06",
+        "2025-06-13",
+        "2025-06-20"
+      ],
+      "14": [
+        "2025-05-30",
+        "2025-06-06",
+        "2025-06-13"
+      ],
+      "30": [
+        "2025-05-30"
+      ]
+    },
+    "selection_cutoff": "2025-05-30"
+  },
+  "feature_groups": {
+    "series": [
+      "log_level",
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "lag_7",
+      "lag_14",
+      "lag_28",
+      "mean_14",
+      "mean_28",
+      "previous_week_mean",
+      "growth_7",
+      "growth_14",
+      "growth_28",
+      "volatility_7",
+      "volatility_28",
+      "robust_dispersion_28",
+      "min_28",
+      "max_28",
+      "slope_14",
+      "slope_28",
+      "drawdown"
+    ],
+    "context_trend_dna_and_causal_lifecycle": [
+      "dna_momentum",
+      "dna_acceleration",
+      "dna_consistency",
+      "dna_virality",
+      "dna_engagement_quality",
+      "dna_audience_loyalty_proxy",
+      "dna_growth_sustainability",
+      "dna_trend_persistence",
+      "dna_anomaly_score",
+      "state_emerging",
+      "state_rising",
+      "state_accelerating",
+      "state_viral",
+      "state_peak",
+      "state_stable",
+      "state_declining",
+      "state_recovery",
+      "state_dormant",
+      "state_uncertain",
+      "lifecycle_candidate_differs",
+      "lifecycle_days_in_state",
+      "lifecycle_short_slope",
+      "lifecycle_medium_slope",
+      "lifecycle_long_slope",
+      "lifecycle_acceleration",
+      "lifecycle_growth_pct",
+      "lifecycle_residual_dispersion",
+      "lifecycle_positive_persistence",
+      "lifecycle_negative_persistence"
+    ],
+    "step": [
+      "step",
+      "target_weekday",
+      "seasonal_lag"
+    ]
+  },
+  "formulas": {
+    "growth_pct": "100 * (A / B - 1), where A is the mean predicted value over the last 7 forecast days and B is the mean observed value over the 7 calendar days ending at as_of. Unavailable when B is missing or below 1.",
+    "total_predicted_value": "Sum of daily point forecasts over the horizon (streams only).",
+    "global_target": "log1p(value at T+h) - log1p(mean of the 7 days ending at T)",
+    "global_prediction": "expm1(log1p(7-day mean) + predicted ratio), ratio clipped to the training target range",
+    "interval": "expm1(log1p(point) +/- q_step * max(volatility_28, 0.02)), lower bound floored at 0",
+    "mase": "mean |error| / mean |y_t - y_(t-1)| over the training series up to the origin",
+    "wape": "sum |error| / sum |actual|",
+    "directional_accuracy": "Share of forecasts whose end-block growth class (up/flat/down, flat within +/-5%) matches the realized class",
+    "breakout_event_offline": "End-block growth >= 20% with a baseline >= 100 per day"
+  },
+  "interval_interpretation": "Experimental prediction intervals for individual future daily values, not confidence intervals for a mean. Bounds are point * exp(+/- q * s) on the log1p scale, where q is a split-conformal quantile of development residuals divided by each series' trailing 28-day log-change volatility s. Nominal coverage is not guaranteed for dependent, shifting series. Compare nominal levels with the reported holdout empirical coverage.",
+  "selection_rule": "Per metric and horizon, choose the candidate with the lowest development macro MASE among models with at least 95% development coverage. Prefer the simplest model within 1% of that score. Break ties by complexity and then identifier. Use only development origins whose targets end on or before the selection cutoff.",
+  "leakage_controls": [
+    "Features at origin T read observations dated on or before T through trailing windows only.",
+    "Pooled models used at T were trained only on rows whose targets are dated on or before the model training cutoff, and that cutoff is on or before T.",
+    "Model selection, XGBoost configuration and interval calibration use development targets dated on or before the selection cutoff. As-of dates before that cutoff use an a priori default and no intervals.",
+    "Lifecycle features come from the causal forward pass, never from retrospective regimes.",
+    "Private behavior labels are never read by training features or by the service.",
+    "Forecast caches are keyed by dataset, versions, artifact identity, artist, metric and as_of."
+  ],
+  "limitations": [
+    "All data is synthetic. Results do not describe real artists or markets.",
+    "The 30-day holdout has one origin, so its metrics have high sampling variance.",
+    "Tasks 03 and 04 analysed the same dataset. The holdout is untouched by Task 05 decisions but not by earlier project work.",
+    "Point forecasts approximate conditional medians. Totals are sums of daily point forecasts, not unbiased expected totals.",
+    "Daily listener counts are not additive across days, so listener totals are not reported.",
+    "Predictive ranking values are growth estimates, not probabilities of success."
+  ],
+  "reliability_version": "forecast-reliability-1.0.0",
+  "reliability_rules": {
+    "synthetic_validation_only": "Always present. All evaluation evidence comes from synthetic data and is not real-world validation.",
+    "evaluation_unavailable": "No final-holdout evidence can be shown: the evaluation report is missing, the requested model or ranking configuration has no holdout record, or the holdout ends after as_of.",
+    "holdout_evaluation_postdates_as_of": "A final-holdout report exists, but its last target date is after as_of, so it was not available when the forecast would have been issued.",
+    "limited_evaluation_origins": "Evidence is shown and the horizon has fewer than 3 final-holdout forecast origins.",
+    "experimental_long_horizon": "horizon_days >= 30.",
+    "wide_prediction_interval": "This forecast's mean of (upper - lower) / max(point, 1) over its horizon is >= 1. Computed from the forecast itself, so it is available at as_of.",
+    "weak_historical_breakout_precision": "Evidence is shown and the predictive ordering's mean final-holdout precision@10 is lower than the best descriptive reference ordering (heuristic Breakout score, momentum, recent growth or popularity)."
+  },
+  "suggested_discovery_horizon_days": 14,
+  "recommended_display_interval_level": 80,
+  "output_semantics": {
+    "predicted_value": "Daily point forecasts are back-transformed from the log1p scale without a mean bias correction. They approximate conditional medians, not calibrated expected values.",
+    "total_predicted_value": "Sum of daily point forecasts. Not a guaranteed or bias-corrected expected total.",
+    "expected_growth_pct": "Growth of the median-like end-block point forecast against the observed 7-day baseline. 'Expected' is a legacy field name, not a statistical expectation.",
+    "conservative_growth_pct": "Growth implied by the lower end-block prediction bound at the requested level. Not a probability.",
+    "ranking_value": "A growth estimate used for ordering. Not a probability of breakout.",
+    "prediction_interval": "Marginal per-day band calibrated on pooled development residuals. Coverage is a catalog-level historical rate, not a per-artist confidence, and does not cover a whole trajectory simultaneously.",
+    "directional_accuracy": "Share of end-block up/flat/down classes predicted correctly. It is not overall forecasting accuracy.",
+    "wape": "Pooled absolute error divided by pooled actual values. 1 - WAPE is not an accuracy percentage."
+  }
+}

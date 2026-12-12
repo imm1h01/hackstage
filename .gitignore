@@ -34,12 +34,14 @@ database-debug.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # Label Simulator local state and environments
 services/label-simulator/.progress/
 services/arena/.progress/
 services/label-simulator/.venv/
 **/__pycache__/
+**/.pytest_cache/
 
 # vercel
 .vercel

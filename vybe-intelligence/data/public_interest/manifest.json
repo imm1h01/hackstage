@@ -1,0 +1,921 @@
+{
+  "schema_version": "vybe-public-interest-1",
+  "metric": "public_interest_views",
+  "unit": "daily human pageviews of the English Wikipedia article",
+  "source": "Wikimedia Analytics API",
+  "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/{project}/{access}/{agent}/{title}/daily/{start}/{end}",
+  "license": "CC0-1.0",
+  "project": "en.wikipedia",
+  "access": "all-access",
+  "agent": "user",
+  "collected_at": "2026-12-12T16:49:01+00:00",
+  "period": {
+    "start": "2026-06-15",
+    "end": "2026-12-11"
+  },
+  "artists": [
+    {
+      "artist_id": "vybe-real-fe9e6bd2ee105250ade4bcaeec768c05",
+      "name": "Michael Jackson",
+      "cohort": "mainstream",
+      "wikidata": "Q2831",
+      "title": "Michael Jackson",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-29034778a3dd5ffc89f6fa62ecaea152",
+      "name": "Shakira",
+      "cohort": "mainstream",
+      "wikidata": "Q34424",
+      "title": "Shakira",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-6eef505c7b245421a3e35f60d9bd7ae2",
+      "name": "The Beatles",
+      "cohort": "mainstream",
+      "wikidata": "Q1299",
+      "title": "The Beatles",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-2c89d0e6dd525752a2c7b0bf58d954dd",
+      "name": "Queen",
+      "cohort": "mainstream",
+      "wikidata": "Q15862",
+      "title": "Queen (band)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-98af6013bf1851d7b89247d7603c6982",
+      "name": "Lady Gaga",
+      "cohort": "mainstream",
+      "wikidata": "Q19848",
+      "title": "Lady Gaga",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-924ee731535352beb07dea8cce86c6a2",
+      "name": "Justin Bieber",
+      "cohort": "mainstream",
+      "wikidata": "Q34086",
+      "title": "Justin Bieber",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-81f7bac4314c5a62b6bce7bcf1130f4d",
+      "name": "Beyoncé",
+      "cohort": "mainstream",
+      "wikidata": "Q36153",
+      "title": "Beyoncé",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-252a78434c20587598370d2a0eeea6d9",
+      "name": "Selena Gomez",
+      "cohort": "mainstream",
+      "wikidata": "Q83287",
+      "title": "Selena Gomez",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-d4a2971df3f85827b93b4045e51221c5",
+      "name": "Madonna",
+      "cohort": "mainstream",
+      "wikidata": "Q1744",
+      "title": "Madonna",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-64f7b3518e01582da04f812a175f3a3b",
+      "name": "Eminem",
+      "cohort": "mainstream",
+      "wikidata": "Q5608",
+      "title": "Eminem",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-0d9abbd728665d81a192cd3c56e1a739",
+      "name": "Taylor Swift",
+      "cohort": "mainstream",
+      "wikidata": "Q26876",
+      "title": "Taylor Swift",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-c9d628a1ffdb5bfcb97abb214eb2c2ec",
+      "name": "ABBA",
+      "cohort": "mainstream",
+      "wikidata": "Q18233",
+      "title": "ABBA",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-5b2b2ad90ad65a58b8b8dae43ce055cb",
+      "name": "Lana Del Rey",
+      "cohort": "mainstream",
+      "wikidata": "Q37150",
+      "title": "Lana Del Rey",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-03d32e40e712571091f7b35dd499e1d1",
+      "name": "Céline Dion",
+      "cohort": "mainstream",
+      "wikidata": "Q5105",
+      "title": "Celine Dion",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-8b22fecb68a05d9e951976804b8dd384",
+      "name": "Rihanna",
+      "cohort": "mainstream",
+      "wikidata": "Q36844",
+      "title": "Rihanna",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-6d43f4e079ea5d68baeb2a50471fd8ab",
+      "name": "Bob Marley",
+      "cohort": "mainstream",
+      "wikidata": "Q409",
+      "title": "Bob Marley",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-7d145953a9ab51ae956806a761a151da",
+      "name": "The Rolling Stones",
+      "cohort": "mainstream",
+      "wikidata": "Q11036",
+      "title": "The Rolling Stones",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-a8a4a0915ef05453a80fff63f1e82b58",
+      "name": "Ariana Grande",
+      "cohort": "mainstream",
+      "wikidata": "Q151892",
+      "title": "Ariana Grande",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-b27b1809e7b65d85b508843b2388b775",
+      "name": "Whitney Houston",
+      "cohort": "mainstream",
+      "wikidata": "Q34389",
+      "title": "Whitney Houston",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-d47b31a82b2f5fd4b2f9727339005dea",
+      "name": "Metallica",
+      "cohort": "mainstream",
+      "wikidata": "Q15920",
+      "title": "Metallica",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-2970e686acf853dfb92712cf285e703c",
+      "name": "BTS",
+      "cohort": "mainstream",
+      "wikidata": "Q13580495",
+      "title": "BTS",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-6a883a3a9a7756459467096a75bc7010",
+      "name": "Miley",
+      "cohort": "mainstream",
+      "wikidata": "Q4235",
+      "title": "Miley Cyrus",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-e35b41e48b1459b1858732cf1b102704",
+      "name": "David Bowie",
+      "cohort": "mainstream",
+      "wikidata": "Q5383",
+      "title": "David Bowie",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-e4962eb0ae2f56ccbb2f14aab19950b6",
+      "name": "Adele",
+      "cohort": "mainstream",
+      "wikidata": "Q23215",
+      "title": "Adele",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-d46c415c2d025091a9825adb64960e2e",
+      "name": "Mariah Carey",
+      "cohort": "mainstream",
+      "wikidata": "Q41076",
+      "title": "Mariah Carey",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-333d43ff74925dec9ef00350da4082e6",
+      "name": "Pink Floyd",
+      "cohort": "mainstream",
+      "wikidata": "Q2306",
+      "title": "Pink Floyd",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-b9c167ac0a755b00873b490e07338613",
+      "name": "Linkin Park",
+      "cohort": "mainstream",
+      "wikidata": "Q261",
+      "title": "Linkin Park",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-21609889324c5496af141bcb8cdc4d37",
+      "name": "Blackpink",
+      "cohort": "mainstream",
+      "wikidata": "Q25056945",
+      "title": "Blackpink",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-7f791d5d4a9f5d1397f42dcfee220f0f",
+      "name": "Billie Eillish",
+      "cohort": "mainstream",
+      "wikidata": "Q29564107",
+      "title": "Billie Eilish",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-eb85dc93f0e45f5d8790794a51d05b06",
+      "name": "Nirvana",
+      "cohort": "mainstream",
+      "wikidata": "Q11649",
+      "title": "Nirvana (band)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-8ec09a45e65d5739a845651c1b5f17ea",
+      "name": "U2",
+      "cohort": "mainstream",
+      "wikidata": "Q396",
+      "title": "U2",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-1ee6b4558cb957388bb35044078ef614",
+      "name": "Prince",
+      "cohort": "mainstream",
+      "wikidata": "Q7542",
+      "title": "Prince (musician)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-9bf0fa171eb4515f9cb00d22e7268c20",
+      "name": "Nicki Minaj",
+      "cohort": "mainstream",
+      "wikidata": "Q162202",
+      "title": "Nicki Minaj",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-b4ce5250a0a559218d384a5c474099e9",
+      "name": "Bruno Mars",
+      "cohort": "mainstream",
+      "wikidata": "Q1450",
+      "title": "Bruno Mars",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-89cfbcbb16a05e289726c3bd7ef00239",
+      "name": "Dua Lipa",
+      "cohort": "mainstream",
+      "wikidata": "Q21914464",
+      "title": "Dua Lipa",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-1029f15315e8567986bd67c522829c09",
+      "name": "Elton John",
+      "cohort": "mainstream",
+      "wikidata": "Q2808",
+      "title": "Elton John",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-de1b5aa6e19e58d3a16d659b0ef72900",
+      "name": "Psy",
+      "cohort": "mainstream",
+      "wikidata": "Q20150",
+      "title": "Psy",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-e9deaf4b6bce5293ab8cf50552cd2f01",
+      "name": "Coldplay",
+      "cohort": "mainstream",
+      "wikidata": "Q45188",
+      "title": "Coldplay",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-956d0b5b20105a37ae83e12a3bc7b469",
+      "name": "Snoop Dogg",
+      "cohort": "mainstream",
+      "wikidata": "Q6096",
+      "title": "Snoop Dogg",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-bb1b562240b4545aa3e860014f5d321a",
+      "name": "Enrique Iglesias",
+      "cohort": "mainstream",
+      "wikidata": "Q47122",
+      "title": "Enrique Iglesias",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-bb81a9f5f39b56409272d525662a640f",
+      "name": "Ed Sheeran",
+      "cohort": "mainstream",
+      "wikidata": "Q47447",
+      "title": "Ed Sheeran",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-1ae85a72d3565b688942027380e13b9f",
+      "name": "James Brown",
+      "cohort": "mainstream",
+      "wikidata": "Q5950",
+      "title": "James Brown",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-6d668bb2d7ed518782cac208fd789b4b",
+      "name": "Alicia Keys",
+      "cohort": "mainstream",
+      "wikidata": "Q121507",
+      "title": "Alicia Keys",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-1290cd0b1b0154ada059259ed1769eae",
+      "name": "Stevie Wonder",
+      "cohort": "mainstream",
+      "wikidata": "Q714",
+      "title": "Stevie Wonder",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-475e43ea7f945acdb3bafd0d4f3ab106",
+      "name": "Drake",
+      "cohort": "mainstream",
+      "wikidata": "Q33240",
+      "title": "Drake (musician)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-3e3b3b337d86564ebe83cbfaca3a6190",
+      "name": "Radiohead",
+      "cohort": "mainstream",
+      "wikidata": "Q44190",
+      "title": "Radiohead",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-f8da5a2a809d51e19ccdc90b0739ac0b",
+      "name": "Ricky Martin",
+      "cohort": "mainstream",
+      "wikidata": "Q128799",
+      "title": "Ricky Martin",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-0f14203c6345514aad77c37bfc55f477",
+      "name": "Olivia Rodrigo",
+      "cohort": "mainstream",
+      "wikidata": "Q63243883",
+      "title": "Olivia Rodrigo",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-3278bbe2270a5e2cbd04423c95596236",
+      "name": "Cardi B",
+      "cohort": "mainstream",
+      "wikidata": "Q29033668",
+      "title": "Cardi B",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-5e90b0e0d2ae5b1b8c41c43bad6f777d",
+      "name": "Harry Styles",
+      "cohort": "mainstream",
+      "wikidata": "Q3626966",
+      "title": "Harry Styles",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-a015a103889c5beaa595307a3a929db7",
+      "name": "Kokoroko",
+      "cohort": "niche",
+      "wikidata": "Q104870323",
+      "title": "Kokoroko",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-dc0b433141415597aa4157af1b3aa04a",
+      "name": "Nala Sinephro",
+      "cohort": "niche",
+      "wikidata": "Q109615751",
+      "title": "Nala Sinephro",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-12d1893ec70c57b48b4c4c0634f6fb49",
+      "name": "Terre Thaemlitz",
+      "cohort": "niche",
+      "wikidata": "Q1648958",
+      "title": "Terre Thaemlitz",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-4a2ae02d5db55a8f8911a133eea927b1",
+      "name": "Songhoy Blues",
+      "cohort": "niche",
+      "wikidata": "Q23541226",
+      "title": "Songhoy Blues",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-3dc3ab01ebc35de7a3cc174b30157355",
+      "name": "Moor Mother",
+      "cohort": "niche",
+      "wikidata": "Q28450408",
+      "title": "Moor Mother",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-2bcf6aba719254e09e14f41824911d09",
+      "name": "Helado Negro",
+      "cohort": "niche",
+      "wikidata": "Q46305646",
+      "title": "Helado Negro",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-0a50cb1708f8559da67b780ec23b66b9",
+      "name": "Kelsey Lu",
+      "cohort": "niche",
+      "wikidata": "Q67085047",
+      "title": "Kelsey Lu",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-66443c0feda1537abd5541fe1761977c",
+      "name": "Porridge Radio",
+      "cohort": "niche",
+      "wikidata": "Q81228302",
+      "title": "Porridge Radio",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-af7ea6e2a49e5e1db9260f981d1932d7",
+      "name": "Chat Pile",
+      "cohort": "niche",
+      "wikidata": "Q113511441",
+      "title": "Chat Pile",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-01f92291837856f68dec51edfa93c6a1",
+      "name": "Jeff Parker",
+      "cohort": "niche",
+      "wikidata": "Q268805",
+      "title": "Jeff Parker (musician)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-9be203f3a7ff5c1aba3b68c25ec2d8e9",
+      "name": "A Winged Victory for the Sullen",
+      "cohort": "niche",
+      "wikidata": "Q4660666",
+      "title": "A Winged Victory for the Sullen",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-445fdef3c6c05fe08354517d8f9efddd",
+      "name": "The Weather Station",
+      "cohort": "niche",
+      "wikidata": "Q20687557",
+      "title": "The Weather Station",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-e8fdc6c9ebcc56a7a842ff60e3711cb4",
+      "name": "Pinegrove",
+      "cohort": "niche",
+      "wikidata": "Q21189689",
+      "title": "Pinegrove (band)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-b0e7cb1dabab55d1a7a6c0ed0bd2a482",
+      "name": "Julie Byrne",
+      "cohort": "niche",
+      "wikidata": "Q28681311",
+      "title": "Julie Byrne",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-4d5a7154a7565118966e04bc76fff7f3",
+      "name": "Say Sue Me",
+      "cohort": "niche",
+      "wikidata": "Q61847417",
+      "title": "Say Sue Me",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-a46d3a64d4be5b08a07a1ef017ac24cb",
+      "name": "Skee Mask",
+      "cohort": "niche",
+      "wikidata": "Q66441624",
+      "title": "Skee Mask",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-1e5fe8b7b4475f629a95a0cbc2ea5d02",
+      "name": "Angel Bat Dawid",
+      "cohort": "niche",
+      "wikidata": "Q69626278",
+      "title": "Angel Bat Dawid",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-5bc2c61e94af5cb8a704147a725bc67f",
+      "name": "Wednesday",
+      "cohort": "niche",
+      "wikidata": "Q108581813",
+      "title": "Wednesday (American band)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-3c68eac07437526bb2d6fb97bb271a4b",
+      "name": "Model/Actriz",
+      "cohort": "niche",
+      "wikidata": "Q117708383",
+      "title": "Model/Actriz",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-abee0083a1eb5a488c4f1c3aaf429b08",
+      "name": "Kara-Lis Coverdale",
+      "cohort": "niche",
+      "wikidata": "Q20740744",
+      "title": "Kara-Lis Coverdale",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-23c5bdf481e754a7b40ea59651d0cd23",
+      "name": "Katie Von Schleicher",
+      "cohort": "niche",
+      "wikidata": "Q26702566",
+      "title": "Katie Von Schleicher",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-c19f9f72a3cf55e1ab96030524974427",
+      "name": "Florist",
+      "cohort": "niche",
+      "wikidata": "Q30600342",
+      "title": "Florist (band)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-40be0a764418581496e1eb5de06f2596",
+      "name": "Pendant",
+      "cohort": "niche",
+      "wikidata": "Q55641410",
+      "title": "Brian Leeds",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-3877998425fe587f9f4ae5f1e7d330ac",
+      "name": "Kelly Moran",
+      "cohort": "niche",
+      "wikidata": "Q56686036",
+      "title": "Kelly Moran (musician)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-2635d5aacbae5be38f99cdf488f4c65a",
+      "name": "Loraine James",
+      "cohort": "niche",
+      "wikidata": "Q96620298",
+      "title": "Loraine James",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-899ae26b909c5a23a14fe9f72227ed4b",
+      "name": "Crack Cloud",
+      "cohort": "niche",
+      "wikidata": "Q104901792",
+      "title": "Crack Cloud",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-8a983cc78d68577f873c0473723021c6",
+      "name": "Lucrecia Dalt",
+      "cohort": "niche",
+      "wikidata": "Q111154368",
+      "title": "Lucrecia Dalt",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-533a441d5fc259ec8917d6c9202f89b6",
+      "name": "Alabaster DePlume",
+      "cohort": "niche",
+      "wikidata": "Q111670883",
+      "title": "Alabaster DePlume",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-527ca607404754f1922074b97f335905",
+      "name": "Mas Amable",
+      "cohort": "niche",
+      "wikidata": "Q111992956",
+      "title": "Mas Amable",
+      "status": "observed",
+      "observed_days": 175
+    },
+    {
+      "artist_id": "vybe-real-21ebebe250195734aca0779960abdc02",
+      "name": "MJ Lenderman",
+      "cohort": "niche",
+      "wikidata": "Q118994568",
+      "title": "MJ Lenderman",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-9371897b2be15b6cad49a896fbcb5c4b",
+      "name": "Re-TROS",
+      "cohort": "niche",
+      "wikidata": "Q137214161",
+      "title": "Re-Tros",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-0153ae57c30f5cb4a2a0224a278a4255",
+      "name": "Planning for Burial",
+      "cohort": "niche",
+      "wikidata": "Q18388905",
+      "title": "Planning for Burial",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-beb6c598d1e5500e95e4bfac29e5ee80",
+      "name": "Leon Vynehall",
+      "cohort": "niche",
+      "wikidata": "Q19664759",
+      "title": "Leon Vynehall",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-b78ab177f5625c99907e77dcce23a8ec",
+      "name": "Field Medic",
+      "cohort": "niche",
+      "wikidata": "Q43901028",
+      "title": "Field Medic",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-6c10d013f1ee5ab3a712e6905c79a801",
+      "name": "Tomberlin",
+      "cohort": "niche",
+      "wikidata": "Q60736190",
+      "title": "Tomberlin",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-e39d6004b1635db78054321428450c07",
+      "name": "Young Jesus",
+      "cohort": "niche",
+      "wikidata": "Q60750895",
+      "title": "Young Jesus",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-9964a6b4b98854dca5039ff3f4a31324",
+      "name": "Meg Duffy",
+      "cohort": "niche",
+      "wikidata": "Q61992310",
+      "title": "Meg Duffy",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-fd67393f441c551d888f8b0f48ad1e0a",
+      "name": "Tirzah",
+      "cohort": "niche",
+      "wikidata": "Q66691971",
+      "title": "Tirzah (musician)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-10155e9f6fe75e698671e0d98bdd49dc",
+      "name": "Hovvdy",
+      "cohort": "niche",
+      "wikidata": "Q85767506",
+      "title": "Hovvdy",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-763f2df0ed645050ab1b2985a46c1c38",
+      "name": "Y La Bamba",
+      "cohort": "niche",
+      "wikidata": "Q85816507",
+      "title": "Y La Bamba",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-721e22bba5535f308c72c6fe93e342a5",
+      "name": "Lotic",
+      "cohort": "niche",
+      "wikidata": "Q104839629",
+      "title": "Lotic (musician)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-b5bb9b378af35daa9169b43ac444b10f",
+      "name": "Buscabulla",
+      "cohort": "niche",
+      "wikidata": "Q105452769",
+      "title": "Buscabulla",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-9841691248e85df5910d04d3c02763ce",
+      "name": "Special Interest",
+      "cohort": "niche",
+      "wikidata": "Q106670261",
+      "title": "Special Interest (band)",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-062f46d24a63518ea698343ede268ab4",
+      "name": "Katy Kirby",
+      "cohort": "niche",
+      "wikidata": "Q106696091",
+      "title": "Katy Kirby",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-ba2fdc0db520548da0967a1a518e0572",
+      "name": "Indigo De Souza",
+      "cohort": "niche",
+      "wikidata": "Q108408461",
+      "title": "Indigo De Souza",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-0cb18d1270685952a22695c61ffc6e8d",
+      "name": "Irreversible Entanglements",
+      "cohort": "niche",
+      "wikidata": "Q113461712",
+      "title": "Irreversible Entanglements",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-ffdbdde388ef59ac8d298d8c97916793",
+      "name": "Water from Your Eyes",
+      "cohort": "niche",
+      "wikidata": "Q116482745",
+      "title": "Water from Your Eyes",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-d889a8192a475b3689e5fc4299383be6",
+      "name": "Rachika Nayar",
+      "cohort": "niche",
+      "wikidata": "Q117317929",
+      "title": "Rachika Nayar",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-c2d2ec690604577ea655bb989aed9af6",
+      "name": "Mandy, Indiana",
+      "cohort": "niche",
+      "wikidata": "Q119036137",
+      "title": "Mandy, Indiana",
+      "status": "observed",
+      "observed_days": 180
+    },
+    {
+      "artist_id": "vybe-real-3fda9c7ab76a54f681fd877bbebefe55",
+      "name": "Duval Timothy",
+      "cohort": "niche",
+      "wikidata": "Q119882625",
+      "title": "Duval Timothy",
+      "status": "observed",
+      "observed_days": 180
+    }
+  ],
+  "sha256": {
+    "views.parquet": "cdbd476f86b83da56102cb98c38a282e99a9270746a1580cad30d2cb9f4371a7"
+  }
+}

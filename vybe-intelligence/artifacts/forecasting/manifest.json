@@ -1,0 +1,268 @@
+{
+ "forecasting_version": "forecasting-1.0.0",
+ "feature_schema_version": "forecast-features-1.0.0",
+ "calibration_version": "split-conformal-normalized-log-1.0.0",
+ "selection_rule_version": "dev-macro-mase-1pct-simplest-1.0.0",
+ "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+ "dataset_metrics_sha256": "1a4db531b3212274e0dd79248ec7f05e2c9e00ee649eb20c0ee3d0f785a36ea3",
+ "dataset_start": "2025-01-01",
+ "dataset_end": "2025-06-29",
+ "metrics": [
+  "streams",
+  "listeners"
+ ],
+ "horizons": [
+  7,
+  14,
+  30
+ ],
+ "interval_levels": [
+  80,
+  95
+ ],
+ "development_origins": [
+  "2025-03-14",
+  "2025-03-21",
+  "2025-03-28",
+  "2025-04-04",
+  "2025-04-11",
+  "2025-04-18",
+  "2025-04-25",
+  "2025-05-02",
+  "2025-05-09",
+  "2025-05-16",
+  "2025-05-23"
+ ],
+ "holdout_origin": "2025-05-30",
+ "holdout_origins": {
+  "7": [
+   "2025-05-30",
+   "2025-06-06",
+   "2025-06-13",
+   "2025-06-20"
+  ],
+  "14": [
+   "2025-05-30",
+   "2025-06-06",
+   "2025-06-13"
+  ],
+  "30": [
+   "2025-05-30"
+  ]
+ },
+ "selection_cutoff": "2025-05-30",
+ "feature_names": [
+  "log_level",
+  "lag_1",
+  "lag_2",
+  "lag_3",
+  "lag_7",
+  "lag_14",
+  "lag_28",
+  "mean_14",
+  "mean_28",
+  "previous_week_mean",
+  "growth_7",
+  "growth_14",
+  "growth_28",
+  "volatility_7",
+  "volatility_28",
+  "robust_dispersion_28",
+  "min_28",
+  "max_28",
+  "slope_14",
+  "slope_28",
+  "drawdown",
+  "dna_momentum",
+  "dna_acceleration",
+  "dna_consistency",
+  "dna_virality",
+  "dna_engagement_quality",
+  "dna_audience_loyalty_proxy",
+  "dna_growth_sustainability",
+  "dna_trend_persistence",
+  "dna_anomaly_score",
+  "state_emerging",
+  "state_rising",
+  "state_accelerating",
+  "state_viral",
+  "state_peak",
+  "state_stable",
+  "state_declining",
+  "state_recovery",
+  "state_dormant",
+  "state_uncertain",
+  "lifecycle_candidate_differs",
+  "lifecycle_days_in_state",
+  "lifecycle_short_slope",
+  "lifecycle_medium_slope",
+  "lifecycle_long_slope",
+  "lifecycle_acceleration",
+  "lifecycle_growth_pct",
+  "lifecycle_residual_dispersion",
+  "lifecycle_positive_persistence",
+  "lifecycle_negative_persistence",
+  "step",
+  "target_weekday",
+  "seasonal_lag"
+ ],
+ "seed": 20261212,
+ "threads": 4,
+ "xgboost_search": [
+  {
+   "max_depth": 3,
+   "min_child_weight": 50,
+   "num_boost_round": 300
+  },
+  {
+   "max_depth": 5,
+   "min_child_weight": 50,
+   "num_boost_round": 300
+  }
+ ],
+ "global_models": [
+  {
+   "metric": "streams",
+   "training_start": "2025-01-01",
+   "training_cutoff": "2025-05-30",
+   "training_rows": 387000,
+   "xgboost_configuration": {
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "max_bin": 256,
+    "max_depth": 5,
+    "min_child_weight": 50,
+    "num_boost_round": 300,
+    "nthread": 4,
+    "seed": 20261212
+   },
+   "xgboost": {
+    "path": "models/xgboost_global-streams-2025-05-30.ubj",
+    "sha256": "73051551041cdd3fb5ccbe9739c71cdb4edc7d466efce5fe1e3f72d7572fc558"
+   },
+   "ridge": {
+    "path": "models/ridge_global-streams-2025-05-30.json",
+    "sha256": "fe7826cddc30fe3f3ee1e2ea22b2171537337b40f95f49e730a30444f944df30"
+   }
+  },
+  {
+   "metric": "streams",
+   "training_start": "2025-01-01",
+   "training_cutoff": "2025-06-29",
+   "training_rows": 495000,
+   "xgboost_configuration": {
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "max_bin": 256,
+    "max_depth": 5,
+    "min_child_weight": 50,
+    "num_boost_round": 300,
+    "nthread": 4,
+    "seed": 20261212
+   },
+   "xgboost": {
+    "path": "models/xgboost_global-streams-2025-06-29.ubj",
+    "sha256": "ba19bc0cd8a48c3832e3c4dcfe387deb9af540a494b3d8d123186a68362c8446"
+   },
+   "ridge": {
+    "path": "models/ridge_global-streams-2025-06-29.json",
+    "sha256": "f15fbd57e33108531b90018f4127056c58d6672de0854e184d002466b5c93f68"
+   }
+  },
+  {
+   "metric": "listeners",
+   "training_start": "2025-01-01",
+   "training_cutoff": "2025-05-30",
+   "training_rows": 387000,
+   "xgboost_configuration": {
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "max_bin": 256,
+    "max_depth": 5,
+    "min_child_weight": 50,
+    "num_boost_round": 300,
+    "nthread": 4,
+    "seed": 20261212
+   },
+   "xgboost": {
+    "path": "models/xgboost_global-listeners-2025-05-30.ubj",
+    "sha256": "48310044fedb63f3691e2cb8fa14d61d36f27e4b52b533c08db241cab5483110"
+   },
+   "ridge": {
+    "path": "models/ridge_global-listeners-2025-05-30.json",
+    "sha256": "dded910a4cfd676d0a964f24e3a869f476f0a242631f92e3f1991db9fe8bd085"
+   }
+  },
+  {
+   "metric": "listeners",
+   "training_start": "2025-01-01",
+   "training_cutoff": "2025-06-29",
+   "training_rows": 495000,
+   "xgboost_configuration": {
+    "objective": "reg:squarederror",
+    "tree_method": "hist",
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "max_bin": 256,
+    "max_depth": 5,
+    "min_child_weight": 50,
+    "num_boost_round": 300,
+    "nthread": 4,
+    "seed": 20261212
+   },
+   "xgboost": {
+    "path": "models/xgboost_global-listeners-2025-06-29.ubj",
+    "sha256": "4000bac048d8d446402be9c0e728d5fdf098da58962693c7becffbfb8e6accea"
+   },
+   "ridge": {
+    "path": "models/ridge_global-listeners-2025-06-29.json",
+    "sha256": "496ae676704500efed3af95446b17f155c6c3506411111bff1df8bb05a0992e1"
+   }
+  }
+ ],
+ "selection": {
+  "path": "selection.json",
+  "sha256": "fd31c9528287d5525faa7912272b64b494112d88b6b2e9a406aee5e939d352d8"
+ },
+ "calibration": {
+  "path": "calibration.json",
+  "sha256": "04ef9a77e180f76fae82f7fc96d211c3a2cbaaedaff80bc74acb6da7f5fde0dc"
+ },
+ "evaluation": {
+  "path": "evaluation/report.json",
+  "sha256": "021a033cc283343f3fa08927bd3ebe45d6bc7d27cd3a14211ec67013eeba4b6f"
+ },
+ "holdout_predictions": {
+  "path": "evaluation/holdout_predictions.parquet",
+  "sha256": "c334eee04c5b65107282ea13b6402b0589ef69f0258bbefa5019eca65c7cc686"
+ },
+ "serving_snapshot": {
+  "path": "serving/snapshot.json",
+  "sha256": "596de46bc7bd0a3bce1c9a130cdbc6f1ccbbbc7c5066482ab2a3b280183beee5"
+ },
+ "dependencies": {
+  "numpy": "2.5.5",
+  "polars": "2.2.0",
+  "scipy": "1.18.1",
+  "statsmodels": "0.15.0",
+  "xgboost": "3.4.1",
+  "pandas": "3.1.2"
+ },
+ "generated_by": "scripts/train_forecasting.py",
+ "committed": true,
+ "artist_limit": null
+}

@@ -1,0 +1,133 @@
+{
+  "metric": "public_interest_views",
+  "artist": {
+    "artist_id": "vybe-real-29034778a3dd5ffc89f6fa62ecaea152",
+    "name": "Shakira",
+    "provider_ids": {
+      "wikidata": "Q34424"
+    },
+    "aliases": [],
+    "genre": null,
+    "country": null,
+    "identity_source": "wikidata",
+    "match_status": "verified_identity"
+  },
+  "provenance": {
+    "source": "Wikimedia Analytics API",
+    "license": "CC0-1.0",
+    "project": "en.wikipedia",
+    "access": "all-access",
+    "agent": "user",
+    "article_title": "Shakira",
+    "collected_at": "2026-12-12T16:49:01Z",
+    "period_start": "2026-06-15",
+    "period_end": "2026-12-11",
+    "revision": "eccf44ca40977a79d3868e3e384b985041a1b289c44eaad73a5cb79038da6f83",
+    "observed_days": 180,
+    "expected_days": 180
+  },
+  "availability": {
+    "status": "available",
+    "reason": null
+  },
+  "limitations": [
+    "Daily human pageviews of one English Wikipedia article: public interest, not listening.",
+    "These values do not measure or predict streams, listeners or saves.",
+    "Views of redirects and earlier article titles are not included.",
+    "Forecasts are experimental, without calibrated intervals."
+  ],
+  "source": "forecast",
+  "as_of": "2026-12-11",
+  "horizon_days": 14,
+  "model": "ets",
+  "ets_configuration": "ANA",
+  "fallback_used": false,
+  "fallback_reason": null,
+  "points": [
+    {
+      "date": "2026-12-12",
+      "value": 5390.869069276417,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-13",
+      "value": 5416.7038276566045,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-14",
+      "value": 4776.113571363025,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-15",
+      "value": 4960.366414977361,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-16",
+      "value": 4776.871866758562,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-17",
+      "value": 4578.333971254036,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-18",
+      "value": 4911.01404120456,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-19",
+      "value": 5390.869069276417,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-20",
+      "value": 5416.7038276566045,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-21",
+      "value": 4776.113571363025,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-22",
+      "value": 4960.366414977361,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-23",
+      "value": 4776.871866758562,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-24",
+      "value": 4578.333971254036,
+      "lower_bound": null,
+      "upper_bound": null
+    },
+    {
+      "date": "2026-12-25",
+      "value": 4911.01404120456,
+      "lower_bound": null,
+      "upper_bound": null
+    }
+  ],
+  "prediction_interval_reason": "no_public_interest_calibration"
+}

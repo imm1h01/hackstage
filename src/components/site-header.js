@@ -9,6 +9,8 @@ import {
   SignOutIcon, SparkleIcon, TargetIcon, TrendUpIcon, TrophyIcon, UsersThreeIcon, XIcon,
 } from "@phosphor-icons/react";
 import { useAuth } from "./auth-provider";
+import { useArtistSelection } from "./artist-selection";
+import { selectedArtistHref } from "@/lib/intelligence-values";
 import { endSession } from "@/lib/auth-session-client";
 
 const breakout = [
@@ -43,8 +45,9 @@ function Brand() {
 
 function WorkspaceLink({ item, pathname, onClick, className }) {
   const { href, label, icon: Icon } = item;
+  const selection = useArtistSelection();
   const active = isActive(pathname, href);
-  return <Link href={href} title={label} aria-label={label} aria-current={active ? "page" : undefined}
+  return <Link href={selectedArtistHref(href, selection?.artist)} prefetch={false} title={label} aria-label={label} aria-current={active ? "page" : undefined}
     className={className} onClick={onClick}>
     <Icon size={18} weight={active ? "fill" : "duotone"} aria-hidden="true" /><span>{label}</span>
   </Link>;
@@ -162,7 +165,7 @@ export function SiteHeader() {
   );
 }
 
-export function Sidebar({ demo }) {
+export function Sidebar() {
   const pathname = usePathname();
   const workspace = workspaceFor(pathname);
   const { user } = useAuth();
@@ -180,7 +183,7 @@ export function Sidebar({ demo }) {
       </nav>
       <Link href="/cont" className="side-account" aria-label="My account">
         <span className="side-avatar">{user?.email?.slice(0, 2).toUpperCase() ?? "V"}</span>
-        <span><strong>{user?.displayName || user?.email || "VYBE"}</strong><small>{demo ? "Demo workspace" : "Intelligence workspace"}</small></span>
+        <span><strong>{user?.displayName || user?.email || "VYBE"}</strong><small>Intelligence workspace</small></span>
       </Link>
     </aside>
   );

@@ -1,0 +1,5 @@
+app/api/docs_assets/* -text -diff
+# Checksum-protected files: keep the exact committed bytes on every platform.
+data/synthetic/** -text
+artifacts/forecasting/** -text
+data/public_interest/** -text

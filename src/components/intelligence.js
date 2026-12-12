@@ -8,16 +8,11 @@ import {
   BookmarkSimpleIcon, ChartLineUpIcon, CompassIcon, LightningIcon,
   MagnifyingGlassIcon, TargetIcon, SparkleIcon, UsersThreeIcon, WaveformIcon,
 } from "@phosphor-icons/react";
-import { displayValue, stages } from "@/lib/intelligence-values";
+import { displayValue, percent, stages } from "@/lib/intelligence-values";
 
 const periods = [7, 14, 30, 60, 90];
 const seriesColors = ["#764fc7", "#c55287", "#537d22", "#4472b0"];
-const metricLabels = {
-  momentum: "Momentum", acceleration: "Acceleration", consistency: "Consistency",
-  virality: "Virality", engagement_quality: "Engagement quality", audience_loyalty_proxy: "Audience loyalty",
-  growth_sustainability: "Growth sustainability", trend_persistence: "Trend persistence", anomaly_score: "Anomaly score",
-  platform_diversity: "Platform diversity", audience_fit: "Audience fit", saturation_risk: "Saturation risk",
-};
+
 
 function initials(name) {
   return name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("");
@@ -63,7 +58,7 @@ function inRange(series, days) {
   return { latest, start: latest - days * 86400000 };
 }
 
-function MomentumChart({ series, range, onRange, title = "Music industry momentum" }) {
+function MomentumChart({ series, range, onRange, title = "Simulated streams by genre" }) {
   const gradient = useId();
   const [picked, setPicked] = useState(null);
   const [hovered, setHovered] = useState(null);
@@ -76,6 +71,7 @@ function MomentumChart({ series, range, onRange, title = "Music industry momentu
       .sort((a, b) => a.date.localeCompare(b.date)),
   }));
   const dates = [...new Set(visible.flatMap(({ points }) => points.map(({ date }) => date)))].sort();
+  const max = Math.max(1, ...visible.flatMap(({ points }) => points.map(({ value }) => value)));
   const active = hovered ?? picked;
   const date = dates.includes(active) ? active : dates.at(-1);
   const formatDate = (time) => new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" }).format(time);
@@ -83,20 +79,20 @@ function MomentumChart({ series, range, onRange, title = "Music industry momentu
   return (
     <section className="panel momentum-panel">
       <header className="panel-heading">
-        <div><p className="eyebrow">MOMENTUM INDEX</p><h2>{title}</h2></div>
+        <div><p className="eyebrow">SIMULATED STREAMS</p><h2>{title}</h2></div>
         {onRange && <div className="segments" aria-label="Chart period">{periods.map((days) => (
           <button type="button" key={days} aria-pressed={range === days} onClick={() => { setPicked(null); setHovered(null); onRange(days); }}>{days}D</button>
         ))}</div>}
       </header>
       {dates.length ? <>
         <div className="chart">
-          <div className="chart-y" aria-hidden="true">{[100, 75, 50, 25, 0].map((tick) => <span key={tick}>{tick}</span>)}</div>
+          <div className="chart-y" aria-hidden="true">{[100, 75, 50, 25, 0].map((tick) => <span key={tick}>{displayValue(Math.round(tick * max / 100))}</span>)}</div>
           <div className="chart-plot">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
               <defs><linearGradient id={gradient} x2="0%" y2="100%"><stop stopColor="#b28fe9" stopOpacity=".33" /><stop offset="100%" stopColor="#b28fe9" stopOpacity="0" /></linearGradient></defs>
               {[0, 25, 50, 75, 100].map((tick) => <line key={tick} x1="0" x2="100" y1={tick} y2={tick} stroke="#e9e3ed" vectorEffect="non-scaling-stroke" />)}
               {visible.map(({ points, color, name }, index) => {
-                const coordinates = points.map(({ date, value }) => `${x(date)},${100 - value}`).join(" ");
+                const coordinates = points.map(({ date, value }) => `${x(date)},${100 - value * 100 / max}`).join(" ");
                 return points.length > 1 && <g key={name}>
                   {index === 0 && <polygon points={`${x(points[0].date)},100 ${coordinates} ${x(points.at(-1).date)},100`} fill={`url(#${gradient})`} />}
                   <polyline points={coordinates} fill="none" stroke={color} strokeWidth={index === 0 ? 2.4 : 1.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
@@ -110,7 +106,7 @@ function MomentumChart({ series, range, onRange, title = "Music industry momentu
             {date && <span className="chart-crosshair" style={{ left: `${x(date)}%` }} aria-hidden="true" />}
             {visible.map(({ points, color, name }) => {
               const point = points.find((item) => item.date === date);
-              return point && <span key={name} className="chart-marker" style={{ left: `${x(date)}%`, top: `${100 - point.value}%`, background: color }} />;
+              return point && <span key={name} className="chart-marker" style={{ left: `${x(date)}%`, top: `${100 - point.value * 100 / max}%`, background: color }} />;
             })}
           </div>
           <div className="chart-x" aria-hidden="true">{[start, (start + latest) / 2, latest].map((tick) => <span key={tick}>{formatDate(tick)}</span>)}</div>
@@ -138,13 +134,6 @@ function SignalMap({ trend }) {
   );
 }
 
-function ActivityGrid({ points }) {
-  const values = points.slice(-15).map(({ value }) => value);
-  return <div className="activity-grid" aria-label="Historical momentum samples">
-    {values.map((value, index) => <span key={index} style={{ "--intensity": .13 + value / 115 }} title={`Momentum ${value}`} />)}
-  </div>;
-}
-
 function HeroArtwork() {
   return <div className="hero-art" aria-hidden="true">
     <div className="hero-orbit" /><div className="hero-star">{Array.from({ length: 6 }, (_, index) => <i key={index} style={{ "--turn": `${index * 60}deg` }} />)}<b /></div>
@@ -152,64 +141,37 @@ function HeroArtwork() {
   </div>;
 }
 
-export function Dashboard({ artists, trends, demo, summary, top: ranking, trendStatus, opportunities = [], source }) {
-  const [range, setRange] = useState(30);
-  const top = ranking?.length ? ranking.map((artist) => ({ ...artist, breakout_score: artist.rankingScore }))
-    : artists.filter(({ breakout_score }) => Number.isFinite(breakout_score)).sort((a, b) => b.breakout_score - a.breakout_score).slice(0, 4);
-  const rising = artists.filter(({ trend_stage }) => trend_stage === "rising").length;
-  const emerging = trends.filter(({ stage }) => stage === "emerging" || stage === "rising").length;
-  const average = demo && artists.length ? (artists.reduce((sum, { breakout_score }) => sum + breakout_score, 0) / artists.length).toFixed(1) : null;
-  const lead = trends.filter(({ acceleration }) => Number.isFinite(acceleration)).sort((a, b) => b.acceleration - a.acceleration)[0];
+export function Dashboard({ overview, status, reason, children }) {
+  const snapshot = overview?.dataset;
+  const activity = overview?.activity;
   const cards = [
-    { label: "Artists tracked", value: summary?.artists ?? artists.length, note: summary?.artists == null ? "In the current catalog" : "In the dataset", color: "yellow", icon: UsersThreeIcon },
-    { label: "Emerging trends", value: demo ? emerging : summary?.trends, note: "Emerging or rising signals", color: "pink", icon: TargetIcon },
-    { label: "Rising artists", value: demo ? rising : summary?.rising, note: "In the rising stage", color: "lime", icon: LightningIcon },
-    { label: "Avg. breakout potential", value: demo ? average : summary?.average, note: "Across tracked artists", color: "blue", icon: ChartLineUpIcon },
+    { label: "Artists tracked", value: displayValue(snapshot?.artist_count), note: "Fictional artist catalog", color: "yellow", icon: UsersThreeIcon },
+    { label: "Observed streams", value: displayValue(activity?.observed_streams), note: "Across the analysis window", color: "pink", icon: TargetIcon },
+    { label: "Aggregate growth", value: displayValue(activity?.comparable_growth_pct, "%"), note: "Comparable artist cohort", color: "lime", icon: LightningIcon },
+    { label: "Coverage", value: percent(activity?.observation_coverage), note: "Observed artist-days", color: "blue", icon: ChartLineUpIcon },
   ];
-
   return <>
     <header className="dashboard-hero">
       <div className="hero-copy">
-        <div className="hero-top"><span className="eyebrow"><WaveformIcon size={17} weight="bold" /> MUSIC INTELLIGENCE</span><DemoLabel demo={demo} />{source && <span className="demo-label">{source}</span>}</div>
+        <div className="hero-top"><span className="eyebrow"><WaveformIcon size={17} weight="bold" /> MUSIC INTELLIGENCE</span><DemoLabel demo /></div>
         <h1>Good morning,<br />Music Executive<span>.</span></h1>
         <p>Discover emerging talent, understand music trends, and build the next breakout artist.</p>
         <Link className="primary-button" href="/discover">Explore artists <ArrowUpRightIcon size={16} weight="bold" /></Link>
       </div>
       <HeroArtwork />
     </header>
-    <div className="metric-grid" aria-label="Music intelligence overview">
+    {status !== "ready" && <div className="panel empty" role="status">{reason ?? "The synthetic catalog is unavailable."}
+      <br /><button type="button" className="text-link" onClick={() => window.location.reload()}>Retry overview</button></div>}
+    <div className="metric-grid" aria-label="Synthetic music intelligence overview">
       {cards.map(({ label, value, note, color, icon: Icon }) => (
         <article className={`metric-card tone-${color}`} key={label}>
           <div><span>{label}</span><Icon size={21} weight="duotone" /></div>
-          <strong>{displayValue(value)}</strong><small>{note}</small>
+          <strong>{value}</strong><small>{note}</small>
         </article>
       ))}
     </div>
-    <div className="overview-grid">
-      <MomentumChart series={trends.slice(0, 3)} range={range} onRange={setRange} />
-      <section className="panel signal-panel">
-        <header className="panel-heading"><div><p className="eyebrow">INTELLIGENCE FEED</p><h2>Signal of the day</h2></div><SparkleIcon size={21} weight="fill" /></header>
-        {lead ? <>
-          <SignalMap trend={lead} />
-          <div className="signal-summary"><strong>{lead.name}</strong><Badge stage={lead.stage} /></div>
-          <p>Acceleration {lead.acceleration > 0 ? "+" : ""}{lead.acceleration} · Saturation risk {displayValue(lead.saturation_risk, "/100")}</p>
-          <Link className="text-link" href={`/radar?trend=${encodeURIComponent(lead.id)}`}>Open Trend Radar <ArrowRightIcon size={15} /></Link>
-        </> : <p className="empty">{trendStatus === "error" ? "The market API is unavailable right now." : "No trend signals available."}</p>}
-      </section>
-      <section className="panel">
-        <header className="panel-heading"><h2>Artists to watch</h2><Link className="text-link" href="/discover">View artists <ArrowRightIcon size={15} /></Link></header>
-        {top.length ? top.map((artist) => <ArtistRow artist={artist} key={artist.id} />) : <p className="empty">No artists in the catalog yet.</p>}
-      </section>
-      <section className="panel genre-panel">
-        <header className="panel-heading"><h2>Genre momentum</h2><TargetIcon size={21} weight="duotone" /></header>
-        {trends.length ? trends.slice(0, 4).map((trend, index) => <Link className="genre-row" key={trend.id} href={`/radar?trend=${encodeURIComponent(trend.id)}`}>
-          <span>{trend.genre}<Badge stage={trend.stage} /></span>
-          {trend.momentum == null ? <span /> : <progress aria-label={`${trend.genre} momentum`} value={trend.momentum} max="100" style={{ "--bar-color": seriesColors[index] }} />}
-          <strong>{displayValue(trend.momentum)}</strong>
-        </Link>) : <p className="empty">No genres available.</p>}
-      </section>
-      {!!opportunities.length && <section className="panel"><header className="panel-heading"><h2>Market opportunities</h2><Link className="text-link" href="/market">Explore market</Link></header><InsightRows rows={opportunities.slice(0, 4)} /></section>}
-    </div>
+    {snapshot && <p className="tool-note">Historical data {snapshot.start_date} to {snapshot.end_date} · {overview.window_days}-day window ending {overview.as_of}</p>}
+    {children}
   </>;
 }
 
@@ -235,7 +197,7 @@ function useWatchlist() {
   } catch { return []; }
 }
 
-export function Discover({ artists, demo, initialQuery = "", summary = [] }) {
+export function Discover({ artists, demo, initialQuery = "", status, reason, filtered, rankingsAvailable, definitions }) {
   const [query, setQuery] = useState(initialQuery);
   const [genre, setGenre] = useState("");
   const [country, setCountry] = useState("");
@@ -276,16 +238,23 @@ export function Discover({ artists, demo, initialQuery = "", summary = [] }) {
       </div>
       <div className="filter-actions"><button type="button" className="secondary-button" aria-pressed={onlySaved} onClick={() => filterWith(setOnlySaved)(!onlySaved)}><BookmarkSimpleIcon size={17} weight={onlySaved ? "fill" : "regular"} /> Watchlist ({saved.length})</button><button type="button" className="text-link" onClick={reset}>Reset filters</button></div>
     </section>
-    {!!summary.length && <details className="panel data-details"><summary>About the intelligence features</summary><InsightRows rows={summary} /></details>}
+    {filtered && <p className="tool-note"><Link className="text-link" href="/discover">Clear catalog filters</Link></p>}
+    {status === "ready" && !rankingsAvailable && <p className="tool-note">Some catalog scores could not load. <Link className="text-link" href="/rankings">View rankings</Link></p>}
+    {!!definitions?.definitions?.length && <details className="panel data-details"><summary>About the intelligence features</summary>
+      <ul className="analysis-list">{definitions.definitions.map((feature) => <li key={feature.name}><strong>{feature.name.replaceAll("_", " ")}</strong>
+        <p>{feature.description}</p></li>)}</ul></details>}
     <p className="results-count" role="status">{results.length} {results.length === 1 ? "artist" : "artists"}</p>
     {results.length ? <div className="artist-grid">{visibleArtists.map((artist) => (
       <article className="panel artist-card" key={artist.id}>
         <div className="artist-card-top"><Avatar artist={artist} /><Badge stage={artist.trend_stage} /></div>
         <h2>{artist.name}</h2><p>{displayValue(artist.genre)} · {displayValue(artist.country)}</p>
-        <div className="profile-metrics artist-card-metrics"><span><strong>{displayValue(artist.breakout_score)}</strong>Breakout</span><span><strong>{displayValue(artist.metrics.momentum)}</strong>Momentum</span><span><strong>{displayValue(artist.metrics.acceleration)}</strong>Acceleration</span></div>
+        <div className="profile-metrics artist-card-metrics"><span><strong>{displayValue(artist.breakout_score, "/100")}</strong>Breakout</span><span><strong>{displayValue(artist.metrics.momentum, "/100")}</strong>Momentum</span><span><strong>{displayValue(artist.metrics.acceleration, "/100")}</strong>Acceleration</span></div>
         <Link className="text-link" href={`/discover/${encodeURIComponent(artist.id)}`}>View profile <ArrowUpRightIcon size={15} /></Link>
       </article>
-    ))}</div> : <div className="panel empty"><CompassIcon size={28} weight="duotone" /><p>No artists match these filters.</p><button type="button" className="text-link" onClick={reset}>Reset filters</button></div>}
+    ))}</div> : <div className="panel empty"><CompassIcon size={28} weight="duotone" />
+      {status === "ready" ? <><p>No artists match these filters.</p><button type="button" className="text-link" onClick={reset}>Reset filters</button></>
+        : <><p>{reason ?? "Could not load the catalog."}</p><button type="button" className="text-link" onClick={() => window.location.reload()}>Retry catalog</button></>}
+    </div>}
     {totalPages > 1 && <div className="catalog-pages" aria-label="Artist pages">
       <button className="secondary-button" type="button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Previous</button>
       <span role="status">Page {currentPage} of {totalPages}</span>
@@ -298,65 +267,43 @@ function Filter({ label, value, onChange, options }) {
   return <label>{label}<select value={value} onChange={(event) => onChange(event.target.value)}><option value="">All</option>{options.map((option) => <option key={option} value={option}>{option}</option>)}</select></label>;
 }
 
-function InsightRows({ rows }) {
-  return <ul className="analysis-list">{rows.map((entry, index) => <li key={entry.title + index}>
-    <strong>{entry.title}</strong>{entry.flag && <span className="stage">{entry.flag}</span>}{entry.date && <small>{entry.date}</small>}
-    {entry.detail && <p>{entry.detail}</p>}{entry.limitation && <small>{entry.limitation}</small>}
-  </li>)}</ul>;
-}
-
-function ArtistInsights({ artist }) {
-  const items = [["signals", "Signals"], ["anomalies", "Anomalies"], ["recommendations", "Recommendations"], ["similar", "Similar artists"]];
-  return <div className="overview-grid">
-    {items.map(([id, label]) => {
-      const rows = artist.insights[id];
-      return <section className="panel" key={id}><header className="panel-heading"><h2>{label}</h2></header>
-        {!rows.length ? <p className="empty">{artist.moduleStatus[id] === "error" ? "Could not load this section." : artist.moduleStatus[id] === "ready" ? "No entries returned." : "This endpoint is not available yet."}</p>
-          : id === "similar" ? rows.map((row) => <ArtistRow artist={row} key={row.id} />) : <InsightRows rows={rows} />}
-      </section>;
-    })}
-  </div>;
-}
-
-export function ArtistProfile({ artist, demo }) {
+export function ArtistProfile({ artist, children }) {
   const saved = useWatchlist();
   const isSaved = saved.includes(artist.id);
   const [notice, setNotice] = useState("");
-  const [analysis, setAnalysis] = useState(false);
-  const artistHistory = artist.trend_history ?? [];
+  const synthetic = artist.dataMode === "synthetic";
+  const id = encodeURIComponent(artist.id);
+  const suffix = artist.asOf ? `&asOf=${artist.asOf}` : "";
   function toggle() {
     try {
-      localStorage.setItem(WATCHLIST, JSON.stringify(isSaved ? saved.filter((id) => id !== artist.id) : [...saved, artist.id]));
+      localStorage.setItem(WATCHLIST, JSON.stringify(isSaved ? saved.filter((value) => value !== artist.id) : [...saved, artist.id]));
       window.dispatchEvent(new Event("vybe-watchlist"));
       setNotice(isSaved ? "Removed from watchlist." : "Added to watchlist.");
     } catch { setNotice("Watchlist storage is unavailable in this browser."); }
   }
   return <>
-    <Link className="text-link back-link" href="/discover"><ArrowLeftIcon size={16} /> Back to Discover</Link>
+    <Link className="text-link back-link" href={synthetic ? "/discover" : "/discover?mode=real"}><ArrowLeftIcon size={16} /> Back to Discover</Link>
     <div className="profile-hero tone-lilac">
       <Avatar artist={artist} large />
-      <div><p className="eyebrow">{displayValue(artist.genre)} · {displayValue(artist.country)}</p><h1>{artist.name}</h1><p>{artist.description}</p>
-        <Badge stage={artist.trend_stage} /> <DemoLabel demo={demo || artist.synthetic} /> {artist.data_source && <span className="demo-label">{artist.data_source}</span>}</div>
-      <div className="profile-score"><strong>{displayValue(artist.breakout_score)}</strong><small>Breakout potential</small></div>
+      <div><p className="eyebrow">{[artist.genre, artist.country].filter(Boolean).join(" · ") || "ARTIST PROFILE"}</p><h1>{artist.name}</h1>
+        <Badge stage={artist.trend_stage} /> {synthetic ? <DemoLabel demo /> : <span className="demo-label">
+          {artist.dataMode === "real_streaming" ? "Authorized Streaming Intelligence" : "Real Artist Intelligence · Public Interest"}
+        </span>}</div>
+      {synthetic && <div className="profile-score"><strong>{displayValue(artist.breakout_score)}</strong><small>Breakout heuristic /100</small></div>}
     </div>
-    <div className="profile-actions"><button type="button" className="primary-button" onClick={() => setAnalysis(!analysis)} aria-expanded={analysis} aria-controls="artist-analysis"><SparkleIcon size={18} /> {analysis ? "Close analysis" : "Analyze this artist"}</button><button type="button" className="secondary-button" aria-pressed={isSaved} onClick={toggle}><BookmarkSimpleIcon size={18} weight={isSaved ? "fill" : "regular"} /> {isSaved ? "Saved to watchlist" : "Add to watchlist"}</button>
-      <Link className="secondary-button" href={`/studio?artist=${encodeURIComponent(artist.id)}`}>Plan in AI Studio <ArrowUpRightIcon size={16} /></Link>
-      <Link className="secondary-button" href={`/recruitment?artist=${encodeURIComponent(artist.id)}`}>Review for recruitment <ArrowUpRightIcon size={16} /></Link>
-      <Link className="secondary-button" href={`/label?artist=${encodeURIComponent(artist.id)}`}>Open in Label Simulator <ArrowUpRightIcon size={16} /></Link><span role="status">{notice}</span></div>
-    {analysis && <section id="artist-analysis" className="panel analysis-panel"><h2>Artist intelligence</h2>
-      {demo ? <dl>
-        <div><dt>Strengths</dt><dd>Audience fit is {artist.metrics.audience_fit}/100.</dd></div>
-        <div><dt>Weaknesses</dt><dd>Platform diversity is {artist.metrics.platform_diversity}/100.</dd></div>
-        <div><dt>Growth opportunity</dt><dd>Use the momentum history to explore timing for the next release.</dd></div>
-        <div><dt>Risks</dt><dd>Saturation risk is {artist.metrics.saturation_risk}/100 in this simulation.</dd></div>
-      </dl> : <p>{typeof artist.intelligence === "string" ? artist.intelligence : "An analysis has not been supplied for this artist."}</p>}
-    </section>}
-    <section className="panel profile-metrics full-metrics" aria-label="Artist metrics">
-      {Object.entries(metricLabels).map(([key, label]) => <span key={key}><strong>{displayValue(artist.metrics[key])}</strong>{label}</span>)}
-    </section>
-    <MomentumChart series={[{ name: artist.name, history: artistHistory }]} range={30} title="Historical momentum" />
-    {!!artistHistory.length && <section className="panel activity-panel"><h2>Momentum samples</h2><ActivityGrid points={artistHistory} /></section>}
-    {artist.insights && <ArtistInsights artist={artist} />}
+    <div className="profile-actions">
+      <button type="button" className="secondary-button" aria-pressed={isSaved} onClick={toggle}>
+        <BookmarkSimpleIcon size={18} weight={isSaved ? "fill" : "regular"} /> {isSaved ? "Saved to watchlist" : "Add to watchlist"}</button>
+      {synthetic && <>
+        <Link className="secondary-button" prefetch={false} href={`/forecast?artist=${id}${suffix}`}>Forecast <ArrowUpRightIcon size={16} /></Link>
+        <Link className="secondary-button" prefetch={false} href={`/recommendations?artist=${id}${suffix}`}>Recommendations <ArrowUpRightIcon size={16} /></Link>
+        <Link className="secondary-button" prefetch={false} href={`/studio?artist=${id}${suffix}`}>Plan in AI Studio <ArrowUpRightIcon size={16} /></Link>
+        <Link className="secondary-button" prefetch={false} href={`/recruitment?artist=${id}`}>Review for recruitment <ArrowUpRightIcon size={16} /></Link>
+        <Link className="secondary-button" prefetch={false} href={`/label?artist=${id}${suffix}`}>Open in Label Simulator <ArrowUpRightIcon size={16} /></Link>
+      </>}
+      <span role="status">{notice}</span>
+    </div>
+    {children}
   </>;
 }
 
@@ -364,35 +311,44 @@ export function TrendRadar({ trends, selectedId, status, demo, artists }) {
   const [stage, setStage] = useState("");
   const [range, setRange] = useState(30);
   const [selected, setSelected] = useState(selectedId);
-  const visible = trends.filter((trend) => !stage || trend.stage === stage);
+  const visible = trends.filter((trend) => !stage || trend.lifecycle?.[stage] > 0);
   const active = visible.find((trend) => trend.id === selected) ?? visible[0];
   const related = active && artists.filter((artist) => artist.genre === active.genre);
-  const availableStages = stages.filter((item) => trends.some((trend) => trend.stage === item));
+  const availableStages = stages.filter((item) => trends.some((trend) => trend.lifecycle?.[item] > 0));
 
   return <>
-    <PageIntro label="TREND INTELLIGENCE" title="Trend Radar" description="Understand what’s rising, what’s peaking, and what’s next." demo={demo} />
-    {!!availableStages.length && <div className="lifecycle" aria-label="Lifecycle filter">
-      {availableStages.map((item) => <button key={item} type="button" aria-pressed={stage === item} onClick={() => setStage(stage === item ? "" : item)}><Badge stage={item} /><strong>{trends.filter((trend) => trend.stage === item).length}</strong></button>)}
+    <PageIntro label="TREND INTELLIGENCE" title="Trend Radar" description="Compare observed streams and artist lifecycles across genres." demo={demo} />
+    {!!availableStages.length && <div>
+      <p className="tool-note">Filter genres by the confirmed lifecycle stages of their artists.</p>
+      <div className="lifecycle" aria-label="Filter genres by artist lifecycle">
+        {availableStages.map((item) => <button key={item} type="button" aria-pressed={stage === item}
+          aria-label={`Genres with ${item} artists`} onClick={() => setStage(stage === item ? "" : item)}>
+          <Badge stage={item} /><strong>{trends.filter((trend) => trend.lifecycle?.[item] > 0).length}</strong>
+        </button>)}
+      </div>
     </div>}
     {visible.length ? <>
       <div className="radar-list panel" aria-label="Select a trend">
-        {visible.map((trend) => <button type="button" key={trend.id} aria-pressed={active.id === trend.id} onClick={() => setSelected(trend.id)}><WaveformIcon size={21} weight="duotone" /><span><strong>{trend.name}</strong><small>{trend.genre}</small></span><Badge stage={trend.stage} /></button>)}
+        {visible.map((trend) => <button type="button" key={trend.id} aria-pressed={active.id === trend.id} onClick={() => setSelected(trend.id)}><WaveformIcon size={21} weight="duotone" /><span><strong>{trend.name}</strong><small>{displayValue(trend.market?.artist_count, " artists")}</small></span></button>)}
       </div>
       <div className="overview-grid radar-overview">
-        <MomentumChart series={visible} range={range} onRange={setRange} title="Genre momentum over time" />
+        <MomentumChart series={visible} range={range} onRange={setRange} title="Observed streams by genre" />
         <section className="panel signal-panel">
-          <header className="panel-heading"><div><p className="eyebrow">TREND PROFILE</p><h2>{active.name}</h2></div><Badge stage={active.stage} /></header>
+          <header className="panel-heading"><div><p className="eyebrow">TREND PROFILE</p><h2>{active.name}</h2></div></header>
           <SignalMap trend={active} />
-          <div className="profile-metrics"><span><strong>{displayValue(active.momentum)}</strong>Momentum</span><span><strong>{displayValue(active.acceleration)}</strong>Acceleration</span><span><strong>{displayValue(active.saturation_risk)}</strong>Saturation risk</span></div>
-          <p>{active.description}</p>
+          <div className="profile-metrics"><span><strong>{displayValue(active.momentum)}</strong>Momentum</span><span><strong>{displayValue(active.acceleration)}</strong>Acceleration</span><span><strong>{displayValue(active.market?.aggregate_growth_pct, "%")}</strong>Aggregate growth</span></div>
+          <h3>Artist lifecycle distribution</h3>
+          {active.lifecycle ? <div className="profile-metrics">{Object.entries(active.lifecycle).filter(([, count]) => count > 0)
+            .map(([state, count]) => <span key={state}><strong>{count}</strong>{state.replaceAll("_", " ")}</span>)}</div>
+            : <p className="empty">Lifecycle distribution is unavailable.</p>}
         </section>
         <section className="panel">
           <header className="panel-heading"><h2>Related artists</h2></header>
           {related.length ? related.map((artist) => <ArtistRow key={artist.id} artist={artist} />) : <p className="empty">No matching artists.</p>}
         </section>
         <section className="panel genre-panel">
-          <header className="panel-heading"><h2>Acceleration &amp; saturation</h2></header>
-          {visible.map((trend) => <div className="trend-comparison" key={trend.id}>{trend.genre}<span>{trend.acceleration == null ? "N/A" : <>{trend.acceleration >= 0 ? <ArrowUpRightIcon size={15} /> : <ArrowDownRightIcon size={15} />}{trend.acceleration}</>}</span><small>Risk {displayValue(trend.saturation_risk, "/100")}</small></div>)}
+          <header className="panel-heading"><h2>Acceleration &amp; aggregate growth</h2></header>
+          {visible.map((trend) => <div className="trend-comparison" key={trend.id}>{trend.genre}<span>{trend.acceleration == null ? "N/A" : <>{trend.acceleration >= 0 ? <ArrowUpRightIcon size={15} /> : <ArrowDownRightIcon size={15} />}{trend.acceleration}</>}</span><small>Growth {displayValue(trend.market?.aggregate_growth_pct, "%")}</small></div>)}
         </section>
       </div>
     </> : <div className="panel empty"><p>{status === "error" ? "The market API is unavailable right now." : status === "unavailable" ? "The market trends endpoint is not available yet." : "No trends returned."}</p>{stage && <button className="text-link" type="button" onClick={() => setStage("")}>Show all trends</button>}</div>}

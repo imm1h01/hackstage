@@ -12,6 +12,9 @@ export function planTotal(plan) {
 }
 
 export function makeHandoff(strategy, brief) {
+  if (!["label", "discover"].includes(brief.artist_ref?.source) || brief.artist_ref.id?.startsWith("vybe-real-")) {
+    throw new Error("The simulator accepts compatible synthetic artist plans.");
+  }
   const { budget, duration_days: days } = brief.campaign;
   if (!Number.isInteger(budget) || budget <= 0 || budget > 100000 || strategy.budget.currency !== "EUR") {
     throw new Error("The simulator accepts a whole-euro budget from €1 to €100,000.");

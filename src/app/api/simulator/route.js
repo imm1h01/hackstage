@@ -1,7 +1,9 @@
 import { platformSessionFromRequest } from "@/lib/require-session";
 import { SimulatorError, simulatorRequest } from "@/lib/label-simulator";
-import { artistId, asSimulationArtist, studioArtist } from "@/lib/lab-catalog";
+import { artistId, simulationSource } from "@/lib/lab-catalog";
+import { asSimulationArtist, gameAssumptions } from "@/lib/intelligence-handoff";
 import { readJson } from "@/lib/lab-http";
+import { isAppOrigin } from "@/lib/request-origin";
 
 const operations = new Map([
   ["sign", "/api/label/sign"],
@@ -31,9 +33,14 @@ export async function GET(request) {
     let artistNotice = "";
     if (id && !artists.some((artist) => artist.id === id)) {
       const signed = label.signed_artists.find((artist) => artist.id === id);
-      const artist = signed ?? asSimulationArtist(await studioArtist(session.uid, { id, source: "discover" }).catch(() => null));
-      if (artist) artists.unshift({ ...artist, source: "discover" });
-      else artistNotice = "This artist needs a listener baseline, a breakout score, and all six normalized metrics before signing.";
+      const source = signed ? null : await simulationSource(id, request.nextUrl.searchParams.get("asOf"));
+      const artist = signed ?? asSimulationArtist(source);
+      if (artist) {
+        artists.unshift({ ...artist, source: "discover", asOf: source?.asOf, listenerDate: source?.listenerDate });
+        artistNotice = gameAssumptions;
+      } else {
+        artistNotice = "An import requires a synthetic artist with daily listener observations, a Breakout score and supported Trend DNA scores.";
+      }
     }
     return reply({ label, artists, artistNotice });
   } catch (error) {
@@ -44,7 +51,7 @@ export async function GET(request) {
 export async function POST(request) {
   const session = await platformSessionFromRequest(request);
   if (!session) return reply({ error: "Sign in to use the simulator." }, 401);
-  if (request.headers.get("origin") !== request.nextUrl.origin) return reply({ error: "This request must come from VYBE." }, 403);
+  if (!isAppOrigin(request)) return reply({ error: "This request must come from VYBE." }, 403);
   let operation;
   try { operation = await readJson(request); }
   catch { return reply({ error: "Invalid simulator request." }, 400); }
@@ -54,7 +61,7 @@ export async function POST(request) {
   try {
     if (operation.action === "sign" && body.source === "discover") {
       const id = artistId(body.artist_id);
-      const artist = asSimulationArtist(id && await studioArtist(session.uid, { id, source: "discover" }));
+      const artist = asSimulationArtist(id && await simulationSource(id, body.asOf));
       if (!artist) return reply({ error: "This profile is missing required simulator inputs." }, 422);
       return reply(await simulatorRequest(session.uid, "/api/label/sign-intelligence", artist));
     }

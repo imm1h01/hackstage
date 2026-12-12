@@ -1,0 +1,62 @@
+{
+  "scoring_version": "breakout-1.0.0",
+  "feature_version": "trend-dna-1.0.0",
+  "methodology_type": "descriptive_heuristic",
+  "weights": {
+    "momentum": 0.3,
+    "acceleration": 0.25,
+    "trend_persistence": 0.2,
+    "consistency": 0.15,
+    "engagement_quality": 0.05,
+    "audience_loyalty_proxy": 0.05
+  },
+  "essential_features": [
+    "momentum",
+    "acceleration",
+    "trend_persistence"
+  ],
+  "minimum_weighted_coverage": 0.8,
+  "maximum_fragility_penalty": 15.0,
+  "low_volume_prior_streams": 100.0,
+  "categories": [
+    {
+      "category": "low_potential",
+      "lower_bound": 0.0,
+      "upper_bound": 40.0,
+      "upper_inclusive": false
+    },
+    {
+      "category": "moderate_potential",
+      "lower_bound": 40.0,
+      "upper_bound": 55.0,
+      "upper_inclusive": false
+    },
+    {
+      "category": "promising",
+      "lower_bound": 55.0,
+      "upper_bound": 70.0,
+      "upper_inclusive": false
+    },
+    {
+      "category": "high_potential",
+      "lower_bound": 70.0,
+      "upper_bound": 85.0,
+      "upper_inclusive": false
+    },
+    {
+      "category": "exceptional_signals",
+      "lower_bound": 85.0,
+      "upper_bound": 100.0,
+      "upper_inclusive": true
+    }
+  ],
+  "formulas": {
+    "volume_adjustment": "50 + (normalized - 50) * median / (median + volume_prior)",
+    "weighted_coverage": "sum(configured weights with usable inputs)",
+    "effective_weight": "configured weight / weighted_coverage",
+    "base_score": "sum(scoring_input * effective_weight) over usable inputs",
+    "fragility_penalty": "maximum_penalty * (virality/100) * (1-sustainability/100) * (1-persistence/100)",
+    "final_score": "clamp(base_score - fragility_penalty, 0, 100)"
+  },
+  "interpretation": "Descriptive opportunity signals from synthetic historical activity."
+}

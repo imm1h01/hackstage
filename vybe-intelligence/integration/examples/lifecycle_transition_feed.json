@@ -1,0 +1,207 @@
+{
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "metric": "streams",
+  "lifecycle_version": "lifecycle-1.0.0",
+  "total": 269,
+  "limit": 5,
+  "offset": 0,
+  "items": [
+    {
+      "artist": {
+        "artist_id": "vybe-004",
+        "name": "Aven Flintlight",
+        "genre": "Jazz",
+        "country": "RO"
+      },
+      "transition": {
+        "id": "2025-06-29-rising-uncertain",
+        "previous_state": "rising",
+        "new_state": "uncertain",
+        "onset_date": "2025-06-25",
+        "confirmation_date": "2025-06-29",
+        "triggering_metrics": "streams",
+        "evidence": {
+          "short_slope": -0.00924051,
+          "medium_slope": 0.0009158,
+          "long_slope": 0.00449945,
+          "acceleration": -0.00354571,
+          "divergence": -0.01373996,
+          "growth_pct": -5.27297389,
+          "residual_dispersion": 0.02412047,
+          "raw_residual_dispersion": 0.09175943,
+          "positive_persistence": 0.71428571,
+          "negative_persistence": 0.14285714,
+          "consistency": 85.14596945
+        },
+        "rationale": "Available indicators have mixed direction or high dispersion.",
+        "data_quality": {
+          "status": "sufficient",
+          "expected": 30,
+          "observed": 30,
+          "missing": 0,
+          "invalid": 0,
+          "duplicate_dates": 0
+        }
+      }
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-039",
+        "name": "Elow Moonweft",
+        "genre": "R&B",
+        "country": "DE"
+      },
+      "transition": {
+        "id": "2025-06-29-rising-stable",
+        "previous_state": "rising",
+        "new_state": "stable",
+        "onset_date": "2025-06-27",
+        "confirmation_date": "2025-06-29",
+        "triggering_metrics": "streams",
+        "evidence": {
+          "short_slope": -0.00370715,
+          "medium_slope": 0.0,
+          "long_slope": 0.00583219,
+          "acceleration": -0.00052959,
+          "divergence": -0.00953934,
+          "growth_pct": -0.29792746,
+          "residual_dispersion": 0.00221183,
+          "raw_residual_dispersion": 0.05194852,
+          "positive_persistence": 0.78571429,
+          "negative_persistence": 0.0,
+          "consistency": 98.53626317
+        },
+        "rationale": "Short and medium trends are near flat with limited dispersion.",
+        "data_quality": {
+          "status": "sufficient",
+          "expected": 30,
+          "observed": 30,
+          "missing": 0,
+          "invalid": 0,
+          "duplicate_dates": 0
+        }
+      }
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-041",
+        "name": "Fable Copperline",
+        "genre": "Pop",
+        "country": "US"
+      },
+      "transition": {
+        "id": "2025-06-29-rising-stable",
+        "previous_state": "rising",
+        "new_state": "stable",
+        "onset_date": "2025-06-27",
+        "confirmation_date": "2025-06-29",
+        "triggering_metrics": "streams",
+        "evidence": {
+          "short_slope": 0.0,
+          "medium_slope": 0.0,
+          "long_slope": 0.00691111,
+          "acceleration": -0.00091571,
+          "divergence": -0.00691111,
+          "growth_pct": 3.36146898,
+          "residual_dispersion": 0.03303094,
+          "raw_residual_dispersion": 0.12390055,
+          "positive_persistence": 0.78571429,
+          "negative_persistence": 0.21428571,
+          "consistency": 80.23532896
+        },
+        "rationale": "Short and medium trends are near flat with limited dispersion.",
+        "data_quality": {
+          "status": "sufficient",
+          "expected": 30,
+          "observed": 30,
+          "missing": 0,
+          "invalid": 0,
+          "duplicate_dates": 0
+        }
+      }
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-051",
+        "name": "Glim Echowood",
+        "genre": "Electronic",
+        "country": "CA"
+      },
+      "transition": {
+        "id": "2025-06-29-stable-uncertain",
+        "previous_state": "stable",
+        "new_state": "uncertain",
+        "onset_date": "2025-06-25",
+        "confirmation_date": "2025-06-29",
+        "triggering_metrics": "streams",
+        "evidence": {
+          "short_slope": 0.0,
+          "medium_slope": -0.00872077,
+          "long_slope": -0.00232971,
+          "acceleration": 0.0,
+          "divergence": 0.00232971,
+          "growth_pct": -6.96202532,
+          "residual_dispersion": 0.02585881,
+          "raw_residual_dispersion": 0.12617951,
+          "positive_persistence": 0.35714286,
+          "negative_persistence": 0.64285714,
+          "consistency": 84.16491083
+        },
+        "rationale": "Available indicators have mixed direction or high dispersion.",
+        "data_quality": {
+          "status": "sufficient",
+          "expected": 30,
+          "observed": 30,
+          "missing": 0,
+          "invalid": 0,
+          "duplicate_dates": 0
+        }
+      }
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-055",
+        "name": "Glim Moonweft",
+        "genre": "Hip-hop",
+        "country": "JP"
+      },
+      "transition": {
+        "id": "2025-06-29-uncertain-stable",
+        "previous_state": "uncertain",
+        "new_state": "stable",
+        "onset_date": "2025-06-27",
+        "confirmation_date": "2025-06-29",
+        "triggering_metrics": "streams",
+        "evidence": {
+          "short_slope": 0.0,
+          "medium_slope": 0.00224504,
+          "long_slope": 0.00614017,
+          "acceleration": 0.0,
+          "divergence": -0.00614017,
+          "growth_pct": 3.60824742,
+          "residual_dispersion": 0.01784345,
+          "raw_residual_dispersion": 0.0580394,
+          "positive_persistence": 0.57142857,
+          "negative_persistence": 0.07142857,
+          "consistency": 88.78465921
+        },
+        "rationale": "Short and medium trends are near flat with limited dispersion.",
+        "data_quality": {
+          "status": "sufficient",
+          "expected": 30,
+          "observed": 30,
+          "missing": 0,
+          "invalid": 0,
+          "duplicate_dates": 0
+        }
+      }
+    }
+  ]
+}

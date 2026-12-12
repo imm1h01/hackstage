@@ -1,8 +1,12 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Compare, Forecast, Market, Rankings, Recommendations } from "@/components/intelligence-tools";
-import { normalizeNotes, number, payload, records, score, text } from "@/lib/intelligence-api";
-import { demoMode, getArtistById, getArtistModule, getArtists, getMarket, getRankings } from "@/lib/intelligence";
+import { intelligenceRequest } from "@/lib/intelligence-api";
+import { chartPoints, syntheticPredictions } from "@/lib/forecast-chart";
+import {
+  asOfDate, getArtistModule, getArtists, getCompare, getMarket, getRankings, getSyntheticHistory,
+  horizonDays, syntheticProfile,
+} from "@/lib/intelligence";
 import { requirePlatformSession } from "@/lib/require-session";
 import Loading from "../loading";
 
@@ -12,53 +16,57 @@ export function generateStaticParams() {
   return tools.map((tool) => ({ tool }));
 }
 
-function historyRows(result) {
-  return (records(result.data, "history", "observations", "points") ?? []).flatMap((point) => {
-    const date = text(point?.date);
-    if (!date) return [];
-    return [{ date, momentum: score(point.momentum ?? point.metrics?.momentum), streams: number(point.daily_streams ?? point.metrics?.daily_streams) }];
-  });
-}
-
-function forecastRows(result) {
-  const data = payload(result.data);
-  const rows = (records(result.data, "predictions", "forecast", "points") ?? []).flatMap((point) => {
-    const date = text(point?.date);
-    return date ? [{ date, value: number(point.predicted_value ?? point.value), lower: number(point.lower_bound), upper: number(point.upper_bound) }] : [];
-  });
-  return { status: result.status, rows, metric: text(data?.metric), unit: text(data?.unit) };
-}
-
 async function ToolData({ params, searchParams }) {
   await requirePlatformSession();
-  const { tool } = await params;
+  const [{ tool }, query] = await Promise.all([params, searchParams]);
   if (!tools.includes(tool)) notFound();
-  if (tool === "rankings") return <Rankings data={await getRankings()} demo={demoMode} />;
-  if (tool === "market") return <Market data={await getMarket()} demo={demoMode} />;
+  if (tool === "rankings") return <Rankings data={await getRankings(query.predictive === "1")} />;
+  if (tool === "market") return <Market data={await getMarket(typeof query.genre === "string" ? query.genre.slice(0, 100) : undefined)} />;
 
-  const [query, artists] = await Promise.all([searchParams, getArtists()]);
+  const artists = await getArtists();
   const tokens = (Array.isArray(query.artist) ? query.artist : [query.artist]).filter(Boolean);
   const selected = [...new Set(tokens)].slice(0, 5).filter((id) => artists.some((artist) => artist.id === id));
+  const asOf = asOfDate(query.asOf);
   if (tool === "compare") {
-    const results = selected.length >= 2 ? await Promise.all(selected.map((id) => getArtistById(id))) : [];
-    return <Compare artists={artists} selected={selected} rows={results.filter(Boolean)} demo={demoMode} />;
+    const [comparison, map] = await Promise.all([
+      selected.length >= 2 ? getCompare(selected) : null,
+      query.map === "1" ? intelligenceRequest("/similarity/map", { as_of: asOf }) : null,
+    ]);
+    return <Compare artists={artists} selected={selected} rows={comparison?.rows ?? []} result={comparison} map={map} demo />;
   }
 
   const id = selected[0];
+  const base = id ? await syntheticProfile(id, { as_of: asOf, include: ["activity"] }) : null;
+  const cutoff = base?.data?.as_of ?? asOf;
+  const context = base?.data ? {
+    artistId: id, datasetId: base.data.dataset_id, datasetRevision: base.data.dataset_revision,
+    dataMode: "synthetic", metric: "streams", asOf: cutoff, windowDays: base.data.window_days,
+    forecastHorizon: horizonDays(query.horizon), intervalLevel: query.interval === "95" ? 95 : 80,
+    provenance: base.data.provenance,
+  } : null;
+
   if (tool === "forecast") {
-    let data;
-    if (id) {
-      const [history, forecast] = await Promise.all([getArtistModule(id, "history"), getArtistModule(id, "forecast")]);
-      const rows = demoMode ? (artists.find((artist) => artist.id === id)?.trend_history ?? [])
-        .map(({ date, value }) => ({ date, momentum: value })) : historyRows(history);
-      data = { history: { status: demoMode ? "ready" : history.status, rows }, forecast: forecastRows(forecast) };
-    }
-    return <Forecast artists={artists} selected={id} data={data} demo={demoMode} />;
+    const horizon = horizonDays(query.horizon);
+    const interval = query.interval === "95" ? 95 : 80;
+    const [history, forecast] = id ? await Promise.all([
+      getSyntheticHistory(id, cutoff),
+      getArtistModule(id, "forecast", { as_of: cutoff, horizon_days: horizon, interval_level: interval, metric: "streams" }, { forecast: true }),
+    ]) : [null, null];
+    const chartCutoff = cutoff ?? forecast?.data?.as_of ?? history?.data?.items.at(-1)?.date;
+    const matching = forecast?.data && (forecast.data.as_of !== chartCutoff
+      || (context && forecast.data.dataset_id !== context.datasetId))
+      ? { status: "unavailable", reason: "Forecast returned a different dataset or cutoff." } : forecast;
+    const observations = context && history?.data?.provenance.dataset_id !== context.datasetId ? [] : history?.data?.items ?? [];
+    const points = chartPoints(observations, syntheticPredictions(matching?.data), {
+      cutoff: chartCutoff, metric: "streams", provenance: history?.data?.provenance,
+    });
+    return <Forecast artists={artists} selected={id} history={history} forecast={matching} points={points}
+      cutoff={chartCutoff} horizon={horizon} interval={interval} context={context} />;
   }
 
-  const recommendation = id ? await getArtistModule(id, "recommendations") : null;
-  return <Recommendations artists={artists} selected={id} demo={demoMode}
-    data={{ status: recommendation?.status, rows: normalizeNotes(recommendation?.data, "recommendations") }} />;
+  const priority = ["high", "medium", "low"].includes(query.priority) ? query.priority : undefined;
+  const recommendation = id ? await getArtistModule(id, "recommendations", { as_of: cutoff, priority }) : null;
+  return <Recommendations artists={artists} selected={id} result={recommendation} context={context} priority={priority} />;
 }
 
 export default function IntelligenceToolPage({ params, searchParams }) {

@@ -1,0 +1,264 @@
+{
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "metric": "streams",
+  "lifecycle_version": "lifecycle-1.0.0",
+  "total_matching": 120,
+  "classified_count": 120,
+  "unavailable_count": 0,
+  "counts": {
+    "dormant": 0,
+    "emerging": 0,
+    "rising": 9,
+    "accelerating": 0,
+    "viral": 1,
+    "peak": 10,
+    "stable": 53,
+    "declining": 26,
+    "recovery": 0,
+    "insufficient_data": 0,
+    "uncertain": 21
+  },
+  "percentages": {
+    "dormant": 0.0,
+    "emerging": 0.0,
+    "rising": 7.5,
+    "accelerating": 0.0,
+    "viral": 0.83333333,
+    "peak": 8.33333333,
+    "stable": 44.16666667,
+    "declining": 21.66666667,
+    "recovery": 0.0,
+    "insufficient_data": 0.0,
+    "uncertain": 17.5
+  },
+  "recently_rising": [
+    {
+      "artist": {
+        "artist_id": "vybe-081",
+        "name": "Kestrel Copperline",
+        "genre": "R&B",
+        "country": "GB"
+      },
+      "state": "rising",
+      "confirmation_date": "2025-06-10",
+      "trend_velocity": 0.01454326
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-116",
+        "name": "Orla Flintlight",
+        "genre": "Hip-hop",
+        "country": "JP"
+      },
+      "state": "rising",
+      "confirmation_date": "2025-06-28",
+      "trend_velocity": 0.0081137
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-002",
+        "name": "Aven Driftglass",
+        "genre": "Jazz",
+        "country": "RO"
+      },
+      "state": "rising",
+      "confirmation_date": "2025-06-20",
+      "trend_velocity": 0.003896
+    }
+  ],
+  "recently_accelerating": [],
+  "detected_viral": [
+    {
+      "artist": {
+        "artist_id": "vybe-012",
+        "name": "Brindle Flintlight",
+        "genre": "Indie",
+        "country": "JP"
+      },
+      "state": "uncertain",
+      "confirmation_date": "2025-06-27",
+      "trend_velocity": 0.00866019
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-078",
+        "name": "Juno Juniperfall",
+        "genre": "R&B",
+        "country": "US"
+      },
+      "state": "peak",
+      "confirmation_date": "2025-06-19",
+      "trend_velocity": 0.02000613
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-088",
+        "name": "Kestrel Starhollow",
+        "genre": "Jazz",
+        "country": "CA"
+      },
+      "state": "uncertain",
+      "confirmation_date": "2025-06-21",
+      "trend_velocity": -0.02590441
+    }
+  ],
+  "confirmed_recoveries": [],
+  "deteriorating": [
+    {
+      "artist": {
+        "artist_id": "vybe-086",
+        "name": "Kestrel Juniperfall",
+        "genre": "Indie",
+        "country": "RO"
+      },
+      "state": "declining",
+      "confirmation_date": "2025-06-24",
+      "trend_velocity": -0.05669774
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-069",
+        "name": "Iona Hushfield",
+        "genre": "Indie",
+        "country": "JP"
+      },
+      "state": "declining",
+      "confirmation_date": "2025-06-23",
+      "trend_velocity": -0.04365331
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-079",
+        "name": "Juno Moonweft",
+        "genre": "Jazz",
+        "country": "RO"
+      },
+      "state": "declining",
+      "confirmation_date": "2025-06-24",
+      "trend_velocity": -0.04110775
+    }
+  ],
+  "recent_feed": [
+    {
+      "artist": {
+        "artist_id": "vybe-004",
+        "name": "Aven Flintlight",
+        "genre": "Jazz",
+        "country": "RO"
+      },
+      "transition": {
+        "id": "2025-06-29-rising-uncertain",
+        "previous_state": "rising",
+        "new_state": "uncertain",
+        "onset_date": "2025-06-25",
+        "confirmation_date": "2025-06-29",
+        "triggering_metrics": "streams",
+        "evidence": {
+          "short_slope": -0.00924051,
+          "medium_slope": 0.0009158,
+          "long_slope": 0.00449945,
+          "acceleration": -0.00354571,
+          "divergence": -0.01373996,
+          "growth_pct": -5.27297389,
+          "residual_dispersion": 0.02412047,
+          "raw_residual_dispersion": 0.09175943,
+          "positive_persistence": 0.71428571,
+          "negative_persistence": 0.14285714,
+          "consistency": 85.14596945
+        },
+        "rationale": "Available indicators have mixed direction or high dispersion.",
+        "data_quality": {
+          "status": "sufficient",
+          "expected": 30,
+          "observed": 30,
+          "missing": 0,
+          "invalid": 0,
+          "duplicate_dates": 0
+        }
+      }
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-039",
+        "name": "Elow Moonweft",
+        "genre": "R&B",
+        "country": "DE"
+      },
+      "transition": {
+        "id": "2025-06-29-rising-stable",
+        "previous_state": "rising",
+        "new_state": "stable",
+        "onset_date": "2025-06-27",
+        "confirmation_date": "2025-06-29",
+        "triggering_metrics": "streams",
+        "evidence": {
+          "short_slope": -0.00370715,
+          "medium_slope": 0.0,
+          "long_slope": 0.00583219,
+          "acceleration": -0.00052959,
+          "divergence": -0.00953934,
+          "growth_pct": -0.29792746,
+          "residual_dispersion": 0.00221183,
+          "raw_residual_dispersion": 0.05194852,
+          "positive_persistence": 0.78571429,
+          "negative_persistence": 0.0,
+          "consistency": 98.53626317
+        },
+        "rationale": "Short and medium trends are near flat with limited dispersion.",
+        "data_quality": {
+          "status": "sufficient",
+          "expected": 30,
+          "observed": 30,
+          "missing": 0,
+          "invalid": 0,
+          "duplicate_dates": 0
+        }
+      }
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-041",
+        "name": "Fable Copperline",
+        "genre": "Pop",
+        "country": "US"
+      },
+      "transition": {
+        "id": "2025-06-29-rising-stable",
+        "previous_state": "rising",
+        "new_state": "stable",
+        "onset_date": "2025-06-27",
+        "confirmation_date": "2025-06-29",
+        "triggering_metrics": "streams",
+        "evidence": {
+          "short_slope": 0.0,
+          "medium_slope": 0.0,
+          "long_slope": 0.00691111,
+          "acceleration": -0.00091571,
+          "divergence": -0.00691111,
+          "growth_pct": 3.36146898,
+          "residual_dispersion": 0.03303094,
+          "raw_residual_dispersion": 0.12390055,
+          "positive_persistence": 0.78571429,
+          "negative_persistence": 0.21428571,
+          "consistency": 80.23532896
+        },
+        "rationale": "Short and medium trends are near flat with limited dispersion.",
+        "data_quality": {
+          "status": "sufficient",
+          "expected": 30,
+          "observed": 30,
+          "missing": 0,
+          "invalid": 0,
+          "duplicate_dates": 0
+        }
+      }
+    }
+  ]
+}

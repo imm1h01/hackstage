@@ -1,0 +1,220 @@
+{
+  "forecasting_version": "forecasting-1.0.0",
+  "feature_schema_version": "forecast-features-1.0.0",
+  "calibration_version": "split-conformal-normalized-log-1.0.0",
+  "selection_rule_version": "dev-macro-mase-1pct-simplest-1.0.0",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "artifact_status": "available",
+  "artifact_issues": [],
+  "selection_cutoff": "2025-05-30",
+  "supported_metrics": [
+    {
+      "metric": "streams",
+      "unit": "streams_per_day",
+      "semantics": "Daily additive stream count on each calendar date. Not cumulative.",
+      "additive_total": true
+    },
+    {
+      "metric": "listeners",
+      "unit": "listeners_per_day",
+      "semantics": "Daily listener count on each calendar date. Daily listeners are not additive across days because one person can listen on several days.",
+      "additive_total": false
+    }
+  ],
+  "horizons": [
+    7,
+    14,
+    30
+  ],
+  "interval_levels": [
+    80,
+    95
+  ],
+  "models": [
+    {
+      "model_id": "naive",
+      "family": "baseline",
+      "version": "naive-1.0.0",
+      "complexity_rank": 0,
+      "description": "Repeats the latest valid daily observation.",
+      "requires_artifact": false,
+      "selected_for": []
+    },
+    {
+      "model_id": "seasonal_naive",
+      "family": "baseline",
+      "version": "seasonal-naive-7-1.0.0",
+      "complexity_rank": 1,
+      "description": "Repeats the most recent observed 7-day weekly cycle.",
+      "requires_artifact": false,
+      "selected_for": []
+    },
+    {
+      "model_id": "moving_average_7",
+      "family": "baseline",
+      "version": "moving-average-7-1.0.0",
+      "complexity_rank": 2,
+      "description": "Repeats the mean of the last 7 calendar days (at least 4 valid values).",
+      "requires_artifact": false,
+      "selected_for": []
+    },
+    {
+      "model_id": "robust_trend",
+      "family": "baseline",
+      "version": "robust-log-trend-1.0.0",
+      "complexity_rank": 3,
+      "description": "Damped Theil-Sen log-scale trend from the last 28 days, anchored at the 7-day mean.",
+      "requires_artifact": false,
+      "selected_for": []
+    },
+    {
+      "model_id": "ets",
+      "family": "statistical",
+      "version": "ets-aicc-log1p-1.0.0",
+      "complexity_rank": 4,
+      "description": "Exponential smoothing state space model on log1p values. AICc picks one of four fixed configurations per fit.",
+      "requires_artifact": false,
+      "selected_for": []
+    },
+    {
+      "model_id": "ridge_global",
+      "family": "machine_learning",
+      "version": "ridge-global-direct-1.0.0",
+      "complexity_rank": 5,
+      "description": "Pooled ridge regression on point-in-time features with one direct row per step.",
+      "requires_artifact": true,
+      "selected_for": []
+    },
+    {
+      "model_id": "xgboost_global",
+      "family": "machine_learning",
+      "version": "xgboost-global-direct-1.0.0",
+      "complexity_rank": 6,
+      "description": "Pooled gradient-boosted trees on point-in-time features with one direct row per step.",
+      "requires_artifact": true,
+      "selected_for": []
+    },
+    {
+      "model_id": "ensemble_ets_xgboost",
+      "family": "ensemble",
+      "version": "ensemble-equal-ets-xgboost-1.0.0",
+      "complexity_rank": 7,
+      "description": "Fixed equal-weight mean of the ETS and XGBoost daily paths.",
+      "requires_artifact": true,
+      "selected_for": [
+        "listeners:14",
+        "listeners:30",
+        "listeners:7",
+        "streams:14",
+        "streams:30",
+        "streams:7"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "metric": "streams",
+      "model_id": "xgboost_global",
+      "training_start": "2025-01-01",
+      "training_cutoff": "2025-05-30",
+      "training_rows": 387000,
+      "path": "models/xgboost_global-streams-2025-05-30.ubj",
+      "sha256": "73051551041cdd3fb5ccbe9739c71cdb4edc7d466efce5fe1e3f72d7572fc558",
+      "loaded": true
+    },
+    {
+      "metric": "streams",
+      "model_id": "ridge_global",
+      "training_start": "2025-01-01",
+      "training_cutoff": "2025-05-30",
+      "training_rows": 387000,
+      "path": "models/ridge_global-streams-2025-05-30.json",
+      "sha256": "fe7826cddc30fe3f3ee1e2ea22b2171537337b40f95f49e730a30444f944df30",
+      "loaded": true
+    },
+    {
+      "metric": "streams",
+      "model_id": "xgboost_global",
+      "training_start": "2025-01-01",
+      "training_cutoff": "2025-06-29",
+      "training_rows": 495000,
+      "path": "models/xgboost_global-streams-2025-06-29.ubj",
+      "sha256": "ba19bc0cd8a48c3832e3c4dcfe387deb9af540a494b3d8d123186a68362c8446",
+      "loaded": true
+    },
+    {
+      "metric": "streams",
+      "model_id": "ridge_global",
+      "training_start": "2025-01-01",
+      "training_cutoff": "2025-06-29",
+      "training_rows": 495000,
+      "path": "models/ridge_global-streams-2025-06-29.json",
+      "sha256": "f15fbd57e33108531b90018f4127056c58d6672de0854e184d002466b5c93f68",
+      "loaded": true
+    },
+    {
+      "metric": "listeners",
+      "model_id": "xgboost_global",
+      "training_start": "2025-01-01",
+      "training_cutoff": "2025-05-30",
+      "training_rows": 387000,
+      "path": "models/xgboost_global-listeners-2025-05-30.ubj",
+      "sha256": "48310044fedb63f3691e2cb8fa14d61d36f27e4b52b533c08db241cab5483110",
+      "loaded": true
+    },
+    {
+      "metric": "listeners",
+      "model_id": "ridge_global",
+      "training_start": "2025-01-01",
+      "training_cutoff": "2025-05-30",
+      "training_rows": 387000,
+      "path": "models/ridge_global-listeners-2025-05-30.json",
+      "sha256": "dded910a4cfd676d0a964f24e3a869f476f0a242631f92e3f1991db9fe8bd085",
+      "loaded": true
+    },
+    {
+      "metric": "listeners",
+      "model_id": "xgboost_global",
+      "training_start": "2025-01-01",
+      "training_cutoff": "2025-06-29",
+      "training_rows": 495000,
+      "path": "models/xgboost_global-listeners-2025-06-29.ubj",
+      "sha256": "4000bac048d8d446402be9c0e728d5fdf098da58962693c7becffbfb8e6accea",
+      "loaded": true
+    },
+    {
+      "metric": "listeners",
+      "model_id": "ridge_global",
+      "training_start": "2025-01-01",
+      "training_cutoff": "2025-06-29",
+      "training_rows": 495000,
+      "path": "models/ridge_global-listeners-2025-06-29.json",
+      "sha256": "496ae676704500efed3af95446b17f155c6c3506411111bff1df8bb05a0992e1",
+      "loaded": true
+    }
+  ],
+  "fallback_chain": [
+    "ets",
+    "seasonal_naive",
+    "moving_average_7",
+    "naive"
+  ],
+  "a_priori_default": "ets",
+  "serving_snapshot": {
+    "available": true,
+    "as_of": "2025-06-29",
+    "entries": 240,
+    "path": "serving/snapshot.json",
+    "sha256": "596de46bc7bd0a3bce1c9a130cdbc6f1ccbbbc7c5066482ab2a3b280183beee5",
+    "issues": [],
+    "semantics": "Candidate paths for every artist at the dataset end, computed offline by the runtime service itself and bound to the selection, calibration and pooled model checksums. Requests at that cutoff replay them; any other cutoff, or any mismatch, is computed live."
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "polars": "2.2.0",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.2"
+  }
+}

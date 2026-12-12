@@ -1,0 +1,1581 @@
+{
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "methodology_version": "artist-similarity-1.0.0",
+  "feature_version": "trend-dna-1.0.0",
+  "items": [
+    {
+      "artist": {
+        "artist_id": "vybe-001",
+        "name": "Aven Copperline",
+        "genre": "Indie",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 44.2457326958925,
+      "x": -0.3814684960502138,
+      "y": -0.18084839758347293
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-002",
+        "name": "Aven Driftglass",
+        "genre": "Jazz",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "rising",
+      "breakout_score": 47.055104651408406,
+      "x": -0.014010873862398023,
+      "y": 0.7344612616439788
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-003",
+        "name": "Aven Echowood",
+        "genre": "Electronic",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "rising",
+      "breakout_score": 50.858378039088436,
+      "x": 0.21644645449088995,
+      "y": 0.25049794904076483
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-004",
+        "name": "Aven Flintlight",
+        "genre": "Jazz",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 41.907369029069564,
+      "x": -0.3388825950641954,
+      "y": 0.14919331833158606
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-005",
+        "name": "Aven Hushfield",
+        "genre": "Hip-hop",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 44.423696031190005,
+      "x": 0.10509189447103194,
+      "y": -0.43382918776112495
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-006",
+        "name": "Aven Juniperfall",
+        "genre": "Pop",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 48.61600207705086,
+      "x": 0.13957563564299544,
+      "y": 0.7045347486814603
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-007",
+        "name": "Aven Moonweft",
+        "genre": "Hip-hop",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 32.313194098363546,
+      "x": 0.671148735145884,
+      "y": -0.33571552974503066
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-008",
+        "name": "Aven Starhollow",
+        "genre": "Hip-hop",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 45.08264811088949,
+      "x": -0.053734003568917416,
+      "y": 0.40221957888576026
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-009",
+        "name": "Brindle Copperline",
+        "genre": "Pop",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 32.52053382128243,
+      "x": 0.425623664095248,
+      "y": 0.03191890910450715
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-010",
+        "name": "Brindle Driftglass",
+        "genre": "Pop",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 42.42094390395056,
+      "x": 0.28689755859182176,
+      "y": 0.48887835997649054
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-011",
+        "name": "Brindle Echowood",
+        "genre": "Pop",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "rising",
+      "breakout_score": 41.80992354287091,
+      "x": 0.03350442698203923,
+      "y": -0.09733802020751284
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-012",
+        "name": "Brindle Flintlight",
+        "genre": "Indie",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 41.028991462607,
+      "x": -1.621164867487503,
+      "y": -0.8647528603092149
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-013",
+        "name": "Brindle Hushfield",
+        "genre": "Indie",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "peak",
+      "breakout_score": 35.08282788472433,
+      "x": -0.6422094323670825,
+      "y": 0.529574064525875
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-014",
+        "name": "Brindle Juniperfall",
+        "genre": "Pop",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 36.02119077010246,
+      "x": 0.546219794105801,
+      "y": -0.0843193314118223
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-015",
+        "name": "Brindle Moonweft",
+        "genre": "Pop",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 35.19115874030024,
+      "x": -0.2248714942257662,
+      "y": -0.3508580413421089
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-016",
+        "name": "Brindle Starhollow",
+        "genre": "Electronic",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 31.65462737903714,
+      "x": -0.009119236344072941,
+      "y": -0.2579868535311122
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-017",
+        "name": "Coda Copperline",
+        "genre": "R&B",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 35.07553742076361,
+      "x": 0.5511806598393817,
+      "y": 0.37015591814473014
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-018",
+        "name": "Coda Driftglass",
+        "genre": "Jazz",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "peak",
+      "breakout_score": 42.50562504055125,
+      "x": -0.11933706886774396,
+      "y": 0.2102557860399233
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-019",
+        "name": "Coda Echowood",
+        "genre": "Hip-hop",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 48.599973426107965,
+      "x": 0.6759104502949784,
+      "y": -0.03331829668719813
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-020",
+        "name": "Coda Flintlight",
+        "genre": "Electronic",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 41.32691956735236,
+      "x": -0.1958771165361584,
+      "y": -0.5202731188349569
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-021",
+        "name": "Coda Hushfield",
+        "genre": "Pop",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 49.6903144121452,
+      "x": 0.10017043690414755,
+      "y": 0.17764985106931666
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-022",
+        "name": "Coda Juniperfall",
+        "genre": "Pop",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 29.313693651115358,
+      "x": 0.3965063714041633,
+      "y": -0.512414914129441
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-023",
+        "name": "Coda Moonweft",
+        "genre": "Pop",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 36.76069558890486,
+      "x": 0.5704712681025117,
+      "y": -0.2550160066903809
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-024",
+        "name": "Coda Starhollow",
+        "genre": "Pop",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 48.74713669178765,
+      "x": 0.033451164508932776,
+      "y": 0.5561122537780421
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-025",
+        "name": "Demi Copperline",
+        "genre": "Hip-hop",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 40.35499144119731,
+      "x": 0.2861636335664832,
+      "y": -0.09344097164057262
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-026",
+        "name": "Demi Driftglass",
+        "genre": "Electronic",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 47.2128722643765,
+      "x": 0.23704455363159793,
+      "y": 0.3908920798629617
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-027",
+        "name": "Demi Echowood",
+        "genre": "Pop",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 44.19631529848645,
+      "x": -0.7891797112622448,
+      "y": -0.08918102695439363
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-028",
+        "name": "Demi Flintlight",
+        "genre": "Jazz",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "rising",
+      "breakout_score": 50.77669191848201,
+      "x": -0.07426066426955688,
+      "y": -0.004880500211415343
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-029",
+        "name": "Demi Hushfield",
+        "genre": "Indie",
+        "country": "GB"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 44.76601275184769,
+      "x": 0.16990334858924128,
+      "y": 0.35719926725904905
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-030",
+        "name": "Demi Juniperfall",
+        "genre": "Electronic",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 45.9339391299567,
+      "x": 0.13867189894386397,
+      "y": 0.003600301660086302
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-031",
+        "name": "Demi Moonweft",
+        "genre": "R&B",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "peak",
+      "breakout_score": 43.456543039657674,
+      "x": 0.4519434595078083,
+      "y": 0.4529979384791214
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-032",
+        "name": "Demi Starhollow",
+        "genre": "Indie",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 45.130701167109635,
+      "x": 0.7475616802035215,
+      "y": -0.5021849199280227
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-033",
+        "name": "Elow Copperline",
+        "genre": "Electronic",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 34.45174426257472,
+      "x": 0.04821625350622753,
+      "y": 0.16053662673288938
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-034",
+        "name": "Elow Driftglass",
+        "genre": "Electronic",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 32.660415277180604,
+      "x": -0.33161811153030707,
+      "y": 0.06577125082721935
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-035",
+        "name": "Elow Echowood",
+        "genre": "Hip-hop",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 50.31671293845959,
+      "x": 0.051324368823900804,
+      "y": 0.6742850043914648
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-036",
+        "name": "Elow Flintlight",
+        "genre": "Jazz",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "rising",
+      "breakout_score": 52.02421756305169,
+      "x": 0.05027952616720279,
+      "y": 0.22518691607403724
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-037",
+        "name": "Elow Hushfield",
+        "genre": "Hip-hop",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 30.409733746550835,
+      "x": 0.23618043764169896,
+      "y": -0.2701453168938043
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-038",
+        "name": "Elow Juniperfall",
+        "genre": "Indie",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 45.14438325081784,
+      "x": -0.115553568923393,
+      "y": 0.08374414411992037
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-039",
+        "name": "Elow Moonweft",
+        "genre": "R&B",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 48.53247256870814,
+      "x": 0.21550256767894346,
+      "y": 0.6605518073231922
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-040",
+        "name": "Elow Starhollow",
+        "genre": "Hip-hop",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 42.621040210743665,
+      "x": -0.11369517860793447,
+      "y": 0.3762429467799835
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-041",
+        "name": "Fable Copperline",
+        "genre": "Pop",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 51.149595215812894,
+      "x": -0.6123875788801183,
+      "y": -0.058423879674550094
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-042",
+        "name": "Fable Driftglass",
+        "genre": "Pop",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 47.14473525598713,
+      "x": 0.3695022294366771,
+      "y": 0.42596559091281644
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-043",
+        "name": "Fable Echowood",
+        "genre": "Indie",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 47.0666476653164,
+      "x": 0.5787217075682826,
+      "y": 0.4948112935098657
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-044",
+        "name": "Fable Flintlight",
+        "genre": "Pop",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 47.0408407289159,
+      "x": 0.25338533853681805,
+      "y": -0.4920893368530496
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-045",
+        "name": "Fable Hushfield",
+        "genre": "R&B",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "peak",
+      "breakout_score": 42.1273696073517,
+      "x": -0.5585496440783914,
+      "y": 0.4938872071492951
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-046",
+        "name": "Fable Juniperfall",
+        "genre": "Hip-hop",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 43.742339900081944,
+      "x": 0.4944716757283892,
+      "y": -0.33039242410439396
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-047",
+        "name": "Fable Moonweft",
+        "genre": "Pop",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 31.860259431810682,
+      "x": 0.03842106117168951,
+      "y": -0.6073096945242057
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-048",
+        "name": "Fable Starhollow",
+        "genre": "Jazz",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "rising",
+      "breakout_score": 47.53919335487084,
+      "x": 0.04888086812699318,
+      "y": -0.09746234110577853
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-049",
+        "name": "Glim Copperline",
+        "genre": "R&B",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 35.951907571024016,
+      "x": -0.30269317514187477,
+      "y": -0.04047598145867609
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-050",
+        "name": "Glim Driftglass",
+        "genre": "Jazz",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 35.45121363531141,
+      "x": 0.7980650142566738,
+      "y": -0.4641133636845436
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-051",
+        "name": "Glim Echowood",
+        "genre": "Electronic",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 33.57141275800123,
+      "x": -0.12874721548191212,
+      "y": 0.011962971903261212
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-052",
+        "name": "Glim Flintlight",
+        "genre": "R&B",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 39.03300485526607,
+      "x": 0.13816429293057558,
+      "y": -0.5134323010703808
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-053",
+        "name": "Glim Hushfield",
+        "genre": "R&B",
+        "country": "GB"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 40.81712966885575,
+      "x": 0.19048795398127688,
+      "y": 0.04121838576997275
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-054",
+        "name": "Glim Juniperfall",
+        "genre": "Jazz",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 49.01996361182463,
+      "x": 0.08104257675828395,
+      "y": -0.44796255189777684
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-055",
+        "name": "Glim Moonweft",
+        "genre": "Hip-hop",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 51.27702037848325,
+      "x": 0.29612803674861626,
+      "y": 0.37345371118694143
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-056",
+        "name": "Glim Starhollow",
+        "genre": "R&B",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 29.304365885248124,
+      "x": -0.05843616721546761,
+      "y": -0.19146384697520155
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-057",
+        "name": "Haven Copperline",
+        "genre": "Hip-hop",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 46.659550227200285,
+      "x": 0.09742259118853074,
+      "y": 0.7828571219150644
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-058",
+        "name": "Haven Driftglass",
+        "genre": "Indie",
+        "country": "GB"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 51.489888357698,
+      "x": 0.911426019641183,
+      "y": 0.42438679636310683
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-059",
+        "name": "Haven Echowood",
+        "genre": "Electronic",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 33.39870920157663,
+      "x": -0.002452703288342694,
+      "y": -0.7702707042833887
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-060",
+        "name": "Haven Flintlight",
+        "genre": "Hip-hop",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 46.892038674829216,
+      "x": -0.22186655470712027,
+      "y": -0.10067033603930947
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-061",
+        "name": "Haven Hushfield",
+        "genre": "Pop",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 30.499602009385708,
+      "x": 0.07196893964777636,
+      "y": 0.5119987049742518
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-062",
+        "name": "Haven Juniperfall",
+        "genre": "Pop",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 46.68761406473119,
+      "x": -0.36708177170436634,
+      "y": 0.6296637166068152
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-063",
+        "name": "Haven Moonweft",
+        "genre": "Hip-hop",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 34.44583447418735,
+      "x": -0.5820911441438484,
+      "y": 0.4223935974940429
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-064",
+        "name": "Haven Starhollow",
+        "genre": "Electronic",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 50.281531261049004,
+      "x": -0.1288250225564258,
+      "y": 0.5102446589776954
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-065",
+        "name": "Iona Copperline",
+        "genre": "Indie",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "peak",
+      "breakout_score": 37.890069071707906,
+      "x": -0.6718536135210288,
+      "y": -0.620482184662067
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-066",
+        "name": "Iona Driftglass",
+        "genre": "Indie",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 42.202066407858155,
+      "x": -0.015451108261940974,
+      "y": -0.33368456498825494
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-067",
+        "name": "Iona Echowood",
+        "genre": "Hip-hop",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 43.080891990887494,
+      "x": 0.46159540758855633,
+      "y": -0.43116911390004875
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-068",
+        "name": "Iona Flintlight",
+        "genre": "R&B",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 32.918159652905544,
+      "x": -0.19078999922310447,
+      "y": 0.22273467701502347
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-069",
+        "name": "Iona Hushfield",
+        "genre": "Indie",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 28.791106897097496,
+      "x": -0.14506993307097926,
+      "y": -0.4951502367488049
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-070",
+        "name": "Iona Juniperfall",
+        "genre": "Pop",
+        "country": "GB"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 29.681752190458845,
+      "x": -0.24901491566879488,
+      "y": -0.29806377769435183
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-071",
+        "name": "Iona Moonweft",
+        "genre": "Electronic",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 39.74980693871305,
+      "x": -0.7938225409875355,
+      "y": 0.25506456464137767
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-072",
+        "name": "Iona Starhollow",
+        "genre": "R&B",
+        "country": "GB"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "peak",
+      "breakout_score": 33.77227637453782,
+      "x": -1.3478520570017092,
+      "y": 0.3317018425156082
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-073",
+        "name": "Juno Copperline",
+        "genre": "Electronic",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 43.163824484123,
+      "x": 0.09197389820803151,
+      "y": -0.2670663751345375
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-074",
+        "name": "Juno Driftglass",
+        "genre": "Electronic",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 43.265578772747574,
+      "x": 0.008740574904018987,
+      "y": 0.12764780477829546
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-075",
+        "name": "Juno Echowood",
+        "genre": "Electronic",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 32.49825187150495,
+      "x": 0.20338270982794004,
+      "y": -0.8216010659384985
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-076",
+        "name": "Juno Flintlight",
+        "genre": "Electronic",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 58.46011582778798,
+      "x": 0.22622362929225495,
+      "y": 0.9123171249991147
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-077",
+        "name": "Juno Hushfield",
+        "genre": "Indie",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 45.076721893549085,
+      "x": 0.08267010493616304,
+      "y": -0.10028567621121257
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-078",
+        "name": "Juno Juniperfall",
+        "genre": "R&B",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "peak",
+      "breakout_score": 44.22055119163347,
+      "x": -1.460716295695212,
+      "y": -0.9543161749289325
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-079",
+        "name": "Juno Moonweft",
+        "genre": "Jazz",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 29.273019279270812,
+      "x": 0.09109011860775656,
+      "y": -0.3964904403235092
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-080",
+        "name": "Juno Starhollow",
+        "genre": "R&B",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 49.58541554840824,
+      "x": -0.12709318739242004,
+      "y": -0.04080857659528141
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-081",
+        "name": "Kestrel Copperline",
+        "genre": "R&B",
+        "country": "GB"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "rising",
+      "breakout_score": 51.72983149558571,
+      "x": -0.010580158844617353,
+      "y": 0.09213837417101858
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-082",
+        "name": "Kestrel Driftglass",
+        "genre": "Electronic",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 28.3960157424753,
+      "x": -0.03877221078045465,
+      "y": -0.5643349539220575
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-083",
+        "name": "Kestrel Echowood",
+        "genre": "Jazz",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "peak",
+      "breakout_score": 44.67294159106186,
+      "x": -0.9203961258753485,
+      "y": 0.3182304041232918
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-084",
+        "name": "Kestrel Flintlight",
+        "genre": "Pop",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 36.17441072350799,
+      "x": 0.440108364652211,
+      "y": -0.5780646013427989
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-085",
+        "name": "Kestrel Hushfield",
+        "genre": "Indie",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 34.319674596979866,
+      "x": 0.07657581667395352,
+      "y": -0.25271362977726447
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-086",
+        "name": "Kestrel Juniperfall",
+        "genre": "Indie",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 33.05913429823804,
+      "x": 0.2288269195652953,
+      "y": -0.0009874619630581675
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-087",
+        "name": "Kestrel Moonweft",
+        "genre": "Indie",
+        "country": "GB"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 42.04169448142012,
+      "x": 0.35206929078906973,
+      "y": -0.18807595908657407
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-088",
+        "name": "Kestrel Starhollow",
+        "genre": "Jazz",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 21.858415224874108,
+      "x": -1.2498927231832218,
+      "y": -0.4143550358823801
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-089",
+        "name": "Luma Copperline",
+        "genre": "R&B",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "viral",
+      "breakout_score": 40.11232319815451,
+      "x": -1.3245998536667398,
+      "y": 0.5459675127102587
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-090",
+        "name": "Luma Driftglass",
+        "genre": "R&B",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 37.51296042060942,
+      "x": 0.8434424107593519,
+      "y": -0.2946917135891525
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-091",
+        "name": "Luma Echowood",
+        "genre": "R&B",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 39.45354345448786,
+      "x": -0.08924395316375665,
+      "y": -0.2808011171234588
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-092",
+        "name": "Luma Flintlight",
+        "genre": "Hip-hop",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 45.24496274599409,
+      "x": 0.3280333008246723,
+      "y": -0.5318719749241746
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-093",
+        "name": "Luma Hushfield",
+        "genre": "Pop",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 52.417473470187936,
+      "x": 0.3949264259243348,
+      "y": 0.633090965783204
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-094",
+        "name": "Luma Juniperfall",
+        "genre": "Hip-hop",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 33.57125355869164,
+      "x": 0.7352823579417371,
+      "y": -0.35301703747126445
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-095",
+        "name": "Luma Moonweft",
+        "genre": "Hip-hop",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 37.49847724818532,
+      "x": -0.6877951689865568,
+      "y": -0.3578429500777029
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-096",
+        "name": "Luma Starhollow",
+        "genre": "Hip-hop",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 36.33242834685474,
+      "x": -0.7823676240117096,
+      "y": 0.32080500690592106
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-097",
+        "name": "Morrow Copperline",
+        "genre": "Jazz",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "rising",
+      "breakout_score": 42.205986668099946,
+      "x": 0.46309206120342894,
+      "y": 0.3465936717968549
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-098",
+        "name": "Morrow Driftglass",
+        "genre": "Pop",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 46.00125103766974,
+      "x": -0.3232760945935092,
+      "y": 0.7944128908927863
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-099",
+        "name": "Morrow Echowood",
+        "genre": "R&B",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 44.562296797711966,
+      "x": -0.040014478496862294,
+      "y": 0.7584596276979466
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-100",
+        "name": "Morrow Flintlight",
+        "genre": "Jazz",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "peak",
+      "breakout_score": 44.58169485970105,
+      "x": -0.6992415232379058,
+      "y": 0.029844509838412678
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-101",
+        "name": "Morrow Hushfield",
+        "genre": "Pop",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 33.992607662873276,
+      "x": 0.6018564642438261,
+      "y": -0.5552050953202953
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-102",
+        "name": "Morrow Juniperfall",
+        "genre": "R&B",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 38.62745537286613,
+      "x": -0.16093745449599114,
+      "y": 0.11329691649973746
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-103",
+        "name": "Morrow Moonweft",
+        "genre": "Indie",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 32.56507520310667,
+      "x": 0.7315734523255977,
+      "y": 0.00864872713350486
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-104",
+        "name": "Morrow Starhollow",
+        "genre": "Indie",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 43.483848909329495,
+      "x": 0.2905014029466891,
+      "y": -0.25633012360023955
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-105",
+        "name": "Niven Copperline",
+        "genre": "Hip-hop",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 36.408200683051476,
+      "x": 0.3448957755267144,
+      "y": -0.2439503711263738
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-106",
+        "name": "Niven Driftglass",
+        "genre": "Hip-hop",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 28.756762960654722,
+      "x": 0.18755733077616457,
+      "y": -0.548675970979817
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-107",
+        "name": "Niven Echowood",
+        "genre": "Hip-hop",
+        "country": "DE"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 40.8592698711099,
+      "x": 0.35477113057141,
+      "y": 0.5357698940592016
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-108",
+        "name": "Niven Flintlight",
+        "genre": "Indie",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 31.94920877198393,
+      "x": 0.029119119004501922,
+      "y": -0.7028005936253434
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-109",
+        "name": "Niven Hushfield",
+        "genre": "Jazz",
+        "country": "GB"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 41.779160532155096,
+      "x": -0.21982149332978687,
+      "y": 0.49452164706943874
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-110",
+        "name": "Niven Juniperfall",
+        "genre": "Indie",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 38.45503333978719,
+      "x": 0.24078563098445657,
+      "y": -0.47297244076306083
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-111",
+        "name": "Niven Moonweft",
+        "genre": "R&B",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "peak",
+      "breakout_score": 35.31267635442426,
+      "x": -0.4543793349076362,
+      "y": -0.4087952603920926
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-112",
+        "name": "Niven Starhollow",
+        "genre": "R&B",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 47.51128012344242,
+      "x": 0.20141574110717314,
+      "y": 0.7316712043563116
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-113",
+        "name": "Orla Copperline",
+        "genre": "Indie",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 27.54094352606766,
+      "x": 0.27239106756691833,
+      "y": 0.3713228928650768
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-114",
+        "name": "Orla Driftglass",
+        "genre": "Electronic",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "stable",
+      "breakout_score": 44.221016904801814,
+      "x": -0.1359283378124054,
+      "y": 0.4217457089274856
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-115",
+        "name": "Orla Echowood",
+        "genre": "Pop",
+        "country": "US"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 33.91534580385484,
+      "x": 0.9925596183622767,
+      "y": -0.024579509661332582
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-116",
+        "name": "Orla Flintlight",
+        "genre": "Hip-hop",
+        "country": "JP"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "rising",
+      "breakout_score": 50.044566696660475,
+      "x": -0.2966578070378353,
+      "y": -0.06975976899361996
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-117",
+        "name": "Orla Hushfield",
+        "genre": "Indie",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 36.65677178192452,
+      "x": 0.2179609095669154,
+      "y": -0.24528234467183263
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-118",
+        "name": "Orla Juniperfall",
+        "genre": "R&B",
+        "country": "CA"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 32.77672325857935,
+      "x": -0.27244032439992283,
+      "y": 0.08817435645587827
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-119",
+        "name": "Orla Moonweft",
+        "genre": "Pop",
+        "country": "RO"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "uncertain",
+      "breakout_score": 43.798729919456974,
+      "x": -0.6134663549827766,
+      "y": -0.07298320796546812
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-120",
+        "name": "Orla Starhollow",
+        "genre": "Hip-hop",
+        "country": "BR"
+      },
+      "data_quality": "sufficient",
+      "lifecycle_state": "declining",
+      "breakout_score": 36.752320954831205,
+      "x": 0.0630884855515644,
+      "y": -0.45568499981353594
+    }
+  ],
+  "catalog_count": 120,
+  "excluded_count": 0,
+  "explained_variance_ratio": [
+    0.23413793013204307,
+    0.18330780851355458
+  ],
+  "unavailable_reason": null
+}

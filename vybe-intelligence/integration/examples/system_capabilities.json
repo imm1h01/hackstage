@@ -1,0 +1,119 @@
+{
+  "backend_available": true,
+  "dataset_available": true,
+  "data_source": "synthetic",
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "dataset_revision": "2544374459f56745666654a39016f3f5580e9ca08270e304079c0d252f16a99f",
+  "forecast_artifacts": "available",
+  "forecast_snapshot_available": true,
+  "modules": {
+    "artist_dataset": {
+      "version": "1",
+      "status": "available",
+      "experimental": false
+    },
+    "trend_dna": {
+      "version": "trend-dna-1.0.0",
+      "status": "available",
+      "experimental": false
+    },
+    "breakout": {
+      "version": "breakout-1.0.0",
+      "status": "available",
+      "experimental": false
+    },
+    "lifecycle": {
+      "version": "lifecycle-1.0.0",
+      "status": "available",
+      "experimental": false
+    },
+    "forecasting": {
+      "version": "forecasting-1.0.0",
+      "status": "available",
+      "experimental": true
+    },
+    "similarity": {
+      "version": "artist-similarity-1.0.0",
+      "status": "available",
+      "experimental": false
+    },
+    "market": {
+      "version": "market-radar-1.0.0",
+      "status": "available",
+      "experimental": false
+    },
+    "recommendations": {
+      "version": "strategic-recommendations-1.0.0",
+      "status": "available",
+      "experimental": false
+    },
+    "unified": {
+      "version": "unified-intelligence-1.0.0",
+      "status": "available",
+      "experimental": false
+    },
+    "telemetry": {
+      "version": "1",
+      "status": "disabled",
+      "experimental": false
+    }
+  },
+  "analysis_windows": [
+    7,
+    14,
+    30,
+    60,
+    90
+  ],
+  "forecast_horizons": [
+    7,
+    14,
+    30
+  ],
+  "forecast_metrics": [
+    "streams",
+    "listeners"
+  ],
+  "interval_levels": [
+    80,
+    95
+  ],
+  "similarity_modes": [
+    "behavioral",
+    "trajectory",
+    "hybrid"
+  ],
+  "default_artist_sections": [
+    "activity",
+    "trend_dna",
+    "breakout",
+    "lifecycle"
+  ],
+  "artist_sections": [
+    "activity",
+    "trend_dna",
+    "breakout",
+    "lifecycle",
+    "signals",
+    "anomalies",
+    "forecast",
+    "similarity",
+    "market",
+    "recommendations"
+  ],
+  "catalog_sections": [
+    "breakout",
+    "market",
+    "lifecycle"
+  ],
+  "unavailable_metrics": {
+    "cross_platform_spread": "Comparable channel observations are unavailable.",
+    "market_saturation_risk": "Independent market saturation observations are unavailable.",
+    "market_fit": "Independent genre-market interest and market activity are unavailable.",
+    "market_region": "The roster only identifies artist country.",
+    "audience_demand_and_industry_share": "Audience location, deduplicated listeners and the industry denominator are unavailable.",
+    "forecast_context": "Catalog forecasts are outside the current radar methodology.",
+    "verified_audience_overlap": "The dataset has no user-level audience links.",
+    "audio_similarity": "The dataset has no audio or embeddings."
+  }
+}

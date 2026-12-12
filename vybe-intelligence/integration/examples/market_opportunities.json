@@ -1,0 +1,262 @@
+{
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "methodology_version": "market-radar-1.0.0",
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "start_date": "2025-05-31",
+  "items": [
+    {
+      "dimension": "genre",
+      "cohort": "Jazz",
+      "artist_count": 14,
+      "eligible_artist_count": 14,
+      "observation_coverage": 1.0,
+      "cohort_coverage": 1.0,
+      "observed_streams": 1252682.0,
+      "observed_day_count": 30,
+      "average_daily_observed_streams": 41756.066666666666,
+      "previous_daily_streams": 41918.4,
+      "recent_daily_streams": 41593.73333333333,
+      "aggregate_growth_pct": -0.7745206560046958,
+      "artist_growth_pct": {
+        "count": 14,
+        "p25": -0.7825384681929198,
+        "median": 3.862099640379235,
+        "p75": 6.931675702168638
+      },
+      "positive_growth_breadth": 0.7142857142857143,
+      "growing_artists": 10,
+      "declining_artists": 4,
+      "median_momentum": 51.94055753245,
+      "median_acceleration": 48.710011515450006,
+      "median_trend_persistence": 50.0,
+      "breakout_scores": {
+        "count": 14,
+        "p25": 41.81121265638372,
+        "median": 43.543659950126155,
+        "p75": 47.41817117900523
+      },
+      "top_positive_change_share": 0.21898377538132727,
+      "catalog_concentration": {
+        "eligible_artists": 14,
+        "eligible_streams": 1252682.0,
+        "top_artist_share": 0.13998444936544152,
+        "top_three_share": 0.39129643437041484,
+        "hhi": 0.09089381018385266
+      },
+      "opportunity_score": {
+        "base_score": 53.381471636740955,
+        "final_score": 53.381471636740955,
+        "coverage": 1.0,
+        "eligible_artists": 14,
+        "contributions": [
+          {
+            "feature": "aggregate_growth",
+            "raw_value": -0.7745206560046958,
+            "score": 48.45145409373023,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "contribution": 14.535436228119067
+          },
+          {
+            "feature": "positive_growth_breadth",
+            "raw_value": 0.7142857142857143,
+            "score": 71.42857142857143,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "contribution": 21.428571428571427
+          },
+          {
+            "feature": "median_breakout",
+            "raw_value": 43.543659950126155,
+            "score": 43.543659950126155,
+            "configured_weight": 0.4,
+            "effective_weight": 0.4,
+            "contribution": 17.417463980050464
+          }
+        ],
+        "unavailable_reason": null
+      },
+      "signals": [
+        {
+          "category": "broad_positive_momentum",
+          "kind": "opportunity",
+          "evidence": {
+            "aggregate_growth_pct": -0.7745206560046958,
+            "positive_growth_breadth": 0.7142857142857143
+          },
+          "representative_artist_ids": [
+            "vybe-036",
+            "vybe-100",
+            "vybe-004"
+          ]
+        }
+      ],
+      "warnings": [
+        "synthetic_catalog"
+      ]
+    },
+    {
+      "dimension": "genre",
+      "cohort": "Hip-hop",
+      "artist_count": 23,
+      "eligible_artist_count": 23,
+      "observation_coverage": 1.0,
+      "cohort_coverage": 1.0,
+      "observed_streams": 1564549.0,
+      "observed_day_count": 30,
+      "average_daily_observed_streams": 52151.63333333333,
+      "previous_daily_streams": 53146.799999999996,
+      "recent_daily_streams": 51156.46666666667,
+      "aggregate_growth_pct": -3.7449730432186468,
+      "artist_growth_pct": {
+        "count": 23,
+        "p25": -9.81765468525539,
+        "median": -0.2585296580854157,
+        "p75": 2.405172633037367
+      },
+      "positive_growth_breadth": 0.43478260869565216,
+      "growing_artists": 10,
+      "declining_artists": 13,
+      "median_momentum": 49.7400570082,
+      "median_acceleration": 46.3216023036,
+      "median_trend_persistence": 50.0,
+      "breakout_scores": {
+        "count": 23,
+        "p25": 36.37031451495311,
+        "median": 42.621040210743665,
+        "p75": 45.952256486597186
+      },
+      "top_positive_change_share": 0.35418682757442904,
+      "catalog_concentration": {
+        "eligible_artists": 23,
+        "eligible_streams": 1564549.0,
+        "top_artist_share": 0.17952074367757098,
+        "top_three_share": 0.38545165411885474,
+        "hhi": 0.08166300064806983
+      },
+      "opportunity_score": {
+        "base_score": 42.861568244357926,
+        "final_score": 42.861568244357926,
+        "coverage": 1.0,
+        "eligible_artists": 23,
+        "contributions": [
+          {
+            "feature": "aggregate_growth",
+            "raw_value": -3.7449730432186468,
+            "score": 42.565579663969636,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "contribution": 12.76967389919089
+          },
+          {
+            "feature": "positive_growth_breadth",
+            "raw_value": 0.43478260869565216,
+            "score": 43.47826086956522,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "contribution": 13.043478260869565
+          },
+          {
+            "feature": "median_breakout",
+            "raw_value": 42.621040210743665,
+            "score": 42.621040210743665,
+            "configured_weight": 0.4,
+            "effective_weight": 0.4,
+            "contribution": 17.048416084297468
+          }
+        ],
+        "unavailable_reason": null
+      },
+      "signals": [],
+      "warnings": [
+        "synthetic_catalog"
+      ]
+    },
+    {
+      "dimension": "genre",
+      "cohort": "Indie",
+      "artist_count": 21,
+      "eligible_artist_count": 21,
+      "observation_coverage": 1.0,
+      "cohort_coverage": 1.0,
+      "observed_streams": 1505433.0,
+      "observed_day_count": 30,
+      "average_daily_observed_streams": 50181.1,
+      "previous_daily_streams": 51468.53333333333,
+      "recent_daily_streams": 48893.666666666664,
+      "aggregate_growth_pct": -5.002797825985594,
+      "artist_growth_pct": {
+        "count": 21,
+        "p25": -4.152572867938109,
+        "median": -1.6666666666666718,
+        "p75": 1.9951729686243036
+      },
+      "positive_growth_breadth": 0.47619047619047616,
+      "growing_artists": 10,
+      "declining_artists": 11,
+      "median_momentum": 48.9138858492,
+      "median_acceleration": 48.0549159174,
+      "median_trend_persistence": 50.0,
+      "breakout_scores": {
+        "count": 21,
+        "p25": 34.319674596979866,
+        "median": 41.028991462607,
+        "p75": 44.76601275184769
+      },
+      "top_positive_change_share": 0.3278381046396836,
+      "catalog_concentration": {
+        "eligible_artists": 21,
+        "eligible_streams": 1505433.0,
+        "top_artist_share": 0.14360519531589916,
+        "top_three_share": 0.3590369016754648,
+        "hhi": 0.07447622869874568
+      },
+      "opportunity_score": {
+        "base_score": 42.73506780440681,
+        "final_score": 42.73506780440681,
+        "coverage": 1.0,
+        "eligible_artists": 21,
+        "contributions": [
+          {
+            "feature": "aggregate_growth",
+            "raw_value": -5.002797825985594,
+            "score": 40.12585644549908,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "contribution": 12.037756933649725
+          },
+          {
+            "feature": "positive_growth_breadth",
+            "raw_value": 0.47619047619047616,
+            "score": 47.61904761904761,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "contribution": 14.285714285714283
+          },
+          {
+            "feature": "median_breakout",
+            "raw_value": 41.028991462607,
+            "score": 41.028991462607,
+            "configured_weight": 0.4,
+            "effective_weight": 0.4,
+            "contribution": 16.4115965850428
+          }
+        ],
+        "unavailable_reason": null
+      },
+      "signals": [],
+      "warnings": [
+        "synthetic_catalog"
+      ]
+    }
+  ],
+  "total": 6,
+  "limit": 3,
+  "offset": 0
+}

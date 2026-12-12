@@ -1,0 +1,88 @@
+{
+  "artist": {
+    "artist_id": "vybe-real-29034778a3dd5ffc89f6fa62ecaea152",
+    "name": "Shakira",
+    "provider_ids": {
+      "wikidata": "Q34424"
+    },
+    "aliases": [],
+    "genre": null,
+    "country": null,
+    "identity_source": "wikidata",
+    "match_status": "verified_identity"
+  },
+  "dataset_id": null,
+  "revision": null,
+  "historical_data_available": false,
+  "capabilities": {
+    "identity": {
+      "status": "available",
+      "reason": null
+    },
+    "history": {
+      "status": "unavailable",
+      "reason": "descriptive_history_unavailable"
+    },
+    "trend_dna": {
+      "status": "unavailable",
+      "reason": "streams_history_unavailable"
+    },
+    "momentum": {
+      "status": "unavailable",
+      "reason": "streams_history_unavailable"
+    },
+    "acceleration": {
+      "status": "unavailable",
+      "reason": "streams_history_unavailable"
+    },
+    "consistency": {
+      "status": "unavailable",
+      "reason": "streams_history_unavailable"
+    },
+    "anomaly_detection": {
+      "status": "unavailable",
+      "reason": "streams_history_unavailable"
+    },
+    "lifecycle": {
+      "status": "unavailable",
+      "reason": "real_data_method_unvalidated"
+    },
+    "breakout": {
+      "status": "unavailable",
+      "reason": "real_data_method_unvalidated"
+    },
+    "similarity": {
+      "status": "unavailable",
+      "reason": "real_data_method_unvalidated"
+    },
+    "market": {
+      "status": "unavailable",
+      "reason": "real_data_method_unvalidated"
+    },
+    "recommendations": {
+      "status": "unavailable",
+      "reason": "real_data_method_unvalidated"
+    },
+    "streams_forecasting": {
+      "status": "unavailable",
+      "reason": "authorized_history_not_supplied"
+    },
+    "listeners_forecasting": {
+      "status": "unavailable",
+      "reason": "authorized_history_not_supplied"
+    },
+    "prediction_intervals": {
+      "status": "unavailable",
+      "reason": "no_real_data_calibration"
+    },
+    "public_interest_views": {
+      "status": "available",
+      "reason": null
+    },
+    "public_interest_forecasting": {
+      "status": "available",
+      "reason": null
+    }
+  },
+  "metrics": {}
+}

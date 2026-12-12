@@ -1,6 +1,6 @@
 # VYBE Lab audit
 
-This report records the original Lab audit. The current Lab replaces A&R Draft with Recruitment. See [Frontend integration](FRONTEND_INTEGRATION.md#recruitment) for current behavior.
+This report records the original Lab audit. See the [final release audit](FINAL_AUDIT_REPORT.md) and [Frontend integration](FRONTEND_INTEGRATION.md#recruitment) for current Recruitment behavior.
 
 ## Initial findings
 

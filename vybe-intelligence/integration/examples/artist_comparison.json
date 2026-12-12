@@ -1,0 +1,1160 @@
+{
+  "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+  "data_source": "synthetic",
+  "provenance": {
+    "source": "synthetic",
+    "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+    "generator_version": "1",
+    "description": "Fictional artists and simulated daily metrics. No real artist data."
+  },
+  "as_of": "2025-06-29",
+  "window_days": 30,
+  "feature_version": "trend-dna-1.0.0",
+  "scoring_version": "breakout-1.0.0",
+  "methodology_type": "descriptive_heuristic",
+  "artists": [
+    {
+      "artist": {
+        "artist_id": "vybe-001",
+        "name": "Aven Copperline",
+        "genre": "Indie",
+        "country": "US"
+      },
+      "breakout": {
+        "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+        "data_source": "synthetic",
+        "provenance": {
+          "source": "synthetic",
+          "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+          "generator_version": "1",
+          "description": "Fictional artists and simulated daily metrics. No real artist data."
+        },
+        "as_of": "2025-06-29",
+        "window_days": 30,
+        "feature_version": "trend-dna-1.0.0",
+        "scoring_version": "breakout-1.0.0",
+        "methodology_type": "descriptive_heuristic",
+        "artist_id": "vybe-001",
+        "artist_name": "Aven Copperline",
+        "availability": "available",
+        "category": "moderate_potential",
+        "base_score": 44.2457326958925,
+        "final_score": 44.2457326958925,
+        "contributions": [
+          {
+            "feature": "momentum",
+            "original_value": 50.72210573,
+            "scoring_input": 50.702467282080505,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "weighted_contribution": 15.21074018462415,
+            "maximum_contribution": 30.0,
+            "weighted_shortfall": 14.78925981537585,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "previous_median": 3577.0,
+              "recent_median": 3613.0
+            },
+            "explanation": "The normalized value is shrunk toward 50 using the observed stream median."
+          },
+          {
+            "feature": "acceleration",
+            "original_value": 48.4729094745,
+            "scoring_input": 48.51418776955339,
+            "configured_weight": 0.25,
+            "effective_weight": 0.25,
+            "weighted_contribution": 12.128546942388347,
+            "maximum_contribution": 25.0,
+            "weighted_shortfall": 12.871453057611653,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "early_gain_per_day": 20.0,
+              "late_gain_per_day": 14.5,
+              "window_median": 3599.5
+            },
+            "explanation": "The normalized value is shrunk toward 50 using the observed stream median."
+          },
+          {
+            "feature": "trend_persistence",
+            "original_value": 66.6666666667,
+            "scoring_input": 66.6666666667,
+            "configured_weight": 0.2,
+            "effective_weight": 0.2,
+            "weighted_contribution": 13.33333333334,
+            "maximum_contribution": 20.0,
+            "weighted_shortfall": 6.666666666659999,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "positive_intervals": 1.0,
+              "negative_intervals": 0.0,
+              "flat_intervals": 2.0
+            },
+            "explanation": "The contribution equals the normalized value times the effective weight."
+          },
+          {
+            "feature": "consistency",
+            "original_value": 11.7060481074,
+            "scoring_input": 11.7060481074,
+            "configured_weight": 0.15,
+            "effective_weight": 0.15,
+            "weighted_contribution": 1.7559072161099998,
+            "maximum_contribution": 15.0,
+            "weighted_shortfall": 13.24409278389,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "robust_log_change_dispersion": 0.1485818917,
+              "reversal_fraction": 0.9655172414
+            },
+            "explanation": "The contribution equals the normalized value times the effective weight."
+          },
+          {
+            "feature": "engagement_quality",
+            "original_value": 25.5692509826,
+            "scoring_input": 25.5692509826,
+            "configured_weight": 0.05,
+            "effective_weight": 0.05,
+            "weighted_contribution": 1.2784625491300001,
+            "maximum_contribution": 5.0,
+            "weighted_shortfall": 3.7215374508699997,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "listener_days": 89811.0,
+              "total_saves": 5741.0,
+              "streaming_saves_per_listener_day": 0.0639231275
+            },
+            "explanation": "The contribution equals the normalized value times the effective weight."
+          },
+          {
+            "feature": "audience_loyalty_proxy",
+            "original_value": 10.774849406,
+            "scoring_input": 10.774849406,
+            "configured_weight": 0.05,
+            "effective_weight": 0.05,
+            "weighted_contribution": 0.5387424703,
+            "maximum_contribution": 5.0,
+            "weighted_shortfall": 4.4612575297,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "listener_days": 89811.0,
+              "total_streams": 109165.0
+            },
+            "explanation": "The contribution equals the normalized value times the effective weight."
+          }
+        ],
+        "strongest_contributors": [
+          "momentum",
+          "trend_persistence",
+          "acceleration"
+        ],
+        "largest_weaknesses": [
+          "momentum",
+          "consistency",
+          "acceleration"
+        ],
+        "fragility": {
+          "base_score": 44.2457326958925,
+          "penalty": 0.0,
+          "maximum_penalty": 15.0,
+          "final_score": 44.2457326958925,
+          "available": true,
+          "evidence": {
+            "virality": 0.0,
+            "growth_sustainability": 18.617674685,
+            "trend_persistence": 66.6666666667
+          },
+          "explanation": "Virality raises the penalty when sustainability and persistence are weak."
+        },
+        "risk_factors": [
+          {
+            "id": "negative_momentum",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "score": 50.72210573
+            },
+            "supporting_features": [
+              "momentum"
+            ],
+            "explanation": "Normalized momentum is below the decline threshold."
+          },
+          {
+            "id": "decelerating_growth",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "score": 48.4729094745
+            },
+            "supporting_features": [
+              "acceleration"
+            ],
+            "explanation": "Acceleration is below the slowdown threshold."
+          },
+          {
+            "id": "low_growth_persistence",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "score": 66.6666666667
+            },
+            "supporting_features": [
+              "trend_persistence"
+            ],
+            "explanation": "Negative changes outweigh positive changes across historical intervals."
+          },
+          {
+            "id": "high_volatility",
+            "availability": "present",
+            "severity": "moderate",
+            "evidence": {
+              "score": 11.7060481074
+            },
+            "supporting_features": [
+              "consistency"
+            ],
+            "explanation": "Daily stream changes have low measured consistency."
+          },
+          {
+            "id": "unstable_growth",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "momentum": 50.72210573,
+              "consistency": 11.7060481074
+            },
+            "supporting_features": [
+              "momentum",
+              "consistency"
+            ],
+            "explanation": "Positive momentum coincides with low daily consistency."
+          },
+          {
+            "id": "isolated_viral_spike",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "virality": 0.0,
+              "sustainability": 18.617674685,
+              "persistence": 66.6666666667
+            },
+            "supporting_features": [
+              "virality",
+              "growth_sustainability",
+              "trend_persistence"
+            ],
+            "explanation": "A positive spike coincides with weak persistence and sustainability."
+          },
+          {
+            "id": "insufficient_history",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "observed_fraction": 1.0
+            },
+            "supporting_features": [],
+            "explanation": "Fewer than 75% of requested dates have observations."
+          },
+          {
+            "id": "incomplete_feature_coverage",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "weighted_coverage": 1.0,
+              "required_coverage": 0.8
+            },
+            "supporting_features": [],
+            "explanation": "One or more scoring components are unavailable."
+          }
+        ],
+        "data_confidence": {
+          "available_features": [
+            "momentum",
+            "acceleration",
+            "trend_persistence",
+            "consistency",
+            "engagement_quality",
+            "audience_loyalty_proxy"
+          ],
+          "missing_features": [],
+          "weighted_feature_coverage": 1.0,
+          "required_weighted_coverage": 0.8,
+          "missing_essential_features": [],
+          "valid_observations": {
+            "momentum": 30,
+            "acceleration": 30,
+            "trend_persistence": 30,
+            "consistency": 30,
+            "engagement_quality": 30,
+            "audience_loyalty_proxy": 30,
+            "virality": 30,
+            "growth_sustainability": 30
+          },
+          "expected_days": 30,
+          "observed_days": 30,
+          "anomaly_baselines": 30,
+          "quality": "limited",
+          "penalty_available": true
+        },
+        "warnings": []
+      },
+      "features": [
+        {
+          "name": "momentum",
+          "raw_unit": "percent",
+          "description": "Stream change between equal calendar halves.",
+          "methodology": "half_median_growth_v1",
+          "normalization": "50 + 50*tanh(log((1+recent)/(1+previous))/ln(2))",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 1.0064299692,
+          "score": 50.72210573,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "previous_median": 3577.0,
+            "recent_median": 3613.0
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "acceleration",
+          "raw_unit": "percent_of_window_median_per_day",
+          "description": "Change in median pairwise stream slope relative to typical activity.",
+          "methodology": "median_pairwise_slope_delta_v1",
+          "normalization": "50 + 50*tanh(raw/5)",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": -0.1527565616,
+          "score": 48.4729094745,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "early_gain_per_day": 20.0,
+            "late_gain_per_day": 14.5,
+            "window_median": 3599.5
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "consistency",
+          "raw_unit": "fraction",
+          "description": "Stability of daily log changes around their median.",
+          "methodology": "robust_change_stability_v1",
+          "normalization": "100*raw",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 0.1170604811,
+          "score": 11.7060481074,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "robust_log_change_dispersion": 0.1485818917,
+            "reversal_fraction": 0.9655172414
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "virality",
+          "raw_unit": "robust_z",
+          "description": "Largest flagged positive stream spike against its trailing baseline.",
+          "methodology": "peak_positive_stream_spike_v1",
+          "normalization": "100*(1-exp(-raw/8))",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 0.0,
+          "score": 0.0,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "flagged_count": 0.0
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "engagement_quality",
+          "raw_unit": "saves_per_listener_day",
+          "description": "Exposure-weighted save rate in the available streaming channel.",
+          "methodology": "listener_day_weighted_saves_v1",
+          "normalization": "100*min(raw/0.25, 1)",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "saves",
+            "listeners"
+          ],
+          "raw_value": 0.0639231275,
+          "score": 25.5692509826,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "listener_days": 89811.0,
+            "total_saves": 5741.0,
+            "streaming_saves_per_listener_day": 0.0639231275
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "cross_platform_spread",
+          "raw_unit": "fraction",
+          "description": "Entropy of positive relative growth across comparable independent channels.",
+          "methodology": "positive_channel_growth_entropy_v1",
+          "normalization": "100*raw",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "comparable_channel_activity"
+          ],
+          "raw_value": null,
+          "score": null,
+          "window_days": 30,
+          "valid_observations": 0,
+          "data_quality": "unavailable",
+          "unavailable_reason": "missing_comparable_channels",
+          "warnings": [
+            "partial_observation_coverage"
+          ],
+          "evidence": {},
+          "evidence_dates": []
+        },
+        {
+          "name": "audience_loyalty_proxy",
+          "raw_unit": "streams_per_listener_day",
+          "description": "Repeat-activity proxy from stream intensity per counted listener-day.",
+          "methodology": "listener_day_stream_intensity_proxy_v1",
+          "normalization": "100*clip((raw-1)/2, 0, 1)",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams",
+            "listeners"
+          ],
+          "raw_value": 1.2154969881,
+          "score": 10.774849406,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "listener_days": 89811.0,
+            "total_streams": 109165.0
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "growth_sustainability",
+          "raw_unit": "fraction",
+          "description": "Descriptive persistence adjusted for stability, spikes and available spread.",
+          "methodology": "persistent_growth_quality_v1",
+          "normalization": "100*raw",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 0.1861767468,
+          "score": 18.617674685,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "limited",
+          "unavailable_reason": null,
+          "warnings": [
+            "cross_platform_spread_unavailable"
+          ],
+          "evidence": {
+            "positive_interval_fraction": 0.3333333333,
+            "consistency": 0.1170604811,
+            "spike_excess_fraction": 0.0
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "saturation_risk",
+          "raw_unit": "market_saturation_fraction",
+          "description": "Market saturation level and change require compatible market observations.",
+          "methodology": "market_saturation_context_required_v1",
+          "normalization": "Unavailable in this dataset",
+          "score_direction": "higher_is_riskier",
+          "required_inputs": [
+            "market_saturation"
+          ],
+          "raw_value": null,
+          "score": null,
+          "window_days": 30,
+          "valid_observations": 0,
+          "data_quality": "unavailable",
+          "unavailable_reason": "missing_market_saturation_data",
+          "warnings": [],
+          "evidence": {},
+          "evidence_dates": []
+        },
+        {
+          "name": "market_fit",
+          "raw_unit": "artist_vs_genre_market_interest",
+          "description": "Artist activity relative to independent interest for the same genre and market.",
+          "methodology": "genre_market_context_required_v1",
+          "normalization": "Unavailable in this dataset",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "genre_market_interest",
+            "artist_market_activity"
+          ],
+          "raw_value": null,
+          "score": null,
+          "window_days": 30,
+          "valid_observations": 0,
+          "data_quality": "unavailable",
+          "unavailable_reason": "missing_genre_market_interest_context",
+          "warnings": [],
+          "evidence": {},
+          "evidence_dates": []
+        },
+        {
+          "name": "trend_persistence",
+          "raw_unit": "signed_fraction",
+          "description": "Balance of positive and negative changes across four consecutive blocks.",
+          "methodology": "signed_block_direction_v1",
+          "normalization": "50*(1+raw)",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 0.3333333333,
+          "score": 66.6666666667,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "positive_intervals": 1.0,
+            "negative_intervals": 0.0,
+            "flat_intervals": 2.0
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "anomaly_score",
+          "raw_unit": "absolute_robust_z",
+          "description": "Largest absolute flagged stream deviation against a trailing baseline.",
+          "methodology": "peak_absolute_stream_spike_v1",
+          "normalization": "100*(1-exp(-raw/8))",
+          "score_direction": "higher_is_more_unusual",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 0.0,
+          "score": 0.0,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "flagged_count": 0.0
+          },
+          "evidence_dates": []
+        }
+      ]
+    },
+    {
+      "artist": {
+        "artist_id": "vybe-002",
+        "name": "Aven Driftglass",
+        "genre": "Jazz",
+        "country": "RO"
+      },
+      "breakout": {
+        "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+        "data_source": "synthetic",
+        "provenance": {
+          "source": "synthetic",
+          "dataset_id": "vybe-synthetic-v1-20261212-2025-01-01",
+          "generator_version": "1",
+          "description": "Fictional artists and simulated daily metrics. No real artist data."
+        },
+        "as_of": "2025-06-29",
+        "window_days": 30,
+        "feature_version": "trend-dna-1.0.0",
+        "scoring_version": "breakout-1.0.0",
+        "methodology_type": "descriptive_heuristic",
+        "artist_id": "vybe-002",
+        "artist_name": "Aven Driftglass",
+        "availability": "available",
+        "category": "moderate_potential",
+        "base_score": 47.055104651408406,
+        "final_score": 47.055104651408406,
+        "contributions": [
+          {
+            "feature": "momentum",
+            "original_value": 55.711322912,
+            "scoring_input": 55.266169138656274,
+            "configured_weight": 0.3,
+            "effective_weight": 0.3,
+            "weighted_contribution": 16.579850741596882,
+            "maximum_contribution": 30.0,
+            "weighted_shortfall": 13.420149258403118,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "previous_median": 1183.0,
+              "recent_median": 1281.0
+            },
+            "explanation": "The normalized value is shrunk toward 50 using the observed stream median."
+          },
+          {
+            "feature": "acceleration",
+            "original_value": 54.4678202877,
+            "scoring_input": 54.126765303906105,
+            "configured_weight": 0.25,
+            "effective_weight": 0.25,
+            "weighted_contribution": 13.531691325976526,
+            "maximum_contribution": 25.0,
+            "weighted_shortfall": 11.468308674023474,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "early_gain_per_day": 10.375,
+              "late_gain_per_day": 15.8,
+              "window_median": 1210.0
+            },
+            "explanation": "The normalized value is shrunk toward 50 using the observed stream median."
+          },
+          {
+            "feature": "trend_persistence",
+            "original_value": 50.0,
+            "scoring_input": 50.0,
+            "configured_weight": 0.2,
+            "effective_weight": 0.2,
+            "weighted_contribution": 10.0,
+            "maximum_contribution": 20.0,
+            "weighted_shortfall": 10.0,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "positive_intervals": 1.0,
+              "negative_intervals": 1.0,
+              "flat_intervals": 1.0
+            },
+            "explanation": "The contribution equals the normalized value times the effective weight."
+          },
+          {
+            "feature": "consistency",
+            "original_value": 20.3192891523,
+            "scoring_input": 20.3192891523,
+            "configured_weight": 0.15,
+            "effective_weight": 0.15,
+            "weighted_contribution": 3.047893372845,
+            "maximum_contribution": 15.0,
+            "weighted_shortfall": 11.952106627155,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "robust_log_change_dispersion": 0.1361797932,
+              "reversal_fraction": 0.4137931034
+            },
+            "explanation": "The contribution equals the normalized value times the effective weight."
+          },
+          {
+            "feature": "engagement_quality",
+            "original_value": 50.9082003347,
+            "scoring_input": 50.9082003347,
+            "configured_weight": 0.05,
+            "effective_weight": 0.05,
+            "weighted_contribution": 2.545410016735,
+            "maximum_contribution": 5.0,
+            "weighted_shortfall": 2.454589983265,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "listener_days": 24499.0,
+              "total_saves": 3118.0,
+              "streaming_saves_per_listener_day": 0.1272705008
+            },
+            "explanation": "The contribution equals the normalized value times the effective weight."
+          },
+          {
+            "feature": "audience_loyalty_proxy",
+            "original_value": 27.0051838851,
+            "scoring_input": 27.0051838851,
+            "configured_weight": 0.05,
+            "effective_weight": 0.05,
+            "weighted_contribution": 1.350259194255,
+            "maximum_contribution": 5.0,
+            "weighted_shortfall": 3.649740805745,
+            "availability": "available",
+            "score_direction": "higher_is_stronger",
+            "evidence": {
+              "listener_days": 24499.0,
+              "total_streams": 37731.0
+            },
+            "explanation": "The contribution equals the normalized value times the effective weight."
+          }
+        ],
+        "strongest_contributors": [
+          "momentum",
+          "acceleration",
+          "trend_persistence"
+        ],
+        "largest_weaknesses": [
+          "momentum",
+          "consistency",
+          "acceleration"
+        ],
+        "fragility": {
+          "base_score": 47.055104651408406,
+          "penalty": 0.0,
+          "maximum_penalty": 15.0,
+          "final_score": 47.055104651408406,
+          "available": true,
+          "evidence": {
+            "virality": 0.0,
+            "growth_sustainability": 20.0532148583,
+            "trend_persistence": 50.0
+          },
+          "explanation": "Virality raises the penalty when sustainability and persistence are weak."
+        },
+        "risk_factors": [
+          {
+            "id": "negative_momentum",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "score": 55.711322912
+            },
+            "supporting_features": [
+              "momentum"
+            ],
+            "explanation": "Normalized momentum is below the decline threshold."
+          },
+          {
+            "id": "decelerating_growth",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "score": 54.4678202877
+            },
+            "supporting_features": [
+              "acceleration"
+            ],
+            "explanation": "Acceleration is below the slowdown threshold."
+          },
+          {
+            "id": "low_growth_persistence",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "score": 50.0
+            },
+            "supporting_features": [
+              "trend_persistence"
+            ],
+            "explanation": "Negative changes outweigh positive changes across historical intervals."
+          },
+          {
+            "id": "high_volatility",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "score": 20.3192891523
+            },
+            "supporting_features": [
+              "consistency"
+            ],
+            "explanation": "Daily stream changes have low measured consistency."
+          },
+          {
+            "id": "unstable_growth",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "momentum": 55.711322912,
+              "consistency": 20.3192891523
+            },
+            "supporting_features": [
+              "momentum",
+              "consistency"
+            ],
+            "explanation": "Positive momentum coincides with low daily consistency."
+          },
+          {
+            "id": "isolated_viral_spike",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "virality": 0.0,
+              "sustainability": 20.0532148583,
+              "persistence": 50.0
+            },
+            "supporting_features": [
+              "virality",
+              "growth_sustainability",
+              "trend_persistence"
+            ],
+            "explanation": "A positive spike coincides with weak persistence and sustainability."
+          },
+          {
+            "id": "insufficient_history",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "observed_fraction": 1.0
+            },
+            "supporting_features": [],
+            "explanation": "Fewer than 75% of requested dates have observations."
+          },
+          {
+            "id": "incomplete_feature_coverage",
+            "availability": "not_detected",
+            "severity": null,
+            "evidence": {
+              "weighted_coverage": 1.0,
+              "required_coverage": 0.8
+            },
+            "supporting_features": [],
+            "explanation": "One or more scoring components are unavailable."
+          }
+        ],
+        "data_confidence": {
+          "available_features": [
+            "momentum",
+            "acceleration",
+            "trend_persistence",
+            "consistency",
+            "engagement_quality",
+            "audience_loyalty_proxy"
+          ],
+          "missing_features": [],
+          "weighted_feature_coverage": 1.0,
+          "required_weighted_coverage": 0.8,
+          "missing_essential_features": [],
+          "valid_observations": {
+            "momentum": 30,
+            "acceleration": 30,
+            "trend_persistence": 30,
+            "consistency": 30,
+            "engagement_quality": 30,
+            "audience_loyalty_proxy": 30,
+            "virality": 30,
+            "growth_sustainability": 30
+          },
+          "expected_days": 30,
+          "observed_days": 30,
+          "anomaly_baselines": 30,
+          "quality": "limited",
+          "penalty_available": true
+        },
+        "warnings": []
+      },
+      "features": [
+        {
+          "name": "momentum",
+          "raw_unit": "percent",
+          "description": "Stream change between equal calendar halves.",
+          "methodology": "half_median_growth_v1",
+          "normalization": "50 + 50*tanh(log((1+recent)/(1+previous))/ln(2))",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 8.2840236686,
+          "score": 55.711322912,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "previous_median": 1183.0,
+            "recent_median": 1281.0
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "acceleration",
+          "raw_unit": "percent_of_window_median_per_day",
+          "description": "Change in median pairwise stream slope relative to typical activity.",
+          "methodology": "median_pairwise_slope_delta_v1",
+          "normalization": "50 + 50*tanh(raw/5)",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 0.4479768786,
+          "score": 54.4678202877,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "early_gain_per_day": 10.375,
+            "late_gain_per_day": 15.8,
+            "window_median": 1210.0
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "consistency",
+          "raw_unit": "fraction",
+          "description": "Stability of daily log changes around their median.",
+          "methodology": "robust_change_stability_v1",
+          "normalization": "100*raw",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 0.2031928915,
+          "score": 20.3192891523,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "robust_log_change_dispersion": 0.1361797932,
+            "reversal_fraction": 0.4137931034
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "virality",
+          "raw_unit": "robust_z",
+          "description": "Largest flagged positive stream spike against its trailing baseline.",
+          "methodology": "peak_positive_stream_spike_v1",
+          "normalization": "100*(1-exp(-raw/8))",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 0.0,
+          "score": 0.0,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "flagged_count": 0.0
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "engagement_quality",
+          "raw_unit": "saves_per_listener_day",
+          "description": "Exposure-weighted save rate in the available streaming channel.",
+          "methodology": "listener_day_weighted_saves_v1",
+          "normalization": "100*min(raw/0.25, 1)",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "saves",
+            "listeners"
+          ],
+          "raw_value": 0.1272705008,
+          "score": 50.9082003347,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "listener_days": 24499.0,
+            "total_saves": 3118.0,
+            "streaming_saves_per_listener_day": 0.1272705008
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "cross_platform_spread",
+          "raw_unit": "fraction",
+          "description": "Entropy of positive relative growth across comparable independent channels.",
+          "methodology": "positive_channel_growth_entropy_v1",
+          "normalization": "100*raw",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "comparable_channel_activity"
+          ],
+          "raw_value": null,
+          "score": null,
+          "window_days": 30,
+          "valid_observations": 0,
+          "data_quality": "unavailable",
+          "unavailable_reason": "missing_comparable_channels",
+          "warnings": [
+            "partial_observation_coverage"
+          ],
+          "evidence": {},
+          "evidence_dates": []
+        },
+        {
+          "name": "audience_loyalty_proxy",
+          "raw_unit": "streams_per_listener_day",
+          "description": "Repeat-activity proxy from stream intensity per counted listener-day.",
+          "methodology": "listener_day_stream_intensity_proxy_v1",
+          "normalization": "100*clip((raw-1)/2, 0, 1)",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams",
+            "listeners"
+          ],
+          "raw_value": 1.5401036777,
+          "score": 27.0051838851,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "listener_days": 24499.0,
+            "total_streams": 37731.0
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "growth_sustainability",
+          "raw_unit": "fraction",
+          "description": "Descriptive persistence adjusted for stability, spikes and available spread.",
+          "methodology": "persistent_growth_quality_v1",
+          "normalization": "100*raw",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 0.2005321486,
+          "score": 20.0532148583,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "limited",
+          "unavailable_reason": null,
+          "warnings": [
+            "cross_platform_spread_unavailable"
+          ],
+          "evidence": {
+            "positive_interval_fraction": 0.3333333333,
+            "consistency": 0.2031928915,
+            "spike_excess_fraction": 0.0
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "saturation_risk",
+          "raw_unit": "market_saturation_fraction",
+          "description": "Market saturation level and change require compatible market observations.",
+          "methodology": "market_saturation_context_required_v1",
+          "normalization": "Unavailable in this dataset",
+          "score_direction": "higher_is_riskier",
+          "required_inputs": [
+            "market_saturation"
+          ],
+          "raw_value": null,
+          "score": null,
+          "window_days": 30,
+          "valid_observations": 0,
+          "data_quality": "unavailable",
+          "unavailable_reason": "missing_market_saturation_data",
+          "warnings": [],
+          "evidence": {},
+          "evidence_dates": []
+        },
+        {
+          "name": "market_fit",
+          "raw_unit": "artist_vs_genre_market_interest",
+          "description": "Artist activity relative to independent interest for the same genre and market.",
+          "methodology": "genre_market_context_required_v1",
+          "normalization": "Unavailable in this dataset",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "genre_market_interest",
+            "artist_market_activity"
+          ],
+          "raw_value": null,
+          "score": null,
+          "window_days": 30,
+          "valid_observations": 0,
+          "data_quality": "unavailable",
+          "unavailable_reason": "missing_genre_market_interest_context",
+          "warnings": [],
+          "evidence": {},
+          "evidence_dates": []
+        },
+        {
+          "name": "trend_persistence",
+          "raw_unit": "signed_fraction",
+          "description": "Balance of positive and negative changes across four consecutive blocks.",
+          "methodology": "signed_block_direction_v1",
+          "normalization": "50*(1+raw)",
+          "score_direction": "higher_is_stronger",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 0.0,
+          "score": 50.0,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "positive_intervals": 1.0,
+            "negative_intervals": 1.0,
+            "flat_intervals": 1.0
+          },
+          "evidence_dates": []
+        },
+        {
+          "name": "anomaly_score",
+          "raw_unit": "absolute_robust_z",
+          "description": "Largest absolute flagged stream deviation against a trailing baseline.",
+          "methodology": "peak_absolute_stream_spike_v1",
+          "normalization": "100*(1-exp(-raw/8))",
+          "score_direction": "higher_is_more_unusual",
+          "required_inputs": [
+            "streams"
+          ],
+          "raw_value": 0.0,
+          "score": 0.0,
+          "window_days": 30,
+          "valid_observations": 30,
+          "data_quality": "sufficient",
+          "unavailable_reason": null,
+          "warnings": [],
+          "evidence": {
+            "flagged_count": 0.0
+          },
+          "evidence_dates": []
+        }
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "left_artist_id": "vybe-001",
+      "right_artist_id": "vybe-002",
+      "final_score_delta": -2.809371955515907
+    }
+  ]
+}

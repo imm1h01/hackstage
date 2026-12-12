@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { AuthProvider } from "@/components/auth-provider";
+import { ArtistSelectionProvider } from "@/components/artist-selection";
 import WorkspaceProfileProvider from "@/components/profile-provider";
 import { SiteHeader, Sidebar } from "@/components/site-header";
-import { demoMode } from "@/lib/intelligence";
 import { requirePlatformSession } from "@/lib/require-session";
 import Loading from "./loading";
 
@@ -11,13 +11,13 @@ async function VerifiedWorkspace({ children }) {
   return (
     <AuthProvider protectedWorkspace>
       <WorkspaceProfileProvider key={uid} uid={uid}>
-        <div className="site-frame">
+        <ArtistSelectionProvider><div className="site-frame">
           <Suspense fallback={<div className="header-fallback" aria-hidden="true" />}><SiteHeader /></Suspense>
           <div className="workspace">
-            <Suspense><Sidebar demo={demoMode} /></Suspense>
+            <Suspense><Sidebar /></Suspense>
             <main id="content" className="workspace-main">{children}</main>
           </div>
-        </div>
+        </div></ArtistSelectionProvider>
       </WorkspaceProfileProvider>
     </AuthProvider>
   );
