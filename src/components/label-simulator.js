@@ -100,24 +100,26 @@ function useSimulator(preferredArtist, asOf) {
 }
 
 function SimulatorStatus({ error, loading, reload }) {
-  if (loading) return <div className={styles.state} role="status">Loading the simulator…</div>;
+  if (loading) return <div className={styles.state}><p className="loading-inline" role="status"><i aria-hidden="true" />Loading the simulator…</p></div>;
   return <div className={styles.state} role="alert">
     <WaveformIcon size={28} weight="duotone" /><p>{error || "No simulator data is available."}</p>
     <button className="secondary-button" type="button" onClick={reload}>Try again</button>
   </div>;
 }
 
-function Hero({ label, busy, onAdvance }) {
+function Hero({ label, busy, onAdvance, onPlan }) {
   return <header className={styles.hero}>
     <div className={styles.record} aria-hidden="true"><div><WaveformIcon size={40} weight="duotone" /></div></div>
     <div className={styles.heroCopy}>
-      <p className={styles.eyebrow}><WaveformIcon size={16} weight="bold" /> THE LAB <span> / </span> LABEL SIMULATOR</p>
-      <h1>{label?.name ?? "Label Simulator"}<span>.</span></h1>
-      <p>Sign artists, plan releases and run your label one week at a time.</p>
+      <h1>Label Simulator</h1>
+      <p>{label ? label.name : "Sign artists and plan releases with virtual funds."}</p>
       {label && <div className={styles.heroActions}>
         <button className="primary-button" type="button" disabled={!!busy} onClick={onAdvance}>
           <FastForwardIcon size={18} weight="fill" /> {busy === "advance" ? "Playing week…" : `Play week ${label.game_week}`}
         </button>
+        {label.signed_artists.length > 0 && <button className="secondary-button" type="button" disabled={!!busy} onClick={onPlan}>
+          <PlusIcon size={17} aria-hidden="true" /> Plan campaign
+        </button>}
         <span><CalendarDotsIcon size={16} weight="duotone" /> Season {label.season.number}</span>
       </div>}
     </div>
@@ -268,7 +270,7 @@ function Forecast({ report }) {
   </section>;
 }
 
-function CampaignDesk({ label, artistId, setArtistId, busy, act, openMarket, imported }) {
+function CampaignDesk({ label, artistId, setArtistId, busy, act, openMarket, imported, headingRef }) {
   const [stage, setStage] = useState(0);
   const [firstDefault, setFirstDefault] = useState(startA);
   const [firstImported, setFirstImported] = useState(imported ? { ...imported.plan, objective: imported.objective } : null);
@@ -334,7 +336,7 @@ function CampaignDesk({ label, artistId, setArtistId, busy, act, openMarket, imp
 
   return <div className={styles.stack}>
     <section className={styles.panel} aria-labelledby="label-campaign-heading">
-      <header className={styles.panelHead}><h2 id="label-campaign-heading">Plan a campaign</h2><StackIcon size={24} weight="duotone" aria-hidden="true" /></header>
+      <header className={styles.panelHead}><h2 id="label-campaign-heading" ref={headingRef} tabIndex={-1}>Plan a campaign</h2><StackIcon size={24} weight="duotone" aria-hidden="true" /></header>
       {!artist ? <div className={styles.empty}><p>Sign an artist before planning a campaign.</p><button className="secondary-button" type="button" onClick={openMarket}>Open artist market</button></div>
       : <>
         <ol className={styles.steps} aria-label="Campaign setup progress">
@@ -373,7 +375,9 @@ function CampaignDesk({ label, artistId, setArtistId, busy, act, openMarket, imp
           {stage > 0 && <button type="button" className="secondary-button" disabled={!!busy} onClick={() => changeStage(stage - 1)}>
             <ArrowLeftIcon size={17} aria-hidden="true" /> Back
           </button>}
-          {stage < 2 ? <button type="button" className="primary-button" disabled={!!busy || !seedValid || (stage === 1 && !!firstIssues.budget && !!secondIssues.budget)}
+          {stage < 2 ? <button type="button" className="primary-button" disabled={!!busy || !seedValid
+            || (stage === 0 && !!firstIssues.timing && !!secondIssues.timing)
+            || (stage === 1 && !!(firstIssues.timing || firstIssues.budget) && !!(secondIssues.timing || secondIssues.budget))}
             onClick={() => changeStage(stage + 1)}>
             {stage === 0 ? "Set channel budgets" : "Review plans"} <ArrowRightIcon size={17} aria-hidden="true" />
           </button> : <>
@@ -493,12 +497,29 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
   const [artistId, setArtistId] = useState(preferredArtist ?? "");
   const [imported, setImported] = useState(null);
   const [gameVersion, setGameVersion] = useState(0);
+  const campaignHeading = useRef(null);
+  const focusCampaign = useRef(false);
   const label = game.data?.label;
   const week = label?.game_week;
 
+  useEffect(() => {
+    if (active === "campaigns" && focusCampaign.current) {
+      focusCampaign.current = false;
+      campaignHeading.current?.focus();
+    }
+  }, [active, gameVersion]);
+
+  function showCampaigns() {
+    if (active === "campaigns") campaignHeading.current?.focus();
+    else {
+      focusCampaign.current = true;
+      setActive("campaigns");
+    }
+  }
+
   function planArtist(id) {
     setArtistId(id);
-    setActive("campaigns");
+    showCampaigns();
   }
 
   async function reset() {
@@ -512,7 +533,8 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
   }
 
   return <div className={styles.simulator}>
-    <Hero label={label} busy={game.busy || game.loading} onAdvance={week === undefined ? undefined : () => game.act("advance", { expected_week: week })} />
+    <Hero label={label} busy={game.busy || game.loading} onPlan={showCampaigns}
+      onAdvance={week === undefined ? undefined : () => game.act("advance", { expected_week: week })} />
     {!label ? <SimulatorStatus {...game} /> : <>
       <MetricRow label={label} />
       <nav className={styles.subnav} aria-label="Simulator views">
@@ -529,7 +551,9 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
         <p>{euro(sum(handoff.plan))} in virtual funds · {handoff.plan.weeks} weeks.</p>
         {!label.signed_artists.some(({ id }) => id === preferredArtist) ? <p>Sign the selected artist in the market first.</p>
           : <button type="button" className="secondary-button" disabled={!!game.busy} onClick={() => {
-            setImported(handoff); setArtistId(preferredArtist); setGameVersion((version) => version + 1); setActive("campaigns");
+            setImported(handoff); setArtistId(preferredArtist); setGameVersion((version) => version + 1);
+            focusCampaign.current = true;
+            setActive("campaigns");
           }}>Load into Plan A</button>}
       </div>}
       <div className={styles.tableau}>
@@ -539,7 +563,7 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
         <div id="label-view-roster" hidden={active !== "roster"}><Roster label={label} busy={game.busy} openMarket={() => setActive("market")} planArtist={planArtist} /></div>
         <div id="label-view-campaigns" hidden={active !== "campaigns"}>
           <div className={styles.stack}><CampaignDesk key={gameVersion} label={label} artistId={artistId} setArtistId={setArtistId}
-            busy={game.busy} act={game.act} openMarket={() => setActive("market")} imported={imported} />
+            busy={game.busy} act={game.act} openMarket={() => setActive("market")} imported={imported} headingRef={campaignHeading} />
             <CampaignHistory campaigns={label.campaign_history} />
           </div>
         </div>

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import {
-  ArrowLeftIcon, ArrowUpRightIcon, BookmarkSimpleIcon, CompassIcon, MagnifyingGlassIcon,
+  ArrowLeftIcon, ArrowUpRightIcon, BookmarkSimpleIcon, CompassIcon, FunnelSimpleIcon, MagnifyingGlassIcon,
 } from "@phosphor-icons/react";
 import { displayValue } from "@/lib/intelligence-values";
 
@@ -21,15 +21,11 @@ function DemoLabel({ demo }) {
   return demo && <span className="demo-label"><i /> Simulated data</span>;
 }
 
-function PageIntro({ label, title, description, demo }) {
-  return <header className="page-intro"><div><p className="eyebrow">{label}</p><h1>{title}</h1><p>{description}</p></div><DemoLabel demo={demo} /></header>;
-}
-
-function Avatar({ artist, large = false }) {
+export function Avatar({ artist, large = false }) {
   return (
-    <span className={`artist-avatar artist-avatar--${artist.color || "lilac"}${large ? " artist-avatar--large" : ""}`}>
+    <span className={`artist-avatar artist-avatar--${artist.color || "lilac"}${large ? " artist-avatar--large" : ""}`} aria-hidden="true">
       {artist.image_url
-        ? <Image src={artist.image_url} alt="" fill sizes={large ? "160px" : "46px"} unoptimized />
+        ? <Image src={artist.image_url} alt="" fill sizes={large ? "160px" : "72px"} unoptimized />
         : <span>{initials(artist.name)}</span>}
     </span>
   );
@@ -90,13 +86,12 @@ export function Discover({ artists, demo, initialFilters = {}, status, reason, r
   }
 
   return <>
-    <PageIntro label="ARTIST INTELLIGENCE" title="Discover artists" description="Search the catalog and compare breakout potential." demo={demo} />
     <section className="panel filter-panel discover-controls" aria-label="Search and filter the artist catalog">
       <div className="discover-search-row">
         <label className="search-field"><MagnifyingGlassIcon size={20} aria-hidden="true" /><input id="artist-search" type="search" aria-label="Search artists" placeholder="Search artists" maxLength={100} value={query} onChange={(event) => filterWith(setQuery)(event.target.value)} /></label>
         <div className="filter-actions">
           <button type="button" className="secondary-button" aria-expanded={filtersOpen} aria-controls="discover-filters"
-            onClick={() => setFiltersOpen(!filtersOpen)}>Filters{filterCount ? ` (${filterCount})` : ""}</button>
+            onClick={() => setFiltersOpen(!filtersOpen)}><FunnelSimpleIcon size={17} aria-hidden="true" /> Filters{filterCount ? ` (${filterCount})` : ""}</button>
           <button type="button" className="secondary-button" aria-pressed={onlySaved} onClick={() => filterWith(setOnlySaved)(!onlySaved)}><BookmarkSimpleIcon size={17} weight={onlySaved ? "fill" : "regular"} aria-hidden="true" /> Watchlist ({saved.length})</button>
           <button type="button" className="text-link" onClick={reset}>Reset filters</button>
         </div>
@@ -109,10 +104,10 @@ export function Discover({ artists, demo, initialFilters = {}, status, reason, r
       </div>
     </section>
     {status === "ready" && !rankingsAvailable && <p className="tool-note">Some catalog scores could not load. <Link className="text-link" href="/rankings">View rankings</Link></p>}
-    {!!definitions?.definitions?.length && <details className="panel data-details"><summary>About the intelligence features</summary>
-      <ul className="analysis-list">{definitions.definitions.map((feature) => <li key={feature.name}><strong>{feature.name.replaceAll("_", " ")}</strong>
-        <p>{feature.description}</p></li>)}</ul></details>}
-    {status === "ready" && <p className="results-count" role="status">{results.length} {results.length === 1 ? "artist found" : "artists found"}</p>}
+    {status === "ready" && <div className="discover-results-bar">
+      <p className="results-count" role="status">{results.length} {results.length === 1 ? "artist found" : "artists found"}</p>
+      <DemoLabel demo={demo} />
+    </div>}
     {results.length ? <div className="artist-grid discover-grid">{visibleArtists.map((artist) => (
       <article className="panel artist-card" key={artist.id}>
         <div className="artist-card-top">
@@ -132,6 +127,9 @@ export function Discover({ artists, demo, initialFilters = {}, status, reason, r
       <span role="status">Page {currentPage} of {totalPages}</span>
       <button className="secondary-button" type="button" disabled={currentPage === totalPages} onClick={() => setPage(currentPage + 1)}>Next</button>
     </div>}
+    {!!definitions?.definitions?.length && <details className="panel data-details"><summary>About the intelligence features</summary>
+      <ul className="analysis-list">{definitions.definitions.map((feature) => <li key={feature.name}><strong>{feature.name.replaceAll("_", " ")}</strong>
+        <p>{feature.description}</p></li>)}</ul></details>}
   </>;
 }
 

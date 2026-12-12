@@ -12,10 +12,11 @@ async function VerifiedWorkspace({ children }) {
     <AuthProvider protectedWorkspace>
       <WorkspaceProfileProvider key={uid} uid={uid}>
         <ArtistSelectionProvider><div className="site-frame">
+          <a className="workspace-skip" href="#content">Skip to content</a>
           <Suspense fallback={<div className="header-fallback" aria-hidden="true" />}><SiteHeader /></Suspense>
           <div className="workspace">
             <Suspense><Sidebar /></Suspense>
-            <main id="content" className="workspace-main">{children}</main>
+            <main id="content" tabIndex={-1} className="workspace-main">{children}</main>
           </div>
         </div></ArtistSelectionProvider>
       </WorkspaceProfileProvider>

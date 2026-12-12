@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { ArrowUpRightIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { Avatar } from "./intelligence";
 
 export default function RealArtistSearch({ initialQuery }) {
   const [query, setQuery] = useState(initialQuery);
@@ -32,8 +33,6 @@ export default function RealArtistSearch({ initialQuery }) {
 
   const { items = [], ambiguous, provider_status: provider } = current?.data ?? {};
   return <>
-    <header className="page-intro"><div><p className="eyebrow">REAL ARTIST INTELLIGENCE</p><h1>Find a real artist</h1>
-      <p>Search verified identities and see which have Wikipedia pageviews or authorized music data.</p></div></header>
     <form className="panel discover-search-row" onSubmit={(event) => {
       event.preventDefault();
       if (needle.length >= 2 && (!live || current)) { setLive(true); setAttempt((value) => value + 1); }
@@ -44,7 +43,7 @@ export default function RealArtistSearch({ initialQuery }) {
     </form>
     <div className="tool-result" aria-live="polite">
       {needle.length < 2 ? <p className="empty">Enter at least two characters to search the local roster.</p>
-        : !current ? <p role="status" className="empty">{live ? "Searching Wikidata…" : "Searching the local roster…"}</p>
+        : !current ? <p role="status" className="empty loading-inline"><i aria-hidden="true" />{live ? "Searching Wikidata…" : "Searching the local roster…"}</p>
           : current.error ? <p className="empty">{current.error} <button type="button" className="text-link"
             onClick={() => setAttempt((value) => value + 1)}>Retry search</button></p>
             : <>
@@ -54,15 +53,17 @@ export default function RealArtistSearch({ initialQuery }) {
               {!items.length && <p className="empty">No matching artists found.</p>}
               {!!items.length && <><p className="results-count">{items.length} {items.length === 1 ? "artist found" : "artists found"}</p><div className="artist-grid discover-grid">{items.map(({ artist, capabilities }) =>
                 <article className="panel artist-card" key={artist.artist_id}>
-                  <h2>{artist.name}</h2><p>{[artist.genre, artist.country, artist.provider_ids.wikidata].filter(Boolean).join(" · ")}</p>
-                  <p>{artist.match_status === "verified_identity" ? "Verified identity" : "Wikidata candidate"}</p>
+                  <div className="artist-card-top"><Avatar artist={artist} />
+                    <span className="stage">{artist.match_status === "verified_identity" ? "Verified identity" : "Wikidata candidate"}</span>
+                  </div>
+                  <div><h2>{artist.name}</h2><p>{[artist.genre, artist.country, artist.provider_ids.wikidata].filter(Boolean).join(" · ")}</p></div>
                   <details className="data-details"><summary>Data availability</summary><ul className="analysis-list">
                     <li>Wikipedia pageviews {capabilities.public_interest_views?.status === "available" ? "available" : "unavailable"}</li>
                     <li>Pageview forecast {capabilities.public_interest_forecasting?.status === "available" ? "available" : "unavailable"}</li>
                     <li>Authorized streaming history {capabilities.history?.status === "available" ? "available" : "unavailable"}</li>
                     {capabilities.history?.status === "available" && <li>Streaming forecast {capabilities.streams_forecasting?.status === "available" ? "available" : "unavailable"}</li>}
                   </ul></details>
-                  <Link className="text-link" prefetch={false} aria-label={`View ${artist.name} profile`} href={`/discover/${encodeURIComponent(artist.artist_id)}`}>View profile</Link>
+                  <Link className="text-link" prefetch={false} aria-label={`View ${artist.name} profile`} href={`/discover/${encodeURIComponent(artist.artist_id)}`}>View profile <ArrowUpRightIcon size={15} aria-hidden="true" /></Link>
                 </article>)}</div></>}
             </>}
     </div>

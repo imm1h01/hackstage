@@ -29,6 +29,7 @@ const lab = [
   { href: "/label", label: "Label Simulator", icon: BuildingsIcon },
   { href: "/studio", label: "AI Studio", icon: SparkleIcon },
   { href: "/recruitment", label: "Recruitment", icon: UsersThreeIcon },
+  { href: "/arena", label: "A&R Arena", icon: TrophyIcon },
 ];
 
 const account = { href: "/cont", label: "My Account", icon: UserCircleIcon };
@@ -113,6 +114,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState(false);
+  const menuButton = useRef(null);
   const { auth, user, status } = useAuth();
   const pathname = usePathname();
   const workspace = workspaceFor(pathname);
@@ -133,7 +135,12 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="site-header" onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
+    <header className="site-header" onKeyDown={(event) => {
+      if (event.key === "Escape" && open && !event.defaultPrevented) {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    }}>
       <nav className="site-nav workspace-nav" aria-label="Main navigation">
         <Link href="/" className="site-nav__brand" aria-label="VYBE home"><Brand /></Link>
         <div className="site-nav__dock workspace-switch" aria-label="Workspaces">
@@ -153,7 +160,7 @@ export function SiteHeader() {
           ) : <Link className="site-nav__auth" href="/autentificare" aria-label="Sign in" onClick={() => setOpen(false)}>
             <SignInIcon size={17} weight="duotone" aria-hidden="true" /><span>Sign in</span>
           </Link>}
-          <button type="button" className="icon-btn site-nav__menu" onClick={() => setOpen(!open)}
+          <button ref={menuButton} type="button" className="icon-btn site-nav__menu" onClick={() => setOpen(!open)}
             aria-label={open ? "Close menu" : "Open menu"} aria-controls="mobile-menu" aria-expanded={open}>
             {open ? <XIcon size={21} weight="bold" /> : <ListIcon size={21} weight="bold" />}
           </button>
@@ -185,7 +192,7 @@ export function Sidebar() {
       </nav>
       <Link href="/cont" className="side-account" aria-label="My account" aria-current={pathname === "/cont" ? "page" : undefined}>
         <span className="side-avatar">{user?.email?.slice(0, 2).toUpperCase() ?? "V"}</span>
-        <span><strong>{user?.displayName || user?.email || "VYBE"}</strong><small>Intelligence workspace</small></span>
+        <span><strong>{user?.displayName || user?.email || "VYBE"}</strong><small>My account</small></span>
       </Link>
     </aside>
   );

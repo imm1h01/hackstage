@@ -70,7 +70,7 @@ function TrendProfile({ trend, range, setRange, artists }) {
           {periods.map((days) => <button key={days} type="button" aria-label={`Last ${days} days`} aria-pressed={range === days} onClick={() => setRange(days)}>{days}D</button>)}
         </div>
       </header>
-      <ActivityChart points={historyWindow(trend.history, range)} title={`Observed ${trend.name} streams over the last ${range} days`} source={`${range}-day window`} />
+      <ActivityChart fillObserved points={historyWindow(trend.history, range)} title={`Observed ${trend.name} streams over the last ${range} days`} />
     </section>
     <section className="panel" aria-labelledby="radar-lifecycle-title">
       <h2 id="radar-lifecycle-title">Trend profile</h2>
@@ -113,13 +113,13 @@ export default function TrendRadar({ trends, selectedId, status, artists }) {
 
   return <div className={styles.radar}>
     <header className={styles.intro}>
-      <div><div className={styles.context}><span className="eyebrow">TREND INTELLIGENCE</span><span className="demo-label">Synthetic catalog</span></div>
-        <h1>Trend Radar</h1><p>Compare genre growth and confirmed artist lifecycle stages.</p></div>
+      <h1>Trend Radar</h1>
+      <div className={styles.context}><span className="demo-label"><i /> Synthetic catalog</span><p>Compare genre growth and artist lifecycle stages.</p></div>
     </header>
     {active ? <>
       <section className="panel" aria-labelledby="ranked-trends">
         <header className={styles.panelHeading}>
-          <div><h2 id="ranked-trends">Genre trends</h2><p>Ranked by aggregate growth · Sparklines show the last 30 days of streams</p></div>
+          <div><h2 id="ranked-trends">Genre trends</h2><p>Ranked by aggregate growth. Each chart shows 30 days of streams.</p></div>
           {!!availableStages.length && <label className={styles.filter}>Artist lifecycle
             <select value={stage} onChange={(event) => { setStage(event.target.value); setShowAll(false); }}>
               <option value="">All stages</option>{availableStages.map((item) =>
@@ -135,7 +135,7 @@ export default function TrendRadar({ trends, selectedId, status, artists }) {
             <span className={styles.genre}><strong>{trend.name}</strong><small>{displayValue(trend.market?.artist_count, " artists")}</small></span>
             <span className={styles.sparkSlot}><Sparkline history={trend.history} /></span>
             <span className={styles.growthSlot}><TrendGrowth value={growth(trend)} /><span className="sr-only"> aggregate growth</span></span>
-            <span className={styles.phase} data-stage={dominant || undefined}>{dominant || "Unknown stage"}</span>
+            <span className={styles.phase} data-stage={dominant || undefined}><i aria-hidden="true" />{dominant || "Unknown stage"}</span>
           </button></li>;
         })}</ul>
         {visible.length > previewSize && <button className="secondary-button" type="button" aria-expanded={expanded}

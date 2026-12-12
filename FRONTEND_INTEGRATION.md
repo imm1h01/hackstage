@@ -55,7 +55,7 @@ Amounts are virtual. Forecasts and weekly results come from the deterministic Py
 
 ## Recruitment
 
-Recruitment uses the shared Lab catalog and marks fictional records as demo data. The shortlist, stages and notes are stored in the signed-in manager's browser. The stage reflects the manager's own tracking. Use **Test in Simulator** to review a candidate in the virtual artist market. The old `/arena` link redirects to Recruitment.
+Recruitment uses the shared Lab catalog and marks fictional records as demo data. The shortlist, stages and notes are stored in the signed-in manager's browser. The stage reflects the manager's own tracking. Use **Test in Simulator** to review a candidate in the virtual artist market. **A&R Arena** offers three scouting missions with artists from the fictional simulator catalog.
 
 ### Example campaign
 

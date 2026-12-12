@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { chartSegments } from "@/lib/forecast-chart";
 import styles from "./activity-chart.module.css";
 
@@ -5,7 +6,8 @@ const quantity = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
 const scaled = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 const chartDate = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
-export function ActivityChart({ points, cutoff, title, source }) {
+export function ActivityChart({ points, cutoff, title, source, fillObserved = false }) {
+  const fillId = useId();
   const values = points.flatMap(({ actual, predicted, upperBound }) => [actual, predicted, upperBound]).filter(Number.isFinite);
   if (!values.length) return <p className="empty" role="status">No measured values are available for this period.</p>;
   const times = points.map(({ date }) => Date.parse(date));
@@ -23,16 +25,25 @@ export function ActivityChart({ points, cutoff, title, source }) {
   const bands = chartSegments(points, "lowerBound", "upperBound");
   const forecast = points.some((point) => Number.isFinite(point.predicted));
   const last = points.findLast((point) => Number.isFinite(point.actual));
+  const firstObserved = points.find((point) => Number.isFinite(point.actual));
+  const trend = firstObserved && firstObserved !== last
+    ? ` Observed values went from ${quantity.format(firstObserved.actual)} to ${quantity.format(last.actual)}.` : "";
   const showCutoff = cutoff && Date.parse(cutoff) >= first && Date.parse(cutoff) < times.at(-1);
   return <figure className={styles.figure}>
     <div className={styles.chart}>
       <div className={styles.scale} aria-hidden="true">{ticks.map((fraction) => <span key={fraction}>{scaled.format(max * fraction)}</span>)}</div>
-      <svg className={styles.graphic} viewBox="0 0 680 220" preserveAspectRatio="none" role="img" aria-label={title}>
+      <svg className={styles.graphic} viewBox="0 0 680 220" preserveAspectRatio="none" role="img" aria-label={`${title}.${trend}`}>
+        {fillObserved && <defs><linearGradient id={fillId} x2="0" y2="100%">
+          <stop offset="0%" stopColor="currentColor" stopOpacity=".34" />
+          <stop offset="100%" stopColor="currentColor" stopOpacity=".025" />
+        </linearGradient></defs>}
         {ticks.map((fraction) => <line key={fraction} x1="3" x2="677" y1={y(max * fraction)} y2={y(max * fraction)}
           className={styles.grid} vectorEffect="non-scaling-stroke" />)}
         {bands.map((segment) => <polygon key={segment[0].date}
           points={`${line(segment, "upperBound")} ${line([...segment].reverse(), "lowerBound")}`} className={styles.band} />)}
         {showCutoff && <line x1={x(cutoff)} x2={x(cutoff)} y1="3" y2="217" stroke="currentColor" strokeDasharray="3 4" opacity=".65" vectorEffect="non-scaling-stroke" />}
+        {fillObserved && chartSegments(points, "actual").filter((segment) => segment.length > 1).map((segment) =>
+          <polygon key={segment[0].date} points={`${x(segment[0].date)},217 ${line(segment, "actual")} ${x(segment.at(-1).date)},217`} fill={`url(#${fillId})`} />)}
         {lineSeries("actual", styles.observed)}
         {lineSeries("predicted", styles.forecast)}
       </svg>
@@ -42,7 +53,7 @@ export function ActivityChart({ points, cutoff, title, source }) {
       </div>
     </div>
     <figcaption className={styles.caption}>
-      <span>{source}</span>
+      {source && <span>{source}</span>}
       {last && <span className={styles.observedKey}>Observed <strong>{quantity.format(last.actual)}</strong> on <time dateTime={last.date}>{chartDate.format(Date.parse(last.date))}</time></span>}
       {forecast && <span className={styles.forecastKey}>Experimental forecast (dashed)</span>}
       {bands.length > 0 && <span className={styles.bandKey}>Prediction interval (shaded)</span>}

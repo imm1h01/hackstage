@@ -98,10 +98,11 @@ function prepare(gl) {
   return { program, geometry, time: gl.getUniformLocation(program, "uTime") };
 }
 
-export default function HeroGeometric({ className }) {
+export default function HeroGeometric({ className, animate = true }) {
   const surface = useRef(null);
 
   useEffect(() => {
+    if (!animate || !window.matchMedia("(min-width: 760px)").matches) return;
     const canvas = surface.current;
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power" });
     if (!gl) return;
@@ -121,7 +122,7 @@ export default function HeroGeometric({ className }) {
 
     function resize() {
       const { width, height } = canvas.getBoundingClientRect();
-      const ratio = Math.min(1, 940 / Math.max(width, 1));
+      const ratio = Math.min(1, 560 / Math.max(width, 1));
       canvas.width = Math.max(1, Math.round(width * ratio));
       canvas.height = Math.max(1, Math.round(height * ratio));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -129,7 +130,7 @@ export default function HeroGeometric({ className }) {
     }
 
     function loop(time) {
-      if (time - lastFrame >= 31) {
+      if (time - lastFrame >= 40) {
         lastFrame = time;
         render(time / 1000);
       }
@@ -172,12 +173,13 @@ export default function HeroGeometric({ className }) {
       document.removeEventListener("visibilitychange", sync);
       canvas.removeEventListener("webglcontextlost", lose);
       canvas.removeEventListener("webglcontextrestored", restore);
+      delete canvas.dataset.active;
       if (scene) {
         gl.deleteBuffer(scene.geometry);
         gl.deleteProgram(scene.program);
       }
     };
-  }, []);
+  }, [animate]);
 
   return <canvas aria-hidden="true" ref={surface} className={className} />;
 }

@@ -15,6 +15,7 @@ const sectionTitles = {
   creative_direction: "Creative direction", channel_strategy: "Channel strategy", budget: "Budget",
   execution: "Execution timeline", kpis: "KPIs", risks: "Risks and assumptions",
 };
+const primarySections = new Set(["creative_direction", "audience", "channel_strategy", "budget"]);
 const extraActions = {
   content: "Content ideas", calendar: "Release calendar", trends: "Trend intelligence", evaluate: "Campaign evaluation",
 };
@@ -354,7 +355,7 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
         </div>
       </fieldset>
     </form>
-    {busy && <p className="tool-note" role="status">Preparing {extraActions[busy]?.toLowerCase() ?? (busy === "campaign" ? "campaign strategy" : busy === "regenerate" ? "updated section" : busy)}…</p>}
+    {busy && <p className="tool-note loading-inline" role="status"><i aria-hidden="true" />Preparing {extraActions[busy]?.toLowerCase() ?? (busy === "campaign" ? "campaign strategy" : busy === "regenerate" ? "updated section" : busy)}…</p>}
     {notice && <p className="tool-note" role="status">{notice}</p>}
     {error && <p className="tool-note lab-error" role="alert">{error}</p>}
     {result && <section className="studio-result" aria-labelledby="strategy-title">
@@ -367,8 +368,8 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
           {Object.entries(extraActions).map(([action, name]) => <button className="secondary-button" type="button" key={action} disabled={!!busy} onClick={() => buildExtra(action)}>{name}</button>)}
         </div>
       </header>
-      <div className="studio-sections">
-        {Object.entries(sectionTitles).map(([section, title]) => <details className={`panel studio-section ${styles.section}`} data-section={section} key={section} open={section === "budget" || undefined}>
+      <div className={styles.resultsGrid}>
+        {Object.entries(sectionTitles).map(([section, title]) => <details className={`panel studio-section ${styles.section}`} data-section={section} key={section} open={primarySections.has(section) || undefined}>
           <summary>{title}<CaretDownIcon size={17} weight="bold" aria-hidden="true" /></summary>
           <div className="studio-section-content">
             {section === "budget" ? <Budget budget={result.strategy.budget} /> : section === "artist_analysis"

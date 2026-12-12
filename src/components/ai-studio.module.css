@@ -6,6 +6,7 @@
   display: grid;
   gap: 16px;
   padding: clamp(16px, 3vw, 28px);
+  border-top: 2px solid var(--accent-solid);
 }
 
 .wizardHeader, .stepHeader, .draftActions, .navigation {
@@ -100,7 +101,7 @@
   padding: 8px 11px;
   background: var(--panel-raised);
   color: var(--ink);
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: 8px;
   font: inherit;
   font-weight: 450;
@@ -155,6 +156,7 @@
 .studio .resultHeader { border-color: var(--accent); background: var(--brand-soft); }
 .studio .resultHeader p:not(:global(.eyebrow)) { color: var(--muted); font-size: 14px; }
 .studio .resultHeader h2 { margin-top: 4px; font-size: clamp(22px, 4vw, 33px); }
+.resultsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-grid); align-items: start; }
 .studio .section { border-left: 3px solid var(--section-mark, var(--line)); }
 .section[data-section="identity"], .section[data-section="creative_direction"] { --section-mark: #9c87ff; }
 .section[data-section="audience"], .section[data-section="artist_analysis"] { --section-mark: #78a7ff; }
@@ -178,7 +180,7 @@
 
 @media (max-width: 660px) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .concepts { grid-template-columns: minmax(0, 1fr); }
+  .concepts, .resultsGrid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 490px) {
