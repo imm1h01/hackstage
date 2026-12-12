@@ -37,7 +37,7 @@ from app.models import (
     SignResponse,
 )
 from app.simulator import create_label
-from app.storage import LabelStore, StorageError
+from app.storage import LabelStore, PostgresLabelStore, StorageError
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -58,6 +58,7 @@ def create_app(
     cors_origins: list[str] | None = None,
 ):
     gateway_token = os.environ.get("LABEL_SIMULATOR_TOKEN", "")
+    database_url = (os.environ.get("VYBE_SIMULATOR_DATABASE_URL") or os.environ.get("DATABASE_URL") or "").strip()
     player_saves = Path(os.environ.get("VYBE_SIMULATOR_DATA_DIR") or BASE_DIR / ".progress")
 
     def get_store(request: Request):
@@ -71,8 +72,10 @@ def create_app(
         player = request.headers.get("x-vybe-player", "")
         if not re.fullmatch(r"[a-f0-9]{64}", player):
             raise HTTPException(400, "A valid player scope is required")
+        if database_url:
+            return PostgresLabelStore(database_url, player)
         if os.environ.get("VERCEL") == "1" and os.environ.get("VERCEL_ENV") != "development":
-            raise HTTPException(503, "Label Simulator requires persistent storage on Vercel")
+            raise HTTPException(503, "Set VYBE_SIMULATOR_DATABASE_URL or DATABASE_URL to a PostgreSQL connection URL")
         return LabelStore(player_saves / f"{player}.json")
     catalog_path = (artists_path or Path(os.environ.get("VYBE_ARTISTS_FILE") or ARTISTS_FILE)).resolve()
     catalog_source = "fictional_demo" if catalog_path == ARTISTS_FILE else "external_catalog"

@@ -1,0 +1,74 @@
+.figure {
+  min-width: 0;
+  margin: 16px 0 0;
+  color: var(--muted);
+}
+.chart {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 10px;
+}
+.scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+  font-size: .75rem;
+  line-height: 1;
+}
+.graphic {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 22vw, 290px);
+}
+.grid {
+  stroke: var(--line);
+}
+.observed {
+  color: var(--chart-observed, #90b8ff);
+}
+.forecast {
+  color: var(--chart-forecast, #c5a6ff);
+}
+.band {
+  fill: var(--chart-forecast, #c5a6ff);
+  opacity: .23;
+}
+.dates {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: .75rem;
+}
+.caption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 12px;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.caption strong {
+  color: var(--ink);
+}
+.observedKey::before, .forecastKey::before, .bandKey::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.observedKey::before {
+  border-top: 2px solid var(--chart-observed, #90b8ff);
+}
+.forecastKey::before {
+  border-top: 2px dashed var(--chart-forecast, #c5a6ff);
+}
+.bandKey::before {
+  height: 7px;
+  background: var(--chart-forecast, #c5a6ff);
+  opacity: .45;
+}

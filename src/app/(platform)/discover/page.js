@@ -21,12 +21,12 @@ async function DiscoverData({ searchParams }) {
   };
   return <>
     <DiscoveryMode real={real} />
-    <nav className="profile-actions" aria-label="Artist data mode">
+    <nav className="profile-actions discover-modes" aria-label="Artist data mode">
       <Link className={real ? "secondary-button" : "primary-button"} href="/discover" aria-current={!real ? "page" : undefined}>Synthetic artists</Link>
       <Link className={real ? "primary-button" : "secondary-button"} href="/discover?mode=real" aria-current={real ? "page" : undefined}>Real artists</Link>
     </nav>
     {real ? <RealArtistSearch key={query} initialQuery={query} />
-      : <Discover key={JSON.stringify(filters)} {...await getCatalog(filters)} demo={demoMode} initialQuery={query} />}
+      : <Discover key={JSON.stringify(filters)} {...await getCatalog()} demo={demoMode} initialFilters={filters} />}
   </>;
 }
 

@@ -24,5 +24,7 @@ async function VerifiedWorkspace({ children }) {
 }
 
 export default function PlatformLayout({ children }) {
-  return <Suspense fallback={<div className="site-frame"><Loading /></div>}><VerifiedWorkspace>{children}</VerifiedWorkspace></Suspense>;
+  return <div className="workspace-theme">
+    <Suspense fallback={<div className="site-frame"><Loading /></div>}><VerifiedWorkspace>{children}</VerifiedWorkspace></Suspense>
+  </div>;
 }

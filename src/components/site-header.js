@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRightIcon, BuildingsIcon, ChartLineUpIcon, CompassIcon, FlaskIcon,
   GlobeHemisphereWestIcon, HouseIcon, ListIcon, MagnifyingGlassIcon, ScalesIcon, SignInIcon,
-  SignOutIcon, SparkleIcon, TargetIcon, TrendUpIcon, TrophyIcon, UsersThreeIcon, XIcon,
+  SignOutIcon, SparkleIcon, TargetIcon, TrendUpIcon, TrophyIcon, UserCircleIcon, UsersThreeIcon, XIcon,
 } from "@phosphor-icons/react";
 import { useAuth } from "./auth-provider";
 import { useArtistSelection } from "./artist-selection";
@@ -30,6 +30,8 @@ const lab = [
   { href: "/studio", label: "AI Studio", icon: SparkleIcon },
   { href: "/recruitment", label: "Recruitment", icon: UsersThreeIcon },
 ];
+
+const account = { href: "/cont", label: "My Account", icon: UserCircleIcon };
 
 function isActive(pathname, href) {
   return pathname === href || pathname.startsWith(href + "/");
@@ -159,7 +161,7 @@ export function SiteHeader() {
       </nav>
       {signOutError && <p className="workspace-signout-error" role="alert">Could not log out. Please try again.</p>}
       <nav id="mobile-menu" className={`site-header__mobile${open ? " site-header__mobile--open" : ""}`} aria-label="Mobile workspace navigation">
-        {mobileItems.map((item) => <WorkspaceLink key={item.href} item={item} pathname={pathname} onClick={() => setOpen(false)} className="site-header__mobile-item" />)}
+        {[...mobileItems, account].map((item) => <WorkspaceLink key={item.href} item={item} pathname={pathname} onClick={() => setOpen(false)} className="site-header__mobile-item" />)}
       </nav>
     </header>
   );
@@ -181,7 +183,7 @@ export function Sidebar() {
       <nav aria-label={workspace === "lab" ? "Lab navigation" : "Breakout navigation"}>
         {items.map((item) => <div className="side-group" key={item.href}><WorkspaceLink item={item} pathname={pathname} /></div>)}
       </nav>
-      <Link href="/cont" className="side-account" aria-label="My account">
+      <Link href="/cont" className="side-account" aria-label="My account" aria-current={pathname === "/cont" ? "page" : undefined}>
         <span className="side-avatar">{user?.email?.slice(0, 2).toUpperCase() ?? "V"}</span>
         <span><strong>{user?.displayName || user?.email || "VYBE"}</strong><small>Intelligence workspace</small></span>
       </Link>

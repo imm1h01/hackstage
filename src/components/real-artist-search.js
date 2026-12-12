@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 
 export default function RealArtistSearch({ initialQuery }) {
   const [query, setQuery] = useState(initialQuery);
@@ -31,13 +32,13 @@ export default function RealArtistSearch({ initialQuery }) {
 
   const { items = [], ambiguous, provider_status: provider } = current?.data ?? {};
   return <>
-    <header className="page-intro"><div><p className="eyebrow">REAL ARTIST INTELLIGENCE</p><h1>Find a real artist.</h1>
+    <header className="page-intro"><div><p className="eyebrow">REAL ARTIST INTELLIGENCE</p><h1>Find a real artist</h1>
       <p>Search verified identities and see which have Wikipedia pageviews or authorized music data.</p></div></header>
-    <form className="panel tool-form" onSubmit={(event) => {
+    <form className="panel discover-search-row" onSubmit={(event) => {
       event.preventDefault();
       if (needle.length >= 2 && (!live || current)) { setLive(true); setAttempt((value) => value + 1); }
     }}>
-      <label className="search-field">Artist name <input id="artist-search" type="search" value={query} maxLength={100}
+      <label className="search-field"><MagnifyingGlassIcon size={20} aria-hidden="true" /><input id="artist-search" type="search" aria-label="Search real artists" placeholder="Search real artists" value={query} maxLength={100}
         onChange={(event) => { setLive(false); setQuery(event.target.value); }} /></label>
       <button className="primary-button" disabled={needle.length < 2 || (live && !current)}>Search live on Wikidata</button>
     </form>
@@ -51,18 +52,18 @@ export default function RealArtistSearch({ initialQuery }) {
                 <p className="tool-note">Wikidata status is {provider.replaceAll("_", " ")}. Local results are shown when available.</p>}
               {ambiguous && <p className="tool-note">Several identities match. Choose the correct artist using the Wikidata identifier.</p>}
               {!items.length && <p className="empty">No matching artists found.</p>}
-              {!!items.length && <div className="artist-grid">{items.map(({ artist, capabilities }) =>
+              {!!items.length && <><p className="results-count">{items.length} {items.length === 1 ? "artist found" : "artists found"}</p><div className="artist-grid discover-grid">{items.map(({ artist, capabilities }) =>
                 <article className="panel artist-card" key={artist.artist_id}>
                   <h2>{artist.name}</h2><p>{[artist.genre, artist.country, artist.provider_ids.wikidata].filter(Boolean).join(" · ")}</p>
                   <p>{artist.match_status === "verified_identity" ? "Verified identity" : "Wikidata candidate"}</p>
-                  <ul>
+                  <details className="data-details"><summary>Data availability</summary><ul className="analysis-list">
                     <li>Wikipedia pageviews {capabilities.public_interest_views?.status === "available" ? "available" : "unavailable"}</li>
                     <li>Pageview forecast {capabilities.public_interest_forecasting?.status === "available" ? "available" : "unavailable"}</li>
                     <li>Authorized streaming history {capabilities.history?.status === "available" ? "available" : "unavailable"}</li>
                     {capabilities.history?.status === "available" && <li>Streaming forecast {capabilities.streams_forecasting?.status === "available" ? "available" : "unavailable"}</li>}
-                  </ul>
-                  <Link className="text-link" href={`/discover/${encodeURIComponent(artist.artist_id)}`}>View profile</Link>
-                </article>)}</div>}
+                  </ul></details>
+                  <Link className="text-link" prefetch={false} aria-label={`View ${artist.name} profile`} href={`/discover/${encodeURIComponent(artist.artist_id)}`}>View profile</Link>
+                </article>)}</div></>}
             </>}
     </div>
   </>;
