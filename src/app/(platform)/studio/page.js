@@ -16,8 +16,10 @@ async function CampaignBrief({ searchParams }) {
   const artists = (await sharedLabCatalog(session.uid)).map(({ id, name, genre, source, synthetic, breakout_score }) =>
     ({ id, name, genre, source, synthetic, breakout_score }));
   const real = realId(initialId) ? await getRealProfile(initialId) : null;
-  if (real?.capabilities.public_interest_views?.status === "available") {
-    artists.unshift({ id: initialId, name: real.artist.name, genre: real.artist.genre, source: "real" });
+  if (real) {
+    artists.unshift({ id: initialId, name: real.artist.name, genre: real.artist.genre, source: "real",
+      dataMode: real.capabilities.public_interest_views?.status === "available" ? "real_public_interest" : "real_metadata",
+      providerIds: real.artist.provider_ids, capabilities: real.capabilities });
   }
   return <AIStudio key={`${initialId}:${asOf}`} artists={artists} initialId={initialId} asOf={asOf} uid={session.uid} />;
 }

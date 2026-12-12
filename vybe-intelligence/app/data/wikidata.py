@@ -39,9 +39,60 @@ class WikidataSearch:
         self.next_request = 0.0
         self.cache: dict[str, tuple[float, list[RealIdentity]]] = {}
         self.identities: dict[str, RealIdentity] = {}
+        self.details_lock = Lock()
+        self.details_cache: dict[str, tuple[float, dict | None]] = {}
 
     def find(self, artist_id: str) -> RealIdentity | None:
         return self.identities.get(artist_id)
+
+    def details(self, qids: list[str]) -> tuple[ProviderStatus, dict[str, dict | None]]:
+        if not self.details_lock.acquire(timeout=0.25):
+            return "busy", {}
+        try:
+            now = monotonic()
+            missing = [
+                qid
+                for qid in dict.fromkeys(qids)
+                if QID.fullmatch(qid) and self.details_cache.get(qid, (0, None))[0] <= now
+            ]
+            if missing:
+                try:
+                    response = httpx.get(
+                        API,
+                        timeout=3,
+                        headers={"User-Agent": self.user_agent},
+                        params={
+                            "action": "wbgetentities",
+                            "ids": "|".join(missing),
+                            "props": "labels|descriptions|claims|sitelinks",
+                            "languages": "en|ro",
+                            "sitefilter": "enwiki",
+                            "format": "json",
+                            "maxlag": 5,
+                        },
+                    )
+                    if response.status_code in {429, 503}:
+                        return "rate_limited", {}
+                    response.raise_for_status()
+                    body = response.json()
+                    entities = body.get("entities") if isinstance(body, dict) else None
+                    if not isinstance(entities, dict):
+                        return "unavailable", {}
+                except (httpx.HTTPError, ValueError):
+                    return "unavailable", {}
+                for qid in missing:
+                    item = entities.get(qid)
+                    self.details_cache[qid] = (
+                        now + 3600,
+                        item if isinstance(item, dict) and "missing" not in item else None,
+                    )
+                while len(self.details_cache) > 512:
+                    self.details_cache.pop(next(iter(self.details_cache)))
+            return "available", {
+                qid: self.details_cache[qid][1] for qid in qids if qid in self.details_cache
+            }
+        finally:
+            self.details_lock.release()
 
     def search(self, query: str, limit: int) -> tuple[ProviderStatus, list[RealIdentity]]:
         # Refuse concurrent outbound requests rather than build an unbounded queue.
@@ -117,11 +168,14 @@ class WikidataSearch:
                     artist_id=artist_id,
                     name=name,
                     provider_ids={"wikidata": qid},
-                    aliases=[],
+                    aliases=[
+                        alias for alias in (entry.get("aliases") or []) if isinstance(alias, str)
+                    ],
                     genre=None,
                     country=None,
                     identity_source="wikidata",
                     match_status="candidate",
+                    disambiguation=description or None,
                 )
             result = list(candidates.values())
             for artist_id, identity in candidates.items():

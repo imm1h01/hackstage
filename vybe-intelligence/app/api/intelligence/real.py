@@ -1,5 +1,5 @@
 from threading import BoundedSemaphore
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import StringConstraints
@@ -7,11 +7,14 @@ from pydantic import StringConstraints
 from app.api.intelligence.artists import Offset
 from app.api.intelligence.features import AsOf, WindowDays
 from app.api.intelligence.forecasting import Horizon
+from app.data.listenbrainz import ListenBrainz
+from app.intelligence.forecasting.statistical import ETS_MINIMUM_DAYS
 from app.intelligence.public_interest import PublicInterestService
-from app.intelligence.real import RealCatalog
+from app.intelligence.real import IdentityUnavailable, RealCatalog, capability, wikidata_metadata
 from app.schemas.artists import ErrorResponse
 from app.schemas.features import AnalysisWindow
 from app.schemas.forecasting import ForecastHorizon
+from app.schemas.niche import NicheArtist, NichePage, NicheTier
 from app.schemas.public_interest import (
     PublicInterestCoverage,
     PublicInterestForecast,
@@ -19,6 +22,7 @@ from app.schemas.public_interest import (
     PublicInterestIntelligence,
 )
 from app.schemas.real import (
+    ArtistListening,
     RealArtistPage,
     RealCoverage,
     RealDatasetStatus,
@@ -30,31 +34,42 @@ from app.schemas.real import (
     RealProfile,
     RealSearch,
 )
-from vybe_collector.contract import RealArtistId
+from vybe_collector.contract import DiscoveredArtistId
 from vybe_collector.export import RealDataset
 
 SearchText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=100)]
 SearchLimit = Annotated[int, Query(ge=1, le=20)]
+SearchOffset = Annotated[int, Query(ge=0, le=20_000)]
 PageLimit = Annotated[int, Query(ge=1, le=50)]
 HistoryLimit = Annotated[int, Query(ge=1, le=180)]
+FilterText = Annotated[str, Query(max_length=100)]
 NOT_FOUND = {404: {"description": "Real artist identity not found", "model": ErrorResponse}}
 BUSY = {503: {"description": "Local forecast workers are busy", "model": ErrorResponse}}
 
 
-def create_real_router(catalog: RealCatalog, interest: PublicInterestService) -> APIRouter:
+def create_real_router(
+    catalog: RealCatalog, interest: PublicInterestService, listening: ListenBrainz
+) -> APIRouter:
     router = APIRouter(prefix="/real", tags=["Real Artist Intelligence"])
     workers = BoundedSemaphore(2)
 
     def resolve(artist_id: str) -> tuple[RealIdentity, RealDataset | None]:
         dataset = catalog.active()
-        identity = catalog.find(artist_id, dataset)
+        try:
+            identity = catalog.find(artist_id, dataset)
+        except IdentityUnavailable as error:
+            raise HTTPException(
+                503, "Artist identity provider unavailable. Retry shortly."
+            ) from error
         if identity is None:
             raise HTTPException(404, "Real artist identity not found")
         return identity, dataset
 
     @router.get("/artists/search")
-    def search(q: SearchText, limit: SearchLimit = 5, live: bool = True) -> RealSearch:
-        return catalog.search(q, limit, live)
+    def search(
+        q: SearchText, limit: SearchLimit = 5, live: bool = True, offset: SearchOffset = 0
+    ) -> RealSearch:
+        return catalog.search(q, limit, live, offset)
 
     @router.get("/artists")
     def artists(
@@ -62,13 +77,82 @@ def create_real_router(catalog: RealCatalog, interest: PublicInterestService) ->
     ) -> RealArtistPage:
         return catalog.page(q, limit, offset)
 
+    @router.get("/niche/artists")
+    def niche_artists(
+        q: FilterText = "",
+        region: FilterText = "",
+        country: FilterText = "",
+        genre: FilterText = "",
+        tier: NicheTier | Literal[""] = "",
+        platform: Literal[
+            "", "spotify", "instagram", "youtube", "bandcamp", "soundcloud", "website"
+        ] = "",
+        history: bool = False,
+        forecast: bool = False,
+        breakout: bool = False,
+        sort: Literal["", "observed_growth"] = "",
+        limit: PageLimit = 24,
+        offset: Offset = 0,
+    ) -> NichePage:
+        if not catalog.niche:
+            return NichePage(
+                items=[], total=0, catalog_total=0, countries=[], regions=[], genres=[]
+            )
+        return catalog.niche.page(
+            q=q.strip(),
+            region=region,
+            country=country,
+            genre=genre,
+            tier=tier,
+            platform=platform,
+            history=history,
+            forecast=forecast,
+            breakout=breakout,
+            sort=sort,
+            limit=limit,
+            offset=offset,
+        )
+
+    @router.get("/niche/artists/{artist_id}", responses=NOT_FOUND)
+    def niche_artist(artist_id: DiscoveredArtistId) -> NicheArtist:
+        if catalog.niche and (record := catalog.niche.find(artist_id)):
+            return record
+        raise HTTPException(404, "Underground catalog artist not found")
+
     @router.get("/artists/{artist_id}", responses=NOT_FOUND)
-    def artist(artist_id: RealArtistId) -> RealProfile:
-        return catalog.profile(*resolve(artist_id))
+    def artist(artist_id: DiscoveredArtistId) -> RealProfile:
+        identity, dataset = resolve(artist_id)
+        profile = catalog.profile(identity, dataset)
+        if (
+            identity.wikipedia_title
+            and profile.capabilities["public_interest_views"].status != "available"
+        ):
+            view = interest.visible(identity, None)
+            profile.capabilities["public_interest_views"] = capability(view.reason)
+            profile.capabilities["public_interest_forecasting"] = capability(
+                view.reason
+                or (
+                    None
+                    if view.provenance.observed_days >= ETS_MINIMUM_DAYS
+                    else "insufficient_public_interest_history"
+                )
+            )
+        return profile
+
+    @router.get("/artists/{artist_id}/listening", responses=NOT_FOUND)
+    def artist_listening(artist_id: DiscoveredArtistId) -> ArtistListening:
+        identity, _ = resolve(artist_id)
+        if not identity.provider_ids.get("musicbrainz") and (
+            qid := identity.provider_ids.get("wikidata")
+        ):
+            _, entities = catalog.provider.details([qid])
+            if entity := entities.get(qid):
+                identity = wikidata_metadata(identity, entity)
+        return listening.artist(identity.provider_ids.get("musicbrainz"))
 
     @router.get("/artists/{artist_id}/history", responses=NOT_FOUND)
     def artist_history(
-        artist_id: RealArtistId,
+        artist_id: DiscoveredArtistId,
         as_of: AsOf = None,
         limit: HistoryLimit = 30,
         offset: Offset = 0,
@@ -77,7 +161,7 @@ def create_real_router(catalog: RealCatalog, interest: PublicInterestService) ->
 
     @router.get("/artists/{artist_id}/intelligence", responses=NOT_FOUND)
     def artist_intelligence(
-        artist_id: RealArtistId,
+        artist_id: DiscoveredArtistId,
         as_of: AsOf = None,
         window_days: WindowDays = AnalysisWindow.DAYS_30,
     ) -> RealIntelligence:
@@ -85,7 +169,7 @@ def create_real_router(catalog: RealCatalog, interest: PublicInterestService) ->
 
     @router.get("/artists/{artist_id}/forecast", responses={**NOT_FOUND, **BUSY})
     def artist_forecast(
-        artist_id: RealArtistId,
+        artist_id: DiscoveredArtistId,
         metric: RealForecastMetric = "streams",
         as_of: AsOf = None,
         horizon_days: Horizon = ForecastHorizon.DAYS_14,
@@ -106,7 +190,7 @@ def create_real_router(catalog: RealCatalog, interest: PublicInterestService) ->
 
     @router.get("/artists/{artist_id}/public-interest", responses=NOT_FOUND)
     def public_interest_history(
-        artist_id: RealArtistId,
+        artist_id: DiscoveredArtistId,
         as_of: AsOf = None,
         limit: HistoryLimit = 30,
         offset: Offset = 0,
@@ -115,7 +199,7 @@ def create_real_router(catalog: RealCatalog, interest: PublicInterestService) ->
 
     @router.get("/artists/{artist_id}/public-interest/intelligence", responses=NOT_FOUND)
     def public_interest_intelligence(
-        artist_id: RealArtistId,
+        artist_id: DiscoveredArtistId,
         as_of: AsOf = None,
         window_days: WindowDays = AnalysisWindow.DAYS_30,
     ) -> PublicInterestIntelligence:
@@ -123,7 +207,7 @@ def create_real_router(catalog: RealCatalog, interest: PublicInterestService) ->
 
     @router.get("/artists/{artist_id}/public-interest/forecast", responses={**NOT_FOUND, **BUSY})
     def public_interest_forecast(
-        artist_id: RealArtistId,
+        artist_id: DiscoveredArtistId,
         as_of: AsOf = None,
         horizon_days: Horizon = ForecastHorizon.DAYS_14,
     ) -> PublicInterestForecast:

@@ -9,7 +9,7 @@ export const DEFAULT_INTELLIGENCE_URL = "http://127.0.0.1:8000/api/v1/intelligen
 /** @param {unknown} id */
 export const syntheticId = (id) => typeof id === "string" && /^vybe-\d{3}$/.test(id);
 /** @param {unknown} id */
-export const realId = (id) => typeof id === "string" && /^vybe-real-[\da-f]{32}$/.test(id);
+export const realId = (id) => typeof id === "string" && /^vybe-real-(?:(?:mb-)?[\da-f]{32}|wd-Q[1-9]\d{0,15})$/.test(id);
 /** @param {string} id */
 export const artistPath = (id, section = "", real = false) =>
   `${real ? "/real" : ""}/artists/${encodeURIComponent(id)}${section ? `/${section}` : ""}`;

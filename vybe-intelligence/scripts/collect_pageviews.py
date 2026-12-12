@@ -6,7 +6,6 @@ import os
 import time
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from urllib.parse import quote
 
 import httpx
 import polars as pl
@@ -21,6 +20,8 @@ from app.data.pageviews import (
     PROJECT,
     SCHEMA,
     SCHEMA_VERSION,
+    article_url,
+    parse_items,
     write_snapshot,
 )
 from app.intelligence.real import ROSTER
@@ -79,30 +80,13 @@ def sitelinks(client: Client, qids: list[str]) -> dict[str, str]:
     return titles
 
 
-def parse_items(payload: dict, start: date, end: date) -> dict[date, int]:
-    result = {}
-    for item in payload["items"]:
-        day = datetime.strptime(item["timestamp"][:8], "%Y%m%d").date()
-        views = item["views"]
-        if start <= day <= end and type(views) is int and views >= 0:
-            result[day] = views
-    return result
-
-
 def fetch_article(
     client: Client, title: str, start: date, end: date, cache: Path
 ) -> tuple[str, dict[date, int]]:
     """Return a status and the observed days. Successful responses are cached for resuming."""
     if cache.is_file():
         return "observed", parse_items(json.loads(cache.read_bytes()), start, end)
-    url = ENDPOINT.format(
-        project=PROJECT,
-        access=ACCESS,
-        agent=AGENT,
-        title=quote(title.replace(" ", "_"), safe=""),
-        start=f"{start:%Y%m%d}00",
-        end=f"{end:%Y%m%d}00",
-    )
+    url = article_url(title, start, end)
     try:
         response = client.get(url)
         if response.status_code == 404:

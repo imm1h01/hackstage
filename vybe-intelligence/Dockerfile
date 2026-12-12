@@ -13,6 +13,7 @@ COPY artifacts ./artifacts
 COPY benchmarks/real_artists_100.json ./benchmarks/
 COPY vybe_collector ./vybe_collector
 COPY scripts ./scripts
+RUN install -d -o 10001 -g 10001 /app/private
 
 ENV PATH="/app/.venv/bin:${PATH}"
 USER 10001:10001

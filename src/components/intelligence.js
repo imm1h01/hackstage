@@ -30,7 +30,7 @@ function PageIntro({ label, title, description, demo }) {
   return <header className="page-intro"><div><p className="eyebrow">{label}</p><h1>{title}</h1><p>{description}</p></div><DemoLabel demo={demo} /></header>;
 }
 
-function Avatar({ artist, large = false }) {
+export function Avatar({ artist, large = false }) {
   return (
     <span className={`artist-avatar artist-avatar--${artist.color || "lilac"}${large ? " artist-avatar--large" : ""}`}>
       {artist.image_url
@@ -141,7 +141,7 @@ function HeroArtwork() {
   </div>;
 }
 
-export function Dashboard({ overview, status, reason, children }) {
+export function Dashboard({ overview, status, reason, spotlight, children }) {
   const snapshot = overview?.dataset;
   const activity = overview?.activity;
   const cards = [
@@ -160,6 +160,8 @@ export function Dashboard({ overview, status, reason, children }) {
       </div>
       <HeroArtwork />
     </header>
+    {spotlight}
+    {spotlight && <h2>Synthetic demo analytics</h2>}
     {status !== "ready" && <div className="panel empty" role="status">{reason ?? "The synthetic catalog is unavailable."}
       <br /><button type="button" className="text-link" onClick={() => window.location.reload()}>Retry overview</button></div>}
     <div className="metric-grid" aria-label="Synthetic music intelligence overview">
@@ -238,7 +240,7 @@ export function Discover({ artists, demo, initialQuery = "", status, reason, fil
       </div>
       <div className="filter-actions"><button type="button" className="secondary-button" aria-pressed={onlySaved} onClick={() => filterWith(setOnlySaved)(!onlySaved)}><BookmarkSimpleIcon size={17} weight={onlySaved ? "fill" : "regular"} /> Watchlist ({saved.length})</button><button type="button" className="text-link" onClick={reset}>Reset filters</button></div>
     </section>
-    {filtered && <p className="tool-note"><Link className="text-link" href="/discover">Clear catalog filters</Link></p>}
+    {filtered && <p className="tool-note"><Link className="text-link" href="/discover?mode=synthetic">Clear catalog filters</Link></p>}
     {status === "ready" && !rankingsAvailable && <p className="tool-note">Some catalog scores could not load. <Link className="text-link" href="/rankings">View rankings</Link></p>}
     {!!definitions?.definitions?.length && <details className="panel data-details"><summary>About the intelligence features</summary>
       <ul className="analysis-list">{definitions.definitions.map((feature) => <li key={feature.name}><strong>{feature.name.replaceAll("_", " ")}</strong>
@@ -282,7 +284,7 @@ export function ArtistProfile({ artist, children }) {
     } catch { setNotice("Watchlist storage is unavailable in this browser."); }
   }
   return <>
-    <Link className="text-link back-link" href={synthetic ? "/discover" : "/discover?mode=real"}><ArrowLeftIcon size={16} /> Back to Discover</Link>
+    <Link className="text-link back-link" href={synthetic ? "/discover?mode=synthetic" : artist.niche ? "/discover?mode=niche" : "/discover?mode=real"}><ArrowLeftIcon size={16} /> Back to Discover</Link>
     <div className="profile-hero tone-lilac">
       <Avatar artist={artist} large />
       <div><p className="eyebrow">{[artist.genre, artist.country].filter(Boolean).join(" · ") || "ARTIST PROFILE"}</p><h1>{artist.name}</h1>

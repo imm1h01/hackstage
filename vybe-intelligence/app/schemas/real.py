@@ -1,26 +1,32 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import FiniteFloat
+from pydantic import Field, FiniteFloat
 
 from app.schemas.artists import DatasetRecord
 from app.schemas.features import AnalysisWindow
 from app.schemas.forecasting import ForecastHorizon
-from vybe_collector.contract import Metric, RealArtistId
+from vybe_collector.contract import DiscoveredArtistId, Metric
 
 type RealForecastMetric = Literal["streams", "listeners"]
 type RealAvailability = Literal["available", "unavailable"]
+type SearchProviderStatus = Literal[
+    "available", "not_requested", "rate_limited", "busy", "unavailable"
+]
 
 
 class RealIdentity(DatasetRecord):
-    artist_id: RealArtistId
+    artist_id: DiscoveredArtistId
     name: str
     provider_ids: dict[str, str]
     aliases: list[str]
     genre: str | None
     country: str | None
-    identity_source: Literal["collector", "wikidata"]
+    identity_source: Literal["collector", "wikidata", "musicbrainz"]
     match_status: Literal["verified_identity", "candidate"]
+    artist_type: str | None = None
+    disambiguation: str | None = None
+    wikipedia_title: str | None = None
 
 
 class RealMetricAccess(DatasetRecord):
@@ -63,9 +69,28 @@ class RealArtistPage(DatasetRecord):
 class RealSearch(DatasetRecord):
     query: str
     provider: Literal["wikidata"] = "wikidata"
-    provider_status: Literal["available", "not_requested", "rate_limited", "busy", "unavailable"]
+    provider_status: SearchProviderStatus
+    providers: dict[str, SearchProviderStatus] = Field(default_factory=dict)
+    next_offset: int | None = None
     ambiguous: bool
     items: list[RealProfile]
+
+
+class ListeningItem(DatasetRecord):
+    mbid: str
+    name: str
+    listens: int
+
+
+class ArtistListening(DatasetRecord):
+    source: Literal["ListenBrainz"] = "ListenBrainz"
+    artist_mbid: str | None = None
+    retrieved_at: datetime | None = None
+    availability: RealCapability
+    total_listens: int | None = None
+    unique_listeners: int | None = None
+    top_tracks: list[ListeningItem] | None = None
+    top_release_groups: list[ListeningItem] | None = None
 
 
 class RealObservation(DatasetRecord):
@@ -77,7 +102,7 @@ class RealObservation(DatasetRecord):
 
 class RealHistory(DatasetRecord):
     source: Literal["real_observed"] = "real_observed"
-    artist_id: RealArtistId
+    artist_id: DiscoveredArtistId
     dataset_id: str | None
     as_of: date | None
     availability: RealCapability
@@ -124,7 +149,7 @@ class RealForecastPoint(DatasetRecord):
 
 class RealForecast(DatasetRecord):
     source: Literal["forecast"] = "forecast"
-    artist_id: RealArtistId
+    artist_id: DiscoveredArtistId
     dataset_id: str | None
     as_of: date | None
     metric: RealForecastMetric

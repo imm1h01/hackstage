@@ -2,10 +2,22 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { artistPath, intelligenceUrl, readPages, requestIntelligence, retryDelay, realId, syntheticId } from "../src/lib/intelligence-http.js";
 import { chartPoints, chartSegments, publicInterestPredictions, realStreamingPredictions, syntheticPredictions } from "../src/lib/forecast-chart.js";
-import { asSimulationArtist, studioEvidence } from "../src/lib/intelligence-handoff.js";
+import { asSimulationArtist, hypotheticalSimulationArtist, studioEvidence } from "../src/lib/intelligence-handoff.js";
 import { makeHandoff } from "../src/lib/lab-transfer.js";
 import { createStudio } from "../src/features/ai-studio/index.js";
 import { selectedArtistHref } from "../src/lib/intelligence-values.js";
+
+test("a real artist scenario requires explicit fictional inputs", () => {
+  const identity = { artist_id: "vybe-real-mb-aeeeaab072624eefaa80198c98b2ba95",
+    name: "Artist", genre: null, country: "RO", public_interest_views: 9000 };
+  assert.equal(hypotheticalSimulationArtist(identity, { listeners: 40, signingCost: 100 }), null);
+  const scenario = hypotheticalSimulationArtist(identity, { confirmed: true, listeners: 40, signingCost: 100 });
+  assert.equal(scenario.monthly_listeners, 40);
+  assert.equal(scenario.signing_cost, 100);
+  assert.match(scenario.name, /simulated/);
+  assert.match(scenario.id, /^scenario-/);
+  assert.equal(scenario.data_source, "fictional_demo");
+});
 
 test("service URL and repeated includes preserve encoded identifiers and false flags", () => {
   const url = intelligenceUrl(artistPath("a/b ?"), { include: ["activity", "breakout"], live: false, offset: 0 });

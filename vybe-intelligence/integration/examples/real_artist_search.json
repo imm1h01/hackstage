@@ -2,6 +2,12 @@
   "query": "Shakira",
   "provider": "wikidata",
   "provider_status": "not_requested",
+  "providers": {
+    "local": "available",
+    "musicbrainz": "not_requested",
+    "wikidata": "not_requested"
+  },
+  "next_offset": null,
   "ambiguous": false,
   "items": [
     {
@@ -15,7 +21,10 @@
         "genre": null,
         "country": null,
         "identity_source": "wikidata",
-        "match_status": "verified_identity"
+        "match_status": "verified_identity",
+        "artist_type": null,
+        "disambiguation": null,
+        "wikipedia_title": null
       },
       "dataset_id": null,
       "revision": null,
@@ -88,6 +97,10 @@
         "public_interest_forecasting": {
           "status": "available",
           "reason": null
+        },
+        "listenbrainz": {
+          "status": "unavailable",
+          "reason": "verified_musicbrainz_id_unavailable"
         }
       },
       "metrics": {}

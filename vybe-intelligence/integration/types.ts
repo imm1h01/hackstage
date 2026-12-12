@@ -1654,7 +1654,7 @@ export interface SplitDefinition {
   selection_cutoff: ISODate;
 }
 
-// Real artists. Isolated from the synthetic catalog; IDs match /^vybe-real-[0-9a-f]{32}$/.
+// Real artists use catalog IDs or provider-qualified MusicBrainz and Wikidata IDs.
 export type RealMetric = "streams" | "listeners" | "saves";
 export type RealForecastMetric = "streams" | "listeners";
 
@@ -1665,8 +1665,11 @@ export interface RealIdentity {
   aliases: string[];
   genre: string | null;
   country: string | null;
-  identity_source: "collector" | "wikidata";
+  identity_source: "collector" | "wikidata" | "musicbrainz";
   match_status: "verified_identity" | "candidate";
+  artist_type: string | null;
+  disambiguation: string | null;
+  wikipedia_title: string | null;
 }
 
 export interface RealMetricAccess {
@@ -1707,12 +1710,89 @@ export interface RealArtistPage {
   offset: number;
 }
 
+export type RealSearchProviderStatus = "available" | "not_requested" | "rate_limited" | "busy" | "unavailable";
+
 export interface RealSearch {
   query: string;
   provider: "wikidata";
-  provider_status: "available" | "not_requested" | "rate_limited" | "busy" | "unavailable";
+  provider_status: RealSearchProviderStatus;
+  providers: Record<string, RealSearchProviderStatus>;
+  next_offset: number | null;
   ambiguous: boolean;
   items: RealProfile[];
+}
+
+export interface ListeningItem {
+  mbid: string;
+  name: string;
+  listens: number;
+}
+
+export interface ArtistListening {
+  source: "ListenBrainz";
+  artist_mbid: string | null;
+  retrieved_at: string | null;
+  availability: RealCapability;
+  total_listens: number | null;
+  unique_listeners: number | null;
+  top_tracks: ListeningItem[] | null;
+  top_release_groups: ListeningItem[] | null;
+}
+
+export type NicheTier = "ultra_niche" | "micro_niche" | "emerging" | "visibility_unverified";
+
+export interface NichePlatformLink {
+  url: string;
+  provider_id: string | null;
+  source: string;
+  verification: "musicbrainz_artist_relationship";
+  verified_at: string;
+}
+
+export interface NicheArtist {
+  artist: RealIdentity;
+  area: string | null;
+  region: string;
+  genres: string[];
+  releases: { mbid: string; title: string; date: string | null; recording_mbid: string | null; source: string }[];
+  platforms: Record<string, NichePlatformLink | null>;
+  platform_coverage: "complete" | "partial";
+  visibility: {
+    source: "ListenBrainz";
+    measured_at: string | null;
+    total_listens: number | null;
+    unique_listeners: number | null;
+    tier: NicheTier;
+    methodology: "listenbrainz-cumulative-v1";
+  };
+  observed_days: number;
+  forecast_horizons: (7 | 14 | 30)[];
+  analytics: string[];
+  active: boolean;
+  capabilities: Record<string, RealCapability>;
+  observed_growth: {
+    metric: "public_interest_views";
+    recent_median_daily_views: number;
+    previous_median_daily_views: number;
+    gain_daily_views: number;
+    momentum_pct: number;
+    acceleration_pct_of_median_per_day: number;
+    consistency: number;
+    anomalies: number;
+    as_of: ISODate;
+  } | null;
+  acquisition_source: string;
+  updated_at: string;
+}
+
+export interface NichePage {
+  items: NicheArtist[];
+  total: number;
+  catalog_total: number;
+  next_offset: number | null;
+  countries: string[];
+  regions: string[];
+  genres: string[];
 }
 
 export interface RealObservation {

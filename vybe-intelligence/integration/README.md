@@ -313,9 +313,10 @@ Real-artist routes live under `/real` and never mix with the synthetic catalog. 
 
 | GET route under `/api/v1/intelligence/real` | Purpose |
 | --- | --- |
-| `/artists/search?q=&limit=&live=` | Identity search. `live=true` queries Wikidata; `live=false` searches the local roster and imported artists only |
+| `/artists/search?q=&limit=&live=&offset=` | `live=true` combines the local catalog, MusicBrainz and Wikidata. `live=false` searches the local catalog. Pass `next_offset` to fetch the next page |
 | `/artists?q=&limit=&offset=` | Known identities |
 | `/artists/{artist_id}` | Profile, provider IDs, per-metric permissions and a capability map |
+| `/artists/{artist_id}/listening` | On-demand ListenBrainz community totals and top recordings and release groups, with retrieval time |
 | `/artists/{artist_id}/history?as_of=&limit=&offset=` | Observed daily values; gaps stay `null` |
 | `/artists/{artist_id}/intelligence?as_of=&window_days=` | Momentum, acceleration, consistency and anomalies from streams |
 | `/artists/{artist_id}/forecast?metric=&horizon_days=&as_of=` | Local ETS with naive-family fallback; 7, 14 (default) or 30 days |
@@ -326,7 +327,11 @@ Render by `capabilities[...].status` and `reason`, never by guessing from missin
 
 To enable history, set `REAL_DATASET_DIR` to a collector export whose sources grant storage and handoff (see `docs/development.md`).
 
+Search exposes provider statuses in `providers`. The legacy `provider_status` field still describes Wikidata. Catalog artist IDs and links retain their original format. MusicBrainz and Wikidata discoveries can be resolved by their provider-qualified IDs after a restart. Previously displayed discovery identities use a bounded SQLite fallback at `REAL_IDENTITY_CACHE_PATH` when upstream lookup is unavailable. ListenBrainz totals are cumulative community counts. Missing counts are `null`.
+
 ## Public interest (Wikipedia pageviews)
+
+The underground scouting catalog is available at `GET /api/v1/intelligence/real/niche/artists`. It accepts `q`, `region`, `country`, `genre`, `tier`, `platform`, `history`, `forecast`, `breakout`, `sort=observed_growth`, `offset` and `limit`. Retrieve full discovery metadata from `GET /api/v1/intelligence/real/niche/artists/{artist_id}`. The resulting MusicBrainz IDs open the normal real profile and supported historic routes.
 
 Real daily human pageviews of each roster artist's English Wikipedia article, licensed CC0, under metric `public_interest_views`. This is not listening: never label it as streams, listeners or plays.
 
@@ -337,4 +342,4 @@ Real daily human pageviews of each roster artist's English Wikipedia article, li
 | `/artists/{artist_id}/public-interest/intelligence?as_of=&window_days=` | Momentum, acceleration, consistency, anomalies and capability map |
 | `/artists/{artist_id}/public-interest/forecast?as_of=&horizon_days=` | Local ETS forecast for 7, 14 or 30 days, without intervals |
 
-`historical_data_available` on the profile still refers only to authorized streaming history. Use the `public_interest_views` and `public_interest_forecasting` capabilities for this metric. The snapshot is static; refresh it with `python -m scripts.collect_pageviews` and restart. Examples: `examples/public_interest_*.json`.
+`historical_data_available` on the profile refers to authorized streaming history. Use the `public_interest_views` and `public_interest_forecasting` capabilities for this metric. The roster uses the bundled snapshot. Profiles with a verified English Wikipedia article outside that snapshot request up to 365 completed days from Wikimedia. The same analytics and forecast routes serve both sources. Refresh the roster snapshot with `python -m scripts.collect_pageviews` and restart. See `examples/public_interest_*.json`.

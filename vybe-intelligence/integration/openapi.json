@@ -4643,6 +4643,18 @@
               "default": true,
               "title": "Live"
             }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 20000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
           }
         ],
         "responses": {
@@ -4743,6 +4755,240 @@
         }
       }
     },
+    "/api/v1/intelligence/real/niche/artists": {
+      "get": {
+        "tags": [
+          "Real Artist Intelligence"
+        ],
+        "summary": "Niche Artists",
+        "operationId": "niche_artists_api_v1_intelligence_real_niche_artists_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Region"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Country"
+            }
+          },
+          {
+            "name": "genre",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Genre"
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/NicheTier"
+                },
+                {
+                  "const": "",
+                  "type": "string"
+                }
+              ],
+              "default": "",
+              "title": "Tier"
+            }
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "",
+                "spotify",
+                "instagram",
+                "youtube",
+                "bandcamp",
+                "soundcloud",
+                "website"
+              ],
+              "type": "string",
+              "default": "",
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "history",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "History"
+            }
+          },
+          {
+            "name": "forecast",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Forecast"
+            }
+          },
+          {
+            "name": "breakout",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Breakout"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "",
+                "observed_growth"
+              ],
+              "type": "string",
+              "default": "",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 24,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NichePage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/intelligence/real/niche/artists/{artist_id}": {
+      "get": {
+        "tags": [
+          "Real Artist Intelligence"
+        ],
+        "summary": "Niche Artist",
+        "operationId": "niche_artist_api_v1_intelligence_real_niche_artists__artist_id__get",
+        "parameters": [
+          {
+            "name": "artist_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
+              "title": "Artist Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NicheArtist"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Real artist identity not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/intelligence/real/artists/{artist_id}": {
       "get": {
         "tags": [
@@ -4757,7 +5003,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^vybe-real-[0-9a-f]{32}$",
+              "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
               "title": "Artist Id"
             }
           }
@@ -4769,6 +5015,59 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RealProfile"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Real artist identity not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/intelligence/real/artists/{artist_id}/listening": {
+      "get": {
+        "tags": [
+          "Real Artist Intelligence"
+        ],
+        "summary": "Artist Listening",
+        "operationId": "artist_listening_api_v1_intelligence_real_artists__artist_id__listening_get",
+        "parameters": [
+          {
+            "name": "artist_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
+              "title": "Artist Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtistListening"
                 }
               }
             }
@@ -4810,7 +5109,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^vybe-real-[0-9a-f]{32}$",
+              "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
               "title": "Artist Id"
             }
           },
@@ -4905,7 +5204,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^vybe-real-[0-9a-f]{32}$",
+              "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
               "title": "Artist Id"
             }
           },
@@ -4988,7 +5287,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^vybe-real-[0-9a-f]{32}$",
+              "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
               "title": "Artist Id"
             }
           },
@@ -5116,7 +5415,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^vybe-real-[0-9a-f]{32}$",
+              "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
               "title": "Artist Id"
             }
           },
@@ -5211,7 +5510,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^vybe-real-[0-9a-f]{32}$",
+              "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
               "title": "Artist Id"
             }
           },
@@ -5294,7 +5593,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "pattern": "^vybe-real-[0-9a-f]{32}$",
+              "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
               "title": "Artist Id"
             }
           },
@@ -7337,6 +7636,98 @@
         ],
         "title": "ArtistIntelligence"
       },
+      "ArtistListening": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "ListenBrainz",
+            "title": "Source",
+            "default": "ListenBrainz"
+          },
+          "artist_mbid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artist Mbid"
+          },
+          "retrieved_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retrieved At"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/RealCapability"
+          },
+          "total_listens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Listens"
+          },
+          "unique_listeners": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unique Listeners"
+          },
+          "top_tracks": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ListeningItem"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Tracks"
+          },
+          "top_release_groups": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ListeningItem"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Release Groups"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "availability"
+        ],
+        "title": "ArtistListening"
+      },
       "ArtistProfile": {
         "properties": {
           "provenance": {
@@ -9096,6 +9487,65 @@
           "genre",
           "country"
         ]
+      },
+      "CommunityVisibility": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "ListenBrainz",
+            "title": "Source",
+            "default": "ListenBrainz"
+          },
+          "measured_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured At"
+          },
+          "total_listens": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Listens"
+          },
+          "unique_listeners": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unique Listeners"
+          },
+          "tier": {
+            "$ref": "#/components/schemas/NicheTier"
+          },
+          "methodology": {
+            "type": "string",
+            "const": "listenbrainz-cumulative-v1",
+            "title": "Methodology",
+            "default": "listenbrainz-cumulative-v1"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tier"
+        ],
+        "title": "CommunityVisibility"
       },
       "ComparableResearch": {
         "properties": {
@@ -12692,6 +13142,30 @@
         ],
         "title": "LifecycleSummary"
       },
+      "ListeningItem": {
+        "properties": {
+          "mbid": {
+            "type": "string",
+            "title": "Mbid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "listens": {
+            "type": "integer",
+            "title": "Listens"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mbid",
+          "name",
+          "listens"
+        ],
+        "title": "ListeningItem"
+      },
       "MarketCohortDetail": {
         "properties": {
           "provenance": {
@@ -13386,6 +13860,204 @@
         ],
         "title": "ModuleCapability"
       },
+      "NicheArtist": {
+        "properties": {
+          "artist": {
+            "$ref": "#/components/schemas/RealIdentity"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "genres": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Genres"
+          },
+          "releases": {
+            "items": {
+              "$ref": "#/components/schemas/VerifiedRelease"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Releases"
+          },
+          "platforms": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PlatformLink"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Platforms"
+          },
+          "platform_coverage": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial"
+            ],
+            "title": "Platform Coverage"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/CommunityVisibility"
+          },
+          "observed_days": {
+            "type": "integer",
+            "title": "Observed Days",
+            "default": 0
+          },
+          "forecast_horizons": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Forecast Horizons"
+          },
+          "analytics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Analytics"
+          },
+          "observed_growth": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObservedGrowth"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "acquisition_source": {
+            "type": "string",
+            "title": "Acquisition Source"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active",
+            "default": true
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "capabilities": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/RealCapability"
+            },
+            "type": "object",
+            "title": "Capabilities",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "artist",
+          "region",
+          "releases",
+          "platforms",
+          "platform_coverage",
+          "visibility",
+          "acquisition_source",
+          "updated_at",
+          "capabilities"
+        ],
+        "title": "NicheArtist"
+      },
+      "NichePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NicheArtist"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "catalog_total": {
+            "type": "integer",
+            "title": "Catalog Total"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Offset"
+          },
+          "countries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Countries"
+          },
+          "regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Regions"
+          },
+          "genres": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Genres"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "catalog_total",
+          "countries",
+          "regions",
+          "genres"
+        ],
+        "title": "NichePage"
+      },
+      "NicheTier": {
+        "type": "string",
+        "enum": [
+          "ultra_niche",
+          "micro_niche",
+          "emerging",
+          "visibility_unverified"
+        ]
+      },
       "NonNegative": {
         "type": "number",
         "minimum": 0.0
@@ -13428,6 +14100,62 @@
           "saves"
         ],
         "title": "Observation"
+      },
+      "ObservedGrowth": {
+        "properties": {
+          "metric": {
+            "type": "string",
+            "const": "public_interest_views",
+            "title": "Metric",
+            "default": "public_interest_views"
+          },
+          "recent_median_daily_views": {
+            "type": "number",
+            "title": "Recent Median Daily Views"
+          },
+          "previous_median_daily_views": {
+            "type": "number",
+            "title": "Previous Median Daily Views"
+          },
+          "gain_daily_views": {
+            "type": "number",
+            "title": "Gain Daily Views"
+          },
+          "momentum_pct": {
+            "type": "number",
+            "title": "Momentum Pct"
+          },
+          "acceleration_pct_of_median_per_day": {
+            "type": "number",
+            "title": "Acceleration Pct Of Median Per Day"
+          },
+          "consistency": {
+            "type": "number",
+            "title": "Consistency"
+          },
+          "anomalies": {
+            "type": "integer",
+            "title": "Anomalies"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date",
+            "title": "As Of"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "recent_median_daily_views",
+          "previous_median_daily_views",
+          "gain_daily_views",
+          "momentum_pct",
+          "acceleration_pct_of_median_per_day",
+          "consistency",
+          "anomalies",
+          "as_of"
+        ],
+        "title": "ObservedGrowth"
       },
       "OpportunityContribution": {
         "properties": {
@@ -13795,6 +14523,48 @@
           "status"
         ],
         "title": "Peak"
+      },
+      "PlatformLink": {
+        "properties": {
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "provider_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "verification": {
+            "type": "string",
+            "const": "musicbrainz_artist_relationship",
+            "title": "Verification",
+            "default": "musicbrainz_artist_relationship"
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Verified At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "url",
+          "source",
+          "verified_at"
+        ],
+        "title": "PlatformLink"
       },
       "PredictionIntervals": {
         "properties": {
@@ -14649,6 +15419,28 @@
             ],
             "title": "Consistency"
           },
+          "positive_interval_fraction": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Positive Interval Fraction"
+          },
+          "daily_log_change_volatility": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daily Log Change Volatility"
+          },
           "anomaly_eligible_days": {
             "type": "integer",
             "title": "Anomaly Eligible Days"
@@ -15393,7 +16185,7 @@
           },
           "artist_id": {
             "type": "string",
-            "pattern": "^vybe-real-[0-9a-f]{32}$",
+            "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
             "title": "Artist Id"
           },
           "dataset_id": {
@@ -15541,7 +16333,7 @@
           },
           "artist_id": {
             "type": "string",
-            "pattern": "^vybe-real-[0-9a-f]{32}$",
+            "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
             "title": "Artist Id"
           },
           "dataset_id": {
@@ -15619,7 +16411,7 @@
         "properties": {
           "artist_id": {
             "type": "string",
-            "pattern": "^vybe-real-[0-9a-f]{32}$",
+            "pattern": "^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$",
             "title": "Artist Id"
           },
           "name": {
@@ -15666,7 +16458,8 @@
             "type": "string",
             "enum": [
               "collector",
-              "wikidata"
+              "wikidata",
+              "musicbrainz"
             ],
             "title": "Identity Source"
           },
@@ -15677,6 +16470,39 @@
               "candidate"
             ],
             "title": "Match Status"
+          },
+          "artist_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artist Type"
+          },
+          "disambiguation": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disambiguation"
+          },
+          "wikipedia_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wikipedia Title"
           }
         },
         "additionalProperties": false,
@@ -15990,15 +16816,25 @@
             "default": "wikidata"
           },
           "provider_status": {
-            "type": "string",
-            "enum": [
-              "available",
-              "not_requested",
-              "rate_limited",
-              "busy",
-              "unavailable"
+            "$ref": "#/components/schemas/SearchProviderStatus"
+          },
+          "providers": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SearchProviderStatus"
+            },
+            "type": "object",
+            "title": "Providers"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
             ],
-            "title": "Provider Status"
+            "title": "Next Offset"
           },
           "ambiguous": {
             "type": "boolean",
@@ -16870,6 +17706,16 @@
           "interpretation"
         ],
         "title": "ScoringDefinitions"
+      },
+      "SearchProviderStatus": {
+        "type": "string",
+        "enum": [
+          "available",
+          "not_requested",
+          "rate_limited",
+          "busy",
+          "unavailable"
+        ]
       },
       "SectionStatus": {
         "type": "string",
@@ -18522,6 +19368,68 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VerifiedRelease": {
+        "properties": {
+          "mbid": {
+            "type": "string",
+            "title": "Mbid"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Date"
+          },
+          "recording_mbid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recording Mbid"
+          },
+          "release_mbid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Mbid"
+          },
+          "music_verified": {
+            "type": "boolean",
+            "title": "Music Verified",
+            "default": false
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mbid",
+          "title",
+          "source"
+        ],
+        "title": "VerifiedRelease"
       },
       "ViralEvent": {
         "properties": {

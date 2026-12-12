@@ -9,10 +9,11 @@ const post = createApiHandler({
   async prepareInput(body, uid, signal) {
     if (!isObject(body)) throw new InputError("Send an artist and campaign brief.");
     const artist = await studioArtist(uid, body.artist_ref, { signal });
-    if (!artist || (!artist.genre && artist.dataMode !== "real_public_interest")) {
+    const real = artist?.dataMode === "real_public_interest" || artist?.dataMode === "real_metadata";
+    if (!artist || (!artist.genre && !real)) {
       throw new InputError("Artist evidence is unavailable. Reopen the profile and try again.");
     }
-    const trends = artist.dataMode === "real_public_interest" ? [] : await studioTrends(artist.asOf, signal);
+    const trends = real ? [] : await studioTrends(artist.asOf, signal);
     return {
       artist: asStudioArtist(artist), trends, synthetic: artist.synthetic,
       source_evidence: studioEvidence(artist),

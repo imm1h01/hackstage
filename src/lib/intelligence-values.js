@@ -13,12 +13,12 @@ export const readable = (value) => typeof value === "string" ? value.replace(/^[
 export function selectedArtistHref(path, artist) {
   if (!artist?.artistId) return path;
   if (artist.dataMode !== "synthetic") {
-    if (path === "/studio" && artist.dataMode === "real_public_interest") {
+    if (path === "/studio") {
       const query = new URLSearchParams({ artist: artist.artistId });
       if (artist.asOf) query.set("asOf", artist.asOf);
       return `/studio?${query}`;
     }
-    if (path !== "/forecast") return path;
+    if (path !== "/forecast" || artist.dataMode === "real_metadata") return path;
     const query = new URLSearchParams({ mode: artist.dataMode, horizon: String(artist.forecastHorizon ?? 14) });
     if (artist.asOf) query.set("asOf", artist.asOf);
     return `/discover/${encodeURIComponent(artist.artistId)}?${query}`;

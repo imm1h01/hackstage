@@ -21,6 +21,11 @@ from app.api.intelligence.telemetry import create_telemetry_router, install_http
 from app.api.intelligence.unified import create_unified_router
 from app.core.config import Settings
 from app.core.telemetry import Telemetry
+from app.data.artist_identity_cache import ArtistIdentityCache
+from app.data.listenbrainz import ListenBrainz
+from app.data.musicbrainz import MusicBrainz
+from app.data.niche_catalog import NicheCatalog
+from app.data.pageviews import LivePageviews
 from app.data.wikidata import WikidataSearch
 from app.dataset import load_dataset, sha256
 from app.intelligence.analysis import AnalysisService
@@ -107,14 +112,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(create_similarity_router(similarity), prefix=config.api_prefix)
     app.include_router(create_market_router(market), prefix=config.api_prefix)
     app.include_router(create_recommendation_router(strategy), prefix=config.api_prefix)
-    interest = PublicInterestService(config.public_interest_dir)
+    niche = NicheCatalog(config.niche_catalog_path)
+    interest = PublicInterestService(
+        config.public_interest_dir, LivePageviews(config.musicbrainz_user_agent), niche
+    )
     real_catalog = RealCatalog(
         config.real_dataset_dir,
         WikidataSearch(config.wikidata_user_agent),
         public_interest=interest.observed_days(),
+        musicbrainz=MusicBrainz(config.musicbrainz_user_agent),
+        identity_cache=ArtistIdentityCache(config.real_identity_cache_path),
+        niche=niche,
     )
     app.include_router(
-        create_real_router(real_catalog, interest),
+        create_real_router(real_catalog, interest, ListenBrainz(config.musicbrainz_user_agent)),
         prefix=config.api_prefix,
     )
     app.include_router(

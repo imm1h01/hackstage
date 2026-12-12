@@ -27,7 +27,11 @@ export function artistLimitations(context) {
   if (!artist.history.length) limitations.push('Historical artist metrics were not supplied.');
   if (!artist.positioning) limitations.push('Existing artist positioning was not supplied.');
   if (synthetic) limitations.push('Artist analysis uses simulated demonstration data.');
-  if (context.source_evidence?.metric === 'public_interest_views') limitations.push('Wikimedia measures English Wikipedia article attention. The brief has no authorized listening evidence.');
+  if (context.source_evidence?.metric === 'public_interest_views') limitations.push('Wikimedia measures English Wikipedia article attention.');
+  if (context.source_evidence?.communityListening) limitations.push('ListenBrainz supplies cumulative community activity at retrieval. Daily listening history and global streaming totals are unavailable.');
+  if (context.source_evidence?.dataMode === 'real_metadata' && !context.source_evidence.communityListening) {
+    limitations.push('The brief contains artist metadata. Listening and public-interest history are unavailable.');
+  }
   return limitations;
 }
 
@@ -71,9 +75,11 @@ export function analyzeArtist(context) {
   if (context.source_evidence?.metric === 'public_interest_views') {
     opportunities.unshift('Review the dates of Wikipedia pageview changes and validate any release hypothesis with a campaign measurement.');
   }
-  if (!opportunities.length) opportunities.push('Review the opening of two artist-owned clips with listeners of ' + artist.genre + ' to establish a baseline.');
+  const audience = artist.genre === 'Undocumented genre' ? 'a small test audience' : 'listeners of ' + artist.genre;
+  if (!opportunities.length) opportunities.push('Review the opening of two artist-owned clips with ' + audience + ' to establish a baseline.');
   return {
-    overall_assessment: artist.name + ' can use ' + (artist.positioning ?? 'its ' + artist.genre + ' identity') +
+    overall_assessment: artist.name + ' can use ' + (artist.positioning ?? (artist.genre === 'Undocumented genre'
+      ? 'artist-owned material' : 'its ' + artist.genre + ' identity')) +
       ' as the starting point for ' + (context.campaign.objective ?? 'a focused audience test') + '.',
     strengths, weaknesses, growth_opportunities: opportunities, risks,
     strategic_recommendations: opportunities.slice(0, 4), data_limitations: artistLimitations(context),

@@ -61,6 +61,8 @@ class PublicInterestIntelligence(PublicInterestBase):
     momentum_pct: float | None
     acceleration_pct_of_median_per_day: float | None
     consistency: float | None
+    positive_interval_fraction: float | None = None
+    daily_log_change_volatility: float | None = None
     anomaly_eligible_days: int
     anomalies: list[PublicInterestAnomaly]
     capabilities: dict[str, RealCapability]

@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from collections import Counter
+from collections.abc import Callable
 from datetime import timedelta
 from pathlib import Path
 from time import perf_counter
@@ -41,10 +42,16 @@ def origin_positions(days: int, horizon: int) -> list[int]:
     return sorted(position for position in positions if position >= MINIMUM_HISTORY - 1)
 
 
-def evaluate_cell(artists: list[dict], snapshot: PageviewSnapshot, horizon: int) -> dict:
+def evaluate_cell(
+    artists: list[dict],
+    snapshot: PageviewSnapshot,
+    horizon: int,
+    models: dict[str, Callable] | None = None,
+) -> dict:
+    models = models or MODELS
     size = (snapshot.end - snapshot.start).days + 1
-    paths = {model: [] for model in MODELS}
-    timings = {model: [] for model in MODELS}
+    paths = {model: [] for model in models}
+    timings = {model: [] for model in models}
     excluded, skipped = Counter(), Counter()
     per_artist, levels, zero_targets = [], [], 0
     with_history = eligible = fallbacks = observed_days = 0
@@ -59,7 +66,7 @@ def evaluate_cell(artists: list[dict], snapshot: PageviewSnapshot, horizon: int)
             continue
         with_history += 1
         levels.append(float(np.median(valid)))
-        artist_paths = {model: [] for model in MODELS}
+        artist_paths = {model: [] for model in models}
         artist_eligible, reason = False, "insufficient_history"
         for position in origin_positions(size, horizon):
             cutoff = snapshot.start + timedelta(days=position)
@@ -76,7 +83,7 @@ def evaluate_cell(artists: list[dict], snapshot: PageviewSnapshot, horizon: int)
                 skipped[reason] += 1
                 continue
             predictions, elapsed, used_fallback = {}, {}, False
-            for model, predict in MODELS.items():
+            for model, predict in models.items():
                 started = perf_counter()
                 try:
                     predictions[model] = predict(inputs, horizon)
@@ -91,7 +98,7 @@ def evaluate_cell(artists: list[dict], snapshot: PageviewSnapshot, horizon: int)
                         break
                     used_fallback = True
                 elapsed[model] = (perf_counter() - started) * 1000
-            if len(predictions) != len(MODELS):
+            if len(predictions) != len(models):
                 # Keep the comparison matched: an origin counts only if every model ran.
                 skipped[reason] += 1
                 continue
@@ -114,7 +121,7 @@ def evaluate_cell(artists: list[dict], snapshot: PageviewSnapshot, horizon: int)
         if not artist_paths["naive"]:
             excluded[reason] += 1
             continue
-        for model in MODELS:
+        for model in models:
             paths[model].extend(artist_paths[model])
         summary = {"artist_id": artist_id, "name": artist["artist_name"]}
         for model, items in artist_paths.items():
@@ -133,7 +140,7 @@ def evaluate_cell(artists: list[dict], snapshot: PageviewSnapshot, horizon: int)
             timings[model],
             fallbacks if model == "local_ets_with_fallback" else 0,
         )
-        for model in MODELS
+        for model in models
     }
     completed = len(per_artist)
     return {
@@ -146,7 +153,7 @@ def evaluate_cell(artists: list[dict], snapshot: PageviewSnapshot, horizon: int)
         "artists_with_completed_forecasts": completed,
         "retrospectively_evaluated_artists": completed,
         "observed_artist_days": int(observed_days),
-        "data_coverage": observed_days / (size * len(artists)),
+        "data_coverage": observed_days / (size * len(artists)) if artists else None,
         "median_artist_daily_views": float(np.median(levels)) if levels else None,
         "zero_actual_paths": zero_targets,
         "excluded_artists": len(artists) - completed,

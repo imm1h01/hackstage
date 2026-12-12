@@ -46,17 +46,50 @@ export async function studioArtist(uid, reference, { signal } = {}) {
     return result.data ? adaptSyntheticProfile(result.data) : null;
   }
   if (reference.source === "real" && realId(reference.id)) {
-    const result = await getRealModule(reference.id, "public-interest/intelligence", { as_of: asOf }, { signal });
-    const data = result.data;
-    if (data?.availability.status !== "available" || data.metric !== "public_interest_views") return null;
+    const profile = (await getRealModule(reference.id, "", {}, { signal })).data;
+    if (!profile) return null;
+    const hasInterest = profile.capabilities.public_interest_views?.status === "available";
+    const [interest, forecast, listening, nicheResult] = await Promise.all([
+      hasInterest ? getRealModule(reference.id, "public-interest/intelligence", { as_of: asOf }, { signal }) : null,
+      hasInterest ? getRealModule(reference.id, "public-interest/forecast", { as_of: asOf, horizon_days: 14 }, { signal }) : null,
+      getRealModule(reference.id, "listening", {}, { signal }),
+      intelligenceRequest(`/real/niche/artists/${encodeURIComponent(reference.id)}`, {}, { signal }),
+    ]);
+    const data = interest?.data?.availability.status === "available" ? interest.data : null;
+    const niche = nicheResult.data;
+    const community = listening.data?.availability.status === "available" ? listening.data
+      : niche?.visibility.measured_at && {
+        ...niche.visibility, artist_mbid: profile.artist.provider_ids.musicbrainz,
+        retrieved_at: niche.visibility.measured_at,
+      };
+    const dataMode = data ? "real_public_interest" : "real_metadata";
     return {
-      ...normalizeArtist(data), dataMode: "real_public_interest",
+      ...normalizeArtist(profile), dataMode,
       evidence: {
-        artistId: reference.id, dataMode: "real_public_interest", metric: data.metric, asOf: data.as_of,
-        datasetRevision: data.provenance?.revision, provenance: data.provenance, windowDays: data.window_days,
-        observedTrend: { momentum_pct: data.momentum_pct, acceleration_pct_of_median_per_day: data.acceleration_pct_of_median_per_day,
+        artistId: reference.id, dataMode, metric: data?.metric ?? null, asOf: data?.as_of,
+        datasetId: profile.dataset_id, datasetRevision: data?.provenance?.revision ?? profile.revision,
+        provenance: data?.provenance ?? { source: profile.artist.identity_source },
+        providerIds: profile.artist.provider_ids, capabilities: profile.capabilities,
+        identity: { name: profile.artist.name, type: profile.artist.artist_type, disambiguation: profile.artist.disambiguation },
+        undergroundCatalog: niche && {
+          area: niche.area, region: niche.region, genres: niche.genres, verifiedReleases: niche.releases,
+          visibilityTier: niche.visibility.tier, visibilityMethodology: niche.visibility.methodology,
+          source: niche.acquisition_source, updatedAt: niche.updated_at,
+        },
+        windowDays: data?.window_days,
+        observedTrend: data && { momentum_pct: data.momentum_pct,
+          acceleration_pct_of_median_per_day: data.acceleration_pct_of_median_per_day,
           consistency: data.consistency, observed_view_days: data.observed_view_days, anomalies: data.anomalies },
-        limitations: data.limitations,
+        pageviewForecast: forecast?.data?.points.length && forecast.data.as_of === data?.as_of ? {
+          horizonDays: forecast.data.horizon_days, model: forecast.data.model, points: forecast.data.points,
+          scope: "Experimental Wikipedia pageview forecast without a prediction interval. It does not predict listening.",
+        } : null,
+        communityListening: community && {
+          artist_mbid: community.artist_mbid, source: community.source, retrieved_at: community.retrieved_at,
+          total_listens: community.total_listens, unique_listeners: community.unique_listeners,
+          scope: "Cumulative ListenBrainz community counts at retrieval. No daily listening history supplied.",
+        },
+        limitations: data?.limitations ?? ["Historical public-interest observations are unavailable for this brief."],
       },
     };
   }

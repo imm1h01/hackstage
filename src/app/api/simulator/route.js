@@ -1,7 +1,9 @@
 import { platformSessionFromRequest } from "@/lib/require-session";
 import { SimulatorError, simulatorRequest } from "@/lib/label-simulator";
 import { artistId, simulationSource } from "@/lib/lab-catalog";
-import { asSimulationArtist, gameAssumptions } from "@/lib/intelligence-handoff";
+import { asSimulationArtist, gameAssumptions, hypotheticalSimulationArtist } from "@/lib/intelligence-handoff";
+import { getRealProfile } from "@/lib/intelligence";
+import { realId } from "@/lib/intelligence-http";
 import { readJson } from "@/lib/lab-http";
 import { isAppOrigin } from "@/lib/request-origin";
 
@@ -31,6 +33,12 @@ export async function GET(request) {
     ]);
     const id = artistId(request.nextUrl.searchParams.get("artist"));
     let artistNotice = "";
+    if (realId(id)) {
+      const signed = label.signed_artists.find((artist) => artist.id === `scenario-${id}`);
+      const profile = signed ? null : await getRealProfile(id);
+      return reply({ label, artists, hypothetical: profile ? { id, name: profile.artist.name } : null,
+        signedHypotheticalId: signed?.id });
+    }
     if (id && !artists.some((artist) => artist.id === id)) {
       const signed = label.signed_artists.find((artist) => artist.id === id);
       const source = signed ? null : await simulationSource(id, request.nextUrl.searchParams.get("asOf"));
@@ -59,6 +67,14 @@ export async function POST(request) {
   const body = operation?.payload ?? {};
   if (!path || typeof body !== "object" || Array.isArray(body)) return reply({ error: "Invalid simulator operation." }, 400);
   try {
+    if (operation.action === "sign" && body.source === "hypothetical") {
+      const id = artistId(body.artist_id);
+      const profile = realId(id) && await getRealProfile(id);
+      const artist = hypotheticalSimulationArtist(profile?.artist, body);
+      if (!artist) return reply({ error: "Confirm the hypothetical scenario and provide whole-number inputs." }, 422);
+      const result = await simulatorRequest(session.uid, "/api/label/sign-intelligence", artist);
+      return reply({ ...result, scenarioArtistId: artist.id });
+    }
     if (operation.action === "sign" && body.source === "discover") {
       const id = artistId(body.artist_id);
       const artist = asSimulationArtist(id && await simulationSource(id, body.asOf));

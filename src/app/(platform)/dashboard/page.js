@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Dashboard } from "@/components/intelligence";
 import { ActivityChart } from "@/components/activity-chart";
 import { DataState } from "@/components/analysis-details";
+import { UndergroundSpotlight } from "@/components/niche-catalog";
 import { intelligenceRequest } from "@/lib/intelligence-api";
 import { getOverview, getCapabilities, overviewSections, readSection } from "@/lib/intelligence";
 import { displayValue, readable } from "@/lib/intelligence-values";
@@ -59,8 +60,11 @@ async function CatalogLifecycle({ overview }) {
 
 async function DashboardData() {
   await requirePlatformSession();
-  const { data, status, reason } = await getOverview();
-  return <Dashboard overview={data} status={status} reason={reason}>
+  const [{ data, status, reason }, niche] = await Promise.all([
+    getOverview(), intelligenceRequest("/real/niche/artists", { limit: 6 }),
+  ]);
+  const spotlight = niche.data?.items.length ? <UndergroundSpotlight page={niche.data} /> : null;
+  return <Dashboard overview={data} status={status} reason={reason} spotlight={spotlight}>
     {data && <Suspense fallback={<Loading />}><DashboardAnalytics overview={data} /></Suspense>}
   </Dashboard>;
 }

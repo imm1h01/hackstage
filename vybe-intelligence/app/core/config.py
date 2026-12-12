@@ -32,8 +32,11 @@ class Settings(BaseSettings):
     dataset_dir: Path = Path("data/synthetic")
     forecast_artifact_dir: Path | None = None
     real_dataset_dir: Path | None = None
+    real_identity_cache_path: Path = Path("private/real-identities.sqlite3")
+    niche_catalog_path: Path = Path("data/niche/catalog.sqlite3")
     public_interest_dir: Path = Path("data/public_interest")
-    wikidata_user_agent: str = "VYBE-Intelligence/0.1 (HACKSTAGE 2026 artist metadata)"
+    wikidata_user_agent: str = "VYBE-Intelligence/0.1 (https://github.com/imm1h01/hackstage)"
+    musicbrainz_user_agent: str = "VYBE-Intelligence/0.1 (https://github.com/imm1h01/hackstage)"
     telemetry_enabled: bool = False
 
     @field_validator("cors_origins")

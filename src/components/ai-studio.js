@@ -64,7 +64,8 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
   const storeKey = `vybe:studio-draft:${uid}`;
   const evidence = result?.strategy?.artist_analysis?.source?.intelligence;
   const selection = evidence ?? (currentArtist && currentArtist.source !== "label" ? {
-    artistId: currentArtist.id, dataMode: currentArtist.source === "real" ? "real_public_interest" : "synthetic",
+    artistId: currentArtist.id, name: currentArtist.name, dataMode: currentArtist.dataMode ?? "synthetic",
+    providerIds: currentArtist.providerIds, capabilities: currentArtist.capabilities,
     asOf: currentArtist.id === initialId ? asOf : undefined,
   } : null);
 

@@ -8,11 +8,14 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
-from app.data.pageviews import METRIC, PageviewSnapshot, load_snapshot
+from app.data.niche_catalog import NicheCatalog
+from app.data.pageviews import METRIC, LivePageviews, PageviewSnapshot, load_snapshot
+from app.data.wikidata import wikidata_artist_id
 from app.intelligence.features.anomalies import anomaly_measurements
 from app.intelligence.features.statistics import (
     acceleration_parts,
     consistency_parts,
+    interval_directions,
     period_medians,
 )
 from app.intelligence.forecasting.baselines import ModelFailure, Values
@@ -67,7 +70,14 @@ class Visible:
 
 
 class PublicInterestService:
-    def __init__(self, directory: Path | None) -> None:
+    def __init__(
+        self,
+        directory: Path | None,
+        live: LivePageviews | None = None,
+        niche: NicheCatalog | None = None,
+    ) -> None:
+        self.live = live
+        self.niche = niche
         self.snapshot: PageviewSnapshot | None = None
         if directory is not None:
             try:
@@ -79,14 +89,42 @@ class PublicInterestService:
         articles = self.snapshot.articles if self.snapshot else {}
         return {artist_id: row["observed_days"] for artist_id, row in articles.items()}
 
-    def visible(self, artist_id: str, as_of: date | None) -> Visible:
+    def visible(self, identity: RealIdentity, as_of: date | None) -> Visible:
+        if self.niche and (history := self.niche.history(identity.artist_id)):
+            provenance, observations = history
+            cutoff = as_of or provenance.period_end
+            rows = pl.DataFrame(
+                observations, schema={"date": pl.Date, METRIC: pl.Int64}, orient="row"
+            ).filter(pl.col("date") <= cutoff)
+            return Visible(
+                provenance, rows, cutoff, None if rows.height else "no_observations_at_cutoff"
+            )
         snapshot = self.snapshot
-        if snapshot is None:
-            return Visible(None, None, as_of, "public_interest_snapshot_not_available")
+        artist_id = identity.artist_id
+        article = snapshot.articles.get(artist_id) if snapshot else None
+        if snapshot and (not article or not article["observed_days"]):
+            if qid := identity.provider_ids.get("wikidata"):
+                artist_id = wikidata_artist_id(qid)
+                article = snapshot.articles.get(artist_id)
+        if not article or (not article["observed_days"] and identity.wikipedia_title):
+            if self.live and identity.wikipedia_title:
+                provenance, rows, reason = self.live.fetch(identity.wikipedia_title)
+                if reason:
+                    return Visible(None, None, as_of, reason)
+                cutoff = as_of or provenance.period_end
+                rows = rows.filter(pl.col("date") <= cutoff)
+                return Visible(
+                    provenance, rows, cutoff, None if rows.height else "no_observations_at_cutoff"
+                )
+            return Visible(
+                None,
+                None,
+                as_of or (snapshot.end if snapshot else None),
+                "artist_not_in_public_interest_snapshot"
+                if snapshot
+                else "public_interest_snapshot_not_available",
+            )
         cutoff = as_of or snapshot.end
-        article = snapshot.articles.get(artist_id)
-        if article is None:
-            return Visible(None, None, cutoff, "artist_not_in_public_interest_snapshot")
         provenance = PublicInterestProvenance(
             license=snapshot.manifest["license"],
             project=snapshot.manifest["project"],
@@ -107,12 +145,12 @@ class PublicInterestService:
     def history(
         self, identity: RealIdentity, as_of: date | None, limit: int, offset: int
     ) -> PublicInterestHistory:
-        view = self.visible(identity.artist_id, as_of)
+        view = self.visible(identity, as_of)
         items, total = [], 0
         if view.reason is None:
             # Every calendar day from the period start, so that gaps stay visible as null.
-            end = min(view.cutoff, self.snapshot.end)
-            days = pl.date_range(self.snapshot.start, end, eager=True).to_frame("date")
+            end = min(view.cutoff, view.provenance.period_end)
+            days = pl.date_range(view.provenance.period_start, end, eager=True).to_frame("date")
             grid = days.join(view.rows.select("date", METRIC), on="date", how="left")
             total = grid.height
             items = [
@@ -134,8 +172,8 @@ class PublicInterestService:
     def intelligence(
         self, identity: RealIdentity, as_of: date | None, window: AnalysisWindow
     ) -> PublicInterestIntelligence:
-        view = self.visible(identity.artist_id, as_of)
-        momentum = acceleration = stability = None
+        view = self.visible(identity, as_of)
+        momentum = acceleration = stability = directions = None
         events, eligible, observed = [], 0, 0
         if view.reason is None:
             days = int(window)
@@ -147,6 +185,7 @@ class PublicInterestService:
             momentum = period_medians(recent)
             acceleration = acceleration_parts(recent)
             stability = consistency_parts(recent)
+            directions = interval_directions(recent)
             events, eligible = anomaly_measurements(values, view.cutoff, window)
         momentum_pct = (
             100 * (momentum[1] / momentum[0] - 1) if momentum and momentum[0] > 0 else None
@@ -163,6 +202,8 @@ class PublicInterestService:
                 ("momentum", momentum_pct is not None),
                 ("acceleration", acceleration_pct is not None),
                 ("consistency", consistency is not None),
+                ("persistence", directions is not None),
+                ("volatility", stability is not None),
                 ("anomaly_detection", eligible > 0),
             )
         } | {name: capability(reason) for name, reason in UNSUPPORTED.items()}
@@ -177,6 +218,8 @@ class PublicInterestService:
             momentum_pct=momentum_pct,
             acceleration_pct_of_median_per_day=acceleration_pct,
             consistency=consistency,
+            positive_interval_fraction=directions[0] / sum(directions) if directions else None,
+            daily_log_change_volatility=stability[0] if stability else None,
             anomaly_eligible_days=eligible,
             anomalies=[
                 PublicInterestAnomaly(
@@ -193,15 +236,15 @@ class PublicInterestService:
     def forecast(
         self, identity: RealIdentity, as_of: date | None, horizon: ForecastHorizon
     ) -> PublicInterestForecast:
-        view = self.visible(identity.artist_id, as_of)
+        view = self.visible(identity, as_of)
         model = configuration = fallback = None
         points = []
         reason = view.reason
         if reason is None:
             try:
-                if view.cutoff > self.snapshot.end:
+                if view.cutoff > view.provenance.period_end:
                     raise ModelFailure("cutoff_outside_observed_period")
-                values = model_inputs(view.rows, self.snapshot.start, view.cutoff)
+                values = model_inputs(view.rows, view.provenance.period_start, view.cutoff)
                 try:
                     fit = fit_ets(values, int(horizon))
                     model, configuration, path = "ets", fit.configuration, fit.path

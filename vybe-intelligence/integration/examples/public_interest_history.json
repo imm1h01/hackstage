@@ -10,7 +10,10 @@
     "genre": null,
     "country": null,
     "identity_source": "wikidata",
-    "match_status": "verified_identity"
+    "match_status": "verified_identity",
+    "artist_type": null,
+    "disambiguation": null,
+    "wikipedia_title": null
   },
   "provenance": {
     "source": "Wikimedia Analytics API",

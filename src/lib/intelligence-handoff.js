@@ -1,15 +1,31 @@
-import { readSection, syntheticId } from "./intelligence-http.js";
+import { readSection, realId, syntheticId } from "./intelligence-http.js";
 
 /** @typedef {import("./contracts/intelligence").ArtistIntelligence} ArtistIntelligence */
 /** @typedef {{id: string, name: string, genre: string | null, country: string | null, dataMode: string,
  * provenance: {source: string} | null, breakout_score: number | null, dailyListeners: number | undefined, metrics: Record<string, number | null>}} SimulationSource */
 /** @typedef {{id: string, dataMode: "synthetic", metric: "streams", datasetId: string, datasetRevision: string, asOf: string,
  * windowDays: number, provenance: ArtistIntelligence["provenance"], limitations: string[], sections: ArtistIntelligence["sections"]}} SyntheticEvidenceSource */
-/** @typedef {{dataMode: "real_public_interest", evidence: Record<string, unknown>}} RealEvidenceSource */
+/** @typedef {{dataMode: "real_public_interest" | "real_metadata", evidence: Record<string, unknown>}} RealEvidenceSource */
 const gameMetrics = ["momentum", "acceleration", "consistency", "platform_diversity", "audience_fit", "saturation_risk"];
 /** @param {unknown} value */
 const normalizedScore = (value) => typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100;
 export const gameAssumptions = "This scenario seeds its virtual audience from the latest observed simulated daily listeners. Platform diversity, audience fit and saturation risk use neutral game inputs (50/100).";
+
+/** @param {{artist_id: string, name: string, genre: string | null, country: string | null} | undefined} identity
+ * @param {{confirmed?: unknown, listeners?: unknown, signingCost?: unknown}} assumptions */
+export function hypotheticalSimulationArtist(identity, assumptions) {
+  const { confirmed, listeners, signingCost } = assumptions;
+  if (!identity || !realId(identity.artist_id) || confirmed !== true
+    || typeof listeners !== "number" || !Number.isSafeInteger(listeners) || listeners < 0 || listeners > 1e9
+    || typeof signingCost !== "number" || !Number.isSafeInteger(signingCost) || signingCost < 0) return null;
+  return {
+    id: `scenario-${identity.artist_id}`, name: `${identity.name} (simulated)`,
+    genre: identity.genre || "Unspecified", country: identity.country || "Unspecified",
+    metrics: Object.fromEntries(gameMetrics.map((metric) => [metric, 50])),
+    breakout_score: 50, monthly_listeners: listeners, signing_cost: signingCost,
+    data_source: "fictional_demo",
+  };
+}
 
 /** @param {SimulationSource | null} artist */
 export function asSimulationArtist(artist) {
@@ -30,7 +46,7 @@ export function asSimulationArtist(artist) {
 /** @param {SyntheticEvidenceSource | RealEvidenceSource | null} artist */
 export function studioEvidence(artist) {
   if (!artist?.dataMode) return null;
-  if (artist.dataMode === "real_public_interest") return artist.evidence;
+  if ("evidence" in artist) return artist.evidence;
   const { sections } = artist;
   const trend = readSection(sections.trend_dna);
   const breakout = readSection(sections.breakout);

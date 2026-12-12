@@ -367,6 +367,7 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
   const [imported, setImported] = useState(null);
   const [gameVersion, setGameVersion] = useState(0);
   const label = game.data?.label;
+  const hypothetical = game.data?.hypothetical;
   const week = label?.game_week;
   const panels = [["market", "Artist market"], ["campaigns", "Campaign desk"], ["ledger", "Roster & history"]];
 
@@ -391,6 +392,28 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
       {game.error && <p className={styles.error} role="alert">{game.error}</p>}
       {game.notice && <p className={styles.notice} role="status">{game.notice}</p>}
       {game.data.artistNotice && <p className="tool-note">{game.data.artistNotice}</p>}
+      {game.data.signedHypotheticalId && <button type="button" className="secondary-button" onClick={() => {
+        setArtistId(game.data.signedHypotheticalId); setActive("campaigns");
+      }}>Open simulated campaign</button>}
+      {hypothetical && !label.signed_artists.some(({ id }) => id === `scenario-${hypothetical.id}`) &&
+        <section className={styles.panel}>
+          <h2>Hypothetical scenario for {hypothetical.name}</h2>
+          <p>All game scores use the neutral assumption of 50 out of 100. Enter the audience size and signing cost for this simulation.</p>
+          <form className="tool-form" onSubmit={async (event) => {
+            event.preventDefault();
+            const values = new FormData(event.currentTarget);
+            const result = await game.act("sign", {
+              artist_id: hypothetical.id, source: "hypothetical", confirmed: values.has("confirmed"),
+              listeners: Number(values.get("listeners")), signingCost: Number(values.get("cost")),
+            });
+            if (result?.scenarioArtistId) { setArtistId(result.scenarioArtistId); setActive("campaigns"); }
+          }}>
+            <label>Assumed monthly listeners<input type="number" name="listeners" min="0" max="1000000000" required /></label>
+            <label>Assumed virtual signing cost (€)<input type="number" name="cost" min="0" max={label.available_budget} required /></label>
+            <label><input type="checkbox" name="confirmed" required /> Use these hypothetical assumptions</label>
+            <button type="submit" className="primary-button" disabled={!!game.busy}>Sign simulated artist</button>
+          </form>
+        </section>}
       {fromStudio && !handoff && <p className="tool-note">No Studio plan is available in this tab. Return to AI Studio and transfer it again.</p>}
       {handoff && <div className="tool-note">
         <strong>Plan ready to review · {handoff.title}</strong>

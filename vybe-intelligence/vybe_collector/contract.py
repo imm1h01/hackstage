@@ -37,6 +37,10 @@ METRIC_SCHEMA = {
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Key = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9_-]*$")]
 RealArtistId = Annotated[str, StringConstraints(pattern=r"^vybe-real-[0-9a-f]{32}$")]
+DiscoveredArtistId = Annotated[
+    str,
+    StringConstraints(pattern=r"^vybe-real-(?:[0-9a-f]{32}|mb-[0-9a-f]{32}|wd-Q[1-9][0-9]{0,15})$"),
+]
 Digest = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 
 
