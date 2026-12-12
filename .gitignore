@@ -28,10 +28,18 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+firebase-debug.log*
+database-debug.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+
+# Label Simulator local state and environments
+services/label-simulator/.progress/
+services/arena/.progress/
+services/label-simulator/.venv/
+**/__pycache__/
 
 # vercel
 .vercel

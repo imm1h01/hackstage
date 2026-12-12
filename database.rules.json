@@ -1,0 +1,34 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "profiles": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider != 'anonymous'",
+        ".write": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider != 'anonymous' && newData.exists()",
+        ".validate": "newData.hasChildren(['displayName', 'workspaceRole', 'organization', 'primaryMarket', 'createdAt', 'updatedAt']) && newData.child('updatedAt').val() == now",
+        "displayName": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 60 && newData.val().matches(/.*[^ ].*/)"
+        },
+        "workspaceRole": {
+          ".validate": "newData.isString() && (newData.val() == 'manager' || newData.val() == 'ar' || newData.val() == 'artist' || newData.val() == 'marketing' || newData.val() == 'analyst' || newData.val() == 'other')"
+        },
+        "organization": {
+          ".validate": "newData.isString() && newData.val().length <= 100 && newData.val().matches(/.*[^ ].*/)"
+        },
+        "primaryMarket": {
+          ".validate": "newData.isString() && newData.val().length <= 80 && newData.val().matches(/.*[^ ].*/)"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && (data.exists() ? newData.val() == data.val() : newData.val() == now)"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() == now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

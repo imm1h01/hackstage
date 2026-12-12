@@ -1,0 +1,105 @@
+
+[
+  {
+    "id": "artist_001",
+    "name": "NOVA",
+    "genre": "Alternative Pop",
+    "country": "Romania",
+    "monthly_listeners": 125000,
+    "signing_cost": 18000,
+    "metrics": {
+      "momentum": 92,
+      "acceleration": 88,
+      "consistency": 76,
+      "platform_diversity": 84,
+      "audience_fit": 91,
+      "saturation_risk": 13
+    },
+    "breakout_score": 87
+  },
+  {
+    "id": "artist_002",
+    "name": "KAIRO",
+    "genre": "Electronic",
+    "country": "Germany",
+    "monthly_listeners": 98000,
+    "signing_cost": 14000,
+    "metrics": {
+      "momentum": 85,
+      "acceleration": 91,
+      "consistency": 72,
+      "platform_diversity": 79,
+      "audience_fit": 83,
+      "saturation_risk": 21
+    },
+    "breakout_score": 84
+  },
+  {
+    "id": "artist_003",
+    "name": "LUNAR",
+    "genre": "Indie Pop",
+    "country": "United Kingdom",
+    "monthly_listeners": 76000,
+    "signing_cost": 11000,
+    "metrics": {
+      "momentum": 78,
+      "acceleration": 82,
+      "consistency": 89,
+      "platform_diversity": 75,
+      "audience_fit": 88,
+      "saturation_risk": 12
+    },
+    "breakout_score": 81
+  },
+  {
+    "id": "artist_004",
+    "name": "VEX",
+    "genre": "Hip Hop",
+    "country": "France",
+    "monthly_listeners": 210000,
+    "signing_cost": 25000,
+    "metrics": {
+      "momentum": 96,
+      "acceleration": 94,
+      "consistency": 61,
+      "platform_diversity": 91,
+      "audience_fit": 85,
+      "saturation_risk": 47
+    },
+    "breakout_score": 89
+  },
+  {
+    "id": "artist_005",
+    "name": "ARIA",
+    "genre": "R&B",
+    "country": "Romania",
+    "monthly_listeners": 42000,
+    "signing_cost": 7000,
+    "metrics": {
+      "momentum": 72,
+      "acceleration": 86,
+      "consistency": 94,
+      "platform_diversity": 68,
+      "audience_fit": 90,
+      "saturation_risk": 8
+    },
+    "breakout_score": 79
+  },
+  {
+    "id": "artist_006",
+    "name": "ECHO",
+    "genre": "Alternative Rock",
+    "country": "Netherlands",
+    "monthly_listeners": 64000,
+    "signing_cost": 9000,
+    "metrics": {
+      "momentum": 69,
+      "acceleration": 74,
+      "consistency": 91,
+      "platform_diversity": 72,
+      "audience_fit": 80,
+      "saturation_risk": 15
+    },
+    "breakout_score": 75
+  }
+]
