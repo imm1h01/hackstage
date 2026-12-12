@@ -71,6 +71,8 @@ def create_app(
         player = request.headers.get("x-vybe-player", "")
         if not re.fullmatch(r"[a-f0-9]{64}", player):
             raise HTTPException(400, "A valid player scope is required")
+        if os.environ.get("VERCEL") == "1" and os.environ.get("VERCEL_ENV") != "development":
+            raise HTTPException(503, "Label Simulator requires persistent storage on Vercel")
         return LabelStore(player_saves / f"{player}.json")
     catalog_path = (artists_path or Path(os.environ.get("VYBE_ARTISTS_FILE") or ARTISTS_FILE)).resolve()
     catalog_source = "fictional_demo" if catalog_path == ARTISTS_FILE else "external_catalog"

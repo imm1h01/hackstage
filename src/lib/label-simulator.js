@@ -1,6 +1,7 @@
 import "server-only";
 
 import { createHash } from "node:crypto";
+import { connection } from "next/server";
 
 export class SimulatorError extends Error {
   constructor(message, status = 503) {
@@ -10,14 +11,16 @@ export class SimulatorError extends Error {
 }
 
 export async function simulatorRequest(uid, path, body) {
-  const base = (process.env.LABEL_SIMULATOR_API_URL || "http://127.0.0.1:8001").replace(/\/+$/, "");
+  await connection();
+  const host = process.env.VYBE_LABEL_SIMULATOR_INTERNAL_URL?.trim() || process.env.LABEL_SIMULATOR_API_URL?.trim();
   const token = process.env.LABEL_SIMULATOR_TOKEN?.trim();
-  if (!token) throw new SimulatorError("The Label Simulator service is not configured.");
+  if (!token || (!host && process.env.VERCEL === "1")) throw new SimulatorError("The Label Simulator service is not configured.");
+  const base = (host || "http://127.0.0.1:8001").replace(/\/+$/, "");
   const player = createHash("sha256").update(uid).digest("hex");
 
   let response;
   try {
-    response = await fetch(`${base}${path}`, {
+    response = await fetch(new URL(`${base}${path}`), {
       method: body === undefined ? "GET" : "POST",
       headers: { "Content-Type": "application/json", "X-Vybe-Gateway": token, "X-Vybe-Player": player },
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -31,6 +34,7 @@ export async function simulatorRequest(uid, path, body) {
 
   const data = await response.json().catch(() => null);
   if (response.ok && data) return data;
+  if (response.status === 503 && typeof data?.detail === "string") throw new SimulatorError(data.detail);
   if (response.status === 400 || response.status === 409 || response.status === 422) {
     const detail = typeof data?.detail === "string" ? data.detail
       : data?.detail?.[0]?.msg ?? "Check the selected artist and campaign values.";

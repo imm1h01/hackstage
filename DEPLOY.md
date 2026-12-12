@@ -50,3 +50,13 @@ Pagina publică trebuie să răspundă cu 200. Dashboardul deschis fără sesiun
 Salvările Simulatorului se află în volumul `simulator_data`. Păstrează volumul la redeploy și include-l în backup. Oprirea obișnuită se face cu `docker compose --env-file deploy/.env.production down`, care păstrează volumele numite. [Volume Compose](https://docs.docker.com/reference/compose-file/volumes/)
 
 Auditul a rulat procesele Next.js și Python direct pe Windows. Configurația containerelor și deploy-ul pe domeniul public trebuie validate pe serverul țintă.
+
+## Vercel Services
+
+`vercel.json` definește un singur proiect. Ruta publică `/(.*)` ajunge la `app`, inclusiv rutele Next.js `/api/*`. Serviciile `label-simulator` și `vybe-intelligence` sunt interne. Intelligence rulează FastAPI în containerul repo-ului pentru a include `libgomp` și dependențele native de analiză. [Vercel Services](https://vercel.com/docs/services) · [Container runtime](https://vercel.com/docs/functions/runtimes/container)
+
+Vercel injectează `VYBE_LABEL_SIMULATOR_INTERNAL_URL` și `VYBE_INTELLIGENCE_INTERNAL_URL` în `app`. Lasă Vercel să le gestioneze. Adaptorul Next.js adaugă `/api/v1/intelligence` la adresa internă Intelligence și păstrează tokenul comun pentru apelurile simulatorului. Setează `LABEL_SIMULATOR_TOKEN` în proiect și configurează Firebase și cheile AI conform secțiunilor anterioare. Pentru Compose și pornirea directă, rămân valabile `INTELLIGENCE_API_URL` și `LABEL_SIMULATOR_API_URL`. [Service bindings](https://vercel.com/docs/services/bindings)
+
+Cu Docker pornit, rulează `vercel dev --local` din rădăcina proiectului pentru a construi containerul și a testa rutele cu bindings. [Local development](https://vercel.com/docs/services#local-development)
+
+Salvările Label Simulator folosesc fișiere și blocări pe disc. Vercel Functions oferă doar spațiu temporar, izolat pe instanță. Operațiunile de joc returnează `503` în deploy-urile Vercel până când simulatorul are un adaptor pentru stocare persistentă. Deploy-ul Compose cu volum numit rămâne disponibil pentru simulator. [Vercel Functions filesystem](https://vercel.com/docs/functions/runtimes#file-system-support)

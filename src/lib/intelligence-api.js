@@ -1,12 +1,20 @@
 import "server-only";
 import { cache } from "react";
-import { requestIntelligence } from "./intelligence-http.js";
+import { connection } from "next/server";
+import { intelligenceUrl, requestIntelligence } from "./intelligence-http.js";
 
 export { artistPath } from "./intelligence-http.js";
 export const demoMode = true;
 
-function request(path, query, options) {
-  return requestIntelligence(path, query, { base: process.env.INTELLIGENCE_API_URL, ...options });
+async function request(path, query, options) {
+  await connection();
+  const binding = process.env.VYBE_INTELLIGENCE_INTERNAL_URL?.trim();
+  let base = process.env.INTELLIGENCE_API_URL?.trim();
+  if (binding) base = intelligenceUrl("/api/v1/intelligence", {}, binding).href;
+  if (!base && process.env.VERCEL === "1") {
+    return { status: "error", code: 503, reason: "The Intelligence service is not configured." };
+  }
+  return requestIntelligence(path, query, { ...options, base });
 }
 
 // Request-scoped memoization keeps results isolated across dataset revisions.

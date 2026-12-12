@@ -1,0 +1,44 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "nextjs",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "label-simulator",
+          "format": "url",
+          "env": "VYBE_LABEL_SIMULATOR_INTERNAL_URL"
+        },
+        {
+          "type": "service",
+          "service": "vybe-intelligence",
+          "format": "url",
+          "env": "VYBE_INTELLIGENCE_INTERNAL_URL"
+        }
+      ]
+    },
+    "label-simulator": {
+      "root": "services/label-simulator",
+      "framework": "fastapi",
+      "entrypoint": "app.main:app",
+      "functions": {
+        "app/main.py": {
+          "includeFiles": "data/artists.json"
+        }
+      }
+    },
+    "vybe-intelligence": {
+      "root": "vybe-intelligence",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": { "service": "app" }
+    }
+  ]
+}
