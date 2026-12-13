@@ -71,7 +71,7 @@ function FitMethodology({ fit }) {
     <p>{fit.method}</p>
     {fit.categories?.length > 0 && <p>{fit.label} charts · {fit.categories.slice(0, 8)
       .map(({ label, share }) => `${label} ${displayValue(share, "%")}`).join(" · ")}</p>}
-    <p className={styles.muted}>{fit.methodology} · {fit.taxonomyVersion}{fit.date && <> · Category shares for <time dateTime={fit.date}>{fit.date}</time></>}</p>
+    <p className={styles.muted}>{fit.methodology} · {fit.taxonomyVersion}{fit.date && <> · Category shares for <time dateTime={fit.date}>{fit.date.length > 10 ? fit.date.slice(0, 16).replace("T", " ") + " UTC" : fit.date}</time></>}</p>
   </details>;
 }
 

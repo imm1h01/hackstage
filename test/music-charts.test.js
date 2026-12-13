@@ -534,7 +534,8 @@ test("genre trends weigh tracks by chart position, borrow artist categories and 
   const { latestDate, baselineDate, coverage, items } = genreTrends("ro", {
     "apple:ro": { snapshot: day2, history }, "deezer:ro": { snapshot: deezer2, history: appendHistory(null, deezer2) },
   }, { index });
-  assert.deepEqual([latestDate, baselineDate, coverage], ["2026-12-11", "2026-12-10", { charts: 1, categorizedPct: 100 }]);
+  // One history point per collection run: the Deezer chart of the second run has too little genre coverage.
+  assert.deepEqual([latestDate, baselineDate, coverage], [iso(T0 + 24 * hour), iso(T0), { charts: 1, categorizedPct: 100 }]);
   assert.deepEqual(items.map((item) => item.id), ["pop", "hip-hop", "rock"]);
   near(items[0].share, 100 * weight(1) / total, 0.01);
   near(items[1].share, 100 * (weight(2) + weight(3)) / total, 0.01);
@@ -900,4 +901,23 @@ test("YouTube data past the 30-day retention period is deleted and ignored", asy
   const world = await store.read("scopes/global");
   assert.equal(world.charts.find((item) => item.target === "youtube:us").scored, false);
   assert.equal(world.leaders.some((item) => item.artistName === "Vlad Fictiv" && item.sources.includes("youtube")), false);
+});
+
+test("genre history has one point per collection run and carries a missing chart forward for up to 36 hours", () => {
+  const apple = (names, at) => chart("apple", "ro", names.map((name) => [name, { genres: ["Pop"] }]), at);
+  const deezer = (names, at) => chart("deezer", "ro", names.map((name) => [name, { genres: ["Rock"] }]), at);
+  // Run 1 fetches both charts a few minutes apart; run 2, an hour later, misses Deezer; run 3 comes 40 hours after run 1.
+  let appleHistory = appendHistory(null, apple(["Ana Exemplu"], T0));
+  appleHistory = appendHistory(appleHistory, apple(["Ana Exemplu"], T0 + hour));
+  appleHistory = appendHistory(appleHistory, apple(["Ana Exemplu"], T0 + 40 * hour));
+  const deezerHistory = appendHistory(null, deezer(["Vlad Fictiv"], T0 + 5 * 60_000));
+  const { items, latestDate, baselineDate, coverage } = genreTrends("ro", {
+    "apple:ro": { snapshot: apple(["Ana Exemplu"], T0 + 40 * hour), history: appleHistory },
+    "deezer:ro": { snapshot: deezer(["Vlad Fictiv"], T0 + 5 * 60_000), history: deezerHistory },
+  });
+  const pop = items.find((item) => item.id === "pop");
+  assert.deepEqual(pop.history.map((point) => [point.date, point.value]),
+    [[iso(T0 + 5 * 60_000), 50], [iso(T0 + hour), 50], [iso(T0 + 40 * hour), 100]]);
+  assert.deepEqual([latestDate, baselineDate, coverage.charts], [iso(T0 + 40 * hour), iso(T0 + hour), 1]);
+  assert.equal(pop.shareChange, 50);
 });

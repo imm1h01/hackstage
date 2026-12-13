@@ -1,7 +1,7 @@
 // Live chart collection settings. Every value here is documented in vybe-intelligence/DATA_COLLECTION.md.
 
 export const SCHEMA_VERSION = 1;
-export const SCORING_VERSION = "vybe-chart-scores-2";
+export const SCORING_VERSION = "vybe-chart-scores-3";
 
 export const SOURCES = Object.freeze({
   apple: Object.freeze({

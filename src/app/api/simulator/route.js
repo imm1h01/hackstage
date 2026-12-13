@@ -6,6 +6,7 @@ import { getRealProfile } from "@/lib/intelligence";
 import { realId } from "@/lib/intelligence-http";
 import { readJson } from "@/lib/lab-http";
 import { isAppOrigin } from "@/lib/request-origin";
+import { labelCountryFromRequest } from "@/lib/label-country";
 
 const operations = new Map([
   ["sign", "/api/label/sign"],
@@ -30,7 +31,7 @@ export async function GET(request) {
   try {
     const id = artistId(request.nextUrl.searchParams.get("artist"));
     const [label, artists, profile] = await Promise.all([
-      simulatorRequest(session.uid, "/api/label"), sharedLabCatalog(24), realId(id) && getRealProfile(id),
+      simulatorRequest(session.uid, "/api/label"), sharedLabCatalog(24, labelCountryFromRequest(request)), realId(id) && getRealProfile(id),
     ]);
     const signed = label.signed_artists.find((artist) => artist.id === `scenario-${id}`);
     const hypothetical = profile?.artist.match_status === "verified_identity" ? { id, name: profile.artist.name } : null;

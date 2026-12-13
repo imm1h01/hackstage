@@ -8,6 +8,8 @@ import { getChartFitRanking } from "@/lib/chart-fit";
 import { intelligenceRequest } from "@/lib/intelligence-api";
 import { displayValue } from "@/lib/intelligence-values";
 import { requirePlatformSession } from "@/lib/require-session";
+import { labelCountry } from "@/lib/label-country";
+import { marketName } from "@/lib/market-preference";
 import styles from "@/components/market-intelligence.module.css";
 import Loading from "../loading";
 
@@ -15,13 +17,13 @@ export const metadata = { title: "Dashboard · VYBE" };
 
 async function DashboardData({ searchParams }) {
   await requirePlatformSession();
-  const { scope } = marketQuery(await searchParams);
+  const [{ scope }, country] = await Promise.all([searchParams.then(marketQuery), labelCountry()]);
   const [opportunities, catalog] = await Promise.all([
-    getChartFitRanking({ scope, limit: 6 }),
-    intelligenceRequest("/real/niche/artists", { limit: 1 }),
+    getChartFitRanking({ scope, artistCountry: country, limit: 6 }),
+    intelligenceRequest("/real/niche/artists", country ? { limit: 1, country } : { limit: 1 }),
   ]);
   const metrics = [
-    ["Verified niche artists", catalog.data?.catalog_total],
+    country ? [`Underground artists you can sign in ${marketName(country)}`, catalog.data?.total] : ["Verified niche artists", catalog.data?.catalog_total],
     [`Niche artists matching ${opportunities.label ?? "chart"} genres`, opportunities.status === "available" ? opportunities.matchedCount : null],
   ].filter(([, value]) => Number.isFinite(value));
   return <div className={styles.page}>

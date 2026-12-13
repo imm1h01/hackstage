@@ -58,7 +58,11 @@ def create_app(
     environment = os.environ.get("VERCEL_ENV", "") if vercel else "development"
     if environment not in {"development", "preview", "production"}:
         environment = "production"
-    firebase_key = os.environ.get("VYBE_SIMULATOR_FIREBASE_CREDENTIALS", "").strip()
+    # The chart collector's key works too: the database rules still limit the simulator to labelSimulator/.
+    firebase_key = (
+        os.environ.get("VYBE_SIMULATOR_FIREBASE_CREDENTIALS", "").strip()
+        or os.environ.get("VYBE_CHARTS_FIREBASE_CREDENTIALS", "").strip()
+    )
     firebase_url = os.environ.get("VYBE_SIMULATOR_FIREBASE_DATABASE_URL", "").strip()
     firebase_root = None
     storage_problem = None
@@ -73,7 +77,11 @@ def create_app(
         if state_path is not None:
             return LabelStore(state_path)
         if not gateway_token:
-            raise HTTPException(503, "Configure the VYBE simulator gateway")
+            raise HTTPException(
+                503,
+                "Label Simulator: LABEL_SIMULATOR_TOKEN is not set for the label-simulator service. "
+                "Use the same value as the app service, then redeploy.",
+            )
         supplied = request.headers.get("x-vybe-gateway", "")
         if not hmac.compare_digest(supplied.encode(), gateway_token.encode()):
             raise HTTPException(401, "Simulator gateway authentication required")

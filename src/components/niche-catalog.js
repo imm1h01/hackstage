@@ -83,7 +83,7 @@ function NicheCard({ row }) {
   </article>;
 }
 
-export default function NicheCatalog({ page, filters, error }) {
+export default function NicheCatalog({ page, filters, error, labelCountry = null }) {
   const choices = {
     country: Object.fromEntries((page?.countries ?? []).map((country) => [country, regions.of(country)])),
     region: Object.fromEntries((page?.regions ?? []).map((region) => [region, region])),
@@ -96,6 +96,8 @@ export default function NicheCatalog({ page, filters, error }) {
     <header className="page-intro"><div><p className="eyebrow">ARTIST INTELLIGENCE</p>
       <h1>Discover underground artists.</h1>
       <p>Active, independent artists who are still niche in their own country. Known, signed, established and deceased artists are left out.</p>
+      <p>{labelCountry ? <>Showing artists from {regions.of(labelCountry) ?? labelCountry}, your label’s primary market: a label signs artists from its own market. Change it in <Link className="text-link" href="/cont">My account</Link>.</>
+        : <>Set your primary market to a country in <Link className="text-link" href="/cont">My account</Link> to see only the artists your label can sign.</>}</p>
     </div></header>
     <form className="panel filter-panel discover-controls" action="/discover" key={JSON.stringify(filters)}>
       <div className="discover-search-row">
@@ -106,8 +108,8 @@ export default function NicheCatalog({ page, filters, error }) {
       </div>
       <details className="data-details niche-filters" open={Object.entries(filters).some(([key, value]) => key !== "q" && key !== "offset" && !!value) || undefined}>
       <summary>Filters</summary><div className="filters">
-      <Filter label="Country" name="country" value={filters.country} options={choices.country} />
-      <Filter label="Region" name="region" value={filters.region} options={choices.region} />
+      {!labelCountry && <Filter label="Country" name="country" value={filters.country} options={choices.country} />}
+      {!labelCountry && <Filter label="Region" name="region" value={filters.region} options={choices.region} />}
       <Filter label="Genre" name="genre" value={filters.genre} options={choices.genre} />
       <Filter label="Artist profile" name="platform" value={filters.platform} options={platformLabels} />
       </div><button className="secondary-button">Apply filters</button></details>

@@ -6,6 +6,7 @@ import { chartPoints, realStreamingPredictions } from "@/lib/forecast-chart";
 import { displayValue } from "@/lib/intelligence-values";
 import { marketName, marketOptions } from "@/lib/market-preference";
 import { getArtistChartFit, getChartFitRanking } from "@/lib/chart-fit";
+import { labelCountry } from "@/lib/label-country";
 import { DataState, ForecastEvidence } from "./analysis-details";
 import { ArtistMarketFit, ArtistOpportunities, MarketIntro, marketHref, marketQuery } from "./market-intelligence";
 import styles from "./market-intelligence.module.css";
@@ -18,8 +19,16 @@ function CountryOption({ code, name }) {
   return <option value={code}>{name}</option>;
 }
 
+/** Labels sign only artists from their primary market, so artist lists show only that country. */
+export function LabelMarketNote({ country }) {
+  return country
+    ? <p className={"panel " + styles.muted}>Showing only artists from {marketName(country)}, your label’s primary market: a label signs artists from its own market. Change it in <Link className="text-link" href="/cont">My account</Link>.</p>
+    : <p className={"panel " + styles.muted}>Set your primary market to a country in <Link className="text-link" href="/cont">My account</Link> to see only the artists your label can sign.</p>;
+}
+
 async function ArtistForm({ path, ids, scope, children, compare = false }) {
-  const request = await intelligenceRequest("/real/niche/artists", { limit: 50 });
+  const country = await labelCountry();
+  const request = await intelligenceRequest("/real/niche/artists", country ? { limit: 50, country } : { limit: 50 });
   const catalog = request.data?.items.map((record) => record.artist) ?? [];
   const visible = new Set(catalog.map(({ artist_id: id }) => id));
   const selected = await Promise.all(ids.filter((id) => !visible.has(id)).map(async (id) => {
@@ -44,20 +53,23 @@ async function ArtistForm({ path, ids, scope, children, compare = false }) {
 }
 
 export async function NicheRankings({ query }) {
+  const country = await labelCountry();
   const filters = marketQuery(query);
+  if (country) filters.artist_country = country;
   const result = await getChartFitRanking({ scope: filters.scope, artistCountry: filters.artist_country, limit: 24, offset: filters.offset });
   return <div className={styles.page}>
-    <MarketIntro title="Artist rankings" path="/rankings" scope={filters.scope} query={{ artist_country: filters.artist_country }}>
-      Underground artists who are not yet known in their own country, ranked by how well they fit the market’s charts.
+    <MarketIntro title="Artist rankings" path="/rankings" scope={filters.scope} query={country ? {} : { artist_country: filters.artist_country }}>
+      Underground artists {country ? "from " + marketName(country) + " " : ""}who are not yet known in their own country, ranked by how well they fit the selected market’s charts.
     </MarketIntro>
-    <form className={"panel tool-form " + styles.artistForm} action="/rankings" key={JSON.stringify(filters)}>
+    <LabelMarketNote country={country} />
+    {!country && <form className={"panel tool-form " + styles.artistForm} action="/rankings" key={JSON.stringify(filters)}>
       <input type="hidden" name="scope" value={filters.scope} />
       <label>Niche artist’s country <select name="artist_country" defaultValue={filters.artist_country ?? ""}>
         <option value="">All countries</option>
         {marketOptions.map((option) => <CountryOption key={option.code} {...option} />)}
       </select></label>
       <button className="primary-button">Apply filter</button>
-    </form>
+    </form>}
     <ArtistOpportunities result={result} filters={filters} />
   </div>;
 }
@@ -120,7 +132,7 @@ export async function ArtistForecast({ query }) {
     </ArtistForm>
     {id && <section className={"panel " + styles.panelBody}>
       <h2>{source}</h2>
-      <p className={styles.muted}>Forecasts need the artist’s own daily stream export. Without one, no forecast is shown.</p>
+      <p className={styles.muted}>Forecasts need this artist’s past daily streams. No public source publishes them for underground artists and VYBE does not estimate them, so a forecast appears only for an artist whose own daily stream export has been supplied.</p>
       {history?.data?.availability?.status !== "available" && <DataState result={history?.data?.availability ?? history} />}
       <ForecastEvidence result={aligned} series={points} cutoff={cutoff} source={source} href={path} brief>
         {points.length > 0 && <div className="tool-table" tabIndex={0}><table>

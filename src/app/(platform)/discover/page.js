@@ -4,6 +4,7 @@ import NicheCatalog from "@/components/niche-catalog";
 import { intelligenceRequest } from "@/lib/intelligence-api";
 import { isCategory, labelsInCategory } from "@/lib/music-charts/genres";
 import { requirePlatformSession } from "@/lib/require-session";
+import { labelCountry } from "@/lib/label-country";
 import Loading from "../loading";
 
 export const metadata = { title: "Discover · VYBE" };
@@ -23,14 +24,15 @@ async function nicheCatalog(filters) {
 
 async function DiscoverData({ searchParams }) {
   await requirePlatformSession();
-  const params = await searchParams;
+  const [params, country] = await Promise.all([searchParams, labelCountry()]);
   const text = (value) => typeof value === "string" ? value.trim().slice(0, 100) : "";
   const filters = Object.fromEntries(["q", "region", "country", "genre", "platform"].map((key) => [key, text(params[key])]));
   filters.offset = /^\d{1,7}$/.test(params.offset) ? Number(params.offset) : 0;
-  const niche = await nicheCatalog(filters);
+  // A label signs only artists from its primary market.
+  const niche = await nicheCatalog(country ? { ...filters, country, region: "" } : filters);
   return <>
     <DiscoveryMode real />
-    <NicheCatalog page={niche?.data} error={niche?.reason} filters={filters} />
+    <NicheCatalog page={niche?.data} error={niche?.reason} filters={country ? { ...filters, country: "", region: "" } : filters} labelCountry={country} />
   </>;
 }
 

@@ -11,9 +11,17 @@ from app.storage import StorageError, _read_saved_label, _reject_constant, _vali
 
 
 def firebase_saves(database_url, key_json, environment):
-    if not database_url or not key_json:
+    missing = [
+        name
+        for name, value in (
+            ("NEXT_PUBLIC_FIREBASE_DATABASE_URL (or VYBE_SIMULATOR_FIREBASE_DATABASE_URL)", database_url),
+            ("VYBE_SIMULATOR_FIREBASE_CREDENTIALS", key_json),
+        )
+        if not value
+    ]
+    if missing:
         raise StorageError(
-            "Set the Firebase Realtime Database URL and VYBE_SIMULATOR_FIREBASE_CREDENTIALS for Label Simulator."
+            "Label Simulator: set " + " and ".join(missing) + " for the label-simulator service, then redeploy."
         )
     try:
         url = urlsplit(database_url)

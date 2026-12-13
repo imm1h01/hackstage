@@ -13,13 +13,15 @@ export function artistId(value) {
 }
 
 /** Eligible underground artists for the Lab tools: genres, followers, local niche score and releases. */
-export async function sharedLabCatalog(limit) {
+export async function sharedLabCatalog(limit, country = null) {
   const { data } = await intelligenceRequest("/real/niche/catalog-summary", {}, { timeoutMs: 4000 });
   if (Array.isArray(data?.items)) {
-    return (limit ? data.items.slice(0, limit) : data.items).map(({ id, name, genre, genres, country, verifiedReleases, followers, localNiche, latestRelease }) =>
+    // A label signs only artists from its own market.
+    const items = country ? data.items.filter((item) => item.country === country) : data.items;
+    return (limit ? items.slice(0, limit) : items).map(({ id, name, genre, genres, country, verifiedReleases, followers, localNiche, latestRelease }) =>
       ({ id, name, genre, genres, country, source: "real", dataMode: "real_metadata", verifiedReleases, followers, localNiche, latestRelease }));
   }
-  const fallback = await intelligenceRequest("/real/niche/artists", { limit: limit ?? 50 }, { timeoutMs: 4000 });
+  const fallback = await intelligenceRequest("/real/niche/artists", { limit: limit ?? 50, ...(country ? { country } : {}) }, { timeoutMs: 4000 });
   return (fallback.data?.items ?? []).map((row) => ({
     id: row.artist.artist_id, name: row.artist.name, genre: row.artist.genre ?? row.genres[0], genres: row.genres,
     country: row.artist.country, source: "real", dataMode: "real_metadata",

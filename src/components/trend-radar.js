@@ -18,7 +18,7 @@ function points(history) {
 function Sparkline({ history }) {
   const series = points(history);
   const values = series.map(({ actual }) => actual).filter(Number.isFinite);
-  if (values.length < 2) return <span className={styles.noHistory}>Builds after a second day</span>;
+  if (values.length < 2) return <span className={styles.noHistory}>Builds after a second collection</span>;
   const first = Date.parse(series[0].date);
   const span = Date.parse(series.at(-1).date) - first || day;
   const min = Math.min(...values);
@@ -45,7 +45,7 @@ function GenreProfile({ genre, scopeLabel }) {
   return <div className={styles.detailGrid} id="radar-trend-detail">
     <section className="panel" aria-labelledby="radar-chart-title">
       <header className={styles.panelHeading}>
-        <div><h2 id="radar-chart-title">{genre.name}</h2><p>Share of the {scopeLabel} chart weight in this VYBE genre category, per day</p></div>
+        <div><h2 id="radar-chart-title">{genre.name}</h2><p>Share of the {scopeLabel} chart weight in this VYBE genre category, after each collection</p></div>
       </header>
       <ActivityChart fillObserved points={points(genre.history)} title={`${genre.name} share of chart weight`} source="% of position-weighted chart entries" />
     </section>
@@ -82,7 +82,7 @@ export default function TrendRadar({ genres, scopeLabel }) {
   return <>
     <section className="panel" aria-labelledby="ranked-trends">
       <header className={styles.panelHeading}>
-        <div><h2 id="ranked-trends">Genre trends</h2><p>Ranked by share of chart entries. Change compares with the previous collection day.</p></div>
+        <div><h2 id="ranked-trends">Genre trends</h2><p>Ranked by share of chart entries. Change compares with the previous collection.</p></div>
       </header>
       <div className={styles.trackHead} aria-hidden="true"><span>Genre</span><span>Daily share</span><span>Change</span><span>Leading artist</span></div>
       <ul className={styles.trendList} aria-label="Select a genre">{shown.map((genre) => <li key={genre.id}>

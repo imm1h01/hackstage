@@ -1,27 +1,27 @@
 {
-  "assessed_at": "2026-12-13T05:44:34.464277+00:00",
+  "assessed_at": "2026-12-13T06:36:17.435718+00:00",
   "methodology": {
     "eligibility": "vybe-eligibility-1",
     "local_niche": "vybe-local-niche-1"
   },
-  "hidden_as_deceased_or_disbanded": 95,
-  "artists_with_wikidata_only_genres_removed": 0,
+  "hidden_as_deceased_or_disbanded": 138,
+  "artists_with_wikidata_genres_removed_this_run": 0,
   "statuses": {
-    "excluded": 619,
-    "eligible": 101,
-    "unverified": 41
+    "excluded": 991,
+    "eligible": 144,
+    "unverified": 60
   },
   "exclusion_reasons": {
-    "signed": 558,
-    "no_streaming_profile": 47,
-    "known_locally": 61,
-    "established": 348
+    "signed": 855,
+    "no_streaming_profile": 72,
+    "known_locally": 105,
+    "established": 638
   },
   "eligible_by_country": {
-    "AR": 1,
+    "AR": 3,
     "AU": 3,
     "BR": 3,
-    "CA": 10,
+    "CA": 12,
     "CZ": 1,
     "DE": 5,
     "EC": 1,
@@ -33,23 +33,23 @@
     "GB": 8,
     "IL": 1,
     "IT": 1,
-    "JP": 11,
+    "JP": 12,
     "KR": 1,
     "KZ": 2,
     "MX": 1,
     "NL": 3,
     "NP": 1,
-    "NZ": 2,
+    "NZ": 3,
     "PL": 1,
     "PR": 1,
-    "RO": 5,
+    "RO": 34,
     "RU": 3,
     "TH": 2,
     "TW": 1,
-    "UA": 2,
+    "UA": 8,
     "US": 13,
     "VE": 2,
-    "ZA": 6
+    "ZA": 8
   },
   "references": {
     "AR": {

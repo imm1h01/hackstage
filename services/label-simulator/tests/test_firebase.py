@@ -22,6 +22,7 @@ def vercel_environment(monkeypatch, tmp_path):
     monkeypatch.setenv("VYBE_SIMULATOR_DATA_DIR", str(local_saves))
     monkeypatch.delenv("VYBE_SIMULATOR_FIREBASE_CREDENTIALS", raising=False)
     monkeypatch.delenv("VYBE_SIMULATOR_FIREBASE_DATABASE_URL", raising=False)
+    monkeypatch.delenv("VYBE_CHARTS_FIREBASE_CREDENTIALS", raising=False)
     return local_saves
 
 
@@ -36,6 +37,21 @@ def test_missing_firebase_configuration_does_not_use_local_storage(monkeypatch, 
         assert response.status_code == 503
         assert "VYBE_SIMULATOR_FIREBASE_CREDENTIALS" in response.json()["detail"]
     assert not local_saves.exists()
+
+
+def test_missing_settings_are_named_and_the_chart_key_is_accepted(monkeypatch, tmp_path):
+    vercel_environment(monkeypatch, tmp_path)
+    monkeypatch.delenv("NEXT_PUBLIC_FIREBASE_DATABASE_URL", raising=False)
+    with TestClient(create_app()) as client:
+        detail = client.get("/api/label", headers=gateway_headers()).json()["detail"]
+    assert "NEXT_PUBLIC_FIREBASE_DATABASE_URL" in detail and "label-simulator" in detail
+    # The chart collector's key is used when the simulator has none of its own; this one is not a valid key.
+    monkeypatch.setenv("NEXT_PUBLIC_FIREBASE_DATABASE_URL", "https://demo-vybe.firebaseio.com")
+    monkeypatch.setenv("VYBE_CHARTS_FIREBASE_CREDENTIALS", "{}")
+    with TestClient(create_app()) as client:
+        response = client.get("/api/label", headers=gateway_headers())
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Label Simulator Firebase configuration is invalid."
 
 
 def test_vercel_firebase_persistence_and_concurrent_campaigns(monkeypatch, tmp_path):

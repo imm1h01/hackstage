@@ -5,6 +5,7 @@ import { artistId, sharedLabCatalog } from "@/lib/lab-catalog";
 import { asOfDate, getRealProfile } from "@/lib/intelligence";
 import { realId } from "@/lib/intelligence-http";
 import { requirePlatformSession } from "@/lib/require-session";
+import { labelCountry } from "@/lib/label-country";
 import Loading from "../loading";
 
 export const instant = false;
@@ -14,7 +15,7 @@ async function CampaignBrief({ searchParams }) {
   const initialId = artistId(query.artist);
   const asOf = asOfDate(query.asOf);
   const [artists, real] = await Promise.all([
-    sharedLabCatalog(), realId(initialId) ? getRealProfile(initialId) : null,
+    labelCountry().then((country) => sharedLabCatalog(null, country)), realId(initialId) ? getRealProfile(initialId) : null,
   ]);
   if (real && !artists.some(({ id }) => id === initialId)) {
     artists.unshift({ id: initialId, name: real.artist.name, genre: real.artist.genre, source: "real", dataMode: "real_metadata",

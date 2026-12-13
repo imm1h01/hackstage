@@ -4,7 +4,10 @@ import styles from "./activity-chart.module.css";
 
 const quantity = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
 const scaled = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
-const chartDate = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const dayFormat = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const timeFormat = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC", timeZoneName: "short" });
+// Daily series carry dates; series with one point per collection carry full timestamps and show the time.
+const chartDate = { format: (value) => (new Date(value).getUTCHours() || new Date(value).getUTCMinutes() ? timeFormat : dayFormat).format(value) };
 
 export function ActivityChart({ points, cutoff, title, source, fillObserved = false }) {
   const fillId = useId();

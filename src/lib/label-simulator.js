@@ -14,7 +14,9 @@ export async function simulatorRequest(uid, path, body) {
   await connection();
   const host = process.env.VYBE_LABEL_SIMULATOR_INTERNAL_URL?.trim() || process.env.LABEL_SIMULATOR_API_URL?.trim();
   const token = process.env.LABEL_SIMULATOR_TOKEN?.trim();
-  if (!token || (!host && process.env.VERCEL === "1")) throw new SimulatorError("The Label Simulator service is not configured.");
+  // Name the missing setting: values are never shown, and env changes apply only to a new deployment.
+  if (!token) throw new SimulatorError("Label Simulator: LABEL_SIMULATOR_TOKEN is not set for the app service in this environment. Add it in Vercel for app and label-simulator with the same value, then redeploy.");
+  if (!host && process.env.VERCEL === "1") throw new SimulatorError("Label Simulator: the service address is missing. Vercel sets VYBE_LABEL_SIMULATOR_INTERNAL_URL when label-simulator is deployed as a service of this project; otherwise set LABEL_SIMULATOR_API_URL, then redeploy.");
   const base = (host || "http://127.0.0.1:8001").replace(/\/+$/, "");
   const player = createHash("sha256").update(uid).digest("hex");
 

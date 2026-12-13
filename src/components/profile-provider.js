@@ -1,11 +1,13 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { getDatabase, onValue, ref, runTransaction, serverTimestamp } from "firebase/database";
 import { ArrowRightIcon, SignOutIcon, SparkleIcon } from "@phosphor-icons/react";
 import { authHref } from "@/lib/auth-routes";
 import { clearServerSession, endSession } from "@/lib/auth-session-client";
 import { isProfileComplete, profileFields, profileLimits, profileRoles } from "@/lib/profile-fields";
+import { LABEL_COUNTRY_COOKIE, labelCountryOf } from "@/lib/label-market";
 import { useAuth } from "./auth-provider";
 import styles from "./account-profile.module.css";
 
@@ -117,12 +119,37 @@ function FirstProfile({ user, auth, profile, save }) {
   </dialog>;
 }
 
+function storeLabelCountry(country) {
+  const secure = window.location.protocol === "https:" ? "; secure" : "";
+  document.cookie = country
+    ? `${LABEL_COUNTRY_COOKIE}=${country}; path=/; max-age=31536000; samesite=lax${secure}`
+    : `${LABEL_COUNTRY_COOKIE}=; path=/; max-age=0; samesite=lax${secure}`;
+}
+
+/**
+ * A label signs only artists from its primary market. Server-rendered artist lists read that country from a cookie,
+ * so the cookie follows the profile and the page reloads its data when the market changes.
+ */
+function useLabelCountryCookie(state) {
+  const router = useRouter();
+  const country = state.status === "ready" ? labelCountryOf(state.profile) : undefined;
+  useEffect(() => {
+    if (country === undefined) return;
+    const prefix = LABEL_COUNTRY_COOKIE + "=";
+    const current = document.cookie.split("; ").find((item) => item.startsWith(prefix))?.slice(prefix.length) || null;
+    if (current === country) return;
+    storeLabelCountry(country);
+    router.refresh();
+  }, [country, router]);
+}
+
 export default function WorkspaceProfileProvider({ uid, children }) {
   const { auth, status, user } = useAuth();
   const app = user?.uid === uid ? auth?.app : null;
   const sessionError = status !== "loading" && !app;
   const [state, setState] = useState(pendingProfile);
   const [attempt, setAttempt] = useState(0);
+  useLabelCountryCookie(state);
 
   useEffect(() => {
     if (!app) return;

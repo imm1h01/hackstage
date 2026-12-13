@@ -5,6 +5,7 @@ import { artistId, sharedLabCatalog } from "@/lib/lab-catalog";
 import { getRealProfile } from "@/lib/intelligence";
 import { realId } from "@/lib/intelligence-http";
 import { requirePlatformSession } from "@/lib/require-session";
+import { labelCountry } from "@/lib/label-country";
 import Loading from "../loading";
 
 export const metadata = { title: "Recruitment · VYBE" };
@@ -14,7 +15,7 @@ async function RecruitmentContent({ searchParams }) {
   const [session, query] = await Promise.all([requirePlatformSession(), searchParams]);
   const initialId = artistId(query.artist);
   const [artists, profile] = await Promise.all([
-    sharedLabCatalog(), realId(initialId) ? getRealProfile(initialId) : null,
+    labelCountry().then((country) => sharedLabCatalog(null, country)), realId(initialId) ? getRealProfile(initialId) : null,
   ]);
   if (profile?.artist.match_status === "verified_identity" && !artists.some(({ id }) => id === initialId)) {
     const { name, genre, country } = profile.artist;

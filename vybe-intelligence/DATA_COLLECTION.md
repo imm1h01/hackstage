@@ -194,7 +194,7 @@ Each collection run applies the pending steps before it writes anything.
 
 ## Scores
 
-The scoring version is `vybe-chart-scores-2`. Weights and thresholds are in `SCORING` in `config.js`. Change `SCORING_VERSION` with any change to them. Every response carries the version and the methodology text.
+The scoring version is `vybe-chart-scores-3`. Weights and thresholds are in `SCORING` in `config.js`. Change `SCORING_VERSION` with any change to them. Every response carries the version and the methodology text.
 
 A scope groups the charts one ranking combines. `ro`, `us`, `gb`, `de` and `fr` use the Apple Music, Deezer and YouTube charts of that country. `global` uses Deezer Top Worldwide with the Apple and YouTube charts of the US, UK, Germany and France, because Apple and YouTube publish no worldwide chart. YouTube charts count only when derived metrics are approved.
 
@@ -209,6 +209,8 @@ A scope groups the charts one ranking combines. `ro`, `us`, `gb`, `de` and `fr` 
 The baseline is the stored observation closest to 24 hours before the latest one, between 1 and 72 hours old. Until a second collection at least 1 hour after the first exists, nothing is measured, and the emerging and breakout rankings are empty with the reason `growth_needs_baseline`.
 
 Version 1 required a baseline at least 6 hours old and extrapolated every interval to 24 hours, which turned a one-place climb within an hour into a near-maximal score. Version 2 accepts baselines from 1 hour, because charts change within the hour: on 2026-12-13, 74 of the 100 Apple Music Romania positions changed between two collections 40 minutes apart, while the Deezer playlists did not change. It no longer extrapolates intervals shorter than a day, so growth over a few hours shows only the movement observed in them. A collection 4 hours after the previous one measured growth for all 132 artists of the `ro` charts. Pages recompute summaries stored by an earlier scoring version from the stored snapshots.
+
+Version 3 gives the genre history one point per collection run instead of one per day. Points of different charts less than 20 minutes apart belong to one run, and a chart missing from a run counts with its previous observation for up to 36 hours. The change in share compares the latest run with the previous one. None of the sources publishes earlier charts, so the history starts with the first collection and grows with each one; VYBE adds no estimated past points.
 
 The design document proposed `100 − 10 × (rank − 1)` for leaders and `100 × min(max((now − yesterday) / yesterday, 0), 1)` for growth, to be finalized after experiments. VYBE keeps both scores and the 0.6/0.4 breakout weights, with two changes.
 
@@ -249,6 +251,8 @@ Trend Radar shows the overall trends of a scope, from every scored chart, or the
 
 Trend Radar, `/market`, `/rankings`, `/recommendations` and the artist profiles offer three choices: Global, Your region and a specific country. Your region is the primary market saved in the user's VYBE profile, used when VYBE collects charts for it. A page opened without `?scope=` switches to that region. Otherwise it shows `global`.
 
+The chart market only chooses the charts an artist is compared with. The artists themselves always come from the label's own country: a VYBE user is a label, and a label signs artists from its own market. The browser keeps the country of the profile's primary market in the `vybe_label_country` cookie, and Discover, `/rankings`, the dashboard, the artist pickers of `/compare`, `/forecast` and `/recommendations`, Recruitment, AI Studio and the Label Simulator list only artists from that country. A primary market that names a region rather than a country limits nothing, and the pages ask for a country.
+
 ### VYBE score of underground artists
 
 The dashboard, `/rankings`, `/discover/{id}` and `/recommendations` evaluate eligible underground catalog artists against the charts of one scope. Known, signed, established, deceased and disbanded artists are not evaluated; see [Underground eligibility](#underground-eligibility-and-local-niche).
@@ -265,14 +269,14 @@ The dashboard, `/rankings`, `/discover/{id}` and `/recommendations` evaluate eli
 
 The Python service decides which catalog artists VYBE evaluates (`vybe-eligibility-1`) and how niche they are in their own country (`vybe-local-niche-1`). The code is in `app/data/niche_status.py` and `scripts/enrich_niche_status.py`.
 
-1. Deceased and disbanded artists leave the served catalog. MusicBrainz records them with an ended life span. On 2026-12-13 this hid 95 artists, among them classical composers and folk singers who died decades ago.
+1. Deceased and disbanded artists leave the served catalog. MusicBrainz records them with an ended life span. On 2026-12-13 this hid 138 artists, among them classical composers and folk singers who died decades ago.
 2. Each remaining artist is looked up on the public Deezer API by name and up to two aliases. Only exact name matches count, ignoring case, accents and punctuation. Among homonyms, the most-followed one is taken, which errs towards treating an artist as known. The lookup stores followers, the release dates and genres of the newest albums and the labels of the newest three releases.
 3. The country reference is the 25th percentile of the followers of the artists in that country's "Top <country>" playlist of the Deezer Charts account. It is refreshed at most every 30 days. Countries without such a playlist use the median of the country references. In Romania it was 18,441 followers on 2026-12-13.
 4. An artist is excluded as `known_locally` at or above the reference, as `signed` when most of their newest three labelled releases carry a third-party label, and as `established` when their first release, or a group's formation, is at least 15 years old. A label that carries the artist's name, its first two words or its initials, a self-release marker or the name of a distribution service is not a signing.
 5. Artists with no exact streaming match are `unverified`. Neither excluded nor unverified artists appear in Discover, the rankings or the Lab tools. Their profiles say why VYBE does not evaluate them.
 6. The local niche score is 100 × (1 − ln(1 + followers) / ln(1 + reference)), from 100 without followers to 0 at the reference.
 
-On 2026-12-13, 101 of the 761 served artists were eligible, 619 were excluded and 41 were unverified. The exclusion reasons were `signed` (558), `established` (348), `known_locally` (61) and `no_streaming_profile` (47); an artist can have several. Five eligible artists are Romanian. Genre statements that only Wikidata supplied were removed from the catalog. `data/niche/status-summary.json` holds the counts and references of the latest run.
+On 2026-12-13, 144 of the 1,195 served artists were eligible, 991 were excluded and 60 were unverified. The exclusion reasons were `signed` (855), `established` (638), `known_locally` (105) and `no_streaming_profile` (72); an artist can have several. Because a label signs only artists from its own country, the acquisition read further pages of the MusicBrainz artist search for Romania with the catalog's own admission rules (`seed` and `verify` in `scripts/build_niche_artist_catalog.py`), then reviewed and classified the new artists. Eligible Romanian artists went from 5 to 34. Genre statements that only Wikidata supplied were removed from the catalog. `data/niche/status-summary.json` holds the counts and references of the latest run.
 
 ```powershell
 .venv\Scripts\python.exe -m scripts.enrich_niche_status --seconds 3600

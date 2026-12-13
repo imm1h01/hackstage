@@ -229,32 +229,49 @@ export function chartCategoryShares(point, index, minimumCoverage = 0.5) {
  * VYBE genre category shares of a scope per UTC day: the latest share, the change since the previous day with data,
  * the daily history and the top artists. Every chart counts equally; inside a chart a track counts by its position.
  */
-export function genreTrends(scopeId, targets, { index = new Map(), days = 30, minimumCoverage = 0.5 } = {}) {
+/** Points closer together than this belong to one collection run, which fetches every chart within minutes. */
+const RUN_GAP_MS = 20 * 60_000;
+/** A chart missing from a run (for example after a timeout) counts with its previous observation for this long. */
+const CARRY_MS = 36 * 3_600_000;
+
+/**
+ * Category shares after every collection run, so the history has one point per collection rather than per day.
+ * Each point combines the latest observation of every chart at that time.
+ */
+export function genreTrends(scopeId, targets, { index = new Map(), points = 60, minimumCoverage = 0.5 } = {}) {
   const scope = SCOPES[scopeId];
-  const daily = new Map();
+  const observations = [];
   for (const key of scope.targets) {
     for (const point of upgradeHistory(targets[key]?.history).points) {
-      if (!point.size) continue;
-      const date = point.fetchedAt.slice(0, 10);
-      const rows = daily.get(date) ?? new Map();
-      // Points are in time order, so the day's last observation of each chart wins.
-      rows.set(key, point);
-      daily.set(date, rows);
+      const time = Date.parse(point.fetchedAt);
+      if (point.size && Number.isFinite(time)) observations.push({ key, point, time });
     }
   }
+  observations.sort((first, second) => first.time - second.time);
+  const runs = [];
+  for (const observation of observations) {
+    const run = runs.at(-1);
+    if (run && observation.time - run.start <= RUN_GAP_MS) {
+      run.items.push(observation);
+      run.end = observation.time;
+    } else runs.push({ start: observation.time, end: observation.time, items: [observation] });
+  }
+  const current = new Map();
   const dayShares = new Map();
-  for (const [date, rows] of daily) {
-    const charts = [...rows.values()].map((point) => chartCategoryShares(point, index, minimumCoverage)).filter(Boolean);
+  for (const run of runs) {
+    for (const { key, point, time } of run.items) current.set(key, { point, time });
+    const charts = [...current.values()].filter(({ time }) => run.end - time <= CARRY_MS)
+      .map(({ point }) => chartCategoryShares(point, index, minimumCoverage)).filter(Boolean);
     if (!charts.length) continue;
     const sums = new Map();
     for (const chart of charts) for (const [category, share] of chart.shares) sums.set(category, (sums.get(category) ?? 0) + share);
-    dayShares.set(date, {
+    dayShares.set(new Date(run.end).toISOString(), {
       charts: charts.length,
       coverage: charts.reduce((total, chart) => total + chart.coverage, 0) / charts.length,
       shares: new Map([...sums].map(([category, sum]) => [category, 100 * sum / charts.length])),
     });
   }
-  const dates = [...dayShares.keys()].sort().slice(-days);
+  const dates = [...dayShares.keys()].sort().slice(-points);
   const latestDate = dates.at(-1) ?? null;
   const baselineDate = dates.length > 1 ? dates.at(-2) : null;
   const latest = latestDate ? dayShares.get(latestDate) : null;
