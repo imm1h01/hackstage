@@ -1,5 +1,5 @@
 // Deezer publishes genres per album, not per track. The collector looks up each chart album once, paced and within
-// a per-run budget, and keeps the result in the "catalog/deezer-albums" document. Documented in DATA_COLLECTION.md.
+// a per-run budget, and keeps the result in the "catalog/deezer-albums" document.
 import { COLLECTION } from "./config.js";
 import { fetchDeezerAlbumGenres } from "./adapters/deezer.js";
 import { SourceError } from "./http.js";

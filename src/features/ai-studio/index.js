@@ -205,7 +205,7 @@ function envelope(data, ai, context, detailed = false) {
 
 /**
  * Create a server-side studio, optionally using an injected provider or null for offline operation.
- * Public methods accept the brief documented in AI_STUDIO_INTEGRATION.md and return structured data and metadata.
+ * Public methods validate the brief with the Studio contracts and return structured data and metadata.
  */
 export function createStudio(options = {}) {
   async function run(action, raw, signal) {

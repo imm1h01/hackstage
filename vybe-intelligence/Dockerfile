@@ -5,7 +5,7 @@ ENV UV_PYTHON_DOWNLOADS=never PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml uv.lock README.md .python-version ./
+COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --locked --no-dev --no-editable
 COPY app ./app
 COPY data ./data

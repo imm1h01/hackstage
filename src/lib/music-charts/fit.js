@@ -1,7 +1,7 @@
 // VYBE score of an underground catalog artist for a market: chart fit (how much of the market's chart weight sits in
 // the artist's VYBE genre categories) weighted by the artist's local niche score (how far below the followers of the
 // artists charting in their own country they are). The benchmark is the collected charts, the same data as Trend Radar.
-// Documented in DATA_COLLECTION.md.
+// See the data and rankings section in the root README.
 import { SOURCES } from "./config.js";
 import { TAXONOMY_VERSION, categoriesOf, categoryLabel } from "./genres.js";
 

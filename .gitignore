@@ -23,6 +23,8 @@
 # misc
 .DS_Store
 *.pem
+.idea/
+.venv/
 
 # debug
 npm-debug.log*
@@ -39,7 +41,6 @@ database-debug.log*
 # Label Simulator local state and environments
 services/label-simulator/.progress/
 services/arena/.progress/
-services/label-simulator/.venv/
 **/__pycache__/
 **/.pytest_cache/
 

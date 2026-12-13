@@ -1,4 +1,4 @@
-// Live chart collection settings. Every value here is documented in vybe-intelligence/DATA_COLLECTION.md.
+// Live chart collection settings. See the root README for setup and storage.
 
 export const SCHEMA_VERSION = 1;
 export const SCORING_VERSION = "vybe-chart-scores-3";

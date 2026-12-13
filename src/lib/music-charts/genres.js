@@ -1,6 +1,6 @@
 // VYBE genre categories. Every genre label in VYBE goes through the same rules: Apple Music and Deezer chart genres,
 // and the MusicBrainz, ListenBrainz and Wikidata genres of catalog artists. Trends, chart fit and catalog filters
-// therefore compare the same categories everywhere. Documented in vybe-intelligence/DATA_COLLECTION.md.
+// therefore compare the same categories everywhere.
 
 export const TAXONOMY_VERSION = "vybe-genres-1";
 
