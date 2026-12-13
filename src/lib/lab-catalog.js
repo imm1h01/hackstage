@@ -1,51 +1,30 @@
 import "server-only";
 
-import bundledArtists from "../../services/label-simulator/data/artists.json";
-import { adaptSyntheticProfile, asOfDate, getCatalog, getRealModule, syntheticProfile } from "./intelligence";
-import { intelligenceRequest, normalizeArtist, normalizeTrends } from "./intelligence-api";
-import { realId, syntheticId } from "./intelligence-http";
-import { simulatorRequest } from "./label-simulator";
+import { asOfDate, getRealModule } from "./intelligence";
+import { intelligenceRequest, normalizeArtist } from "./intelligence-api";
+import { realId } from "./intelligence-http";
 import { METRICS } from "../features/ai-studio/contracts";
-
-const simulatorDemoArtists = bundledArtists.map((artist) => ({ ...artist, data_source: "fictional_demo" }));
 
 export function artistId(value) {
   return typeof value === "string" && value.trim() === value && value.length > 0 && value.length <= 120 ? value : null;
 }
 
-export async function simulatorCatalog(uid) {
-  return simulatorRequest(uid, "/api/artists");
+export async function sharedLabCatalog(limit) {
+  const { data } = await intelligenceRequest("/real/niche/catalog-summary", {}, { timeoutMs: 4000 });
+  if (Array.isArray(data?.items)) return limit ? data.items.slice(0, limit) : data.items;
+  const fallback = await intelligenceRequest("/real/niche/artists", { limit: limit ?? 50 }, { timeoutMs: 4000 });
+  return (fallback.data?.items ?? []).map((row) => ({
+    id: row.artist.artist_id, name: row.artist.name, genre: row.artist.genre ?? row.genres[0],
+    country: row.artist.country, source: "real",
+    dataMode: row.observed_days ? "real_public_interest" : "real_metadata",
+    verifiedReleases: row.releases.length, listeners: row.visibility.unique_listeners,
+    pageviewGrowth: row.observed_growth?.gain_daily_views ?? null,
+  }));
 }
 
-export async function sharedLabCatalog(uid) {
-  const [discovery, label] = await Promise.allSettled([getCatalog(), simulatorCatalog(uid)]);
-  const combined = [];
-  const seen = new Set();
-  for (const [source, artists] of [
-    ["discover", discovery.status === "fulfilled" ? discovery.value.artists : []],
-    ["label", label.status === "fulfilled" ? label.value : simulatorDemoArtists],
-  ]) {
-    for (const artist of artists) {
-      if (!artistId(artist.id) || !artist.genre || seen.has(artist.id)) continue;
-      seen.add(artist.id);
-      combined.push({ ...artist, source, synthetic: source === "discover" ? artist.synthetic === true
-        : label.status === "rejected" || artist.data_source === "fictional_demo" });
-    }
-  }
-  return combined;
-}
-
-export async function studioArtist(uid, reference, { signal } = {}) {
-  if (!artistId(reference?.id)) return null;
+export async function studioArtist(reference, { signal } = {}) {
+  if (reference?.source !== "real" || !realId(reference.id)) return null;
   const asOf = asOfDate(reference.asOf);
-  if (reference.source === "discover") {
-    if (!syntheticId(reference.id)) return null;
-    const result = await syntheticProfile(reference.id, {
-      as_of: asOf, include: ["activity", "trend_dna", "breakout", "lifecycle", "recommendations", "market"],
-    }, { signal });
-    return result.data ? adaptSyntheticProfile(result.data) : null;
-  }
-  if (reference.source === "real" && realId(reference.id)) {
     const profile = (await getRealModule(reference.id, "", {}, { signal })).data;
     if (!profile) return null;
     const hasInterest = profile.capabilities.public_interest_views?.status === "available";
@@ -64,7 +43,7 @@ export async function studioArtist(uid, reference, { signal } = {}) {
       };
     const dataMode = data ? "real_public_interest" : "real_metadata";
     return {
-      ...normalizeArtist(profile), dataMode,
+      ...normalizeArtist(profile), genre: profile.artist.genre ?? niche?.genres[0], dataMode,
       evidence: {
         artistId: reference.id, dataMode, metric: data?.metric ?? null, asOf: data?.as_of,
         datasetId: profile.dataset_id, datasetRevision: data?.provenance?.revision ?? profile.revision,
@@ -92,11 +71,6 @@ export async function studioArtist(uid, reference, { signal } = {}) {
         limitations: data?.limitations ?? ["Historical public-interest observations are unavailable for this brief."],
       },
     };
-  }
-  if (reference.source !== "label") return null;
-  const catalog = await simulatorCatalog(uid).catch(() => simulatorDemoArtists);
-  const artist = catalog.find(({ id }) => id === reference.id);
-  return artist ? { ...artist, synthetic: artist.data_source === "fictional_demo" } : null;
 }
 
 const normalizedScore = (value) => Number.isFinite(value) && value >= 0 && value <= 100;
@@ -111,23 +85,15 @@ export function asStudioArtist(artist) {
   };
 }
 
-export async function studioTrends(asOf, signal) {
-  const response = await intelligenceRequest("/market/genres", { as_of: asOf }, { signal });
-  const trends = normalizeTrends(response.data);
-  return trends.slice(0, 20).map((trend) => ({
-    name: trend.name, lifecycle: trend.stage || null, related_genres: [trend.genre],
-    metrics: Object.fromEntries(METRICS.filter((metric) => normalizedScore(trend[metric])).map((metric) => [metric, trend[metric]])),
-    synthetic: true,
-  }));
-}
-
-export async function simulationSource(id, cutoff) {
-  if (!syntheticId(id)) return null;
-  const result = await syntheticProfile(id, { as_of: asOfDate(cutoff) });
-  if (!result.data) return null;
-  const artist = adaptSyntheticProfile(result.data);
-  const outcome = await intelligenceRequest(`/artists/${encodeURIComponent(id)}/history`, { end_date: artist.asOf, limit: 180 });
-  if (outcome.data?.provenance.dataset_id !== artist.datasetId) return null;
-  const last = outcome.data.items.findLast((point) => point.date <= artist.asOf && Number.isSafeInteger(point.listeners));
-  return { ...artist, dailyListeners: last?.listeners, listenerDate: last?.date };
+export async function studioTrends(country, signal) {
+  const { data } = await intelligenceRequest("/real/market/trends", { country }, { signal });
+  if (data?.status !== "available") return { trends: [], marketEvidence: null };
+  const genres = data.benchmark_genres?.length ? data.benchmark_genres : data.genres;
+  return {
+    trends: (genres ?? []).slice(0, 12).map(({ name }) => ({ name, related_genres: [name], metrics: {} })),
+    marketEvidence: {
+      source: data.source, source_url: data.source_url, market: data.market, scope: data.benchmark_scope,
+      period_start: data.period_start, period_end: data.period_end, genres: (genres ?? []).slice(0, 12),
+    },
+  };
 }

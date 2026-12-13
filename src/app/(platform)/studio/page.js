@@ -13,10 +13,10 @@ async function CampaignBrief({ searchParams }) {
   const [session, query] = await Promise.all([requirePlatformSession(), searchParams]);
   const initialId = artistId(query.artist);
   const asOf = asOfDate(query.asOf);
-  const artists = (await sharedLabCatalog(session.uid)).map(({ id, name, genre, source, synthetic, breakout_score }) =>
-    ({ id, name, genre, source, synthetic, breakout_score }));
-  const real = realId(initialId) ? await getRealProfile(initialId) : null;
-  if (real) {
+  const [artists, real] = await Promise.all([
+    sharedLabCatalog(), realId(initialId) ? getRealProfile(initialId) : null,
+  ]);
+  if (real && !artists.some(({ id }) => id === initialId)) {
     artists.unshift({ id: initialId, name: real.artist.name, genre: real.artist.genre, source: "real",
       dataMode: real.capabilities.public_interest_views?.status === "available" ? "real_public_interest" : "real_metadata",
       providerIds: real.artist.provider_ids, capabilities: real.capabilities });

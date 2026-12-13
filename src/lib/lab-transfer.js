@@ -1,4 +1,5 @@
 import { allocateUnits } from "../features/ai-studio/budget.js";
+import { realId } from "./intelligence-http.js";
 
 export const gameChannels = ["social_media", "playlist_promotion", "influencer_marketing", "live_events"];
 const channelMap = new Map([
@@ -11,10 +12,13 @@ export function planTotal(plan) {
   return gameChannels.reduce((total, channel) => total + Number(plan[channel]), 0);
 }
 
+function supportedArtist(artist) {
+  if (typeof artist?.id !== "string") return false;
+  return realId(artist.id) ? artist.source === "real" : ["label", "discover"].includes(artist.source);
+}
+
 export function makeHandoff(strategy, brief) {
-  if (!["label", "discover"].includes(brief.artist_ref?.source) || brief.artist_ref.id?.startsWith("vybe-real-")) {
-    throw new Error("The simulator accepts compatible synthetic artist plans.");
-  }
+  if (!supportedArtist(brief.artist_ref)) throw new Error("The simulator needs a compatible artist reference.");
   const { budget, duration_days: days } = brief.campaign;
   if (!Number.isInteger(budget) || budget <= 0 || budget > 100000 || strategy.budget.currency !== "EUR") {
     throw new Error("The simulator accepts a whole-euro budget from €1 to €100,000.");
@@ -43,8 +47,7 @@ export function makeHandoff(strategy, brief) {
 export function readHandoff(raw) {
   try {
     const value = JSON.parse(raw);
-    if (!value || !value.plan || typeof value.artist_ref?.id !== "string"
-      || !["label", "discover"].includes(value.artist_ref.source)
+    if (!value?.plan || !supportedArtist(value.artist_ref)
       || ![value.title, value.objective, value.concept].every((field) => typeof field === "string" && field.length > 0 && field.length <= 6000)
       || !Number.isInteger(value.duration_days) || value.duration_days < 1 || value.duration_days > 84
       || value.plan.weeks !== Math.ceil(value.duration_days / 7)

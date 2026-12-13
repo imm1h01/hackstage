@@ -2,15 +2,13 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtistProfile } from "@/components/intelligence";
+import { ArtistMarketFit, marketHref, marketParameters, marketQuery } from "@/components/market-intelligence";
 import { NicheProfile } from "@/components/niche-catalog";
 import { SelectedArtist } from "@/components/artist-selection";
-import { DataState, ForecastEvidence, SimilarityDetails } from "@/components/analysis-details";
+import { DataState, ForecastEvidence } from "@/components/analysis-details";
 import { intelligenceRequest, normalizeArtist } from "@/lib/intelligence-api";
-import { realId, syntheticId } from "@/lib/intelligence-http";
-import {
-  adaptSyntheticProfile, asOfDate, getArtistModule, getRealHistory, getRealModule, getSyntheticHistory,
-  horizonDays, readSection, syntheticProfile,
-} from "@/lib/intelligence";
+import { realId } from "@/lib/intelligence-http";
+import { asOfDate, getRealHistory, getRealModule, horizonDays } from "@/lib/intelligence";
 import { chartPoints, publicInterestPredictions, realStreamingPredictions } from "@/lib/forecast-chart";
 import { displayValue, percent, readable } from "@/lib/intelligence-values";
 import { requirePlatformSession } from "@/lib/require-session";
@@ -23,131 +21,6 @@ function artistContext(artist) {
     windowDays: artist.windowDays, forecastHorizon: artist.forecastHorizon, intervalLevel: artist.intervalLevel,
     name: artist.name, providerIds: artist.providerIds, capabilities: artist.capabilities,
   };
-}
-
-function TrendDna({ section }) {
-  const data = readSection(section);
-  return <section className="panel"><h2>Trend DNA</h2>
-    {!data ? <DataState result={section} /> : <>
-      <p className="tool-note">{data.feature_version} · {data.window_days} days · {readable(data.data_quality.status)} data</p>
-      <dl className="analysis-list">{data.features.map((feature) => <div key={feature.name}>
-        <dt><strong>{readable(feature.name)}</strong> · {displayValue(feature.score, "/100")}</dt>
-        <dd>{feature.description} {feature.raw_value === null ? readable(feature.unavailable_reason)
-          : `Raw value ${displayValue(feature.raw_value)} ${readable(feature.raw_unit)}.`} {readable(feature.methodology)}.</dd>
-      </div>)}</dl>
-    </>}
-  </section>;
-}
-
-function BreakoutLifecycle({ sections }) {
-  const breakout = readSection(sections.breakout);
-  const lifecycle = readSection(sections.lifecycle);
-  const drawdown = lifecycle?.drawdown;
-  const recovery = lifecycle?.recovery;
-  return <div className="overview-grid">
-    <section className="panel"><h2>Breakout score</h2>
-      {!breakout ? <DataState result={sections.breakout} /> : <>
-        <p>Final {displayValue(breakout.final_score, "/100")} · Base {displayValue(breakout.base_score, "/100")} · Fragility penalty {displayValue(breakout.fragility.penalty)}</p>
-        <p>{readable(breakout.methodology_type)} · {breakout.scoring_version} · Feature coverage {percent(breakout.data_confidence.weighted_feature_coverage)}</p>
-        <ul className="analysis-list">{breakout.contributions.map((row) => <li key={row.feature}><strong>{readable(row.feature)}</strong>
-          <p>Contribution {displayValue(row.weighted_contribution)} points · Effective weight {percent(row.effective_weight)}. {row.explanation}</p>
-        </li>)}</ul>
-        <p>{breakout.fragility.explanation}</p>
-        {breakout.risk_factors.filter((risk) => risk.severity !== null).map((risk) => <p key={risk.id}>
-          {readable(risk.id)} · {risk.severity}. {risk.explanation}</p>)}
-      </>}
-    </section>
-    <section className="panel"><h2>Lifecycle</h2>
-      {!lifecycle ? <DataState result={sections.lifecycle} /> : <>
-        <p>State {readable(lifecycle.current_state)} · Observed duration {displayValue(lifecycle.days_in_current_state, " days")}</p>
-        <p>Entered {displayValue(lifecycle.state_entry_date)} · Confirmed {displayValue(lifecycle.state_confirmation_date)}</p>
-        {lifecycle.left_censored && <p className="tool-note">The stage may have started before the first observation.</p>}
-        <p>{lifecycle.rationale}</p>
-        <ul className="analysis-list">{lifecycle.recent_transitions.map((row) => <li key={row.id}>
-          {readable(row.previous_state)} → {readable(row.new_state)} · Estimated onset {row.onset_date} · Confirmed {row.confirmation_date}</li>)}</ul>
-        {!!lifecycle.recent_change_points.length && <><h3>Change points</h3><ul>{lifecycle.recent_change_points.map((row) =>
-          <li key={row.id}>{readable(row.direction)} · Estimated onset {row.estimated_change_date}
-            {" · Detected "}{row.detection_date}</li>)}</ul></>}
-        <p>Viral events {lifecycle.viral_event_summary.length} · Drawdown {percent(drawdown?.current_fraction)} · Recovery {readable(recovery?.status) || "N/A"}</p>
-        {lifecycle.viral_event_summary.map((event) => <p key={event.onset_date}>
-          {readable(event.kind)} · Estimated onset {event.onset_date} · Detected {event.detection_date} · Peak {displayValue(event.peak_activity)} streams
-        </p>)}
-      </>}
-    </section>
-  </div>;
-}
-
-async function SyntheticHistory({ id, artist }) {
-  const history = await getSyntheticHistory(id, artist.asOf);
-  const activity = readSection(artist.sections.activity);
-  return <section className="panel">
-    <h2>Observed streaming history</h2>
-    {activity && <p className="tool-note">{activity.start_date} to {activity.end_date} · Window coverage {percent(activity.coverage)}
-      {" · "}{displayValue(activity.observed_streams)} streams in the analysis window</p>}
-    {history.data?.provenance.dataset_id === artist.datasetId
-      ? <ForecastEvidence series={chartPoints(history.data.items, [], {
-        metric: "streams", cutoff: artist.asOf, provenance: history.data.provenance,
-      })} cutoff={artist.asOf} source="Synthetic streams per day" />
-      : <DataState result={history} href={`/discover/${id}`} />}
-  </section>;
-}
-
-async function ExtraAnalysis({ artist, tab, query }) {
-  const id = artist.id;
-  const options = { as_of: artist.asOf, window_days: artist.windowDays };
-  const path = (parameters) => `/discover/${id}?${new URLSearchParams({ asOf: artist.asOf, tab, ...parameters })}`;
-  if (tab === "similarity") {
-    const mode = ["behavioral", "trajectory", "hybrid"].includes(query.mode) ? query.mode : "hybrid";
-    const [result, comparison] = await Promise.all([
-      getArtistModule(id, "similar", { ...options, mode, limit: 6 }),
-      syntheticId(query.compare) && query.compare !== id
-        ? getArtistModule(id, `similarity/${encodeURIComponent(query.compare)}`, { ...options, mode }) : null,
-    ]);
-    return <section className="panel"><h2>Similar artists</h2>
-      <SimilarityDetails data={result.data?.provenance.dataset_id === artist.datasetId ? result.data : null}
-        comparison={comparison?.data && comparison.data.provenance.dataset_id !== artist.datasetId
-          ? { status: "unavailable", reason: "The dataset changed. Reload the comparison." } : comparison}
-        artistId={id} path={path} mode={mode} href={path({ mode })} />
-    </section>;
-  }
-  if (tab !== "signals") return null;
-  const result = await syntheticProfile(id, { ...options, include: ["signals", "anomalies"] });
-  if (!result.data || result.data.dataset_revision !== artist.datasetRevision) return <DataState result={result} href={path({})} />;
-  const { signals, anomalies } = result.data.sections;
-  const anomaliesRows = readSection(anomalies)?.anomalies;
-  const signalsRows = readSection(signals)?.signals;
-  return <div className="overview-grid">
-    <section className="panel"><h2>Signals</h2>
-      {signalsRows?.length ? <ul className="analysis-list">{signalsRows.map((row) => <li key={row.id}>
-        <strong>{readable(row.id)}</strong> · {row.severity}<p>{row.explanation}</p>
-      </li>)}</ul> : <DataState result={signals} href={path({})} />}
-    </section>
-    <section className="panel"><h2>Stream anomalies</h2>
-      {anomaliesRows?.length ? <ul className="analysis-list">{anomaliesRows.map((row) => <li key={row.date + row.metric}>
-        <strong>{row.date}</strong> · {row.direction} {row.metric}<p>{displayValue(row.observed_value)} observed · {displayValue(row.expected_baseline)} baseline · {readable(row.detection_method)}</p>
-      </li>)}</ul> : <DataState result={anomalies} href={path({})} />}
-    </section>
-  </div>;
-}
-
-async function SyntheticArtist({ id, query }) {
-  const result = await syntheticProfile(id, { as_of: asOfDate(query.asOf) });
-  if (result.code === 404) notFound();
-  if (!result.data) return <section className="panel"><h1>Artist intelligence</h1><DataState result={result} href={`/discover/${id}`} /></section>;
-  const artist = adaptSyntheticProfile(result.data);
-  const profile = `/discover/${id}?asOf=${artist.asOf}`;
-  return <ArtistProfile artist={artist}>
-    <SelectedArtist context={artistContext(artist)} />
-    <p className="tool-note">{artist.provenance.description} · {artist.windowDays}-day analysis as of {artist.asOf}</p>
-    <Suspense fallback={<Loading />}><SyntheticHistory id={id} artist={artist} /></Suspense>
-    <nav className="profile-actions" aria-label="Artist analysis">
-      <Link className="secondary-button" href={profile}>Overview</Link>
-      <Link className="secondary-button" prefetch={false} href={`${profile}&tab=signals`}>Signals and anomalies</Link>
-      <Link className="secondary-button" prefetch={false} href={`${profile}&tab=similarity`}>Similar artists</Link>
-    </nav>
-    {query.tab ? <Suspense fallback={<Loading />}><ExtraAnalysis artist={artist} tab={query.tab} query={query} /></Suspense>
-      : <><TrendDna section={artist.sections.trend_dna} /><BreakoutLifecycle sections={artist.sections} /></>}
-  </ArtistProfile>;
 }
 
 async function ListeningStats({ id }) {
@@ -173,6 +46,8 @@ async function ListeningStats({ id }) {
 }
 
 async function RealArtist({ id, query }) {
+  const { country, region } = marketQuery(query);
+  const market = { country, region };
   const [result, nicheResult] = await Promise.all([
     getRealModule(id, ""),
     intelligenceRequest(`/real/niche/artists/${encodeURIComponent(id)}`),
@@ -194,10 +69,11 @@ async function RealArtist({ id, query }) {
   const history = able ? await getRealHistory(id, dataMode, asOf, offset) : null;
   const cutoff = history?.data?.as_of ?? asOf;
   const prefix = streaming ? "" : "public-interest/";
-  const [trend, forecast] = await Promise.all([
+  const [trend, forecast, fit] = await Promise.all([
     able ? getRealModule(id, prefix + "intelligence", { as_of: cutoff }) : null,
     query.horizon && able && profile.capabilities[forecastKey]?.status === "available"
       ? getRealModule(id, prefix + "forecast", { as_of: cutoff, horizon_days: horizon }, { forecast: true }) : null,
+    niche ? intelligenceRequest(`/real/market/niche/${encodeURIComponent(id)}`, marketParameters(market)) : null,
   ]);
   const matchingForecast = forecast?.data && cutoff && forecast.data.as_of !== cutoff
     ? { status: "unavailable", reason: "Forecast returned a different historical cutoff. Retry the analysis." } : forecast;
@@ -211,7 +87,7 @@ async function RealArtist({ id, query }) {
   const series = chartPoints(history?.data?.items ?? [], predictions, { cutoff, metric, provenance });
   const trends = streaming ? trend?.data?.trend : trend?.data;
   const view = (params = {}) => `/discover/${id}?${new URLSearchParams({ mode: dataMode, ...(cutoff ? { asOf: cutoff } : {}),
-    ...(offset ? { offset: String(offset) } : {}), ...params })}`;
+    ...(offset ? { offset: String(offset) } : {}), ...(country ? { country } : {}), ...(region ? { region } : {}), ...params })}`;
   const { musicbrainz, wikidata } = profile.artist.provider_ids;
   const metadata = [profile.artist.artist_type, profile.artist.disambiguation].filter(Boolean).join(" · ");
   return <ArtistProfile artist={artist}>
@@ -223,13 +99,15 @@ async function RealArtist({ id, query }) {
       {wikidata && <a href={`https://www.wikidata.org/wiki/${wikidata}`}>Wikidata {wikidata}</a>}
     </p>
     <nav className="profile-actions" aria-label="Real artist metrics">
-      <Link className={streaming ? "secondary-button" : "primary-button"} href={`/discover/${id}`}>Wikipedia pageviews</Link>
-      <Link className={streaming ? "primary-button" : "secondary-button"} href={`/discover/${id}?mode=real_streaming`}>Authorized music data</Link>
+      <Link className={streaming ? "secondary-button" : "primary-button"} href={marketHref(`/discover/${id}`, market)}>Wikipedia pageviews</Link>
+      <Link className={streaming ? "primary-button" : "secondary-button"} href={marketHref(`/discover/${id}`, { ...market, mode: "real_streaming" })}>Authorized music data</Link>
       <Link className="secondary-button" prefetch={false}
         href={`/studio?artist=${id}${cutoff ? `&asOf=${cutoff}` : ""}`}>Interpret in AI Studio</Link>
+      {niche && <Link className="secondary-button" href={marketHref("/recommendations", { ...market, artist: id })}>View scouting recommendations</Link>}
       {niche && <Link className="secondary-button" prefetch={false}
         href={`/label?artist=${encodeURIComponent(id)}`}>Simulate a hypothetical campaign</Link>}
     </nav>
+    {niche && <ArtistMarketFit result={fit} id={id} country={country} region={region} />}
     {niche && <NicheProfile record={niche} />}
     {(musicbrainz || wikidata) && <Suspense fallback={<p role="status">Loading ListenBrainz statistics…</p>}>
       <ListeningStats id={id} />
@@ -264,7 +142,6 @@ async function RealArtist({ id, query }) {
       <ul>{trends.limitations.map((line) => <li key={line}>{line}</li>)}</ul>
     </section>}
     {able && !trends && <section className="panel"><h2>Trend indicators</h2><DataState result={trend} href={view()} /></section>}
-    <p className="tool-note">Breakout scoring requires a validated model for the available metric.</p>
   </ArtistProfile>;
 }
 
@@ -272,10 +149,10 @@ async function ProfileData({ params, searchParams }) {
   await requirePlatformSession();
   const [{ id }, query] = await Promise.all([params, searchParams]);
   if (realId(id)) return <RealArtist id={id} query={query} />;
-  if (syntheticId(id)) return <SyntheticArtist id={id} query={query} />;
   notFound();
 }
 
 export default function ProfilePage({ params, searchParams }) {
   return <Suspense fallback={<Loading />}><ProfileData params={params} searchParams={searchParams} /></Suspense>;
 }
+

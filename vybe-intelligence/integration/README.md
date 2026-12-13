@@ -1,6 +1,6 @@
 # VYBE Intelligence frontend integration
 
-Use the [OpenAPI contract](openapi.json) and import the types from [types.ts](types.ts). All artist and metric values are generated. The example files are FastAPI TestClient responses using the committed synthetic dataset.
+Use the [OpenAPI contract](openapi.json) and import the types from [types.ts](types.ts). The examples for the original catalog routes use the committed synthetic dataset. The `/real` routes report independently sourced observations and availability.
 
 | GET path relative to the API base URL | Type | Example |
 | --- | --- | --- |
@@ -323,7 +323,22 @@ Real-artist routes live under `/real` and never mix with the synthetic catalog. 
 | `/dataset/coverage` | Dataset status, revision, coverage and limitations |
 | `/system/capabilities` | Dataset status only |
 
-Render by `capabilities[...].status` and `reason`, never by guessing from missing fields. A search hit is identity metadata only: `historical_data_available` is false until an authorized export is imported. When `match_status` is `candidate` or `ambiguous` is true, ask the user to choose. Forecasts have no intervals (`no_real_data_calibration`) and no measured real-world accuracy; never show synthetic holdout scores beside them. Lifecycle, breakout, similarity, market and recommendations are unavailable for real artists. Examples `examples/real_*.json` show the state with no dataset configured.
+Render by `capabilities[...].status` and `reason`, never by guessing from missing fields. A search hit is identity metadata only: `historical_data_available` is false until an authorized export is imported. When `match_status` is `candidate` or `ambiguous` is true, ask the user to choose. Forecasts have no intervals (`no_real_data_calibration`) and no measured real-world accuracy; never show synthetic holdout scores beside them. Lifecycle, breakout, similarity and recommendation models from the original catalog remain unavailable for real artists. Examples `examples/real_*.json` show the state with no authorized dataset configured.
+
+### Observed popularity and niche comparison
+
+| GET path | Response |
+| --- | --- |
+| `/real/market/trends?country=RO&limit=20` | `RealMarketTrends` |
+| `/real/market/opportunities?country=RO&artist_country=RO&limit=24&offset=0` | `RealMarketOpportunities` |
+| `/real/market/niche/{artist_id}?country=RO` | `RealNicheMarketFit` |
+| `/real/niche/catalog-summary` | `NicheCatalogSummary` |
+
+The popularity benchmark uses the latest completed monthly ListenBrainz chart, capped at 1,000 artist entries, and supplements it with recognized MusicBrainz genre tags and artist areas. Counts are listens submitted by the worldwide ListenBrainz community. Artist rows keep their original chart rank after filtering or removing explicitly spoken-audio entries. Assign the underlying listen count to each recognized genre independently. Genre totals overlap and represent listens attributed through artist tags rather than a recording-level genre census. Show the observed period, source, and available genre coverage beside the rankings. [ListenBrainz statistics](https://listenbrainz.readthedocs.io/en/latest/users/api/statistics.html#get--1-stats-sitewide-artists) · [MusicBrainz metadata](https://listenbrainz.readthedocs.io/en/latest/users/api/metadata.html#get--1-metadata-artist-)
+
+`country` is a two-letter code and `region` is a supported catalog region name. They select reference artists by origin, never by listener location. The service uses a country or regional reference only with at least five artists having recognized genres and non-zero listens. It falls back from the requested country to its region, then to the worldwide chart. `benchmark_scope`, `benchmark_country`, `benchmark_region` and `reason` expose the selected cohort and any fallback. `artist_country` and `artist_region` filter only the niche candidates. `limit` ranges from 1 to 50.
+
+The versioned `genre-listen-share-v1` score is the percentage of listens among genre-tagged reference artists attributable to artists sharing at least one normalized genre with the candidate. A matched reference artist counts once, even when several genres overlap. Missing niche genres or reference coverage produce a null score. A candidate with tags and no overlap gets 0. This is a market-fit comparison, not a forecast or a measurement of the candidate's popularity. Candidate cumulative ListenBrainz counts, Wikipedia pageview growth and verified catalog metadata remain separately attributed evidence. The list compares every eligible verified niche artist before pagination; the compact catalog route supplies profile summaries for all eligible niche artists without contacting external providers.
 
 To enable history, set `REAL_DATASET_DIR` to a collector export whose sources grant storage and handoff (see `docs/development.md`).
 

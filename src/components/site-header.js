@@ -12,6 +12,7 @@ import { useAuth } from "./auth-provider";
 import { useArtistSelection } from "./artist-selection";
 import { useWorkspaceProfile } from "./profile-provider";
 import { ThemeToggle } from "./workspace-theme";
+import BrandMark from "./brand-mark";
 import { selectedArtistHref } from "@/lib/intelligence-values";
 import { endSession } from "@/lib/auth-session-client";
 
@@ -44,7 +45,7 @@ function workspaceFor(pathname) {
 }
 
 function Brand() {
-  return <span className="brand"><span className="brand-symbol" aria-hidden="true">✦</span><strong>vybe<span>.</span></strong></span>;
+  return <span className="brand"><BrandMark /><strong>vybe<span>.</span></strong></span>;
 }
 
 function WorkspaceLink({ item, pathname, onClick, className }) {

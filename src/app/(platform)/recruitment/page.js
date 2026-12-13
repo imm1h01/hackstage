@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import Recruitment from "@/components/recruitment";
 import { ToolHeader } from "@/components/intelligence-tools";
-import { artistId, asStudioArtist, sharedLabCatalog } from "@/lib/lab-catalog";
+import { artistId, sharedLabCatalog } from "@/lib/lab-catalog";
+import { getRealProfile } from "@/lib/intelligence";
+import { realId } from "@/lib/intelligence-http";
 import { requirePlatformSession } from "@/lib/require-session";
 import Loading from "../loading";
 
@@ -11,10 +13,13 @@ export const instant = false;
 async function RecruitmentContent({ searchParams }) {
   const [session, query] = await Promise.all([requirePlatformSession(), searchParams]);
   const initialId = artistId(query.artist);
-  const artists = (await sharedLabCatalog(session.uid)).map((artist) => {
-    const { id, name, genre, country, breakout_score, metrics } = asStudioArtist(artist);
-    return { id, name, genre, country, breakout_score, metrics, source: artist.source, synthetic: artist.synthetic };
-  });
+  const [artists, profile] = await Promise.all([
+    sharedLabCatalog(), realId(initialId) ? getRealProfile(initialId) : null,
+  ]);
+  if (profile?.artist.match_status === "verified_identity" && !artists.some(({ id }) => id === initialId)) {
+    const { name, genre, country } = profile.artist;
+    artists.unshift({ id: initialId, name, genre, country });
+  }
   return <Recruitment key={`${session.uid}:${initialId}`} artists={artists} initialId={initialId} uid={session.uid} />;
 }
 

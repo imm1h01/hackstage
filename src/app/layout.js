@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "VYBE — The Breakout Lab",
   description: "Discover emerging artists and track the music trends that move them.",
-  icons: { icon: "/vybe.svg" },
+  icons: { icon: { url: "/vybe-logo.jpg", type: "image/jpeg" } },
 };
 
 export default function RootLayout({ children }) {

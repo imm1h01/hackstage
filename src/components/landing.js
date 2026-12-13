@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowDownIcon, ArrowUpRightIcon, ChartLineUpIcon, FlaskIcon, MagnifyingGlassIcon, WaveformIcon } from "@phosphor-icons/react/ssr";
 import { authHref } from "@/lib/auth-routes";
 import { DotMatrix, HeroAurora, LandingMotion, MorphDisplay, RecordEffects, RepelWordmark, ScrollBasedVelocity } from "./landing-effects";
-import ModuleShowcase from "./landing-showcase";
+import ReleaseShowcase from "./landing-showcase";
 import PublicHeader from "./public-header";
 import styles from "./landing.module.css";
 
@@ -83,7 +83,7 @@ export default function Landing() {
     <main id="introduction" tabIndex={-1}>
       <Hero />
       <ScrollBasedVelocity />
-      <ModuleShowcase />
+      <ReleaseShowcase />
       <Workflow />
     </main>
     <footer className={styles.footer}>

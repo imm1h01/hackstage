@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { ArrowUpRightIcon, BookmarkSimpleIcon, MagnifyingGlassIcon, ScalesIcon, UsersThreeIcon } from "@phosphor-icons/react";
 import { rankCandidates, readPipeline, recruitmentSignals as signals, recruitmentStages as stages, toggleComparison, updatePipeline } from "@/lib/recruitment";
+import { marketName } from "@/lib/market-preference";
 
-const format = (value) => Number.isFinite(value) ? `${value}/100` : "—";
+const count = new Intl.NumberFormat("en", { maximumFractionDigits: 1 });
+const format = (value, signed) => Number.isFinite(value) ? (signed && value > 0 ? "+" : "") + count.format(value) : "—";
 const storageEvent = "vybe:recruitment-change";
 const emptySnapshot = () => "[]";
 const pageSize = 12;
@@ -25,23 +27,23 @@ function Comparison({ artists, onClear }) {
     <div className="recruitment-head"><h2 id="recruitment-comparison"><ScalesIcon size={20} weight="duotone" /> Compare artists</h2>
       <button type="button" className="text-link" onClick={onClear}>Clear comparison</button></div>
     <div className="recruitment-table" role="region" aria-label="Artist comparison" tabIndex={0}><table>
-      <thead><tr><th scope="col">Signal</th>{artists.map(({ id, name, synthetic }) =>
-        <th scope="col" key={id}>{name}{synthetic && <small>Demo data</small>}</th>)}</tr></thead>
-      <tbody>{signals.map(([label, score]) => <tr key={label}>
-        <th scope="row">{label}</th>{artists.map((artist) => <td key={artist.id}>{format(score(artist))}</td>)}
+      <thead><tr><th scope="col">Signal</th>{artists.map(({ id, name }) =>
+        <th scope="col" key={id}>{name}</th>)}</tr></thead>
+      <tbody>{signals.map(([label, score, signed]) => <tr key={label}>
+        <th scope="row">{label}</th>{artists.map((artist) => <td key={artist.id}>{format(score(artist), signed)}</td>)}
       </tr>)}</tbody>
     </table></div>
   </section>;
 }
 
 function Candidate({ artist, entry, compared, canCompare, onCompare, onShortlist, onUpdate }) {
-  const { id, name, country, genre, source, synthetic } = artist;
+  const { id, name, country, genre } = artist;
   const reference = encodeURIComponent(id);
   return <article className="panel recruitment-candidate">
     <div className="recruitment-head"><div>
-      <p className="eyebrow">{[genre, country].filter(Boolean).join(" · ")}</p><h3>{name}</h3>
-    </div>{synthetic && <span className="demo-label">Demo data</span>}</div>
-    <dl>{signals.map(([label, score]) => <div key={label}><dt>{label}</dt><dd>{format(score(artist))}</dd></div>)}</dl>
+      <p className="eyebrow">{[genre, marketName(country)].filter(Boolean).join(" · ")}</p><h3>{name}</h3>
+    </div></div>
+    <dl>{signals.map(([label, score, signed]) => <div key={label}><dt>{label}</dt><dd>{format(score(artist), signed)}</dd></div>)}</dl>
     <div className="lab-draft-actions">
       <button type="button" className="secondary-button" aria-label={`Shortlist ${name}`} aria-pressed={!!entry} onClick={onShortlist}
         title={entry ? "Remove from shortlist" : "Add to shortlist"}>
@@ -58,7 +60,7 @@ function Candidate({ artist, entry, compared, canCompare, onCompare, onShortlist
         placeholder="Next step or conversation details" onChange={(event) => onUpdate({ note: event.target.value })} /></label>
     </div>}
     <div className="lab-draft-actions">
-      {source === "discover" && <Link className="text-link" href={`/discover/${reference}`}>Artist profile <ArrowUpRightIcon size={13} /></Link>}
+      <Link className="text-link" href={`/discover/${reference}`}>Artist profile <ArrowUpRightIcon size={13} /></Link>
       <Link className="text-link" href={`/label?artist=${reference}`}>Test in Simulator <ArrowUpRightIcon size={13} /></Link>
     </div>
   </article>;
@@ -109,10 +111,11 @@ export default function Recruitment({ artists, initialId, uid }) {
           <optgroup label="Shortlist stages">{stages.map((stage) => <option key={stage}>{stage}</option>)}</optgroup>
         </select></label>
         <label>Sort by<select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); }}>
-          {signals.map(([label], index) => <option key={label} value={index}>{index === 4 ? "Lowest saturation risk" : label}</option>)}
+          {signals.map(([label], index) => <option key={label} value={index}>{label}</option>)}
         </select></label>
       </div>
       <p className="lab-muted" role="status">{results.length} {results.length === 1 ? "match" : "matches"} · Compare up to 3 artists · Shortlist saved in this browser</p>
+      <p className="lab-muted">ListenBrainz counts reflect its own community. Wikipedia views measure public interest.</p>
       {error && <p className="tool-note lab-error" role="alert">{error}</p>}
     </section>
     <Comparison artists={comparison} onClear={() => setSelection([])} />

@@ -18,6 +18,9 @@ test("Studio maps supported channels to whole euros and refuses unsafe handoffs"
   assert.equal(handoff.plan.live_events, 34);
   assert.equal(planTotal(handoff.plan), 101);
   assert.deepEqual(readHandoff(JSON.stringify(handoff)), handoff);
+  const real = { ...brief, artist_ref: { id: "vybe-real-wd-Q42", source: "real" } };
+  assert.deepEqual(readHandoff(JSON.stringify(makeHandoff(strategy, real))).artist_ref, real.artist_ref);
+  assert.throws(() => makeHandoff(strategy, { ...brief, artist_ref: { ...real.artist_ref, source: "discover" } }), /artist reference/);
   assert.equal(readHandoff(JSON.stringify({ ...handoff, plan: { ...handoff.plan, social_media: -1 } })), null);
   assert.throws(() => makeHandoff(strategy, { ...brief, campaign: { budget: 100001, duration_days: 8 } }), /whole-euro/);
   assert.throws(() => makeHandoff(strategy, { ...brief, campaign: { budget: 100, duration_days: 85 } }), /84 days/);

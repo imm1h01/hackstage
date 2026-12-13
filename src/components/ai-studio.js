@@ -8,6 +8,7 @@ import {
 import { CHANNELS } from "@/features/ai-studio/contracts";
 import { handoffKey, makeHandoff } from "@/lib/lab-transfer";
 import { SelectedArtist } from "./artist-selection";
+import { useWorkspaceProfile } from "./profile-provider";
 import styles from "./ai-studio.module.css";
 
 const sectionTitles = {
@@ -21,7 +22,7 @@ const extraActions = {
 };
 const defaults = {
   objective: "Launch a new single", budget: "6000", duration: "28", releaseType: "Single",
-  market: "", audience: "", channels: ["organic_social", "short_form_content", "playlist_promotion", "live_activations"],
+  market: null, audience: "", channels: ["organic_social", "short_form_content", "playlist_promotion", "live_activations"],
 };
 const label = (name) => CHANNELS[name]?.label ?? name.replaceAll("_", " ");
 const money = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: 2 });
@@ -33,7 +34,6 @@ const steps = [
   { title: "Review", description: "Check the brief before generating your strategy." },
 ];
 const reviewStep = steps.length - 1;
-const sourceNames = { label: "Label catalog", real: "Wikipedia pageviews", discover: "Synthetic Discover" };
 
 function stepError(step, form, artist) {
   if (step === 0) {
@@ -121,7 +121,9 @@ function ArtistAnalysis({ analysis, meta }) {
 
 export default function AIStudio({ artists, initialId, asOf, uid }) {
   const router = useRouter();
-  const [form, setForm] = useState({ ...defaults, artistId: artists.some(({ id }) => id === initialId) ? initialId : "" });
+  const { profile } = useWorkspaceProfile();
+  const [input, setForm] = useState({ ...defaults, artistId: artists.some(({ id }) => id === initialId) ? initialId : "" });
+  const form = { ...input, market: input.market ?? profile?.primaryMarket ?? "" };
   const [step, setStep] = useState(0);
   const [concepts, setConcepts] = useState(null);
   const [selectedConcept, setSelectedConcept] = useState(null);
@@ -154,7 +156,7 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
   const storeKey = `vybe:studio-draft:${uid}`;
   const evidence = result?.strategy?.artist_analysis?.source?.intelligence;
   const selection = evidence ?? (currentArtist && currentArtist.source !== "label" ? {
-    artistId: currentArtist.id, name: currentArtist.name, dataMode: currentArtist.dataMode ?? "synthetic",
+    artistId: currentArtist.id, name: currentArtist.name, dataMode: currentArtist.dataMode ?? "real_metadata",
     providerIds: currentArtist.providerIds, capabilities: currentArtist.capabilities,
     asOf: currentArtist.id === initialId ? asOf : undefined,
   } : null);
@@ -313,7 +315,7 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
           <div className={styles.fields}>
             <label>Artist<select required value={form.artistId} onChange={(event) => change("artistId", event.target.value)}>
               <option value="">Select an artist</option>
-              {artists.map(({ id, name, genre, source }) => <option value={id} key={id}>{name}{genre && ` · ${genre}`} ({sourceNames[source] ?? "Discover"})</option>)}
+              {artists.map(({ id, name, genre }) => <option value={id} key={id}>{name}{genre && ` · ${genre}`}</option>)}
             </select></label>
             <label>Release type<select value={form.releaseType} onChange={(event) => change("releaseType", event.target.value)}>
               {["Single", "EP", "Album", "Catalog campaign"].map((item) => <option key={item}>{item}</option>)}
@@ -325,7 +327,8 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
             <label><span>Target audience <small>Optional</small></span><input maxLength={300} value={form.audience} placeholder="e.g. Indie pop listeners and live music fans"
               onChange={(event) => change("audience", event.target.value)} /></label>
           </div>
-          {currentArtist && <p className="tool-note">{currentArtist.name} · Breakout {currentArtist.breakout_score ?? "N/A"} · {currentArtist.synthetic ? "Synthetic source data" : sourceNames[currentArtist.source] ?? "Catalog source data"}</p>}
+          {currentArtist && <p className="tool-note">{currentArtist.name} · {currentArtist.dataMode === "real_public_interest"
+            ? "Verified identity and public-interest history" : "Verified catalog information"}</p>}
         </>}
         {step === 1 && <div className={styles.fields}>
           <label>Budget (€)<input required type="number" min="0" max="100000" step="1" value={form.budget} onChange={(event) => change("budget", event.target.value)} /></label>
@@ -364,8 +367,7 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
         <h2 id="strategy-title" ref={resultHeading} tabIndex={-1}>{result.strategy.identity.name}</h2><p>{result.strategy.identity.tagline}</p>
         {result.meta.disclosure && <p className="tool-note">{result.meta.disclosure}</p>}
         <div className="lab-draft-actions">
-          {result.brief.artist_ref.source === "real" ? <span className="tool-note">Simulator transfer is available for synthetic artist plans.</span>
-            : <button type="button" className="primary-button" onClick={transfer} disabled={!!busy}>Review in Label Simulator <ArrowUpRightIcon size={16} /></button>}
+          <button type="button" className="primary-button" onClick={transfer} disabled={!!busy}>Review in Label Simulator <ArrowUpRightIcon size={16} /></button>
           {Object.entries(extraActions).map(([action, name]) => <button className="secondary-button" type="button" key={action} disabled={!!busy} onClick={() => buildExtra(action)}>{name}</button>)}
         </div>
       </header>

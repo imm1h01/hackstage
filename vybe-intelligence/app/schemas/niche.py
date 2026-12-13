@@ -74,6 +74,7 @@ class NicheArtist(DatasetRecord):
     area: str | None = None
     region: str
     genres: list[str] = Field(default_factory=list)
+    genre_sources: dict[str, list[str]] = Field(default_factory=dict)
     releases: list[VerifiedRelease] = Field(min_length=1)
     platforms: dict[str, PlatformLink | None]
     platform_coverage: Literal["complete", "partial"]

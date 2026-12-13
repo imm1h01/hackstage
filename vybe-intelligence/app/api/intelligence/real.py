@@ -7,10 +7,13 @@ from pydantic import StringConstraints
 from app.api.intelligence.artists import Offset
 from app.api.intelligence.features import AsOf, WindowDays
 from app.api.intelligence.forecasting import Horizon
+from app.api.intelligence.real_market import create_real_market_router
 from app.data.listenbrainz import ListenBrainz
+from app.data.popular_charts import PopularCharts
 from app.intelligence.forecasting.statistical import ETS_MINIMUM_DAYS
 from app.intelligence.public_interest import PublicInterestService
 from app.intelligence.real import IdentityUnavailable, RealCatalog, capability, wikidata_metadata
+from app.intelligence.real_market import RealMarket
 from app.schemas.artists import ErrorResponse
 from app.schemas.features import AnalysisWindow
 from app.schemas.forecasting import ForecastHorizon
@@ -34,6 +37,7 @@ from app.schemas.real import (
     RealProfile,
     RealSearch,
 )
+from app.schemas.real_market import NicheCatalogSummary, NicheCatalogSummaryArtist
 from vybe_collector.contract import DiscoveredArtistId
 from vybe_collector.export import RealDataset
 
@@ -51,6 +55,9 @@ def create_real_router(
     catalog: RealCatalog, interest: PublicInterestService, listening: ListenBrainz
 ) -> APIRouter:
     router = APIRouter(prefix="/real", tags=["Real Artist Intelligence"])
+    router.include_router(
+        create_real_market_router(RealMarket(PopularCharts(listening.user_agent), catalog.niche))
+    )
     workers = BoundedSemaphore(2)
 
     def resolve(artist_id: str) -> tuple[RealIdentity, RealDataset | None]:
@@ -118,6 +125,27 @@ def create_real_router(
         if catalog.niche and (record := catalog.niche.find(artist_id)):
             return record
         raise HTTPException(404, "Underground catalog artist not found")
+
+    @router.get("/niche/catalog-summary")
+    def niche_catalog_summary() -> NicheCatalogSummary:
+        rows = catalog.niche.records() if catalog.niche else []
+        return NicheCatalogSummary(
+            items=[
+                NicheCatalogSummaryArtist(
+                    id=row.artist.artist_id,
+                    name=row.artist.name,
+                    genre=row.artist.genre or (row.genres[0] if row.genres else None),
+                    country=row.artist.country,
+                    dataMode="real_public_interest" if row.observed_days else "real_metadata",
+                    verifiedReleases=sum(release.music_verified for release in row.releases),
+                    listeners=row.visibility.unique_listeners,
+                    pageviewGrowth=row.observed_growth.gain_daily_views
+                    if row.observed_growth
+                    else None,
+                )
+                for row in rows
+            ]
+        )
 
     @router.get("/artists/{artist_id}", responses=NOT_FOUND)
     def artist(artist_id: DiscoveredArtistId) -> RealProfile:

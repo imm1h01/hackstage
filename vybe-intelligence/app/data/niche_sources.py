@@ -9,12 +9,16 @@ import httpx
 
 from app.data.listenbrainz import count
 from app.data.musicbrainz import MusicBrainz, mbid, wikipedia_title
-from app.data.niche_catalog import CORE_PLATFORMS
+from app.data.niche_catalog import CORE_PLATFORMS, fold
+from app.data.wikidata import QID
 from app.schemas.niche import CommunityVisibility, NicheArtist, PlatformLink, VerifiedRelease
 
 LB_ROOT = "https://api.listenbrainz.org/1"
 REGIONS = {
-    "Europe": "RO PL PT SE UA FI CZ GR RS NL NO DE GB FR ES IT BE AT CH DK IE HU BG HR SK SI LT LV EE IS RU BY MD",
+    "Europe": (
+        "RO PL PT SE UA FI CZ GR RS NL NO DE GB FR ES IT BE AT CH DK IE HU "
+        "BG HR SK SI LT LV EE IS RU BY MD"
+    ),
     "North America": "CA US",
     "South America": "BR AR CL CO PE UY VE EC BO PY",
     "Asia": "JP KR ID IN PH TH TW MY VN TR GE KZ CN HK SG LK PK BD NP IL LB IR AM AZ MN",
@@ -126,21 +130,95 @@ class ListenBrainzBatch:
         return {
             row["artist_mbid"]: row
             for row in self._list("/popularity/artist", body={"artist_mbids": identifiers})
-            if row.get("artist_mbid") in identifiers
+            if isinstance(row, dict) and row.get("artist_mbid") in identifiers
         }
 
-    def metadata(self, identifiers: list[str]) -> dict[str, dict]:
+    def metadata(
+        self, identifiers: list[str], fields: str = "artist release_group tag"
+    ) -> dict[str, dict]:
         return {
             row["artist_mbid"]: row
             for row in self._list(
                 "/metadata/artist/",
                 params={
                     "artist_mbids": ",".join(identifiers),
-                    "inc": "artist release_group",
+                    "inc": fields,
                 },
             )
-            if row.get("artist_mbid") in identifiers
+            if isinstance(row, dict) and row.get("artist_mbid") in identifiers
         }
+
+
+def listenbrainz_genres(payload: dict, identifier: str) -> list[str]:
+    """Keep only tags mapped to MusicBrainz's genre vocabulary for the exact artist."""
+    tagged = payload.get("tag")
+    tags = tagged.get("artist") if isinstance(tagged, dict) else None
+    if not isinstance(tags, list):
+        return []
+    ordered = []
+    for tag in tags:
+        if not isinstance(tag, dict):
+            continue
+        name, votes = tag.get("tag"), count(tag.get("count"))
+        if (
+            tag.get("artist_mbid", identifier) == identifier
+            and mbid(tag.get("genre_mbid"))
+            and isinstance(name, str)
+            and name.strip()
+            and votes
+        ):
+            ordered.append((votes, name.strip()))
+    ordered.sort(key=lambda vote: (-vote[0], fold(vote[1])))
+    return [name for _, name in ordered[:12]]
+
+
+def claim_values(entity: dict, property_id: str) -> list:
+    rows = (entity.get("claims") or {}).get(property_id) or []
+    ranked = [row for row in rows if isinstance(row, dict) and row.get("rank") != "deprecated"]
+    preferred = [row for row in ranked if row.get("rank") == "preferred"]
+    return [
+        (row.get("mainsnak", {}).get("datavalue") or {}).get("value") for row in preferred or ranked
+    ]
+
+
+def wikidata_genre_ids(entity: dict, identifier: str) -> list[str]:
+    """Use genre statements from the item linked to the artist by MusicBrainz."""
+    musicbrainz_ids = {
+        matched for value in claim_values(entity, "P434") if (matched := mbid(value))
+    }
+    if musicbrainz_ids and musicbrainz_ids != {identifier}:
+        return []
+    return list(
+        dict.fromkeys(
+            qid
+            for value in claim_values(entity, "P136")
+            if isinstance(value, dict)
+            and isinstance(qid := value.get("id"), str)
+            and QID.fullmatch(qid)
+        )
+    )[:12]
+
+
+def merge_genres(row: NicheArtist, names: list[str], source: str) -> bool:
+    if not names:
+        return False
+    previous = row.genres.copy(), {key: value.copy() for key, value in row.genre_sources.items()}
+    if not row.genres and row.artist.genre:
+        row.genres.append(row.artist.genre)
+    known = {fold(name): name for name in row.genres}
+    for raw in names:
+        name = " ".join(raw.split())
+        if not name or len(name) > 100:
+            continue
+        key = fold(name)
+        if key not in known:
+            known[key] = name
+            row.genres.append(name)
+        sources = row.genre_sources.setdefault(known[key], [])
+        if source not in sources:
+            sources.append(source)
+    row.artist.genre = row.genres[0] if row.genres else None
+    return previous != (row.genres, row.genre_sources)
 
 
 def visibility(payload: dict | None, now: datetime) -> CommunityVisibility | None:
@@ -292,12 +370,17 @@ def verify_music(source: MusicBrainz, rows: list[NicheArtist]) -> list[NicheArti
             identifiers = {
                 credit.get("artist", {}).get("id") for credit in evidence.get("artist-credit", [])
             }
-            official = next((
-                item["id"] for item in evidence.get("releases", [])
-                if item.get("status", "").casefold() == "official" and mbid(item.get("id"))
-            ), None)
+            official = next(
+                (
+                    item["id"]
+                    for item in evidence.get("releases", [])
+                    if item.get("status", "").casefold() == "official" and mbid(item.get("id"))
+                ),
+                None,
+            )
             if (
-                not official or secondary_types & NON_MUSIC_TYPES
+                not official
+                or secondary_types & NON_MUSIC_TYPES
                 or row.artist.provider_ids["musicbrainz"] not in identifiers
             ):
                 continue

@@ -9,10 +9,10 @@ import {
 } from "@phosphor-icons/react";
 import styles from "./label-simulator.module.css";
 import { handoffKey, readHandoff } from "@/lib/lab-transfer";
+import { marketName } from "@/lib/market-preference";
 
 const money = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const quantity = new Intl.NumberFormat("en-IE");
-const compact = new Intl.NumberFormat("en-IE", { notation: "compact", maximumFractionDigits: 1 });
 const euro = (value) => money.format(value);
 const signedEuro = (value) => `${value > 0 ? "+" : ""}${euro(value)}`;
 const percent = (value) => `${quantity.format(value)}%`;
@@ -20,15 +20,13 @@ const channels = [
   ["social_media", "Social media", GlobeHemisphereWestIcon], ["playlist_promotion", "Playlists", MusicNotesIcon],
   ["influencer_marketing", "Creators", SpeakerHighIcon], ["live_events", "Live events", MicrophoneStageIcon],
 ];
-const startA = { social_media: 1800, playlist_promotion: 1200, influencer_marketing: 1000, live_events: 2000, weeks: 12 };
-const startB = { social_media: 0, playlist_promotion: 0, influencer_marketing: 0, live_events: 6000, weeks: 12 };
+const emptyPlan = { social_media: 0, playlist_promotion: 0, influencer_marketing: 0, live_events: 0, weeks: 4 };
 const sum = (plan) => channels.reduce((total, [key]) => total + Number(plan[key]), 0);
 const campaignSteps = ["Artist & timing", "Channel budgets", "Review"];
 
-async function request(operation, signal, preferredArtist, asOf) {
+async function request(operation, signal, preferredArtist) {
   const query = new URLSearchParams();
   if (preferredArtist) query.set("artist", preferredArtist);
-  if (asOf) query.set("asOf", asOf);
   const response = await fetch(`/api/simulator${query.size ? "?" + query : ""}`, {
     cache: "no-store",
     method: operation ? "POST" : "GET",
@@ -41,7 +39,7 @@ async function request(operation, signal, preferredArtist, asOf) {
   return result;
 }
 
-function useSimulator(preferredArtist, asOf) {
+function useSimulator(preferredArtist) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -52,7 +50,7 @@ function useSimulator(preferredArtist, asOf) {
 
   useEffect(() => {
     const controller = new AbortController();
-    request(null, controller.signal, preferredArtist, asOf).then((result) => {
+    request(null, controller.signal, preferredArtist).then((result) => {
       if (!controller.signal.aborted) { setData(result); setError(""); }
     }).catch((failure) => {
       if (!controller.signal.aborted) setError(failure.message);
@@ -60,7 +58,7 @@ function useSimulator(preferredArtist, asOf) {
       if (!controller.signal.aborted) setLoading(false);
     });
     return () => controller.abort();
-  }, [attempt, preferredArtist, asOf]);
+  }, [attempt, preferredArtist]);
 
   function reload() {
     setLoading(true);
@@ -86,7 +84,7 @@ function useSimulator(preferredArtist, asOf) {
       return result;
     } catch (failure) {
       if (failure.status === 409) {
-        try { setData(await request(null, undefined, preferredArtist, asOf)); } catch {}
+        try { setData(await request(null, undefined, preferredArtist)); } catch {}
       }
       setError(failure.message);
       return null;
@@ -171,31 +169,25 @@ function SeasonObjectives({ season }) {
   </aside>;
 }
 
-function ArtistMarket({ artists, label, busy, signArtist, planArtist, preferredArtist }) {
+function ArtistMarket({ artists, label, planArtist, preferredArtist }) {
   const ordered = [...artists].sort((a, b) => Number(b.id === preferredArtist) - Number(a.id === preferredArtist));
   return <section className={styles.panel}>
-    <header className={styles.panelHead}><div><p className={styles.kicker}>A&R</p><h2>Artist market</h2></div><UsersThreeIcon size={24} weight="duotone" /></header>
-    {!artists.length && <p className={styles.muted}>The artist catalog is empty.</p>}
-    <div className={styles.artistGrid}>{ordered.map((artist, index) => {
-      const signed = label.signed_artists.some(({ id }) => id === artist.id);
-      const affordable = artist.signing_cost <= label.available_budget;
+    <header className={styles.panelHead}><div><h2>Artist market</h2><p className={styles.muted}>Verified artists for campaign scenarios</p></div>
+      <Link href="/discover" className="text-link">Browse full catalog <ArrowUpRightIcon size={14} /></Link>
+    </header>
+    {!artists.length && <p className={styles.muted}>The artist catalog is currently unavailable.</p>}
+    <div className={styles.artistGrid}>{ordered.map((artist) => {
+      const signed = label.signed_artists.find(({ id }) => id === `scenario-${artist.id}`);
       return <article className={styles.artist} key={artist.id}>
-        <div className={styles.artistCover} style={{ "--cover-hue": [261, 319, 81, 234, 40, 167][index % 6] }}>
-          <span aria-hidden="true">{Array.from(artist.name)[0]}</span><span className={styles.score}>Breakout <strong>{artist.breakout_score}</strong></span>
-        </div>
         <div className={styles.artistBody}>
-          <h3>{artist.name}</h3><p className={styles.muted}>{artist.genre} · {artist.country}</p>
-          <span className={styles.listeners}><UsersThreeIcon size={16} weight="duotone" /> {compact.format(artist.monthly_listeners)}
-            {artist.source === "discover" ? " starting virtual listeners" : " monthly listeners"}</span>
-          {artist.listenerDate && <p className={styles.muted}>Scenario seed from {artist.listenerDate}</p>}
-          <details className={styles.artistMetrics}><summary>Scouting metrics</summary><dl>{Object.entries(artist.metrics).map(([metric, value]) => (
-            <div key={metric}><dt>{metric.replaceAll("_", " ")}</dt><dd>{value}/100</dd></div>
-          ))}</dl></details>
-          {signed ? <button className="secondary-button" type="button" disabled={!!busy} onClick={() => planArtist(artist.id)}>Plan campaign <ArrowUpRightIcon size={15} /></button>
-            : <button className="primary-button" type="button" disabled={!!busy || !affordable}
-              aria-label={`Sign ${artist.name} for ${euro(artist.signing_cost)}`} onClick={() => signArtist(artist.id, artist.source, artist.asOf)}>
-              <PlusIcon size={16} /> {affordable ? `Sign · ${euro(artist.signing_cost)}` : "Insufficient budget"}
-            </button>}
+          <h3>{artist.name}</h3><p className={styles.muted}>{[artist.genre, marketName(artist.country)].filter(Boolean).join(" · ")}</p>
+          {Number.isFinite(artist.listeners) && <span className={styles.listeners}><UsersThreeIcon size={16} weight="duotone" />
+            {quantity.format(artist.listeners)} ListenBrainz listeners</span>}
+          {Number.isFinite(artist.verifiedReleases) && <p className={styles.muted}>{artist.verifiedReleases} listed releases</p>}
+          {signed ? <button className="secondary-button" type="button" onClick={() => planArtist(signed.id)}>Plan campaign <ArrowUpRightIcon size={15} /></button>
+            : <Link className="text-link" href={`/label?artist=${encodeURIComponent(artist.id)}#scenario-inputs`} prefetch={false}>
+              Set up scenario <ArrowUpRightIcon size={14} aria-hidden="true" />
+            </Link>}
         </div>
       </article>;
     })}</div>
@@ -272,9 +264,9 @@ function Forecast({ report }) {
 
 function CampaignDesk({ label, artistId, setArtistId, busy, act, openMarket, imported, headingRef }) {
   const [stage, setStage] = useState(0);
-  const [firstDefault, setFirstDefault] = useState(startA);
+  const [firstDefault, setFirstDefault] = useState(emptyPlan);
   const [firstImported, setFirstImported] = useState(imported ? { ...imported.plan, objective: imported.objective } : null);
-  const [second, setSecond] = useState(startB);
+  const [second, setSecond] = useState(emptyPlan);
   const [seed, setSeed] = useState("42");
   const [forecast, setForecast] = useState(null);
   const [confirmation, setConfirmation] = useState(null);
@@ -492,7 +484,7 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
   }, emptyHandoff);
   const candidate = readHandoff(rawHandoff);
   const handoff = candidate?.artist_ref.id === preferredArtist && candidate?.artist_ref.asOf === asOf ? candidate : null;
-  const game = useSimulator(preferredArtist, asOf);
+  const game = useSimulator(preferredArtist);
   const [active, setActive] = useState("market");
   const [artistId, setArtistId] = useState(preferredArtist ?? "");
   const [imported, setImported] = useState(null);
@@ -501,6 +493,7 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
   const focusCampaign = useRef(false);
   const label = game.data?.label;
   const hypothetical = game.data?.hypothetical;
+  const handoffArtistId = handoff?.artist_ref.source === "real" ? `scenario-${preferredArtist}` : preferredArtist;
   const week = label?.game_week;
 
   useEffect(() => {
@@ -550,7 +543,7 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
         setArtistId(game.data.signedHypotheticalId); setActive("campaigns");
       }}>Open simulated campaign</button>}
       {hypothetical && !label.signed_artists.some(({ id }) => id === `scenario-${hypothetical.id}`) &&
-        <section className={styles.panel}>
+        <section className={styles.panel} id="scenario-inputs">
           <h2>Hypothetical scenario for {hypothetical.name}</h2>
           <p>All game scores use the neutral assumption of 50 out of 100. Enter the audience size and signing cost for this simulation.</p>
           <form className="tool-form" onSubmit={async (event) => {
@@ -572,17 +565,16 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
       {handoff && <div className="tool-note">
         <strong>Plan ready to review · {handoff.title}</strong>
         <p>{euro(sum(handoff.plan))} in virtual funds · {handoff.plan.weeks} weeks.</p>
-        {!label.signed_artists.some(({ id }) => id === preferredArtist) ? <p>Sign the selected artist in the market first.</p>
+        {!label.signed_artists.some(({ id }) => id === handoffArtistId) ? <p>Enter the scenario inputs above to use this plan.</p>
           : <button type="button" className="secondary-button" disabled={!!game.busy} onClick={() => {
-            setImported(handoff); setArtistId(preferredArtist); setGameVersion((version) => version + 1);
+            setImported(handoff); setArtistId(handoffArtistId); setGameVersion((version) => version + 1);
             focusCampaign.current = true;
             setActive("campaigns");
           }}>Load into Plan A</button>}
       </div>}
       <div className={styles.tableau}>
-        <div id="label-view-market" hidden={active !== "market"}><ArtistMarket artists={game.data.artists} label={label} busy={game.busy}
-          preferredArtist={preferredArtist} signArtist={(id, source, cutoff) => game.act("sign", { artist_id: id, source, asOf: cutoff })}
-          planArtist={planArtist} /></div>
+        <div id="label-view-market" hidden={active !== "market"}><ArtistMarket artists={game.data.artists} label={label}
+          preferredArtist={preferredArtist} planArtist={planArtist} /></div>
         <div id="label-view-roster" hidden={active !== "roster"}><Roster label={label} busy={game.busy} openMarket={() => setActive("market")} planArtist={planArtist} /></div>
         <div id="label-view-campaigns" hidden={active !== "campaigns"}>
           <div className={styles.stack}><CampaignDesk key={gameVersion} label={label} artistId={artistId} setArtistId={setArtistId}

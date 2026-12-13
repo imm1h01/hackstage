@@ -34,7 +34,6 @@ body:has(.workspace-theme) { background: var(--workspace-backdrop); }
   --info-bg: #e9e9fa;
   --chart-observed: #6244bd;
   --chart-forecast: #315eb3;
-  --art-lightness: 86%;
   --danger-action: #8d2945;
 }
 
@@ -66,7 +65,6 @@ body:has(.workspace-theme) { background: var(--workspace-backdrop); }
   --negative: var(--danger);
   --chart-observed: #a998fc;
   --chart-forecast: #9abaff;
-  --art-lightness: 25%;
   --danger-action: #923b57;
   --page-title: clamp(32px, 4.1vw, 52px);
   --panel-radius: 16px;
@@ -107,7 +105,6 @@ body:has(.workspace-theme) { background: var(--workspace-backdrop); }
     border-color: var(--line);
     box-shadow: none;
   }
-  .brand-symbol { background: var(--accent-solid); color: var(--button-ink); }
   .brand strong span { color: var(--accent); }
   .site-nav__dock { background: var(--surface); }
   .workspace-switch { border: 1px solid var(--line); }

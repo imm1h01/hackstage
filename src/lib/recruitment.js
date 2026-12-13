@@ -1,10 +1,10 @@
+import { marketName } from "./market-preference.js";
+
 export const recruitmentStages = ["To review", "Contacted", "In discussion", "Offer sent", "Signed", "Passed"];
 export const recruitmentSignals = [
-  ["Breakout", (artist) => artist.breakout_score],
-  ["Momentum", (artist) => artist.metrics.momentum],
-  ["Consistency", (artist) => artist.metrics.consistency],
-  ["Audience fit", (artist) => artist.metrics.audience_fit],
-  ["Saturation risk", (artist) => artist.metrics.saturation_risk],
+  ["ListenBrainz listeners", (artist) => artist.listeners],
+  ["Verified releases", (artist) => artist.verifiedReleases],
+  ["Change in daily Wikipedia views", (artist) => artist.pageviewGrowth, true],
 ];
 
 export function readPipeline(raw) {
@@ -33,11 +33,10 @@ export function toggleComparison(selected, id) {
 export function rankCandidates(artists, pipeline, { query, sort, filter }) {
   const search = query.trim().toLowerCase();
   const [, score] = recruitmentSignals[Number(sort)] ?? recruitmentSignals[0];
-  const direction = sort === "4" ? 1 : -1;
-  const priority = (artist) => Number.isFinite(score(artist)) ? score(artist) * direction : Infinity;
+  const priority = (artist) => Number.isFinite(score(artist)) ? -score(artist) : Infinity;
   return artists.filter(({ id, name, genre, country }) => {
     const entry = pipeline.get(id);
     const matchesStage = filter === "all" || (filter === "shortlist" ? !!entry : entry?.stage === filter);
-    return matchesStage && [name, genre, country].some((value) => value?.toLowerCase().includes(search));
+    return matchesStage && [name, genre, country, marketName(country)].some((value) => value?.toLowerCase().includes(search));
   }).sort((a, b) => priority(a) - priority(b) || a.name.localeCompare(b.name));
 }

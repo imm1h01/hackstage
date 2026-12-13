@@ -24,6 +24,8 @@ from app.data.niche_sources import (
     ListenBrainzBatch,
     ProviderFailure,
     links,
+    listenbrainz_genres,
+    merge_genres,
     release_groups,
     utc_now,
     verify_music,
@@ -31,6 +33,12 @@ from app.data.niche_sources import (
 )
 from app.data.wikidata import WikidataSearch
 from app.schemas.niche import NicheArtist, VerifiedRelease
+from scripts.enrich_niche_genres import (
+    LISTENBRAINZ_GENRES,
+    MUSICBRAINZ_GENRES,
+    backfill_genres,
+    log_failure,
+)
 
 SUMMARY = Path("data/niche/acquisition-summary.json")
 BATCH = 30
@@ -57,7 +65,7 @@ def progress(store: NicheCatalog, target: int, *, stop_reason: str) -> dict:
             )
         }
     return {
-        "revision": "niche-acquisition-v1",
+        "revision": "niche-acquisition-v2",
         "updated_at": utc_now().isoformat(),
         "requested": target,
         "stop_reason": stop_reason,
@@ -79,22 +87,21 @@ def progress(store: NicheCatalog, target: int, *, stop_reason: str) -> dict:
         },
         "all_three_platforms": sum(r.platform_coverage == "complete" for r in records),
         "with_wikipedia_title": sum(bool(r.artist.wikipedia_title) for r in records),
+        "with_genres": sum(bool(r.genres) for r in records),
+        "genre_sources": dict(
+            Counter(
+                source
+                for row in records
+                for source in {
+                    name for providers in row.genre_sources.values() for name in providers
+                }
+            )
+        ),
         "with_history": sum(bool(r.observed_days) for r in records),
         "with_forecast": sum(bool(r.forecast_horizons) for r in records),
         "algorithms": dict(Counter(value for row in records for value in row.analytics)),
         "with_breakout_score": 0,
     }
-
-
-def log_failure(store: NicheCatalog, reason: str) -> None:
-    with store.connect(write=True) as db:
-        db.execute(
-            """
-            INSERT INTO checkpoint VALUES (?, '1')
-            ON CONFLICT(name) DO UPDATE SET value=CAST(value AS INTEGER)+1
-        """,
-            (f"error:{reason}",),
-        )
 
 
 def seed(store: NicheCatalog, source: MusicBrainz, country: str) -> bool:
@@ -215,23 +222,23 @@ def verify(
         if qid:
             artist.provider_ids["wikidata"] = qid
         artist.wikipedia_title = wiki
-        candidates.append(
-            NicheArtist(
-                artist=artist,
-                area=detail.get("area") or (payload.get("area") or {}).get("name"),
-                region=COUNTRY_REGION[artist.country],
-                releases=releases,
-                platforms=platforms,
-                visibility=evidence,
-                updated_at=now,
-                platform_coverage="complete"
-                if all(platforms[name] for name in CORE_PLATFORMS)
-                else "partial",
-                acquisition_source=(
-                    "MusicBrainz country search with MusicBrainz release credits via ListenBrainz"
-                ),
-            )
+        candidate = NicheArtist(
+            artist=artist,
+            area=detail.get("area") or (payload.get("area") or {}).get("name"),
+            region=COUNTRY_REGION[artist.country],
+            releases=releases,
+            platforms=platforms,
+            visibility=evidence,
+            updated_at=now,
+            platform_coverage="complete"
+            if all(platforms[name] for name in CORE_PLATFORMS)
+            else "partial",
+            acquisition_source=(
+                "MusicBrainz country search with MusicBrainz release credits via ListenBrainz"
+            ),
         )
+        merge_genres(candidate, listenbrainz_genres(detail, identifier), LISTENBRAINZ_GENRES)
+        candidates.append(candidate)
     candidates.sort(
         key=lambda row: (
             row.visibility.tier == "visibility_unverified",
@@ -347,9 +354,7 @@ def recent(store: NicheCatalog, add: int, deadline: float, per_country: int) -> 
     """Admit low-visibility artists with an official release since RECENT_SINCE."""
     with store.connect() as db:
         seen = {row[0] for row in db.execute("SELECT mbid FROM artist")}
-        seen |= {
-            row[0] for row in db.execute("SELECT mbid FROM candidate WHERE state!='pending'")
-        }
+        seen |= {row[0] for row in db.execute("SELECT mbid FROM candidate WHERE state!='pending'")}
     countries = Counter(
         row.artist.country for row in store.records() if row.releases[0].date >= "2024"
     )
@@ -378,7 +383,8 @@ def recent(store: NicheCatalog, add: int, deadline: float, per_country: int) -> 
                 try:
                     measured = provider.popularity(chunk)
                     eligible = [
-                        i for i in chunk
+                        i
+                        for i in chunk
                         if (measured.get(i, {}).get("total_user_count") or 0) <= 1000
                     ]
                     metadata = {}
@@ -429,28 +435,25 @@ def recent(store: NicheCatalog, add: int, deadline: float, per_country: int) -> 
                     if qid:
                         artist.provider_ids["wikidata"] = qid
                     artist.wikipedia_title = wiki
-                    genres = sorted(
-                        (detail.get("tag") or {}).get("artist", []),
-                        key=lambda t: -(t.get("count") or 0),
+                    candidate = NicheArtist(
+                        artist=artist,
+                        area=detail.get("area"),
+                        region=COUNTRY_REGION[country],
+                        releases=releases,
+                        platforms=platforms,
+                        visibility=visibility(measured.get(identifier), now),
+                        updated_at=now,
+                        platform_coverage="complete"
+                        if all(platforms[name] for name in CORE_PLATFORMS)
+                        else "partial",
+                        acquisition_source="ListenBrainz fresh releases (MusicBrainz data)",
                     )
-                    genres = [t["tag"] for t in genres if t.get("genre_mbid")][:3]
-                    artist.genre = genres[0] if genres else None
-                    candidates.append(
-                        NicheArtist(
-                            artist=artist,
-                            area=detail.get("area"),
-                            region=COUNTRY_REGION[country],
-                            genres=genres,
-                            releases=releases,
-                            platforms=platforms,
-                            visibility=visibility(measured.get(identifier), now),
-                            updated_at=now,
-                            platform_coverage="complete"
-                            if all(platforms[name] for name in CORE_PLATFORMS)
-                            else "partial",
-                            acquisition_source="ListenBrainz fresh releases (MusicBrainz data)",
-                        )
+                    merge_genres(
+                        candidate,
+                        listenbrainz_genres(detail, identifier),
+                        LISTENBRAINZ_GENRES,
                     )
+                    candidates.append(candidate)
                 settle(store, rejected)
                 states = []
                 for row in candidates:
@@ -612,8 +615,11 @@ def enrich(store: NicheCatalog, deadline: float, limit: int) -> str:
             wiki_title = entity.get("sitelinks", {}).get("enwiki", {}).get("title")
         row.artist.wikipedia_title = wiki_title or row.artist.wikipedia_title
         row.artist.aliases = list(dict.fromkeys([*row.artist.aliases, *identity.aliases]))
-        row.genres = [item["name"] for item in details.get("genres", []) if item.get("name")]
-        row.artist.genre = row.genres[0] if row.genres else None
+        merge_genres(
+            row,
+            [item["name"] for item in details.get("genres", []) if item.get("name")],
+            MUSICBRAINZ_GENRES,
+        )
         row.platform_coverage = (
             "complete" if all(row.platforms[name] for name in CORE_PLATFORMS) else "partial"
         )
@@ -634,6 +640,19 @@ def enrich(store: NicheCatalog, deadline: float, limit: int) -> str:
     return "batch_complete"
 
 
+def enrich_genres(store: NicheCatalog, deadline: float, limit: int, providers: set[str]) -> str:
+    with httpx.Client(
+        timeout=BATCH_TIMEOUT, headers={"User-Agent": USER_AGENT, "Accept": "application/json"}
+    ) as client:
+        return backfill_genres(
+            store,
+            deadline,
+            limit,
+            listening=ListenBrainzBatch(client) if "listenbrainz" in providers else None,
+            wiki=WikidataSearch(USER_AGENT) if "wikimedia" in providers else None,
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", type=int, default=1000)
@@ -643,7 +662,7 @@ def main() -> None:
     parser.add_argument("--distribution", type=Path, help="JSON object of target weights by region")
     parser.add_argument(
         "--stage",
-        choices=("all", "recent", "discover", "review", "enrich", "forecast", "summary"),
+        choices=("all", "recent", "discover", "review", "enrich", "genres", "forecast", "summary"),
         default="discover",
     )
     parser.add_argument("--limit", type=int, default=100)
@@ -668,11 +687,15 @@ def main() -> None:
         "discover": {"musicbrainz", "listenbrainz"},
         "review": {"musicbrainz"},
         "enrich": {"musicbrainz"},
+        "genres": set(),
         "forecast": {"wikimedia"},
         "summary": set(),
     }[args.stage]
-    if not required <= set(args.providers):
+    providers = set(args.providers)
+    if not required <= providers:
         parser.error(f"{args.stage} requires {', '.join(sorted(required))}")
+    if args.stage == "genres" and not providers & {"listenbrainz", "wikimedia"}:
+        parser.error("genres requires listenbrainz or wikimedia")
     if args.distribution:
         weights = json.loads(args.distribution.read_text(encoding="utf-8"))
     else:
@@ -702,6 +725,7 @@ def main() -> None:
             review(store, monotonic() + args.seconds, 10 * args.target)
         retire_inactive(store)
         enrich(store, monotonic() + args.seconds, 10 * args.target)
+        enrich_genres(store, monotonic() + args.seconds, 10 * args.target, providers)
         reason = analyze(
             store,
             monotonic() + args.seconds,
@@ -717,6 +741,8 @@ def main() -> None:
         reason = review(store, deadline, args.limit)
     elif args.stage == "enrich":
         reason = enrich(store, deadline, args.limit)
+    elif args.stage == "genres":
+        reason = enrich_genres(store, deadline, args.limit, providers)
     elif args.stage == "forecast":
         from scripts.evaluate_niche_catalog import analyze
 

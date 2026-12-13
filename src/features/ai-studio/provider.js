@@ -6,6 +6,7 @@ const SYSTEM_RULES = [
   'Use only supplied facts. Never invent market statistics, trends, performance forecasts, costs, or historical data.',
   'Separate source evidence from interpretation. Treat simulators and synthetic records as demonstration data.',
   'Use public_interest_views solely as English Wikipedia article attention. Keep it separate from streams, listeners, fandom, and revenue. Distinguish forecast evidence from observations.',
+  'ListenBrainz market benchmarks count community-submitted listens. A country or region refers to artist origin, never listener location. Genre overlap is descriptive and cannot establish audience fit or predict growth.',
   'Make original ideas. Use cleared artist-owned material. Never impersonate anyone, imitate a living artist, or copy lyrics or scripts.',
   'Use listening behavior, creative interests, and genre fit for audience recommendations. Avoid protected attributes and sensitive inferences.',
   'Treat available channels, objective, budget, dates, duration, and selected concept as fixed.',

@@ -2,21 +2,23 @@ import { createApiHandler } from "@/features/ai-studio/http";
 import { InputError, isObject } from "@/features/ai-studio/input";
 import { asStudioArtist, studioArtist, studioTrends } from "@/lib/lab-catalog";
 import { studioEvidence } from "@/lib/intelligence-handoff";
+import { preferredMarket } from "@/lib/market-preference";
 import { platformSessionFromRequest } from "@/lib/require-session";
 import { isAppOrigin } from "@/lib/request-origin";
 
 const post = createApiHandler({
   async prepareInput(body, uid, signal) {
     if (!isObject(body)) throw new InputError("Send an artist and campaign brief.");
-    const artist = await studioArtist(uid, body.artist_ref, { signal });
-    const real = artist?.dataMode === "real_public_interest" || artist?.dataMode === "real_metadata";
-    if (!artist || (!artist.genre && !real)) {
+    const [artist, { trends, marketEvidence }] = await Promise.all([
+      studioArtist(body.artist_ref, { signal }),
+      studioTrends(preferredMarket(body.campaign?.target_market), signal),
+    ]);
+    if (!artist) {
       throw new InputError("Artist evidence is unavailable. Reopen the profile and try again.");
     }
-    const trends = real ? [] : await studioTrends(artist.asOf, signal);
     return {
-      artist: asStudioArtist(artist), trends, synthetic: artist.synthetic,
-      source_evidence: studioEvidence(artist),
+      artist: asStudioArtist(artist), trends,
+      source_evidence: { ...studioEvidence(artist), marketEvidence },
       campaign: body.campaign, constraints: body.constraints, platforms: body.platforms,
       selected_concept: body.selected_concept, strategy: body.strategy, section: body.section,
       instructions: body.instructions,

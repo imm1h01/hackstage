@@ -115,7 +115,6 @@ export default function NicheCatalog({ page, filters, error }) {
       <Filter label="Verified platform" name="platform" value={filters.platform} options={platformLabels} />
       <Filter label="Historical data" name="history" value={filters.history} options={{ true: "Available" }} />
       <Filter label="Pageview forecast" name="forecast" value={filters.forecast} options={{ true: "Available" }} />
-      <Filter label="Breakout score" name="breakout" value={filters.breakout} options={{ true: "Available" }} />
       <label>Order<select name="sort" defaultValue={filters.sort}>
         <option value="">Niche tier</option><option value="observed_growth">Observed Wikipedia growth</option>
       </select></label>

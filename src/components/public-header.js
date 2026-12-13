@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowLeftIcon, ArrowUpRightIcon, SparkleIcon } from "@phosphor-icons/react/ssr";
+import { ArrowLeftIcon, ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import { authHref } from "@/lib/auth-routes";
+import BrandMark from "./brand-mark";
 import styles from "./landing.module.css";
 
 export default function PublicHeader({ account = false }) {
-  const wordmark = <><span><SparkleIcon weight="fill" aria-hidden="true" /></span>vybe<i>.</i></>;
+  const wordmark = <><BrandMark />vybe<i>.</i></>;
   return <header className={account ? `${styles.nav} ${styles.accountNav}` : styles.nav}>
     {account ? <Link href="/" className={styles.wordmark} aria-label="VYBE home">{wordmark}</Link>
       : <div className={styles.wordmark}>{wordmark}</div>}

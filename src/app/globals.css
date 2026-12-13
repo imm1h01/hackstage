@@ -44,7 +44,8 @@ button { cursor: pointer; }
 .brand { display: flex; align-items: center; gap: 8px; line-height: 1; }
 .brand strong { font-size: 32px; font-weight: 850; letter-spacing: -.105em; padding-right: 3px; }
 .brand strong span { color: #8251ab; }
-.brand-symbol { display: grid; place-items: center; width: 35px; height: 35px; background: #232128; color: #dcc4ff; border-radius: 12px; font-size: 25px; }
+.brand-mark { position: relative; flex: none; width: 42px; aspect-ratio: 1; overflow: hidden; border-radius: 13px; background: #0c0815; }
+.brand-mark img { position: absolute; top: 50%; left: 50%; width: 234%; height: auto; max-width: none; translate: -50% -50%; }
 .site-nav__dock { display: flex; gap: 4px; padding: 4px; border-radius: 13px; background: #eee8f0; }
 .site-nav__item, .site-header__mobile-item, .site-header__mobile-auth {
   display: flex; align-items: center; gap: 7px; padding: 8px 12px;
