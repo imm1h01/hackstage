@@ -1,0 +1,1 @@
+{"schemaVersion":1,"createdAt":"2026-12-13T01:33:40.203Z","applied":[{"version":1,"description":"Initialize chart storage metadata and fill fields missing from early snapshots and history points.","appliedAt":"2026-12-13T01:33:40.203Z"}],"migratedAt":"2026-12-13T01:33:40.203Z"}

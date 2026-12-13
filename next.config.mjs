@@ -5,6 +5,7 @@ const nextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingIncludes: { "/*": ["./data/music-charts-seed/**/*.json"] },
   reactCompiler: true,
   async redirects() {
     return [{ source: "/arena", destination: "/recruitment", permanent: false }];

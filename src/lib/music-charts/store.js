@@ -78,15 +78,16 @@ async function replaceFile(source, target) {
   }
 }
 
-export function createFileStore(directory, { ephemeral = false } = {}) {
+/** @param {string} directory @param {{ephemeral?: boolean, seed?: string}} [options] seed holds read-only documents used until a key is written. */
+export function createFileStore(directory, { ephemeral = false, seed } = {}) {
   const root = path.resolve(directory);
   const exclusive = keyedMutex();
-  const file = (key) => path.join(root, ...`${storeKey(key)}.json`.split("/"));
-  async function read(key) {
+  const file = (key, base = root) => path.join(base, ...`${storeKey(key)}.json`.split("/"));
+  async function read(key, base = root) {
     try {
-      return JSON.parse(await readFile(file(key), "utf8"));
+      return JSON.parse(await readFile(file(key, base), "utf8"));
     } catch (error) {
-      if (error.code === "ENOENT") return null;
+      if (error.code === "ENOENT") return seed && base === root ? read(key, seed) : null;
       if (error instanceof SyntaxError) throw new StoreError(`Stored document ${key} is not valid JSON.`, error);
       throw new StoreError(`Could not read ${key} from the chart data directory.`, error);
     }
@@ -173,7 +174,10 @@ export async function createStoreFromEnv(env = process.env) {
   const serverless = env.VERCEL === "1";
   const directory = env.VYBE_CHARTS_DATA_DIR?.trim()
     || (serverless ? path.join("/tmp", "vybe-music-charts") : path.join(process.cwd(), ".vybe-data", "music-charts"));
-  return createFileStore(directory, { ephemeral: serverless && !env.VYBE_CHARTS_DATA_DIR });
+  const ephemeral = serverless && !env.VYBE_CHARTS_DATA_DIR;
+  // A fresh serverless instance starts from the committed chart snapshot instead of empty pages.
+  const seed = ephemeral ? path.join(process.cwd(), "data", "music-charts-seed") : undefined;
+  return createFileStore(directory, { ephemeral, seed });
 }
 
 export function chartEnvironment(env = process.env) {
