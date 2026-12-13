@@ -7,6 +7,7 @@ import { displayValue } from "@/lib/intelligence-values";
 import { marketName, marketOptions } from "@/lib/market-preference";
 import { getArtistChartFit, getChartFitRanking } from "@/lib/chart-fit";
 import { labelCountry } from "@/lib/label-country";
+import { REGIONS } from "@/lib/music-charts/config";
 import { simulateStreams } from "@/lib/simulated-streams";
 import { ActivityChart } from "./activity-chart";
 import { ForecastEvidence } from "./analysis-details";
@@ -60,19 +61,21 @@ async function ArtistForm({ path, ids, scope, children, compare = false }) {
 }
 
 export async function NicheRankings({ query }) {
-  const country = await labelCountry();
-  const filters = marketQuery(query);
-  if (country) filters.artist_country = country;
+  const primaryCountry = await labelCountry();
+  const filters = marketQuery({ ...query, scope: query.scope ?? primaryCountry?.toLowerCase() });
+  const chartCountry = REGIONS[filters.scope]?.country;
+  filters.artist_country = chartCountry ?? filters.artist_country ?? primaryCountry;
+  const origin = marketName(filters.artist_country);
   const result = await getChartFitRanking({ scope: filters.scope, artistCountry: filters.artist_country, limit: 24, offset: filters.offset });
   return <div className={styles.page}>
-    <MarketIntro title="Artist rankings" path="/rankings" scope={filters.scope} query={country ? {} : { artist_country: filters.artist_country }}>
-      Underground artists {country ? "from " + marketName(country) + " " : ""}who are not yet known in their own country, ranked by how well they fit the selected market’s charts.
+    <MarketIntro title="Artist rankings" path="/rankings" scope={filters.scope}>
+      {origin ? `Underground artists from ${origin}, ranked by fit with the selected charts.`
+        : "Choose the artists’ country to compare them against the Global mix."}
     </MarketIntro>
-    <LabelMarketNote country={country} />
-    {!country && <form className={"panel tool-form " + styles.artistForm} action="/rankings" key={JSON.stringify(filters)}>
+    {!chartCountry && <form className={"panel tool-form " + styles.artistForm} action="/rankings" key={JSON.stringify(filters)}>
       <input type="hidden" name="scope" value={filters.scope} />
-      <label>Niche artist’s country <select name="artist_country" defaultValue={filters.artist_country ?? ""}>
-        <option value="">All countries</option>
+      <label>Artist country <select name="artist_country" defaultValue={filters.artist_country ?? ""} required>
+        <option value="" disabled>Choose a country</option>
         {marketOptions.map((option) => <CountryOption key={option.code} {...option} />)}
       </select></label>
       <button className="primary-button">Apply filter</button>
