@@ -1,48 +1,30 @@
 import Link from "next/link";
 import { ArrowDownRightIcon, ArrowUpRightIcon, MinusIcon, SparkleIcon } from "@phosphor-icons/react/ssr";
-import { getScopeSummary } from "@/lib/music-charts/server";
-import { SCOPES } from "@/lib/music-charts/config";
+import { chartSources, getScopeSummary } from "@/lib/music-charts/server";
+import { positionScore } from "@/lib/music-charts/scoring";
 import { displayValue, readable } from "@/lib/intelligence-values";
 import { DataState } from "./analysis-details";
-import { ScopePreference } from "./market-preference";
+import { ScopeSelector } from "./market-preference";
 import TrendRadar from "./trend-radar";
 import styles from "./live-charts.module.css";
 
 const timeFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
-const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
-const statusLabels = {
-  live: "Live", stored: "Stored", stale: "Stale · last good data", failed: "Failed", not_configured: "Not configured", missing: "Not collected yet",
-};
 const signalLabels = {
-  new_entry: "New entry", rank_climb: "Climbing", view_surge: "View surge", multi_source: "Multi-platform", local_only: "Local only",
+  new_entry: "New entry", rank_climb: "Climbing", view_surge: "View surge", multi_source: "On several charts", local_only: "Local only",
 };
-const sourceShort = { apple: "Apple", deezer: "Deezer", youtube: "YouTube" };
-const sourceNames = { apple: "Apple Music", deezer: "Deezer", youtube: "YouTube" };
-
-// "Apple Music and Deezer" for the sources that feed the scores of a summary.
-function scoredSourceList(summary) {
-  const names = (summary?.scoredSources ?? ["apple", "deezer"]).map((id) => sourceNames[id] ?? id);
-  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0] ?? "";
-}
-
-export function discoverHref(name) {
-  return `/discover?mode=real&q=${encodeURIComponent(name)}`;
-}
+// How the chart scores work, worded for the product. The API returns the full methodology with its sources.
+const methodology = [
+  ["Leader score", "Average over the market's charts of 100 × (1 − ln(best position) / ln(chart size + 1)). A chart where the artist is absent counts as 0."],
+  ["Growth score", "100 × (M_now − M_base) / M_now, clipped to 0–100 and normalized to 24 hours, where M is the play proxy 1 / position. A new entry climbs from chart size + 1. The artist's value is the mean over charts with a measurable change."],
+  ["Emerging score", "Growth score × (1 − leader score / 200). Established chart leaders keep at most half of their growth, so rising artists rank ahead of superstars with similar movement."],
+  ["Breakout index", "0.6 × leader score + 0.4 × growth score. A heuristic index of observed chart strength and movement. It is not a forecast."],
+  ["Niche emergent", "Charting only in this market, absent from the worldwide chart and other markets' charts, and showing a new entry, a climb of at least 10 places or a growth score of at least 50."],
+  ["Genre categories", "Track and album genres are mapped to VYBE genre categories, the same ones VYBE gives catalog artists. A track without a genre takes its artist's most frequent category in the other charts. A category's share is its part of the chart's position weight, averaged over the market's charts."],
+];
 
 function Time({ value }) {
   const time = Date.parse(value);
   return Number.isFinite(time) ? <time dateTime={value}>{timeFormat.format(time)} UTC</time> : null;
-}
-
-export function ScopeNav({ path, scope, query = {} }) {
-  const href = (id) => `${path}?${new URLSearchParams(Object.entries({ ...query, scope: id }).filter(([, value]) => value != null && value !== ""))}`;
-  return <nav className="discover-modes" aria-label="Chart market">
-    {Object.values(SCOPES).map(({ id, label }) => <Link key={id} href={href(id)} aria-current={scope === id ? "page" : undefined}>{label}</Link>)}
-  </nav>;
-}
-
-function chartLabel(chart) {
-  return `${sourceShort[chart.source] ?? chart.source}${chart.region === "global" ? " Worldwide" : " " + chart.region.toUpperCase()}`;
 }
 
 function Movement({ entry }) {
@@ -55,36 +37,17 @@ function Movement({ entry }) {
   </span>;
 }
 
-export function SourceStatus({ summary }) {
-  const sources = summary.sources ?? [];
-  if (!sources.length) return null;
-  return <section className="panel" aria-labelledby={`sources-${summary.scope}`}>
-    <header className={styles.heading}><div><h2 id={`sources-${summary.scope}`}>Data sources</h2>
-      <p>Observed public chart positions. {summary.asOf ? <>Latest collection <Time value={summary.asOf} />.</> : "No collection has completed yet."}</p></div>
-    </header>
-    <ul className={styles.sources}>{sources.map((source) => <li key={source.target} data-status={source.status}>
-      <strong>{source.sourceLabel} · {source.regionLabel}</strong>
-      <span className={styles.badge} data-status={source.status}>{statusLabels[source.status] ?? readable(source.status)}</span>
-      <small>{source.fetchedAt ? <>{displayValue(source.entryCount)} entries · <Time value={source.fetchedAt} /></> : source.chart}</small>
-      {source.scored === false && <small>Shown as published, not used in scores</small>}
-      {source.error && <small className={styles.error}>{source.error.message}</small>}
-    </li>)}</ul>
-    {sources.some((source) => source.scored === false) && <p className={styles.note}>
-      YouTube charts are shown as published and kept for at most 30 days. YouTube&apos;s API policies forbid derived metrics without Google&apos;s approval, so they do not feed the scores.
-    </p>}
-    {summary.store && !summary.store.durable && <p className={styles.note}>This deployment stores charts in temporary storage. Configure Firebase storage to keep history between runs.</p>}
-  </section>;
-}
-
 function Signals({ item }) {
   const signals = item.signals.filter((signal) => signal !== "local_only" || item.nicheEmergent);
   return signals.length ? <span className={styles.signals}>{signals.map((signal) => <span key={signal} data-signal={signal}>{signalLabels[signal] ?? readable(signal)}</span>)}</span> : null;
 }
 
 function Presence({ item }) {
-  return <span className={styles.presence}>{item.charts.slice(0, 4).map((chart) => <span key={chart.target}>
-    {chartLabel(chart)} #{chart.bestPosition}{chart.isNewEntry ? " new" : Number.isFinite(chart.positionChange) && chart.positionChange ? ` ${chart.positionChange > 0 ? "▲" : "▼"}${Math.abs(chart.positionChange)}` : ""}
-  </span>)}{item.charts.length > 4 && <span>+{item.charts.length - 4}</span>}</span>;
+  const best = item.charts[0];
+  if (!best) return null;
+  const change = best.isNewEntry ? " new" : Number.isFinite(best.positionChange) && best.positionChange ? ` ${best.positionChange > 0 ? "▲" : "▼"}${Math.abs(best.positionChange)}` : "";
+  return <span className={styles.presence}><span>#{best.bestPosition}{change}</span>
+    {item.charts.length > 1 && <span>{item.charts.length} charts</span>}</span>;
 }
 
 const columns = {
@@ -96,10 +59,10 @@ const columns = {
 export function ArtistScores({ items, ranking, empty }) {
   if (!items.length) return <DataState empty={empty} />;
   return <div className="tool-table" tabIndex={0}><table className={styles.table}>
-    <thead><tr><th scope="col">#</th><th scope="col">Artist</th>{columns[ranking].map(([, label]) => <th scope="col" key={label}>{label}</th>)}<th scope="col">Charts</th></tr></thead>
+    <thead><tr><th scope="col">#</th><th scope="col">Artist</th>{columns[ranking].map(([, label]) => <th scope="col" key={label}>{label}</th>)}<th scope="col">Best position</th></tr></thead>
     <tbody>{items.map((item) => <tr key={item.artistId}>
       <td>{item.rank}</td>
-      <th scope="row"><Link className={styles.artist} href={discoverHref(item.artistName)}>{item.artistName}</Link>
+      <th scope="row"><span className={styles.artist}>{item.artistName}</span>
         {item.genres.length > 0 && <small>{item.genres.slice(0, 2).join(" · ")}</small>}<Signals item={item} /></th>
       {columns[ranking].map(([key]) => <td key={key} className={key === columns[ranking][0][0] ? styles.primaryScore : undefined}>{displayValue(item[key])}</td>)}
       <td><Presence item={item} /></td>
@@ -107,33 +70,47 @@ export function ArtistScores({ items, ranking, empty }) {
   </table></div>;
 }
 
-export function ChartList({ chart, limit = 10 }) {
-  return <section className={styles.chart} aria-label={`${chart.sourceLabel} ${chart.regionLabel}`}>
-    <header><h3>{chart.sourceLabel} · {chart.regionLabel}</h3><small>{chart.chart} · <Time value={chart.fetchedAt} /></small></header>
-    <ol>{chart.entries.slice(0, limit).map((entry) => <li key={entry.chartPosition + entry.songTitle}>
-      <span className={styles.position}>{entry.chartPosition}</span>
-      <Movement entry={entry} />
-      <span className={styles.track}><strong>{entry.url ? <a href={entry.url} target="_blank" rel="noopener noreferrer">{entry.songTitle}</a> : entry.songTitle}</strong>
-        <Link href={discoverHref(entry.artistName)}>{entry.artistCredit ?? entry.artistName}</Link></span>
-      {Number.isFinite(entry.viewCount) && <small className={styles.metric}>{compact.format(entry.viewCount)} views</small>}
-    </li>)}</ol>
-  </section>;
+/** Tracks of the scored charts merged into one list: each track's position strength averaged over the charts. */
+function topTracks(summary, limit) {
+  const charts = summary.charts.filter((chart) => chart.scored);
+  const tracks = new Map();
+  for (const chart of charts) {
+    for (const entry of chart.entries) {
+      const title = entry.songTitle.toLowerCase().replace(/\s*[([].*?[)\]]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+      const key = `${entry.artistId}|${title}`;
+      const strength = positionScore(entry.chartPosition, chart.entryCount) ?? 0;
+      const track = tracks.get(key);
+      if (!track) tracks.set(key, { key, strength, entry });
+      else {
+        track.strength += strength;
+        if (entry.chartPosition < track.entry.chartPosition) track.entry = entry;
+      }
+    }
+  }
+  return [...tracks.values()].map((track) => ({ ...track, strength: track.strength / charts.length }))
+    .sort((first, second) => second.strength - first.strength || first.entry.chartPosition - second.entry.chartPosition).slice(0, limit);
 }
 
-export function Methodology({ summary }) {
-  const method = summary.methodology;
-  if (!method) return null;
-  return <details className={styles.details}><summary>How the scores work · {method.version}</summary>
-    <dl>{[["Leader score", method.leaderScore], ["Growth score", method.growthScore], ["Emerging score", method.emergingScore],
-      ["Breakout index", method.breakoutScore], ["Niche emergent", method.nicheEmergent], ["Artist matching", method.identity],
-      ["Genre categories", method.genres], ["YouTube data", method.youtube]]
-      .filter(([, text]) => text).map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+function TopTracks({ summary, limit = 20 }) {
+  const tracks = topTracks(summary, limit);
+  if (!tracks.length) return <DataState empty="No chart positions are stored." />;
+  return <ol className={styles.chart + " " + styles.merged}>{tracks.map(({ key, entry }, index) => <li key={key}>
+    <span className={styles.position}>{index + 1}</span>
+    <Movement entry={entry} />
+    <span className={styles.track}><strong>{entry.songTitle}</strong><span>{entry.artistCredit ?? entry.artistName}</span></span>
+    {entry.categoryLabel && <small className={styles.metric}>{entry.categoryLabel}</small>}
+  </li>)}</ol>;
+}
+
+function Methodology() {
+  return <details className={styles.details}><summary>How the scores work</summary>
+    <dl>{methodology.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
   </details>;
 }
 
-function Unavailable({ summary, href }) {
+function Unavailable({ href }) {
   return <section className="panel"><h2>No chart data yet</h2>
-    <p className={styles.note}>{summary.message ?? "Run the collector to store the first Apple Music, Deezer and YouTube charts."}</p>
+    <p className={styles.note}>Charts for this market have not been collected yet.</p>
     <p className={styles.note}>Run <code>npm run charts:collect</code> locally, or let the scheduled job call <code>/api/cron/collect-charts</code>.</p>
     <a className="text-link" href={href}>Retry</a>
   </section>;
@@ -141,18 +118,29 @@ function Unavailable({ summary, href }) {
 
 function Intro({ title, children, summary }) {
   return <header className="page-intro"><div><p className="eyebrow">LIVE CHART INTELLIGENCE</p><h1>{title}</h1><p>{children}</p></div>
-    {summary?.asOf && <span className="demo-label"><i /> Observed · <Time value={summary.asOf} /></span>}
+    {summary?.asOf && <span className="demo-label"><i /> Updated · <Time value={summary.asOf} /></span>}
   </header>;
 }
 
-export async function LiveTrendRadar({ scope }) {
-  const summary = await getScopeSummary(scope);
+/** Overall trends or the trends of one scored source. */
+function SourceToggle({ scope, source }) {
+  const sources = chartSources();
+  if (sources.length < 2) return null;
+  const href = (id) => `/radar?${new URLSearchParams({ scope, ...(id ? { source: id } : {}) })}`;
+  return <nav className="discover-modes" aria-label="Trend source">
+    <Link href={href(null)} aria-current={!source ? "page" : undefined}>Overall</Link>
+    {sources.map(({ id, label }) => <Link key={id} href={href(id)} aria-current={source === id ? "page" : undefined}>{label}</Link>)}
+  </nav>;
+}
+
+export async function LiveTrendRadar({ scope, source = null }) {
+  const summary = await getScopeSummary(scope, source);
   const available = summary.status === "available";
   return <div className={styles.page}>
-    <Intro title="Trend Radar" summary={summary}>Genres, rising artists and local breakouts from the {scoredSourceList(summary)} charts.</Intro>
-    <ScopePreference />
-    <ScopeNav path="/radar" scope={scope} />
-    {!available ? <Unavailable summary={summary} href={`/radar?scope=${scope}`} /> : <>
+    <Intro title="Trend Radar" summary={summary}>Genres, rising artists and local breakouts in today&apos;s charts.</Intro>
+    <ScopeSelector path="/radar" scope={scope} query={{ source: summary.source }} />
+    <SourceToggle scope={scope} source={summary.source} />
+    {!available ? <Unavailable href={`/radar?scope=${scope}`} /> : <>
       <TrendRadar genres={summary.genres.items} scopeLabel={summary.label} />
       <div className={styles.grid}>
         <section className="panel" aria-labelledby="emerging-title">
@@ -174,11 +162,10 @@ export async function LiveTrendRadar({ scope }) {
       </section>}
       <section className="panel" aria-labelledby="leaders-title">
         <header className={styles.heading}><div><h2 id="leaders-title">Chart leaders · {summary.label}</h2>
-          <p>Position strength across {displayValue(summary.coverage.availableCharts)} of {displayValue(summary.coverage.configuredCharts)} charts.</p></div></header>
+          <p>Position strength across {displayValue(summary.coverage.availableCharts)} charts.</p></div></header>
         <ArtistScores items={summary.leaders.slice(0, 15)} ranking="leaders" empty="No chart positions are stored." />
       </section>
-      <SourceStatus summary={summary} />
-      <Methodology summary={summary} />
+      <Methodology />
     </>}
   </div>;
 }
@@ -187,20 +174,20 @@ export async function LiveMarketCharts({ scope }) {
   const summary = await getScopeSummary(scope);
   const available = summary.status === "available";
   return <div className={styles.page}>
-    <Intro title="Popular music by market" summary={summary}>
-      Current Apple Music, Deezer and YouTube charts. {scoredSourceList(summary)} show movement since the previous day.
-    </Intro>
-    <ScopePreference />
-    <ScopeNav path="/market" scope={scope} />
-    {!available ? <Unavailable summary={summary} href={`/market?scope=${scope}`} /> : <>
-      <div className={styles.charts}>{summary.charts.map((chart) => <ChartList key={chart.target} chart={chart} limit={15} />)}</div>
+    <Intro title="Popular music by market" summary={summary}>What is playing most in {summary.label} today, with movement since the previous day.</Intro>
+    <ScopeSelector path="/market" scope={scope} />
+    {!available ? <Unavailable href={`/market?scope=${scope}`} /> : <>
+      <section className="panel" aria-labelledby="market-tracks">
+        <header className={styles.heading}><div><h2 id="market-tracks">Top tracks · {summary.label}</h2>
+          <p>Each track&apos;s position strength averaged over this market&apos;s charts.</p></div></header>
+        <TopTracks summary={summary} />
+      </section>
       <section className="panel" aria-labelledby="market-leaders">
-        <header className={styles.heading}><div><h2 id="market-leaders">Leaders across these charts</h2>
+        <header className={styles.heading}><div><h2 id="market-leaders">Leading artists</h2>
           <p>Artists ranked by their best position in each chart, averaged over the charts available for {summary.label}.</p></div></header>
         <ArtistScores items={summary.leaders.slice(0, 20)} ranking="leaders" empty="No chart positions are stored." />
       </section>
-      <SourceStatus summary={summary} />
-      <Methodology summary={summary} />
+      <Methodology />
     </>}
   </div>;
 }
@@ -208,14 +195,12 @@ export async function LiveMarketCharts({ scope }) {
 export async function LiveChartsOverview() {
   const [global, romania] = await Promise.all([getScopeSummary("global"), getScopeSummary("ro")]);
   const available = global.status === "available" || romania.status === "available";
-  if (!available) return <Unavailable summary={global} href="/dashboard" />;
+  if (!available) return <Unavailable href="/dashboard" />;
   const collected = [...global.sources, ...romania.sources].filter((source, index, all) =>
-    ["live", "stored", "stale"].includes(source.status) && all.findIndex((item) => item.target === source.target) === index);
-  const liveCharts = collected.length;
-  const youtube = collected.find((source) => source.source === "youtube");
+    source.scored && ["live", "stored", "stale"].includes(source.status) && all.findIndex((item) => item.target === source.target) === index);
   return <>
     <dl className={styles.metrics}>
-      <div><dt>Charts collected</dt><dd>{displayValue(liveCharts)}</dd></div>
+      <div><dt>Charts collected</dt><dd>{displayValue(collected.length)}</dd></div>
       <div><dt>Artists in the global mix</dt><dd>{displayValue(global.coverage.artists)}</dd></div>
       <div><dt>Artists in Romanian charts</dt><dd>{displayValue(romania.coverage.artists)}</dd></div>
       <div><dt>Local-only risers in Romania</dt><dd>{displayValue(romania.niche.length)}</dd></div>
@@ -233,6 +218,6 @@ export async function LiveChartsOverview() {
           empty="Growth needs a second collection at least 6 hours after the first." />
       </section>
     </div>
-    <p className={styles.note}>Latest collection {global.asOf ? <Time value={global.asOf} /> : "unavailable"} · Sources: Apple Music RSS, Deezer Charts playlists{youtube ? `, YouTube Data API${youtube.scored ? "" : " (shown, not scored)"}` : ""}.</p>
+    <p className={styles.note}>Latest collection {global.asOf ? <Time value={global.asOf} /> : "unavailable"}.</p>
   </>;
 }

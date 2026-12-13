@@ -1749,6 +1749,47 @@ export interface NichePlatformLink {
   verified_at: string;
 }
 
+/** The artist's public streaming profile, matched by exact name. */
+export interface StreamingProfile {
+  source: "Deezer";
+  provider_id: number | null;
+  match: "exact_name" | "not_found";
+  exact_matches: number;
+  followers: number | null;
+  releases: number | null;
+  first_release: ISODate | null;
+  latest_release: ISODate | null;
+  /** Labels of the newest releases, newest first. */
+  labels: string[];
+  genres: string[];
+  measured_at: string;
+}
+
+/** vybe-local-niche-1: followers compared with the artists in the artist's own country chart. */
+export interface LocalVisibility {
+  followers: number;
+  reference_followers: number;
+  reference_chart: string | null;
+  reference_fallback: boolean;
+  /** 100 without followers, 0 at or above the country reference. */
+  niche_score: number;
+  known: boolean;
+  methodology: "vybe-local-niche-1";
+}
+
+export type EligibilityExclusion = "deceased" | "disbanded" | "no_streaming_profile" | "signed" | "known_locally" | "established";
+
+/** vybe-eligibility-1: whether VYBE evaluates an underground catalog artist, and why not. */
+export interface Eligibility {
+  status: "eligible" | "excluded" | "unverified";
+  reasons: EligibilityExclusion[];
+  life: "alive" | "active" | "deceased" | "disbanded" | "unknown";
+  signed_label: string | null;
+  first_release_year: number | null;
+  assessed_at: string;
+  methodology: "vybe-eligibility-1";
+}
+
 export interface NicheArtist {
   artist: RealIdentity;
   area: string | null;
@@ -1782,6 +1823,9 @@ export interface NicheArtist {
     as_of: ISODate;
   } | null;
   acquisition_source: string;
+  streaming: StreamingProfile | null;
+  local_visibility: LocalVisibility | null;
+  eligibility: Eligibility | null;
   updated_at: string;
 }
 
@@ -2049,5 +2093,10 @@ export interface NicheCatalogSummary {
     verifiedReleases: number;
     listeners: number | null;
     pageviewGrowth: number | null;
+    eligibility: Eligibility["status"] | null;
+    followers: number | null;
+    localNiche: number | null;
+    streamingGenres: string[];
+    latestRelease: ISODate | null;
   }[];
 }

@@ -51,6 +51,8 @@ FilterText = Annotated[str, Query(max_length=100)]
 GenreFilter = Annotated[
     list[Annotated[str, StringConstraints(max_length=100)]] | None, Query(max_length=200)
 ]
+# "eligible" serves only the artists VYBE evaluates (vybe-eligibility-1); "all" adds the others.
+Eligibility = Literal["eligible", "all"]
 NOT_FOUND = {404: {"description": "Real artist identity not found", "model": ErrorResponse}}
 BUSY = {503: {"description": "Local forecast workers are busy", "model": ErrorResponse}}
 
@@ -102,6 +104,7 @@ def create_real_router(
         forecast: bool = False,
         breakout: bool = False,
         sort: Literal["", "observed_growth"] = "",
+        eligibility: Eligibility = "eligible",
         limit: PageLimit = 24,
         offset: Offset = 0,
     ) -> NichePage:
@@ -120,6 +123,7 @@ def create_real_router(
             forecast=forecast,
             breakout=breakout,
             sort=sort,
+            eligibility=eligibility,
             limit=limit,
             offset=offset,
         )
@@ -131,8 +135,8 @@ def create_real_router(
         raise HTTPException(404, "Underground catalog artist not found")
 
     @router.get("/niche/catalog-summary")
-    def niche_catalog_summary() -> NicheCatalogSummary:
-        rows = catalog.niche.records() if catalog.niche else []
+    def niche_catalog_summary(eligibility: Eligibility = "eligible") -> NicheCatalogSummary:
+        rows = catalog.niche.records(eligibility=eligibility) if catalog.niche else []
         return NicheCatalogSummary(
             items=[
                 NicheCatalogSummaryArtist(
@@ -147,6 +151,11 @@ def create_real_router(
                     pageviewGrowth=row.observed_growth.gain_daily_views
                     if row.observed_growth
                     else None,
+                    eligibility=row.eligibility.status if row.eligibility else None,
+                    followers=row.local_visibility.followers if row.local_visibility else None,
+                    localNiche=row.local_visibility.niche_score if row.local_visibility else None,
+                    streamingGenres=row.streaming.genres if row.streaming else [],
+                    latestRelease=row.streaming.latest_release if row.streaming else None,
                 )
                 for row in rows
             ]

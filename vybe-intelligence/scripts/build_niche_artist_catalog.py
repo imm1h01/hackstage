@@ -649,7 +649,8 @@ def enrich_genres(store: NicheCatalog, deadline: float, limit: int, providers: s
             deadline,
             limit,
             listening=ListenBrainzBatch(client) if "listenbrainz" in providers else None,
-            wiki=WikidataSearch(USER_AGENT) if "wikimedia" in providers else None,
+            # Genres no longer come from Wikidata; scripts.enrich_niche_status drops older ones.
+            wiki=None,
         )
 
 
@@ -694,8 +695,8 @@ def main() -> None:
     providers = set(args.providers)
     if not required <= providers:
         parser.error(f"{args.stage} requires {', '.join(sorted(required))}")
-    if args.stage == "genres" and not providers & {"listenbrainz", "wikimedia"}:
-        parser.error("genres requires listenbrainz or wikimedia")
+    if args.stage == "genres" and "listenbrainz" not in providers:
+        parser.error("genres requires listenbrainz")
     if args.distribution:
         weights = json.loads(args.distribution.read_text(encoding="utf-8"))
     else:

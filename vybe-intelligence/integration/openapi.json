@@ -5189,6 +5189,20 @@
             }
           },
           {
+            "name": "eligibility",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "eligible",
+                "all"
+              ],
+              "type": "string",
+              "default": "eligible",
+              "title": "Eligibility"
+            }
+          },
+          {
             "name": "limit",
             "in": "query",
             "required": false,
@@ -5296,6 +5310,22 @@
         ],
         "summary": "Niche Catalog Summary",
         "operationId": "niche_catalog_summary_api_v1_intelligence_real_niche_catalog_summary_get",
+        "parameters": [
+          {
+            "name": "eligibility",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "eligible",
+                "all"
+              ],
+              "type": "string",
+              "default": "eligible",
+              "title": "Eligibility"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -5303,6 +5333,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/NicheCatalogSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -10475,6 +10515,78 @@
         ],
         "title": "Drawdown"
       },
+      "Eligibility": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "eligible",
+              "excluded",
+              "unverified"
+            ],
+            "title": "Status"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Exclusion"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "life": {
+            "type": "string",
+            "enum": [
+              "alive",
+              "active",
+              "deceased",
+              "disbanded",
+              "unknown"
+            ],
+            "title": "Life"
+          },
+          "signed_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signed Label"
+          },
+          "first_release_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Release Year"
+          },
+          "assessed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Assessed At"
+          },
+          "methodology": {
+            "type": "string",
+            "const": "vybe-eligibility-1",
+            "title": "Methodology",
+            "default": "vybe-eligibility-1"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "life",
+          "assessed_at"
+        ],
+        "title": "Eligibility"
+      },
       "ErrorResponse": {
         "properties": {
           "detail": {
@@ -10784,6 +10896,17 @@
           {
             "type": "boolean"
           }
+        ]
+      },
+      "Exclusion": {
+        "type": "string",
+        "enum": [
+          "deceased",
+          "disbanded",
+          "no_streaming_profile",
+          "signed",
+          "known_locally",
+          "established"
         ]
       },
       "Feature": {
@@ -13487,6 +13610,58 @@
         ],
         "title": "ListeningItem"
       },
+      "LocalVisibility": {
+        "properties": {
+          "followers": {
+            "type": "integer",
+            "title": "Followers"
+          },
+          "reference_followers": {
+            "type": "integer",
+            "title": "Reference Followers"
+          },
+          "reference_chart": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Chart"
+          },
+          "reference_fallback": {
+            "type": "boolean",
+            "title": "Reference Fallback"
+          },
+          "niche_score": {
+            "type": "number",
+            "title": "Niche Score"
+          },
+          "known": {
+            "type": "boolean",
+            "title": "Known"
+          },
+          "methodology": {
+            "type": "string",
+            "const": "vybe-local-niche-1",
+            "title": "Methodology",
+            "default": "vybe-local-niche-1"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "followers",
+          "reference_followers",
+          "reference_chart",
+          "reference_fallback",
+          "niche_score",
+          "known"
+        ],
+        "title": "LocalVisibility"
+      },
       "MarketCohortDetail": {
         "properties": {
           "provenance": {
@@ -14289,6 +14464,36 @@
             "title": "Active",
             "default": true
           },
+          "streaming": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StreamingProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local_visibility": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LocalVisibility"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "eligibility": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Eligibility"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "updated_at": {
             "type": "string",
             "format": "date-time",
@@ -14414,6 +14619,63 @@
               }
             ],
             "title": "Pageviewgrowth"
+          },
+          "eligibility": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "eligible",
+                  "excluded",
+                  "unverified"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eligibility"
+          },
+          "followers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Followers"
+          },
+          "localNiche": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Localniche"
+          },
+          "streamingGenres": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Streaminggenres"
+          },
+          "latestRelease": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latestrelease"
           }
         },
         "additionalProperties": false,
@@ -19706,6 +19968,113 @@
           "selection_cutoff"
         ],
         "title": "SplitDefinition"
+      },
+      "StreamingProfile": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "Deezer",
+            "title": "Source",
+            "default": "Deezer"
+          },
+          "provider_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Id"
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "exact_name",
+              "not_found"
+            ],
+            "title": "Match"
+          },
+          "exact_matches": {
+            "type": "integer",
+            "title": "Exact Matches",
+            "default": 0
+          },
+          "followers": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Followers"
+          },
+          "releases": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Releases"
+          },
+          "first_release": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Release"
+          },
+          "latest_release": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latest Release"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Labels"
+          },
+          "genres": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Genres"
+          },
+          "measured_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Measured At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "match",
+          "measured_at"
+        ],
+        "title": "StreamingProfile",
+        "description": "The artist's public Deezer profile, matched by exact name."
       },
       "SuggestedAction": {
         "properties": {

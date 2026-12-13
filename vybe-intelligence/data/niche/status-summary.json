@@ -1,0 +1,315 @@
+{
+  "assessed_at": "2026-12-13T05:44:34.464277+00:00",
+  "methodology": {
+    "eligibility": "vybe-eligibility-1",
+    "local_niche": "vybe-local-niche-1"
+  },
+  "hidden_as_deceased_or_disbanded": 95,
+  "artists_with_wikidata_only_genres_removed": 0,
+  "statuses": {
+    "excluded": 619,
+    "eligible": 101,
+    "unverified": 41
+  },
+  "exclusion_reasons": {
+    "signed": 558,
+    "no_streaming_profile": 47,
+    "known_locally": 61,
+    "established": 348
+  },
+  "eligible_by_country": {
+    "AR": 1,
+    "AU": 3,
+    "BR": 3,
+    "CA": 10,
+    "CZ": 1,
+    "DE": 5,
+    "EC": 1,
+    "EE": 1,
+    "EG": 1,
+    "ES": 2,
+    "FI": 2,
+    "FR": 4,
+    "GB": 8,
+    "IL": 1,
+    "IT": 1,
+    "JP": 11,
+    "KR": 1,
+    "KZ": 2,
+    "MX": 1,
+    "NL": 3,
+    "NP": 1,
+    "NZ": 2,
+    "PL": 1,
+    "PR": 1,
+    "RO": 5,
+    "RU": 3,
+    "TH": 2,
+    "TW": 1,
+    "UA": 2,
+    "US": 13,
+    "VE": 2,
+    "ZA": 6
+  },
+  "references": {
+    "AR": {
+      "chart": "Top Argentina",
+      "artists": 53,
+      "followers_p25": 36438,
+      "measured_at": "2026-12-13T05:27:34.749955+00:00"
+    },
+    "AT": {
+      "chart": "Top Austria",
+      "artists": 80,
+      "followers_p25": 65959,
+      "measured_at": "2026-12-13T05:27:45.891183+00:00"
+    },
+    "AU": {
+      "chart": "Top Australia",
+      "artists": 85,
+      "followers_p25": 32968,
+      "measured_at": "2026-12-13T05:27:53.190006+00:00"
+    },
+    "BE": {
+      "chart": "Top Belgium",
+      "artists": 83,
+      "followers_p25": 42556,
+      "measured_at": "2026-12-13T05:27:55.699451+00:00"
+    },
+    "BG": {
+      "chart": "Top Bulgaria",
+      "artists": 67,
+      "followers_p25": 1797,
+      "measured_at": "2026-12-13T05:28:03.215783+00:00"
+    },
+    "BR": {
+      "chart": "Top Brazil",
+      "artists": 52,
+      "followers_p25": 98801,
+      "measured_at": "2026-12-13T05:28:10.587848+00:00"
+    },
+    "CA": {
+      "chart": "Top Canada",
+      "artists": 81,
+      "followers_p25": 62006,
+      "measured_at": "2026-12-13T05:28:11.484817+00:00"
+    },
+    "CH": {
+      "chart": "Top Switzerland",
+      "artists": 84,
+      "followers_p25": 33507,
+      "measured_at": "2026-12-13T05:28:11.836232+00:00"
+    },
+    "CL": {
+      "chart": "Top Chile",
+      "artists": 62,
+      "followers_p25": 46850,
+      "measured_at": "2026-12-13T05:28:16.621759+00:00"
+    },
+    "CO": {
+      "chart": "Top Colombia",
+      "artists": 49,
+      "followers_p25": 38768,
+      "measured_at": "2026-12-13T05:28:21.547020+00:00"
+    },
+    "CZ": {
+      "chart": "Top Czech Republic",
+      "artists": 77,
+      "followers_p25": 5575,
+      "measured_at": "2026-12-13T05:28:29.277645+00:00"
+    },
+    "DE": {
+      "chart": "Top Germany",
+      "artists": 85,
+      "followers_p25": 96731,
+      "measured_at": "2026-12-13T05:28:30.815870+00:00"
+    },
+    "DK": {
+      "chart": "Top Denmark",
+      "artists": 82,
+      "followers_p25": 19340,
+      "measured_at": "2026-12-13T05:28:33.084754+00:00"
+    },
+    "EC": {
+      "chart": "Top Ecuador",
+      "artists": 68,
+      "followers_p25": 35096,
+      "measured_at": "2026-12-13T05:28:39.015417+00:00"
+    },
+    "EE": {
+      "chart": "Top Estonia",
+      "artists": 75,
+      "followers_p25": 7032,
+      "measured_at": "2026-12-13T05:28:47.940069+00:00"
+    },
+    "EG": {
+      "chart": "Top Egypt",
+      "artists": 70,
+      "followers_p25": 2046,
+      "measured_at": "2026-12-13T05:28:57.656255+00:00"
+    },
+    "ES": {
+      "chart": "Top Spain",
+      "artists": 62,
+      "followers_p25": 13849,
+      "measured_at": "2026-12-13T05:29:02.942978+00:00"
+    },
+    "FI": {
+      "chart": "Top Finland",
+      "artists": 62,
+      "followers_p25": 941,
+      "measured_at": "2026-12-13T05:29:10.247726+00:00"
+    },
+    "FR": {
+      "chart": "Top France",
+      "artists": 60,
+      "followers_p25": 122826,
+      "measured_at": "2026-12-13T05:29:19.706599+00:00"
+    },
+    "GB": {
+      "chart": "Top UK",
+      "artists": 82,
+      "followers_p25": 70702,
+      "measured_at": "2026-12-13T05:29:20.951308+00:00"
+    },
+    "HU": {
+      "chart": "Top Hungary",
+      "artists": 69,
+      "followers_p25": 3564,
+      "measured_at": "2026-12-13T05:29:36.163366+00:00"
+    },
+    "ID": {
+      "chart": "Top Indonesia",
+      "artists": 63,
+      "followers_p25": 77607,
+      "measured_at": "2026-12-13T05:29:45.599273+00:00"
+    },
+    "IE": {
+      "chart": "Top Ireland",
+      "artists": 82,
+      "followers_p25": 51139,
+      "measured_at": "2026-12-13T05:29:46.812342+00:00"
+    },
+    "IL": {
+      "chart": "Top Israel",
+      "artists": 80,
+      "followers_p25": 4562,
+      "measured_at": "2026-12-13T05:29:58.331236+00:00"
+    },
+    "IT": {
+      "chart": "Top Italy",
+      "artists": 83,
+      "followers_p25": 32714,
+      "measured_at": "2026-12-13T05:29:58.927899+00:00"
+    },
+    "JM": {
+      "chart": "Top Jamaica",
+      "artists": 63,
+      "followers_p25": 6192,
+      "measured_at": "2026-12-13T05:30:06.043533+00:00"
+    },
+    "JP": {
+      "chart": "Top Japan",
+      "artists": 69,
+      "followers_p25": 5741,
+      "measured_at": "2026-12-13T05:30:12.478988+00:00"
+    },
+    "KR": {
+      "chart": "Top South Korea",
+      "artists": 60,
+      "followers_p25": 1990,
+      "measured_at": "2026-12-13T05:30:19.297050+00:00"
+    },
+    "MX": {
+      "chart": "Top Mexico",
+      "artists": 51,
+      "followers_p25": 61396,
+      "measured_at": "2026-12-13T05:30:23.639942+00:00"
+    },
+    "NG": {
+      "chart": "Top Nigeria",
+      "artists": 54,
+      "followers_p25": 6328,
+      "measured_at": "2026-12-13T05:30:30.487063+00:00"
+    },
+    "NL": {
+      "chart": "Top Netherlands",
+      "artists": 83,
+      "followers_p25": 37650,
+      "measured_at": "2026-12-13T05:30:31.199386+00:00"
+    },
+    "NO": {
+      "chart": "Top Norway",
+      "artists": 80,
+      "followers_p25": 43212,
+      "measured_at": "2026-12-13T05:30:31.945442+00:00"
+    },
+    "PH": {
+      "chart": "Top Philippines",
+      "artists": 80,
+      "followers_p25": 33138,
+      "measured_at": "2026-12-13T05:30:37.028105+00:00"
+    },
+    "PL": {
+      "chart": "Top Poland",
+      "artists": 78,
+      "followers_p25": 25681,
+      "measured_at": "2026-12-13T05:30:39.981336+00:00"
+    },
+    "PT": {
+      "chart": "Top Portugal",
+      "artists": 73,
+      "followers_p25": 45261,
+      "measured_at": "2026-12-13T05:30:43.249005+00:00"
+    },
+    "RO": {
+      "chart": "Top Romania",
+      "artists": 92,
+      "followers_p25": 18441,
+      "measured_at": "2026-12-13T05:30:50.238444+00:00"
+    },
+    "SE": {
+      "chart": "Top Sweden",
+      "artists": 79,
+      "followers_p25": 52012,
+      "measured_at": "2026-12-13T05:30:50.464823+00:00"
+    },
+    "TH": {
+      "chart": "Top Thailand",
+      "artists": 71,
+      "followers_p25": 9014,
+      "measured_at": "2026-12-13T05:30:55.622452+00:00"
+    },
+    "TR": {
+      "chart": "Top Turkey",
+      "artists": 73,
+      "followers_p25": 100182,
+      "measured_at": "2026-12-13T05:30:56.921782+00:00"
+    },
+    "UA": {
+      "chart": "Top Ukraine",
+      "artists": 74,
+      "followers_p25": 79605,
+      "measured_at": "2026-12-13T05:31:00.012251+00:00"
+    },
+    "US": {
+      "chart": "Top USA",
+      "artists": 77,
+      "followers_p25": 66959,
+      "measured_at": "2026-12-13T05:31:00.423901+00:00"
+    },
+    "VE": {
+      "chart": "Top Venezuela",
+      "artists": 66,
+      "followers_p25": 7474,
+      "measured_at": "2026-12-13T05:31:06.613592+00:00"
+    },
+    "ZA": {
+      "chart": "Top South Africa",
+      "artists": 85,
+      "followers_p25": 35920,
+      "measured_at": "2026-12-13T05:31:10.527340+00:00"
+    }
+  },
+  "fallback_reference_followers": 35096
+}

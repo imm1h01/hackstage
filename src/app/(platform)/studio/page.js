@@ -17,8 +17,7 @@ async function CampaignBrief({ searchParams }) {
     sharedLabCatalog(), realId(initialId) ? getRealProfile(initialId) : null,
   ]);
   if (real && !artists.some(({ id }) => id === initialId)) {
-    artists.unshift({ id: initialId, name: real.artist.name, genre: real.artist.genre, source: "real",
-      dataMode: real.capabilities.public_interest_views?.status === "available" ? "real_public_interest" : "real_metadata",
+    artists.unshift({ id: initialId, name: real.artist.name, genre: real.artist.genre, source: "real", dataMode: "real_metadata",
       providerIds: real.artist.provider_ids, capabilities: real.capabilities });
   }
   return <AIStudio key={`${initialId}:${asOf}`} artists={artists} initialId={initialId} asOf={asOf} uid={session.uid} />;

@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import Field
@@ -90,6 +90,12 @@ class NicheCatalogSummaryArtist(DatasetRecord):
     verifiedReleases: int
     listeners: int | None
     pageviewGrowth: float | None
+    # vybe-eligibility-1 status and the vybe-local-niche-1 inputs from the catalog status script.
+    eligibility: Literal["eligible", "excluded", "unverified"] | None = None
+    followers: int | None = None
+    localNiche: float | None = None
+    streamingGenres: list[str] = Field(default_factory=list)
+    latestRelease: date | None = None
 
 
 class NicheCatalogSummary(DatasetRecord):

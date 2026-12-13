@@ -14,7 +14,7 @@
 .table th[scope="row"] { display: grid; gap: 3px; min-width: 150px; white-space: normal; font-weight: 400; }
 .table th small { color: var(--muted); font-size: 11px; }
 .artist { color: var(--ink); font-weight: 680; overflow-wrap: anywhere; }
-.artist:hover { color: var(--accent); text-decoration: underline; }
+a.artist:hover { color: var(--accent); text-decoration: underline; }
 .primaryScore { color: var(--accent); font-weight: 720; font-variant-numeric: tabular-nums; }
 .table td { font-variant-numeric: tabular-nums; }
 .presence { display: flex; flex-wrap: wrap; gap: 4px; max-width: 340px; white-space: normal; }
@@ -65,3 +65,5 @@
 @media (max-width: 760px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
 }
+.merged { display: grid; gap: 4px; padding: 0; border: 0; background: none; }
+.track > span { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

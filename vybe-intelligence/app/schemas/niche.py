@@ -69,6 +69,65 @@ class ObservedGrowth(DatasetRecord):
     as_of: date
 
 
+type Exclusion = Literal[
+    "deceased", "disbanded", "no_streaming_profile", "signed", "known_locally", "established"
+]
+
+
+class StreamingProfile(DatasetRecord):
+    """The artist's public Deezer profile, matched by exact name."""
+
+    source: Literal["Deezer"] = "Deezer"
+    provider_id: int | None = None
+    match: Literal["exact_name", "not_found"]
+    exact_matches: int = 0
+    followers: int | None = None
+    releases: int | None = None
+    first_release: date | None = None
+    latest_release: date | None = None
+    # Labels of the newest releases, newest first.
+    labels: list[str] = Field(default_factory=list)
+    # English Deezer genre names of the newest releases, most frequent first.
+    genres: list[str] = Field(default_factory=list)
+    measured_at: datetime
+
+
+class LocalReference(DatasetRecord):
+    """Followers of the artists in a country's Deezer Charts playlist when it was measured."""
+
+    country: str | None
+    chart: str | None
+    playlist_id: int | None
+    artists: int
+    followers_p10: int
+    followers_p25: int
+    followers_median: int
+    measured_at: datetime
+    # True for the median of all country references, used for countries without a chart.
+    fallback: bool = False
+
+
+class LocalVisibility(DatasetRecord):
+    followers: int
+    reference_followers: int
+    reference_chart: str | None
+    reference_fallback: bool
+    # 100 without followers, 0 at or above the country reference.
+    niche_score: float
+    known: bool
+    methodology: Literal["vybe-local-niche-1"] = "vybe-local-niche-1"
+
+
+class Eligibility(DatasetRecord):
+    status: Literal["eligible", "excluded", "unverified"]
+    reasons: list[Exclusion] = Field(default_factory=list)
+    life: Literal["alive", "active", "deceased", "disbanded", "unknown"]
+    signed_label: str | None = None
+    first_release_year: int | None = None
+    assessed_at: datetime
+    methodology: Literal["vybe-eligibility-1"] = "vybe-eligibility-1"
+
+
 class NicheArtist(DatasetRecord):
     artist: RealIdentity
     area: str | None = None
@@ -86,6 +145,9 @@ class NicheArtist(DatasetRecord):
     acquisition_source: str
     # False once the provider records the artist as deceased or disbanded.
     active: bool = True
+    streaming: StreamingProfile | None = None
+    local_visibility: LocalVisibility | None = None
+    eligibility: Eligibility | None = None
     updated_at: datetime
 
     @computed_field

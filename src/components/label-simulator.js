@@ -181,8 +181,9 @@ function ArtistMarket({ artists, label, planArtist, preferredArtist }) {
       return <article className={styles.artist} key={artist.id}>
         <div className={styles.artistBody}>
           <h3>{artist.name}</h3><p className={styles.muted}>{[artist.genre, marketName(artist.country)].filter(Boolean).join(" · ")}</p>
-          {Number.isFinite(artist.listeners) && <span className={styles.listeners}><UsersThreeIcon size={16} weight="duotone" />
-            {quantity.format(artist.listeners)} ListenBrainz listeners</span>}
+          {Number.isFinite(artist.followers) && <span className={styles.listeners}><UsersThreeIcon size={16} weight="duotone" />
+            {quantity.format(artist.followers)} followers</span>}
+          {Number.isFinite(artist.localNiche) && <p className={styles.muted}>Local niche {quantity.format(artist.localNiche)}/100</p>}
           {Number.isFinite(artist.verifiedReleases) && <p className={styles.muted}>{artist.verifiedReleases} listed releases</p>}
           {signed ? <button className="secondary-button" type="button" onClick={() => planArtist(signed.id)}>Plan campaign <ArrowUpRightIcon size={15} /></button>
             : <Link className="text-link" href={`/label?artist=${encodeURIComponent(artist.id)}#scenario-inputs`} prefetch={false}>

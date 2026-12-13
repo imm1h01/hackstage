@@ -1,10 +1,12 @@
-// Chart fit: how much of a scope's chart weight sits in the VYBE genre categories of an underground catalog artist.
-// The benchmark is the collected Apple Music and Deezer charts, the same data as Trend Radar. Documented in DATA_COLLECTION.md.
+// VYBE score of an underground catalog artist for a market: chart fit (how much of the market's chart weight sits in
+// the artist's VYBE genre categories) weighted by the artist's local niche score (how far below the followers of the
+// artists charting in their own country they are). The benchmark is the collected charts, the same data as Trend Radar.
+// Documented in DATA_COLLECTION.md.
 import { SOURCES } from "./config.js";
 import { TAXONOMY_VERSION, categoriesOf, categoryLabel } from "./genres.js";
 
-export const FIT_VERSION = "vybe-chart-fit-1";
-export const FIT_METHOD = "Chart fit is the share of the scope's chart weight held by tracks in the artist's VYBE genre categories, from 0 to 100. A track's weight is 100 × (1 − ln(position) / ln(chart size + 1)) and every chart counts equally. It describes genre overlap with today's charts. It does not estimate an artist's future audience.";
+export const FIT_VERSION = "vybe-chart-fit-2";
+export const FIT_METHOD = "VYBE score = chart fit × local niche score / 100. Chart fit is the share of the market's chart weight held by tracks in the artist's VYBE genre categories, from 0 to 100; a track's weight is 100 × (1 − ln(position) / ln(chart size + 1)) and every chart counts equally. The local niche score compares the artist's followers with the artists in their own country's chart: 100 without followers, 0 at the followers of the least-followed quarter of those artists. Known, signed, established and deceased artists are not evaluated. The score describes genre overlap and local visibility today. It does not estimate an artist's future audience.";
 
 const round = (value) => Number.isFinite(value) ? Number(value.toFixed(2)) : null;
 const text = (value) => typeof value === "string" && value.trim() ? value.trim() : null;
@@ -43,35 +45,45 @@ export function fitArtist(row) {
   if (!id || !name) return null;
   const single = text(record ? row.artist.genre : row.genre);
   const listed = Array.isArray(row.genres) ? row.genres.filter((genre) => text(genre)) : [];
+  const streaming = record ? row.streaming?.genres : row.streamingGenres;
   return {
     id,
     name,
     country: text(record ? row.artist.country : row.country),
-    genres: [...new Set([...listed, ...(single ? [single] : [])])],
-    listeners: count(record ? row.visibility?.unique_listeners : row.listeners),
-    pageviewGrowth: count(record ? row.observed_growth?.gain_daily_views : row.pageviewGrowth),
+    // Catalog genres and the genres of the artist's newest streaming releases.
+    genres: [...new Set([...listed, ...(single ? [single] : []), ...(Array.isArray(streaming) ? streaming.filter((genre) => text(genre)) : [])])],
+    followers: count(record ? row.local_visibility?.followers : row.followers),
+    localNiche: count(record ? row.local_visibility?.niche_score : row.localNiche),
+    eligibility: text(record ? row.eligibility?.status : row.eligibility),
+    exclusions: record && Array.isArray(row.eligibility?.reasons) ? row.eligibility.reasons : [],
+    signedLabel: record ? text(row.eligibility?.signed_label) : null,
+    latestRelease: text(record ? row.streaming?.latest_release : row.latestRelease),
     verifiedReleases: count(record ? row.releases?.filter((release) => release.music_verified).length : row.verifiedReleases),
   };
 }
 
 export function scoreFit(artist, benchmark) {
   const categories = categoriesOf(artist.genres);
-  const reason = benchmark.status !== "available" ? benchmark.reason
-    : !artist.genres.length ? "artist_genres_unavailable"
-      : !categories.length ? "artist_genres_uncategorized" : null;
+  const reason = artist.eligibility !== "eligible" ? "not_evaluated"
+    : benchmark.status !== "available" ? benchmark.reason
+      : !artist.genres.length ? "artist_genres_unavailable"
+        : !categories.length ? "artist_genres_uncategorized"
+          : artist.localNiche === null ? "local_niche_unavailable" : null;
   const matched = reason ? [] : categories.filter((id) => benchmark.shares.has(id));
+  const fit = reason ? null : round(matched.reduce((total, id) => total + benchmark.shares.get(id), 0));
   return {
     ...artist,
     categories: categories.map((id) => ({ id, label: categoryLabel(id) })),
     matchedCategories: matched.map((id) => ({ id, label: categoryLabel(id), share: benchmark.shares.get(id) })),
-    score: reason ? null : round(matched.reduce((total, id) => total + benchmark.shares.get(id), 0)),
+    chartFit: fit,
+    score: fit === null ? null : round(fit * artist.localNiche / 100),
     reason: reason ?? (matched.length ? null : "no_matching_chart_categories"),
   };
 }
 
-/** Catalog artists ranked by chart fit, highest first; artists that cannot be scored come last. */
+/** Eligible catalog artists ranked by VYBE score, highest first; artists that cannot be scored come last. */
 export function rankFit(rows, benchmark, { artistCountry = null, limit = 24, offset = 0 } = {}) {
-  const items = rows.map(fitArtist).filter((artist) => artist && (!artistCountry || artist.country === artistCountry))
+  const items = rows.map(fitArtist).filter((artist) => artist?.eligibility === "eligible" && (!artistCountry || artist.country === artistCountry))
     .map((artist) => scoreFit(artist, benchmark))
     .sort((first, second) => Number(first.score === null) - Number(second.score === null) || (second.score ?? 0) - (first.score ?? 0)
       || first.name.localeCompare(second.name, "en") || first.id.localeCompare(second.id));

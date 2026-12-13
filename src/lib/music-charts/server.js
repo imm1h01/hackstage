@@ -1,7 +1,7 @@
 import "server-only";
 
-import { COLLECTION, REGIONS, SCHEMA_VERSION, SCOPES, SOURCES, scoredSources, sourceRegion, targetKey } from "./config.js";
-import { collectCharts, computeScopeSummaries } from "./collector.js";
+import { COLLECTION, REGIONS, SCHEMA_VERSION, SCOPES, SOURCES, scoredSources, sourceRegion, supportedTargets, targetKey } from "./config.js";
+import { buildScopeSummary, chartArtistIndex, collectCharts, computeScopeSummaries, loadTargetStates } from "./collector.js";
 import { fetchTarget } from "./adapters/index.js";
 import { applyAlbumGenres, readAlbumCache } from "./enrich.js";
 import { categoryLabel, labelsCategory } from "./genres.js";
@@ -40,26 +40,42 @@ function unavailable(scope, reason, message) {
   };
 }
 
-/** Latest rankings for a scope, from the stored summary or computed from stored snapshots. */
-export async function getScopeSummary(scope) {
+/**
+ * Latest rankings for a scope, from the stored summary or computed from stored snapshots. With `source`, the
+ * rankings and genre trends use that scored source's charts only; artist categories still come from every scored chart.
+ */
+export async function getScopeSummary(scope, source = null) {
   if (!isScope(scope)) throw new Error(`Unknown chart scope ${scope}`);
-  const cached = summaries.get(scope);
+  const scored = scoredSources(process.env);
+  const only = scored.includes(source) ? source : null;
+  const key = only ? `${scope}:${only}` : scope;
+  const cached = summaries.get(key);
   if (cached && cached.expires > Date.now()) return cached.value;
   let summary;
   try {
     const store = await chartStore();
-    summary = await store.read(storeKey("scopes", scope));
-    const age = Date.now() - Date.parse(summary?.generatedAt);
-    if (!summary || summary.schemaVersion !== SCHEMA_VERSION || !(age <= STORED_SUMMARY_MS)) {
-      summary = (await computeScopeSummaries(store, { scopes: [scope], scored: scoredSources(process.env) }))[scope];
+    if (only) {
+      const states = await loadTargetStates(store, supportedTargets());
+      summary = buildScopeSummary(scope, states, { scored: [only], index: chartArtistIndex(states, scored) });
+    } else {
+      summary = await store.read(storeKey("scopes", scope));
+      const age = Date.now() - Date.parse(summary?.generatedAt);
+      if (!summary || summary.schemaVersion !== SCHEMA_VERSION || !(age <= STORED_SUMMARY_MS)) {
+        summary = (await computeScopeSummaries(store, { scopes: [scope], scored }))[scope];
+      }
     }
-    summary = { ...summary, store: store.describe() };
+    summary = { ...summary, source: only, store: store.describe() };
   } catch (error) {
-    console.error(`[music-charts] reading ${scope} failed`, error);
+    console.error(`[music-charts] reading ${key} failed`, error);
     return unavailable(scope, "store_unavailable", "Stored chart data could not be read.");
   }
-  summaries.set(scope, { value: summary, expires: Date.now() + SUMMARY_SECONDS * 1000 });
+  summaries.set(key, { value: summary, expires: Date.now() + SUMMARY_SECONDS * 1000 });
   return summary;
+}
+
+/** Sources whose charts feed the scores, for the per-source views. */
+export function chartSources() {
+  return scoredSources(process.env).map((id) => ({ id, label: SOURCES[id].label }));
 }
 
 export async function getRecentRuns(limit = 5) {

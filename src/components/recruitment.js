@@ -115,7 +115,7 @@ export default function Recruitment({ artists, initialId, uid }) {
         </select></label>
       </div>
       <p className="lab-muted" role="status">{results.length} {results.length === 1 ? "match" : "matches"} · Compare up to 3 artists · Shortlist saved in this browser</p>
-      <p className="lab-muted">ListenBrainz counts reflect its own community. Wikipedia views measure public interest.</p>
+      <p className="lab-muted">Local niche is 100 without followers and 0 where the least-followed quarter of the artists in the artist’s own country chart begins.</p>
       {error && <p className="tool-note lab-error" role="alert">{error}</p>}
     </section>
     <Comparison artists={comparison} onClear={() => setSelection([])} />

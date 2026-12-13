@@ -270,6 +270,31 @@ body:has(.workspace-theme) { background: var(--workspace-backdrop); }
   }
   .discover-modes a:hover { background: var(--panel-raised); color: var(--ink); }
   .discover-modes a[aria-current] { background: var(--brand-soft); color: var(--ink); }
+  .scope-selector { align-items: center; }
+  .scope-selector .scope-disabled {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 7px 12px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 650;
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .scope-selector .scope-country {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 6px 4px 12px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .scope-selector .scope-country[data-active] { background: var(--brand-soft); color: var(--ink); }
+  .scope-selector .scope-country select { min-height: 36px; padding: 4px 8px; font: inherit; }
   .discover-search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
   .discover-search-row .search-field { flex: 1 1 15rem; min-width: 0; }
   .discover-search-row .search-field svg { flex: none; }

@@ -348,7 +348,9 @@ Search exposes provider statuses in `providers`. The legacy `provider_status` fi
 
 ## Public interest (Wikipedia pageviews)
 
-The underground scouting catalog is available at `GET /api/v1/intelligence/real/niche/artists`. It accepts `q`, `region`, `country`, `genre`, `tier`, `platform`, `history`, `forecast`, `breakout`, `sort=observed_growth`, `offset` and `limit`. Repeat `genre` (up to 200 values) to match artists listing any of the given catalog genres. Retrieve full discovery metadata from `GET /api/v1/intelligence/real/niche/artists/{artist_id}`. The resulting MusicBrainz IDs open the normal real profile and supported historic routes.
+The underground scouting catalog is available at `GET /api/v1/intelligence/real/niche/artists`. It accepts `q`, `region`, `country`, `genre`, `tier`, `platform`, `history`, `forecast`, `breakout`, `sort=observed_growth`, `eligibility`, `offset` and `limit`. Repeat `genre` (up to 200 values) to match artists listing any of the given catalog genres. Retrieve full discovery metadata from `GET /api/v1/intelligence/real/niche/artists/{artist_id}`. The resulting MusicBrainz IDs open the normal real profile and supported historic routes.
+
+The catalog list and `/real/niche/catalog-summary` return eligible artists by default (`eligibility=eligible`); `eligibility=all` adds excluded and unverified ones. Each record carries `streaming` (the public Deezer profile: followers, release dates, newest labels and genres), `local_visibility` (`vybe-local-niche-1`: followers against the artist's country reference, `niche_score` from 100 to 0) and `eligibility` (`vybe-eligibility-1`: `status`, `reasons`, `life`, `signed_label`, `first_release_year`). The default order puts recently active artists first, then the highest local niche score. The single-artist route returns excluded artists too, so clients can show why VYBE does not evaluate them. See `DATA_COLLECTION.md` for the rules.
 
 Real daily human pageviews of each roster artist's English Wikipedia article, licensed CC0, under metric `public_interest_views`. This is not listening: never label it as streams, listeners or plays.
 

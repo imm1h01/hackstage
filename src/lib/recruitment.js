@@ -2,9 +2,9 @@ import { marketName } from "./market-preference.js";
 
 export const recruitmentStages = ["To review", "Contacted", "In discussion", "Offer sent", "Signed", "Passed"];
 export const recruitmentSignals = [
-  ["ListenBrainz listeners", (artist) => artist.listeners],
+  ["Local niche score", (artist) => artist.localNiche],
+  ["Followers", (artist) => artist.followers],
   ["Verified releases", (artist) => artist.verifiedReleases],
-  ["Change in daily Wikipedia views", (artist) => artist.pageviewGrowth, true],
 ];
 
 export function readPipeline(raw) {

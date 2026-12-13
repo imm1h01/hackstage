@@ -130,3 +130,7 @@ export function scoredSources(env = {}) {
 export function chartScope(value, fallback = "global") {
   return typeof value === "string" && Object.hasOwn(SCOPES, value) ? value : fallback;
 }
+
+export function chartSource(value) {
+  return typeof value === "string" && Object.hasOwn(SOURCES, value) ? value : null;
+}

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { ArrowDownRightIcon, ArrowUpRightIcon, MinusIcon } from "@phosphor-icons/react";
 import { ActivityChart } from "./activity-chart";
@@ -42,17 +41,13 @@ function ShareChange({ value }) {
   </strong>;
 }
 
-function discoverHref(name) {
-  return `/discover?mode=real&q=${encodeURIComponent(name)}`;
-}
-
 function GenreProfile({ genre, scopeLabel }) {
   return <div className={styles.detailGrid} id="radar-trend-detail">
     <section className="panel" aria-labelledby="radar-chart-title">
       <header className={styles.panelHeading}>
         <div><h2 id="radar-chart-title">{genre.name}</h2><p>Share of the {scopeLabel} chart weight in this VYBE genre category, per day</p></div>
       </header>
-      <ActivityChart fillObserved points={points(genre.history)} title={`${genre.name} share of chart weight`} source="Apple Music song genres and Deezer album genres · % of position-weighted chart entries" />
+      <ActivityChart fillObserved points={points(genre.history)} title={`${genre.name} share of chart weight`} source="% of position-weighted chart entries" />
     </section>
     <section className="panel" aria-labelledby="radar-genre-metrics">
       <h2 id="radar-genre-metrics">Genre profile</h2>
@@ -68,14 +63,14 @@ function GenreProfile({ genre, scopeLabel }) {
         <h2 id="related-artists-title">Top artists in {genre.name}</h2>
       </header>
       {genre.topArtists.length ? <ul className={styles.artistList}>{genre.topArtists.map((artist) => <li key={artist.artistId}>
-        <Link href={discoverHref(artist.artistName)}>{artist.artistName}</Link>
+        <strong>{artist.artistName}</strong>
         <span>Best position #{artist.bestPosition}</span>
       </li>)}</ul> : <DataState empty="No charting artists carry this genre." />}
     </section>
   </div>;
 }
 
-/** VYBE genre category trends from the live Apple Music and Deezer charts. */
+/** VYBE genre category trends from the live charts. */
 export default function TrendRadar({ genres, scopeLabel }) {
   const [selected, setSelected] = useState(genres[0]?.id);
   const [showAll, setShowAll] = useState(false);

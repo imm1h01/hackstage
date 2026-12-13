@@ -145,12 +145,12 @@ export function ArtistProfile({ artist, children }) {
     } catch { setNotice("Watchlist storage is unavailable in this browser."); }
   }
   return <>
-    <Link className="text-link back-link" href={synthetic ? "/discover?mode=synthetic" : artist.niche ? "/discover?mode=niche" : "/discover?mode=real"}><ArrowLeftIcon size={16} /> Back to Discover</Link>
+    <Link className="text-link back-link" href={synthetic ? "/discover?mode=synthetic" : "/discover"}><ArrowLeftIcon size={16} /> Back to Discover</Link>
     <div className="profile-hero tone-lilac">
       <Avatar artist={artist} large />
       <div><p className="eyebrow">{[artist.genre, artist.country].filter(Boolean).join(" · ") || "ARTIST PROFILE"}</p><h1>{artist.name}</h1>
         <Badge stage={artist.trend_stage} /> {synthetic ? <DemoLabel demo /> : <span className="demo-label">
-          {artist.dataMode === "real_streaming" ? "Authorized Streaming Intelligence" : "Real Artist Intelligence · Public Interest"}
+          {artist.dataMode === "real_streaming" ? "Authorized Streaming Intelligence" : "Real Artist Intelligence"}
         </span>}</div>
       {synthetic && <div className="profile-score"><strong>{displayValue(artist.breakout_score)}</strong><small>Breakout heuristic /100</small></div>}
     </div>

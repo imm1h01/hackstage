@@ -546,7 +546,7 @@ test("genre trends weigh tracks by chart position, borrow artist categories and 
   assert.deepEqual([...chartCategoryShares(known, index).shares.keys()], ["pop", "hip-hop"]);
 });
 
-test("chart fit ranks catalog artists by the chart weight of their genre categories", () => {
+test("the VYBE score weights chart fit by local niche and ranks only eligible artists", () => {
   const summary = {
     status: "available", scope: "ro", label: "Romania", asOf: iso(T0), scoredSources: ["apple", "deezer"],
     sources: [{ sourceLabel: "Apple Music", regionLabel: "Romania", fetchedAt: iso(T0), status: "live", scored: true },
@@ -556,38 +556,54 @@ test("chart fit ranks catalog artists by the chart weight of their genre categor
     ] },
   };
   const benchmark = fitBenchmark(summary);
-  assert.deepEqual([benchmark.status, benchmark.sources, benchmark.charts.length, [...benchmark.shares.keys()]],
-    ["available", ["Apple Music", "Deezer"], 1, ["hip-hop", "pop", "electronic"]]);
+  assert.deepEqual([benchmark.status, benchmark.methodology, benchmark.sources, benchmark.charts.length, [...benchmark.shares.keys()]],
+    ["available", "vybe-chart-fit-2", ["Apple Music", "Deezer"], 1, ["hip-hop", "pop", "electronic"]]);
   assert.deepEqual(publicBenchmark(benchmark).categories[0], { id: "hip-hop", label: "Hip-hop & rap", share: 40 });
 
+  const eligible = { eligibility: "eligible", localNiche: 50 };
   const rows = [
-    { id: "mb-1", name: "Eva Pilot", genre: "hip hop", genres: ["hip hop", "dance-pop", "trap"], country: "RO", listeners: 120, verifiedReleases: 2 },
-    { id: "mb-2", name: "Dan Schita", genre: "techno", country: "DE" },
-    { id: "mb-3", name: "Tudor Ciorna", genres: ["doom metal"], country: "RO" },
-    { id: "mb-4", name: "Paul Sablon", genres: ["sound art"], country: "RO" },
-    { id: "mb-5", name: "Sara Model", genres: ["instrumental"], country: "RO" },
-    { id: "mb-6", name: "Ana Exemplu", genres: [], country: "RO" },
-    { id: "", name: "No id" },
+    { id: "mb-1", name: "Eva Pilot", genre: "hip hop", genres: ["hip hop", "dance-pop", "trap"], country: "RO", ...eligible, localNiche: 80, followers: 120, verifiedReleases: 2 },
+    { id: "mb-2", name: "Dan Schita", genre: "techno", country: "DE", ...eligible, localNiche: 100 },
+    { id: "mb-3", name: "Tudor Ciorna", genres: ["doom metal"], country: "RO", ...eligible },
+    { id: "mb-4", name: "Paul Sablon", genres: ["sound art"], country: "RO", ...eligible },
+    { id: "mb-5", name: "Sara Model", genres: ["instrumental"], country: "RO", ...eligible },
+    { id: "mb-6", name: "Ana Exemplu", genres: [], country: "RO", ...eligible },
+    // Streaming release genres join the catalog genres.
+    { id: "mb-7", name: "Ilie Proba", genres: [], streamingGenres: ["Pop"], country: "RO", ...eligible },
+    { id: "mb-8", name: "Radu Fara Scor", genres: ["pop"], country: "RO", eligibility: "eligible", localNiche: null },
+    { id: "mb-9", name: "Vedeta Cunoscuta", genres: ["pop"], country: "RO", eligibility: "excluded", localNiche: 0 },
+    { id: "mb-10", name: "Fara Verificare", genres: ["pop"], country: "RO", eligibility: "unverified", localNiche: null },
+    { id: "", name: "No id", ...eligible },
   ];
   const page = rankFit(rows, benchmark);
-  assert.deepEqual(page.items.map((item) => [item.name, item.score, item.reason]), [
-    ["Eva Pilot", 75, null], ["Dan Schita", 25, null], ["Paul Sablon", 0, "no_matching_chart_categories"],
-    ["Tudor Ciorna", 0, "no_matching_chart_categories"], ["Ana Exemplu", null, "artist_genres_unavailable"],
-    ["Sara Model", null, "artist_genres_uncategorized"],
+  assert.deepEqual(page.items.map((item) => [item.name, item.chartFit, item.score, item.reason]), [
+    ["Eva Pilot", 75, 60, null], ["Dan Schita", 25, 25, null], ["Ilie Proba", 35, 17.5, null],
+    ["Paul Sablon", 0, 0, "no_matching_chart_categories"], ["Tudor Ciorna", 0, 0, "no_matching_chart_categories"],
+    ["Ana Exemplu", null, null, "artist_genres_unavailable"], ["Radu Fara Scor", null, null, "local_niche_unavailable"],
+    ["Sara Model", null, null, "artist_genres_uncategorized"],
   ]);
-  assert.deepEqual([page.total, page.evaluatedCount, page.matchedCount, page.nextOffset], [6, 4, 2, null]);
+  assert.deepEqual([page.total, page.evaluatedCount, page.matchedCount, page.nextOffset], [8, 5, 3, null]);
   assert.deepEqual(page.items[0].matchedCategories.map(({ id, share }) => [id, share]), [["hip-hop", 40], ["pop", 35]]);
   const romania = rankFit(rows, benchmark, { artistCountry: "RO", limit: 2, offset: 0 });
-  assert.deepEqual([romania.total, romania.nextOffset, romania.items.map((item) => item.name)], [5, 2, ["Eva Pilot", "Paul Sablon"]]);
+  assert.deepEqual([romania.total, romania.nextOffset, romania.items.map((item) => item.name)], [7, 2, ["Eva Pilot", "Ilie Proba"]]);
 
   // A full catalog record and a summary row describe the same artist.
-  const record = { artist: { artist_id: "mb-1", name: "Eva Pilot", country: "RO", genre: "hip hop" }, genres: ["trap"],
-    visibility: { unique_listeners: 120 }, observed_growth: null, releases: [{ music_verified: true }, { music_verified: false }] };
-  assert.deepEqual(fitArtist(record), { id: "mb-1", name: "Eva Pilot", country: "RO", genres: ["trap", "hip hop"], listeners: 120,
-    pageviewGrowth: null, verifiedReleases: 1 });
+  const record = {
+    artist: { artist_id: "mb-1", name: "Eva Pilot", country: "RO", genre: "hip hop" }, genres: ["trap"],
+    streaming: { genres: ["Pop"], latest_release: "2026-10-01" }, local_visibility: { followers: 120, niche_score: 80 },
+    eligibility: { status: "eligible", reasons: [], signed_label: null }, releases: [{ music_verified: true }, { music_verified: false }],
+  };
+  assert.deepEqual(fitArtist(record), { id: "mb-1", name: "Eva Pilot", country: "RO", genres: ["trap", "hip hop", "Pop"],
+    followers: 120, localNiche: 80, eligibility: "eligible", exclusions: [], signedLabel: null, latestRelease: "2026-10-01", verifiedReleases: 1 });
   const unavailable = fitBenchmark({ status: "unavailable", reason: "no_chart_snapshots", genres: { items: [] } });
   assert.deepEqual(scoreFit(fitArtist(record), unavailable).reason, "no_chart_snapshots");
   assert.equal(fitBenchmark({ status: "available", genres: { items: [] } }).reason, "chart_genres_unavailable");
+
+  // Known, signed, established and deceased artists are not evaluated, and say why.
+  const signed = fitArtist({ ...record, eligibility: { status: "excluded", reasons: ["signed", "established"], signed_label: "Casa Fixture" } });
+  const verdict = scoreFit(signed, benchmark);
+  assert.deepEqual([verdict.score, verdict.chartFit, verdict.reason, verdict.exclusions, verdict.signedLabel],
+    [null, null, "not_evaluated", ["signed", "established"], "Casa Fixture"]);
 });
 
 test("collection labels Deezer tracks with album genres once and reports VYBE genre categories", async () => {

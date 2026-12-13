@@ -7,6 +7,12 @@ export function displayValue(value, unit = "") {
   return `${typeof value === "number" ? formatter.format(value) : value}${unit}`;
 }
 
+// Why VYBE leaves an artist out of its evaluations (vybe-eligibility-1).
+export const exclusionLabels = {
+  deceased: "Deceased", disbanded: "Disbanded", signed: "Signed to a label", known_locally: "Already known in their country",
+  established: "Established for 15 years or more", no_streaming_profile: "No public streaming profile to verify",
+};
+
 export const percent = (fraction) => displayValue(Number.isFinite(fraction) ? fraction * 100 : null, "%");
 export const readable = (value) => typeof value === "string" ? value.replace(/^[a-z0-9]+(?:_[a-z0-9]+)+$/g, (label) => label.replaceAll("_", " ")) : "";
 

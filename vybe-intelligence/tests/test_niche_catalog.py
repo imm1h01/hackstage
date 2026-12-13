@@ -12,7 +12,7 @@ from app.data.niche_sources import links, release_groups, verify_music, visibili
 from app.data.wikidata import WikidataSearch
 from app.intelligence.public_interest import PublicInterestService
 from app.intelligence.real import RealCatalog
-from app.schemas.niche import NicheArtist
+from app.schemas.niche import Eligibility, NicheArtist
 
 NOW = datetime(2026, 12, 12, tzinfo=UTC)
 MBID = "aeeeaab0-7262-4eef-aa80-198c98b2ba95"
@@ -103,6 +103,8 @@ def test_catalog_is_paginated_filtered_and_resolves_through_existing_profiles(
                 updated_at=NOW,
                 genres=["metal"],
                 acquisition_source="fixture",
+                # Discover serves eligible artists only (vybe-eligibility-1).
+                eligibility=Eligibility(status="eligible", life="alive", assessed_at=NOW),
             )
         )
     # Reopen through a fresh service instance to exercise real ID routing without upstream fetches.

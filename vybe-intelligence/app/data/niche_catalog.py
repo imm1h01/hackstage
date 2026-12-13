@@ -8,7 +8,7 @@ from contextlib import closing, contextmanager
 from datetime import date
 from pathlib import Path
 
-from app.schemas.niche import NicheArtist, NichePage
+from app.schemas.niche import LocalReference, NicheArtist, NichePage
 from app.schemas.public_interest import PublicInterestProvenance
 
 DEFAULT_PATH = Path("data/niche/catalog.sqlite3")
@@ -17,6 +17,12 @@ VERIFIED_MUSIC = (
     "json_extract(payload,'$.releases[0].music_verified') = 1"
     " AND coalesce(json_extract(payload,'$.active'), 1) = 1"
 )
+# Alive, unsigned, not known in their own country and not established (vybe-eligibility-1).
+ELIGIBLE = "json_extract(payload,'$.eligibility.status') = 'eligible'"
+
+
+def served(eligibility: str) -> str:
+    return VERIFIED_MUSIC + (" AND " + ELIGIBLE if eligibility == "eligible" else "")
 
 
 def fold(value: str) -> str:
@@ -59,7 +65,33 @@ class NicheCatalog:
                 CREATE TABLE IF NOT EXISTS history (
                     id TEXT PRIMARY KEY, provenance TEXT NOT NULL, observations TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS reference (
+                    country TEXT PRIMARY KEY, payload TEXT NOT NULL
+                );
             """)
+
+    def references(self) -> dict[str, LocalReference]:
+        """Country follower references for the local niche score, by ISO country code."""
+        with self.connect() as db:
+            try:
+                rows = db.execute("SELECT payload FROM reference").fetchall() if db else []
+            except sqlite3.OperationalError:
+                rows = []
+        items = [LocalReference.model_validate_json(row[0]) for row in rows]
+        return {item.country: item for item in items if item.country}
+
+    def save_reference(self, reference: LocalReference) -> None:
+        with self.connect(write=True) as db:
+            db.execute(
+                "INSERT OR REPLACE INTO reference VALUES (?, ?)",
+                (reference.country, reference.model_dump_json()),
+            )
+
+    def candidates(self) -> dict[str, dict]:
+        """The MusicBrainz search records stored for every reviewed candidate, by MBID."""
+        with self.connect() as db:
+            rows = db.execute("SELECT mbid, payload FROM candidate").fetchall() if db else []
+        return {identifier: json.loads(payload) for identifier, payload in rows}
 
     def save(
         self,
@@ -125,10 +157,12 @@ class NicheCatalog:
             ]
         return None
 
-    def records(self, *, include_unreviewed: bool = False) -> list[NicheArtist]:
+    def records(
+        self, *, include_unreviewed: bool = False, eligibility: str = "all"
+    ) -> list[NicheArtist]:
         query = "SELECT payload FROM artist"
         if not include_unreviewed:
-            query += " WHERE " + VERIFIED_MUSIC
+            query += " WHERE " + served(eligibility)
         with self.connect() as db:
             rows = db.execute(query + " ORDER BY id").fetchall() if db else []
         return [NicheArtist.model_validate_json(row[0]) for row in rows]
@@ -146,10 +180,12 @@ class NicheCatalog:
         forecast: bool = False,
         breakout: bool = False,
         sort: str = "",
+        eligibility: str = "eligible",
         limit: int = 24,
         offset: int = 0,
     ) -> NichePage:
-        clauses, params = [VERIFIED_MUSIC], []
+        base = served(eligibility)
+        clauses, params = [base], []
         for expression, value in (
             ("json_extract(payload,'$.region') = ?", region),
             ("json_extract(payload,'$.artist.country') = ?", country),
@@ -187,7 +223,8 @@ class NicheCatalog:
             "json_extract(payload,'$.observed_growth.gain_daily_views') DESC, "
             if sort == "observed_growth"
             # Recently active artists lead the default order.
-            else "json_extract(payload,'$.releases[0].date') < '2024', "
+            else "coalesce(json_extract(payload,'$.streaming.latest_release'),"
+            " json_extract(payload,'$.releases[0].date')) < '2024', "
         )
         where = " WHERE " + " AND ".join(clauses) if clauses else ""
         with self.connect() as db:
@@ -195,21 +232,17 @@ class NicheCatalog:
                 return NichePage(
                     items=[], total=0, catalog_total=0, countries=[], regions=[], genres=[]
                 )
-            catalog_total = db.execute(
-                "SELECT count(*) FROM artist WHERE " + VERIFIED_MUSIC
-            ).fetchone()[0]
+            catalog_total = db.execute("SELECT count(*) FROM artist WHERE " + base).fetchone()[0]
             total = db.execute("SELECT count(*) FROM artist" + where, params).fetchone()[0]
             rows = db.execute(
                 "SELECT payload FROM artist"
                 + where
                 + " ORDER BY "
                 + ordering
+                # The most niche artists in their own country first.
                 + """
-                CASE json_extract(payload,'$.visibility.tier')
-                    WHEN 'ultra_niche' THEN 0 WHEN 'micro_niche' THEN 1
-                    WHEN 'emerging' THEN 2 ELSE 3 END,
+                    json_extract(payload,'$.local_visibility.niche_score') DESC NULLS LAST,
                     json_extract(payload,'$.platform_coverage'),
-                    json_extract(payload,'$.visibility.unique_listeners') NULLS LAST,
                     fold(json_extract(payload,'$.artist.name')), id
                 LIMIT ? OFFSET ?
                 """,
@@ -219,18 +252,18 @@ class NicheCatalog:
                 """
                 SELECT DISTINCT json_extract(payload,'$.artist.country') AS value
                 FROM artist WHERE value IS NOT NULL AND """
-                + VERIFIED_MUSIC
+                + base
                 + """ ORDER BY value
             """
             ).fetchall()
             regions = db.execute(
                 "SELECT DISTINCT json_extract(payload,'$.region') AS value FROM artist WHERE "
-                + VERIFIED_MUSIC
+                + base
                 + " ORDER BY value"
             ).fetchall()
             genres = db.execute(
                 "SELECT DISTINCT value FROM artist, json_each(payload,'$.genres') WHERE "
-                + VERIFIED_MUSIC
+                + base
                 + " ORDER BY value"
             ).fetchall()
         return NichePage(

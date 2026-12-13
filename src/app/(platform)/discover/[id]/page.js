@@ -10,7 +10,7 @@ import { getArtistChartFit } from "@/lib/chart-fit";
 import { intelligenceRequest, normalizeArtist } from "@/lib/intelligence-api";
 import { realId } from "@/lib/intelligence-http";
 import { asOfDate, getRealHistory, getRealModule, horizonDays } from "@/lib/intelligence";
-import { chartPoints, publicInterestPredictions, realStreamingPredictions } from "@/lib/forecast-chart";
+import { chartPoints, realStreamingPredictions } from "@/lib/forecast-chart";
 import { displayValue, percent, readable } from "@/lib/intelligence-values";
 import { requirePlatformSession } from "@/lib/require-session";
 import Loading from "../../loading";
@@ -24,28 +24,6 @@ function artistContext(artist) {
   };
 }
 
-async function ListeningStats({ id }) {
-  const result = await getRealModule(id, "listening");
-  const listening = result.data;
-  return <section className="panel"><h2>ListenBrainz community listening</h2>
-    <p className="tool-note">Cumulative activity from the ListenBrainz community.</p>
-    {listening?.availability.status !== "available" ? <DataState result={listening?.availability ?? result} href={`/discover/${id}`} />
-      : <>
-        <dl className="analysis-list">
-          {listening.total_listens !== null && <div><dt>Total listens</dt><dd>{displayValue(listening.total_listens)}</dd></div>}
-          {listening.unique_listeners !== null && <div><dt>Unique listeners</dt><dd>{displayValue(listening.unique_listeners)}</dd></div>}
-        </dl>
-        {[[listening.top_tracks, "Popular tracks", "recording"], [listening.top_release_groups, "Popular releases", "release-group"]]
-          .map(([items, label, type]) => !!items?.length && <div key={type}><h3>{label}</h3>
-            <ol>{items.map((item) => <li key={item.mbid}>
-              <a href={`https://musicbrainz.org/${type}/${item.mbid}`}>{item.name}</a> · {displayValue(item.listens)} listens
-            </li>)}</ol></div>)}
-      </>}
-    {listening?.retrieved_at && <p className="tool-note">Source: ListenBrainz · Retrieved <time dateTime={listening.retrieved_at}>
-      {listening.retrieved_at.slice(0, 16).replace("T", " ")} UTC</time></p>}
-  </section>;
-}
-
 async function RealArtist({ id, query }) {
   const { scope } = marketQuery(query);
   const market = typeof query.scope === "string" ? { scope } : {};
@@ -55,90 +33,66 @@ async function RealArtist({ id, query }) {
   ]);
   const niche = nicheResult.data;
   const profile = result.data;
-  if (!profile) return <section className="panel"><h1>Real artist profile</h1>
-    <DataState result={result.code === 404 ? { ...result, reason: "This artist identity could not be found. Try searching for the artist again." } : result}
-      href={`/discover/${id}`} /><Link href="/discover?mode=real">Back to real artist search</Link></section>;
-  const streaming = query.mode === "real_streaming";
-  const dataMode = streaming ? "real_streaming" : "real_public_interest";
-  const metric = streaming ? "streams" : "public_interest_views";
-  const historyKey = streaming ? "history" : "public_interest_views";
-  const forecastKey = streaming ? "streams_forecasting" : "public_interest_forecasting";
-  const able = profile.capabilities[historyKey]?.status === "available" && (!streaming || !!profile.metrics.streams?.descriptive);
+  if (!profile) return <section className="panel"><h1>Artist profile</h1>
+    <DataState result={result.code === 404 ? { ...result, reason: "This artist could not be found. Return to Discover and open the artist again." } : result}
+      href={`/discover/${id}`} /><Link href="/discover">Back to Discover</Link></section>;
+  // Listening history and forecasts use the artist's authorized daily stream export only.
+  const able = profile.capabilities.history?.status === "available" && !!profile.metrics.streams?.descriptive;
   const offset = typeof query.offset === "string" && /^\d{1,7}$/.test(query.offset) ? Number(query.offset) : 0;
   const asOf = asOfDate(query.asOf);
   const horizon = horizonDays(query.horizon);
-  const history = able ? await getRealHistory(id, dataMode, asOf, offset) : null;
+  const history = able ? await getRealHistory(id, "real_streaming", asOf, offset) : null;
   const cutoff = history?.data?.as_of ?? asOf;
-  const prefix = streaming ? "" : "public-interest/";
+  const forecastable = able && profile.capabilities.streams_forecasting?.status === "available";
   const [trend, forecast, fit] = await Promise.all([
-    able ? getRealModule(id, prefix + "intelligence", { as_of: cutoff }) : null,
-    query.horizon && able && profile.capabilities[forecastKey]?.status === "available"
-      ? getRealModule(id, prefix + "forecast", { as_of: cutoff, horizon_days: horizon }, { forecast: true }) : null,
+    able ? getRealModule(id, "intelligence", { as_of: cutoff }) : null,
+    query.horizon && forecastable ? getRealModule(id, "forecast", { as_of: cutoff, horizon_days: horizon }, { forecast: true }) : null,
     niche ? getArtistChartFit(scope, niche) : null,
   ]);
   const matchingForecast = forecast?.data && cutoff && forecast.data.as_of !== cutoff
     ? { status: "unavailable", reason: "Forecast returned a different historical cutoff. Retry the analysis." } : forecast;
-  const provenance = history?.data?.provenance ?? (!streaming ? null : history?.data?.metrics?.streams);
-  const artist = { ...normalizeArtist(profile), niche: !!niche, dataMode: !streaming && !able ? "real_metadata" : dataMode,
-    metric: able ? metric : null, provenance, providerIds: profile.artist.provider_ids, capabilities: profile.capabilities,
-    datasetId: streaming ? profile.dataset_id : null, datasetRevision: streaming ? profile.revision : provenance?.revision,
+  const provenance = history?.data?.provenance ?? history?.data?.metrics?.streams ?? null;
+  const artist = { ...normalizeArtist(profile), niche: !!niche, dataMode: able ? "real_streaming" : "real_metadata",
+    metric: able ? "streams" : null, provenance, providerIds: profile.artist.provider_ids, capabilities: profile.capabilities,
+    datasetId: able ? profile.dataset_id : null, datasetRevision: able ? profile.revision : null,
     asOf: cutoff, windowDays: trend?.data?.window_days, forecastHorizon: horizon };
-  const source = streaming ? "Authorized streams per day" : "Wikimedia Analytics · English Wikipedia pageviews per day · CC0 1.0";
-  const predictions = streaming ? realStreamingPredictions(matchingForecast?.data) : publicInterestPredictions(matchingForecast?.data);
-  const series = chartPoints(history?.data?.items ?? [], predictions, { cutoff, metric, provenance });
-  const trends = streaming ? trend?.data?.trend : trend?.data;
-  const view = (params = {}) => `/discover/${id}?${new URLSearchParams({ mode: dataMode, ...(cutoff ? { asOf: cutoff } : {}),
+  const series = chartPoints(history?.data?.items ?? [], realStreamingPredictions(matchingForecast?.data), { cutoff, metric: "streams", provenance });
+  const trends = trend?.data?.trend;
+  const view = (params = {}) => `/discover/${id}?${new URLSearchParams({ ...(cutoff ? { asOf: cutoff } : {}),
     ...(offset ? { offset: String(offset) } : {}), ...market, ...params })}`;
-  const { musicbrainz, wikidata } = profile.artist.provider_ids;
   const metadata = [profile.artist.artist_type, profile.artist.disambiguation].filter(Boolean).join(" · ");
   return <ArtistProfile artist={artist}>
     <SelectedArtist context={artistContext(artist)} />
     {metadata && <p>{metadata}</p>}
-    <p className="tool-note">
-      {musicbrainz && <a href={`https://musicbrainz.org/artist/${musicbrainz}`}>MusicBrainz artist</a>}
-      {musicbrainz && wikidata && " · "}
-      {wikidata && <a href={`https://www.wikidata.org/wiki/${wikidata}`}>Wikidata {wikidata}</a>}
-    </p>
-    <nav className="profile-actions" aria-label="Real artist metrics">
-      <Link className={streaming ? "secondary-button" : "primary-button"} href={marketHref(`/discover/${id}`, market)}>Wikipedia pageviews</Link>
-      <Link className={streaming ? "primary-button" : "secondary-button"} href={marketHref(`/discover/${id}`, { ...market, mode: "real_streaming" })}>Authorized music data</Link>
+    <nav className="profile-actions" aria-label="Artist actions">
       <Link className="secondary-button" prefetch={false}
         href={`/studio?artist=${id}${cutoff ? `&asOf=${cutoff}` : ""}`}>Interpret in AI Studio</Link>
       {niche && <Link className="secondary-button" href={marketHref("/recommendations", { ...market, artist: id })}>View scouting recommendations</Link>}
       {niche && <Link className="secondary-button" prefetch={false}
         href={`/label?artist=${encodeURIComponent(id)}`}>Simulate a hypothetical campaign</Link>}
     </nav>
-    {niche && <ArtistMarketFit result={fit} id={id} scope={scope} query={{ mode: query.mode === "real_streaming" ? "real_streaming" : undefined }} />}
+    {niche && <ArtistMarketFit result={fit} id={id} scope={scope} />}
     {niche && <NicheProfile record={niche} />}
-    {(musicbrainz || wikidata) && <Suspense fallback={<p role="status">Loading ListenBrainz statistics…</p>}>
-      <ListeningStats id={id} />
-    </Suspense>}
-    <section className="panel"><h2>{streaming ? "Historical music activity" : "Historical public interest"}</h2>
-      {!streaming && <p className="tool-note">Public interest measures visits to an English Wikipedia article. Streaming analytics use a separate authorized dataset.</p>}
+    <section className="panel"><h2>Historical music activity</h2>
       {able ? <>
         {provenance?.period_start && <p>Source window {provenance.period_start} to {provenance.period_end} · {provenance.observed_days} / {provenance.expected_days} observed days</p>}
-        {!streaming && provenance?.article_title && <p><a href={`https://en.wikipedia.org/wiki/${encodeURIComponent(provenance.article_title.replaceAll(" ", "_"))}`}>Wikipedia article</a></p>}
         {history?.data?.availability?.status !== "available" && <DataState result={history?.data?.availability ?? history} href={view()} />}
-        <ForecastEvidence result={matchingForecast} series={series} cutoff={cutoff} source={source} href={view({ horizon })} />
+        <ForecastEvidence result={matchingForecast} series={series} cutoff={cutoff} source="Authorized streams per day" href={view({ horizon })} />
         {history?.data?.total > history?.data?.limit && <nav className="profile-actions" aria-label="Observation pages">
           {offset > 0 && <Link className="secondary-button" href={view({ offset: Math.max(0, offset - history.data.limit) })}>Previous observations</Link>}
           {offset + history.data.limit < history.data.total && <Link className="secondary-button" href={view({ offset: offset + history.data.limit })}>Next observations</Link>}
         </nav>}
-      </> : <DataState result={profile.capabilities[historyKey]} empty="History is unavailable." />}
-      {!streaming && !able && <p>Historical public-interest forecasting is unavailable without sufficient verified English Wikipedia pageviews.</p>}
-      {streaming && !able && <p>Authorized daily listening history is unavailable for this artist. An export with display permissions is required.</p>}
-      {profile.capabilities[forecastKey]?.status === "available" && able && <nav className="profile-actions" aria-label="Forecast horizon">
+      </> : <p>Daily listening history is unavailable for this artist. It needs the artist&apos;s own stream export with display permissions.</p>}
+      {forecastable && <nav className="profile-actions" aria-label="Forecast horizon">
         {[7, 14, 30].map((days) => <Link className={query.horizon && days === horizon ? "primary-button" : "secondary-button"}
           prefetch={false} key={days} href={view({ horizon: days })}>{days}-day forecast</Link>)}
       </nav>}
-      {able && profile.capabilities[forecastKey]?.status !== "available" && <p>Forecast unavailable · {readable(profile.capabilities[forecastKey]?.reason)}</p>}
+      {able && !forecastable && <p>Forecast unavailable · {readable(profile.capabilities.streams_forecasting?.reason)}</p>}
     </section>
-    {trends && <section className="panel"><h2>{streaming ? "Streaming indicators" : "Public-interest indicators"}</h2>
+    {trends && <section className="panel"><h2>Streaming indicators</h2>
       <p>{trends.window_days}-day window · Momentum {displayValue(trends.momentum_pct, "%")} · Acceleration {displayValue(trends.acceleration_pct_of_median_per_day, "% of median/day")} · Consistency {percent(trends.consistency)}</p>
-      {!streaming && trends.positive_interval_fraction != null && <p>Rising intervals {percent(trends.positive_interval_fraction)}</p>}
-      {!streaming && trends.daily_log_change_volatility != null && <p>Daily log-change volatility {displayValue(trends.daily_log_change_volatility)}</p>}
       {trends.anomalies.length ? <ul className="analysis-list">{trends.anomalies.map((row) => <li key={row.date}>
-        {row.date} · {displayValue(streaming ? row.observed_streams : row.observed_views)} observed · {displayValue(streaming ? row.expected_streams : row.expected_views)} baseline
+        {row.date} · {displayValue(row.observed_streams)} observed · {displayValue(row.expected_streams)} baseline
       </li>)}</ul> : <p>No anomalies reported in this window.</p>}
       <ul>{trends.limitations.map((line) => <li key={line}>{line}</li>)}</ul>
     </section>}
@@ -156,4 +110,3 @@ async function ProfileData({ params, searchParams }) {
 export default function ProfilePage({ params, searchParams }) {
   return <Suspense fallback={<Loading />}><ProfileData params={params} searchParams={searchParams} /></Suspense>;
 }
-

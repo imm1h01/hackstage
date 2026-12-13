@@ -3,17 +3,19 @@ import test from "node:test";
 import { rankCandidates, readPipeline, toggleComparison, updatePipeline } from "../src/lib/recruitment.js";
 
 const artists = [
-  { id: "vybe-076", name: "Juno Flintlight", genre: "Electronic", country: "JP", listeners: 59, verifiedReleases: 2, pageviewGrowth: null },
-  { id: "artist_001", name: "NOVA", genre: "Alternative Pop", country: "RO", listeners: 87, verifiedReleases: 1, pageviewGrowth: 13 },
-  { id: "vybe-001", name: "Another Artist", genre: "Electronic", country: "CA", listeners: 32, verifiedReleases: 3, pageviewGrowth: -4 },
+  { id: "vybe-076", name: "Juno Flintlight", genre: "Electronic", country: "JP", localNiche: 40, followers: 59, verifiedReleases: 2 },
+  { id: "artist_001", name: "NOVA", genre: "Alternative Pop", country: "RO", localNiche: 70, followers: 8, verifiedReleases: 1 },
+  { id: "vybe-001", name: "Another Artist", genre: "Electronic", country: "CA", localNiche: null, followers: 320, verifiedReleases: 3 },
 ];
 
-test("Recruitment sorts by observed metrics, with missing measurements after negative change", () => {
+test("Recruitment sorts by local niche, followers or releases, with missing measurements last", () => {
   const select = (query, sort) => rankCandidates(artists, new Map(), { query, sort, filter: "all" }).map(({ id }) => id);
   assert.deepEqual(select("  electroNIC ", "0"), ["vybe-076", "vybe-001"]);
+  assert.deepEqual(select("", "0"), ["artist_001", "vybe-076", "vybe-001"]);
   assert.deepEqual(select("romania", "1"), ["artist_001"]);
   assert.deepEqual(select("flintlight", "1"), ["vybe-076"]);
-  assert.deepEqual(select("", "2"), ["artist_001", "vybe-001", "vybe-076"]);
+  assert.deepEqual(select("", "1"), ["vybe-001", "vybe-076", "artist_001"]);
+  assert.deepEqual(select("", "2"), ["vybe-001", "vybe-076", "artist_001"]);
 });
 
 test("Recruitment preserves shortlist notes and stage across reads and recovers valid entries from mixed storage", () => {

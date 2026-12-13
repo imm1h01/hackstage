@@ -327,8 +327,7 @@ export default function AIStudio({ artists, initialId, asOf, uid }) {
             <label><span>Target audience <small>Optional</small></span><input maxLength={300} value={form.audience} placeholder="e.g. Indie pop listeners and live music fans"
               onChange={(event) => change("audience", event.target.value)} /></label>
           </div>
-          {currentArtist && <p className="tool-note">{currentArtist.name} · {currentArtist.dataMode === "real_public_interest"
-            ? "Verified identity and public-interest history" : "Verified catalog information"}</p>}
+          {currentArtist && <p className="tool-note">{currentArtist.name} · Verified catalog information</p>}
         </>}
         {step === 1 && <div className={styles.fields}>
           <label>Budget (€)<input required type="number" min="0" max="100000" step="1" value={form.budget} onChange={(event) => change("budget", event.target.value)} /></label>

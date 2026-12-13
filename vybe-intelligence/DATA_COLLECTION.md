@@ -2,7 +2,11 @@
 
 The VYBE Next.js app collects public music charts from Apple Music, Deezer and YouTube, keeps their history and turns them into explainable artist scores. The code is in the Next.js app at the repository root, under `src/lib/music-charts/`. This Python service does not run it. The document lives here with the other data disclosures.
 
-Trend Radar (`/radar`), the market charts (`/market`), the dashboard, the chart fit of niche artists (`/rankings`, `/discover/{id}`, `/recommendations`) and the AI Studio trend evidence read only these observations. Chart genres and the genres of niche catalog artists are sorted into the same VYBE genre categories, so every page compares the same categories. No demo or static trend data remains, and the app no longer uses the ListenBrainz community benchmark of the Python service. When nothing has been collected, the pages say so and explain how to run a collection.
+Trend Radar (`/radar`), the market charts (`/market`), the dashboard, the VYBE score of underground artists (`/rankings`, `/discover/{id}`, `/recommendations`) and the AI Studio trend evidence read only these observations. Chart genres and the genres of niche catalog artists are sorted into the same VYBE genre categories, so every page compares the same categories. No demo or static trend data remains, and the app no longer uses the ListenBrainz community benchmark, ListenBrainz listener counts or Wikipedia pageviews. When nothing has been collected, the pages say so and explain how to run a collection.
+
+The pages do not name the data sources. The only exception is the trend source switch of Trend Radar, which shows the overall trends or the trends of one scored source. Provenance stays in the API responses, in this document and in `docs/disclosures.md`.
+
+The sources publish only their current charts, so earlier days or hours cannot be collected after the fact. History starts with the first collection and grows with every scheduled run.
 
 ## Sources
 
@@ -223,7 +227,7 @@ Artists are matched across sources by `artistKey`. Different artists with the sa
 
 ### Genre categories
 
-Apple Music song genres, Deezer album genres and the genres of the niche artist catalog (MusicBrainz, ListenBrainz and Wikidata tags) are sorted into one VYBE taxonomy, `vybe-genres-1`, in `src/lib/music-charts/genres.js`. It has 23 categories: Children's music, Christian & gospel, Soundtrack, K-pop, J-pop & Asian pop, Indian, Latin, Brazilian, African, World & regional, Reggae & dancehall, Metal, Hip-hop & rap, Jazz, Blues, R&B & soul, Country, Folk & singer-songwriter, Alternative & indie, Rock, Electronic & dance, Pop, Classical, and Experimental & avant-garde. Change the version with any change to the categories or their keywords.
+Apple Music song genres, Deezer album genres and the genres of the niche artist catalog (MusicBrainz and ListenBrainz tags and the Deezer genres of the artist's newest albums) are sorted into one VYBE taxonomy, `vybe-genres-1`, in `src/lib/music-charts/genres.js`. It has 23 categories: Children's music, Christian & gospel, Soundtrack, K-pop, J-pop & Asian pop, Indian, Latin, Brazilian, African, World & regional, Reggae & dancehall, Metal, Hip-hop & rap, Jazz, Blues, R&B & soul, Country, Folk & singer-songwriter, Alternative & indie, Rock, Electronic & dance, Pop, Classical, and Experimental & avant-garde. Change the version with any change to the categories or their keywords.
 
 - A label is lowercased and stripped of accents and punctuation. The longest keyword phrase found in it picks the category, and phrases of equal length go to the category listed first. "Indie rock" is Alternative & indie, "pop rock" is Rock and "latin pop" is Latin.
 - Occasions and formats such as Holiday, Christmas, Instrumental and Spoken Word have no category.
@@ -235,16 +239,45 @@ Apple Music song genres, Deezer album genres and the genres of the niche artist 
 
 On 2026-12-13, with 89 Deezer albums not yet looked up, the categorized share of the chart weight was 95.1% in `ro`, 79.4% in `global`, 73.0% in `us` and 75.1% in `de`.
 
-### Chart fit
+### Trends per source
 
-The dashboard, `/rankings`, `/discover/{id}` and `/recommendations` compare niche catalog artists with the charts of one scope. The scope comes from `?scope=`, or from the primary market of the user's profile when it is a chart scope. Otherwise it is `global`.
+Trend Radar shows the overall trends of a scope, from every scored chart, or the trends of one scored source with `?source=apple` or `?source=deezer`. A per-source view computes the rankings and genre shares from that source's charts only. Artist categories still come from every scored chart, so an artist keeps the same category in every view. YouTube has no genres and feeds no scores unless the deployment is approved for derived metrics, so it has no per-source view.
 
-- The fit score (`vybe-chart-fit-1`) is the sum of the scope's latest category shares over the categories of the artist's catalog genres, from 0 to 100. An artist tagged "hip hop" and "dance-pop", in a scope where Hip-hop & rap holds 40% and Pop 35%, scores 75.
+### Market selection
+
+Trend Radar, `/market`, `/rankings`, `/recommendations` and the artist profiles offer three choices: Global, Your region and a specific country. Your region is the primary market saved in the user's VYBE profile, used when VYBE collects charts for it. A page opened without `?scope=` switches to that region. Otherwise it shows `global`.
+
+### VYBE score of underground artists
+
+The dashboard, `/rankings`, `/discover/{id}` and `/recommendations` evaluate eligible underground catalog artists against the charts of one scope. Known, signed, established, deceased and disbanded artists are not evaluated; see [Underground eligibility](#underground-eligibility-and-local-niche).
+
+- The VYBE score (`vybe-chart-fit-2`) is chart fit × local niche score / 100. Chart fit is the sum of the scope's latest category shares over the categories of the artist's catalog and streaming genres, from 0 to 100. An artist tagged "hip hop" and "dance-pop", in a scope where Hip-hop & rap holds 40% and Pop 35%, has a chart fit of 75. With a local niche score of 80, the VYBE score is 60.
+- Results list both components: `chartFit` and `localNiche`. Version 1 (`vybe-chart-fit-1`) was chart fit alone and favored artists who were already known in their own country.
 - The score measures how much of the current chart weight lies in the artist's genres. It is not a forecast and says nothing about the artist's own audience.
 - The shares of all the artist's categories add up. An artist whose catalog genres span several categories can therefore outscore a single-genre artist. On 2026-12-13 the five best `ro` scores all belonged to artists with genres in three to five categories. Each result lists its matched categories.
-- An artist without a score gets a reason: `artist_genres_unavailable` when the catalog lists no genre, `artist_genres_uncategorized` when no genre has a category, or the scope's reason when it has no categorized charts, such as `chart_genres_unavailable`. An artist whose categories hold no chart weight scores 0 with `no_matching_chart_categories`.
+- An artist without a score gets a reason: `not_evaluated` for an artist who is not eligible, with the exclusion reasons, `artist_genres_unavailable` when the catalog lists no genre, `artist_genres_uncategorized` when no genre has a category, `local_niche_unavailable` without a follower count, or the scope's reason when it has no categorized charts, such as `chart_genres_unavailable`. An artist whose categories hold no chart weight scores 0 with `no_matching_chart_categories`.
 - Rankings order artists by score, then by name. Artists without a score come last.
-- The artists and their genres come from the Python service's `/real/niche/catalog-summary`. Its `genres` field lists every catalog genre of an artist. The Discover genre filter offers the same categories and sends the catalog genres of the chosen category as repeated `genre` parameters.
+- The artists, their genres and their local niche scores come from the Python service's `/real/niche/catalog-summary`, which returns eligible artists only. Its `genres` field lists every catalog genre of an artist and `streamingGenres` the genres of their newest streaming releases. The Discover genre filter offers the same categories and sends the catalog genres of the chosen category as repeated `genre` parameters.
+
+### Underground eligibility and local niche
+
+The Python service decides which catalog artists VYBE evaluates (`vybe-eligibility-1`) and how niche they are in their own country (`vybe-local-niche-1`). The code is in `app/data/niche_status.py` and `scripts/enrich_niche_status.py`.
+
+1. Deceased and disbanded artists leave the served catalog. MusicBrainz records them with an ended life span. On 2026-12-13 this hid 95 artists, among them classical composers and folk singers who died decades ago.
+2. Each remaining artist is looked up on the public Deezer API by name and up to two aliases. Only exact name matches count, ignoring case, accents and punctuation. Among homonyms, the most-followed one is taken, which errs towards treating an artist as known. The lookup stores followers, the release dates and genres of the newest albums and the labels of the newest three releases.
+3. The country reference is the 25th percentile of the followers of the artists in that country's "Top <country>" playlist of the Deezer Charts account. It is refreshed at most every 30 days. Countries without such a playlist use the median of the country references. In Romania it was 18,441 followers on 2026-12-13.
+4. An artist is excluded as `known_locally` at or above the reference, as `signed` when most of their newest three labelled releases carry a third-party label, and as `established` when their first release, or a group's formation, is at least 15 years old. A label that carries the artist's name, its first two words or its initials, a self-release marker or the name of a distribution service is not a signing.
+5. Artists with no exact streaming match are `unverified`. Neither excluded nor unverified artists appear in Discover, the rankings or the Lab tools. Their profiles say why VYBE does not evaluate them.
+6. The local niche score is 100 × (1 − ln(1 + followers) / ln(1 + reference)), from 100 without followers to 0 at the reference.
+
+On 2026-12-13, 101 of the 761 served artists were eligible, 619 were excluded and 41 were unverified. The exclusion reasons were `signed` (558), `established` (348), `known_locally` (61) and `no_streaming_profile` (47); an artist can have several. Five eligible artists are Romanian. Genre statements that only Wikidata supplied were removed from the catalog. `data/niche/status-summary.json` holds the counts and references of the latest run.
+
+```powershell
+.venv\Scripts\python.exe -m scripts.enrich_niche_status --seconds 3600
+.venv\Scripts\python.exe -m scripts.enrich_niche_status --stage classify
+```
+
+The first command refreshes the references and the artists not looked up in the last 30 days within an hour, then classifies the catalog. It made 4,910 Deezer requests in about 15 minutes for the full catalog. The second reclassifies without network access. Follower counts include listeners outside the artist's country, and labels are those printed on streaming releases, so both rules are heuristics. A missing follower count or label never makes an artist eligible.
 
 Chart fit replaces the ListenBrainz community benchmark of `/real/market/*`. The Python service keeps those routes for existing API clients and marks them deprecated in OpenAPI.
 
@@ -257,7 +290,7 @@ All routes need the VYBE session cookie or `Authorization: Bearer <CRON_SECRET>`
 | `GET /api/v1/music/{source}/{region}?limit=1..100` | One chart fetched live through its adapter and cached for 10 minutes per server instance, with movement since the baseline. If the source fails, the stored snapshot with `status: "stale"` and the error. 404 lists the supported pairs. 502 when nothing is available, 503 when the YouTube key is missing. |
 | `GET /api/intelligence/global-leaders?limit=1..40` | Leader ranking of the `global` scope |
 | `GET /api/intelligence/romania-emerging?limit=1..40` | Emerging ranking of `ro` and its niche alerts in `niche` |
-| `GET /api/intelligence/chart-trends?scope=global\|ro\|us\|gb\|de\|fr` | The full scope summary: leaders, emerging, breakout, niche, genre categories, chart previews, source status, coverage and methodology |
+| `GET /api/intelligence/chart-trends?scope=global\|ro\|us\|gb\|de\|fr&source=apple\|deezer` | The full scope summary: leaders, emerging, breakout, niche, genre categories, chart previews, source status, coverage and methodology. With `source`, the rankings and genre categories of that scored source only. |
 | `GET /api/cron/collect-charts` | Runs a collection and returns the run report. Bearer token only. 200 when at least one chart was collected or kept, 502 otherwise. |
 
 Supported chart pairs are `apple/{ro,us,gb,de,fr}`, `deezer/{global,ro,us,gb,de,fr}` and `youtube/{ro,us,gb,de,fr}`.
@@ -310,3 +343,5 @@ The `genres` block of the scope summary has `taxonomyVersion`, `latestDate`, `ba
 | Firebase store | Mocked OAuth and REST tests only. Not yet run against a real database or the deployed rules. |
 | Vercel Cron | Configuration only. Not yet deployed. |
 | Pages | Production build only. The pages require a VYBE sign-in and were not opened. Without a session they redirect to sign-in with no server errors. Chart fit was computed outside the pages, from the live `/real/niche/catalog-summary` response and the stored charts. |
+| Eligibility and local niche | Python unit and API tests with fictional artists, and a full catalog run on 2026-12-13: 4,910 Deezer requests, 43 country references, 101 eligible artists. The Romanian results were reviewed by hand. |
+| Trends per source, market selection and the VYBE score | Mocked tests of the score and the production build. The pages were not opened with a sign-in. |
