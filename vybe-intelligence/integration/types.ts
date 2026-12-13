@@ -1984,6 +1984,7 @@ export interface PopularArtist {
   genres: string[];
 }
 
+/** @deprecated The VYBE app measures chart fit against its collected Apple Music and Deezer charts. */
 export interface RealMarketTrends extends MarketBenchmark {
   artists: PopularArtist[];
   genres: { name: string; artist_count: number; listen_count: number }[];
@@ -2020,6 +2021,7 @@ export interface NicheMarketFit {
   release_count: number;
 }
 
+/** @deprecated The VYBE app measures chart fit against its collected Apple Music and Deezer charts. */
 export interface RealMarketOpportunities extends MarketBenchmark {
   methodology: "genre-listen-share-v1";
   total: number;
@@ -2029,6 +2031,7 @@ export interface RealMarketOpportunities extends MarketBenchmark {
   items: NicheMarketFit[];
 }
 
+/** @deprecated The VYBE app measures chart fit against its collected Apple Music and Deezer charts. */
 export interface RealNicheMarketFit extends MarketBenchmark {
   methodology: "genre-listen-share-v1";
   item: NicheMarketFit;
@@ -2039,6 +2042,7 @@ export interface NicheCatalogSummary {
     id: string;
     name: string;
     genre: string | null;
+    genres: string[];
     country: string | null;
     source: "real";
     dataMode: "real_public_interest" | "real_metadata";

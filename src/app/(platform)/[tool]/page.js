@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { PopularMarket } from "@/components/market-intelligence";
+import { LiveMarketCharts } from "@/components/live-charts";
+import { chartScope } from "@/lib/music-charts/config";
 import { ArtistComparison, ArtistForecast, ArtistRecommendations, NicheRankings } from "@/components/real-intelligence-tools";
 import { requirePlatformSession } from "@/lib/require-session";
 import Loading from "../loading";
@@ -17,7 +18,7 @@ async function ToolData({ params, searchParams }) {
   if (tool === "rankings") return <NicheRankings query={query} />;
   if (tool === "compare") return <ArtistComparison query={query} />;
   if (tool === "forecast") return <ArtistForecast query={query} />;
-  if (tool === "market") return <PopularMarket query={query} path="/market" />;
+  if (tool === "market") return <LiveMarketCharts scope={chartScope(query.scope)} />;
   if (tool === "recommendations") return <ArtistRecommendations query={query} />;
   notFound();
 }

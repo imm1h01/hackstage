@@ -41,50 +41,6 @@ export function Rankings({ data }) {
   </>;
 }
 
-function CohortTable({ result, countries }) {
-  return result.data?.items.length ? <Table headers={[countries ? "Artist country" : "Genre", "Artists", "Opportunity", "Aggregate growth", "Median artist growth", "Growth breadth", "HHI"]}>
-    {result.data.items.map((row) => <tr key={row.cohort}>
-      <th scope="row">{countries ? row.cohort : <Link className="text-link" prefetch={false} href={`/market?genre=${encodeURIComponent(row.cohort)}`}>{row.cohort}</Link>}</th>
-      <td>{row.artist_count}</td><td>{displayValue(row.opportunity_score?.final_score, "/100")}</td>
-      <td>{displayValue(row.aggregate_growth_pct, "%")}</td><td>{displayValue(row.artist_growth_pct.median, "%")}</td>
-      <td>{percent(row.positive_growth_breadth)}</td><td>{displayValue(row.catalog_concentration.hhi)}</td>
-    </tr>)}
-  </Table> : <DataState result={result} href="/market" />;
-}
-
-export function Market({ data }) {
-  const genre = data.detail?.data?.item;
-  const trend = data.trends.data;
-  return <>
-    <ToolHeader title="Market Opportunity Radar" description="Compare genre opportunities within the fictional catalog and inspect the underlying activity." demo />
-    <div className="tools-stack">
-      {data.detail && <section className="panel"><h2>{genre?.cohort ?? "Genre detail"}</h2>
-        {genre ? <>
-          <p>As of {data.detail.data.as_of} · {data.detail.data.window_days}-day window · Catalog coverage {percent(genre.observation_coverage)}</p>
-          <div className="profile-metrics">
-            <span><strong>{displayValue(genre.opportunity_score?.final_score, "/100")}</strong>Relative opportunity</span>
-            <span><strong>{displayValue(genre.aggregate_growth_pct, "%")}</strong>Comparable aggregate growth</span>
-            <span><strong>{displayValue(genre.artist_growth_pct.median, "%")}</strong>Median artist growth</span>
-            <span><strong>{genre.growing_artists} / {genre.artist_count}</strong>Growing artists</span>
-            <span><strong>{percent(genre.catalog_concentration.top_artist_share)}</strong>Largest artist share</span>
-          </div>
-          <ul className="analysis-list">{genre.signals.map((row) => <li key={row.category}><strong>{readable(row.category)}</strong> · {row.kind}
-            <p>{Object.entries(row.evidence).map(([name, value]) => `${readable(name)} ${displayValue(value)}`).join(" · ")}</p></li>)}</ul>
-          <Link className="primary-button" href={`/discover?mode=synthetic&genre=${encodeURIComponent(genre.cohort)}`}>Discover {genre.cohort} artists</Link>
-        </> : <DataState result={data.detail} href="/market" />}
-      </section>}
-      <section className="panel"><h2>Observed activity {genre && `· ${genre.cohort}`}</h2>
-        {trend ? <ActivityChart cutoff={trend.as_of} title="Observed synthetic streams" source="Synthetic streams per day"
-          points={trend.points.map(({ date, observed_streams }) => ({ date, actual: observed_streams, predicted: null, lowerBound: null, upperBound: null }))} />
-          : <DataState result={data.trends} href="/market" />}</section>
-      <section className="panel"><h2>Leading genre opportunities</h2><CohortTable result={data.opportunities} /></section>
-      <section className="panel"><h2>Genre cohorts</h2><CohortTable result={data.genres} /></section>
-      <section className="panel"><h2>Artist countries</h2><p className="tool-note">Groups use each artist’s country in the catalog.</p>
-        <CohortTable result={data.countries} countries /></section>
-    </div>
-  </>;
-}
-
 function ChooseArtist({ artists, action, selected, submitLabel, children }) {
   return <form action={action} className="panel tool-form artist-tool-form">
     <label className="artist-tool-choice">Select an artist

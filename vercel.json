@@ -40,5 +40,15 @@
       "source": "/(.*)",
       "destination": { "service": "app" }
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/collect-charts?slot=morning",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron/collect-charts?slot=evening",
+      "schedule": "0 18 * * *"
+    }
   ]
 }

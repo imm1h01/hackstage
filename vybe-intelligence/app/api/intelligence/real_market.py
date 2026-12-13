@@ -12,16 +12,25 @@ Limit = Annotated[int, Query(ge=1, le=50)]
 Offset = Annotated[int, Query(ge=0)]
 
 
+# The VYBE app compares niche artists with the Apple Music and Deezer charts it collects.
+# These ListenBrainz routes stay for existing API clients and are marked deprecated in OpenAPI.
+DEPRECATED = (
+    "Deprecated. The VYBE app now measures chart fit against the Apple Music and Deezer "
+    "charts it collects, with VYBE genre categories. This route keeps the ListenBrainz "
+    "community benchmark for existing clients."
+)
+
+
 def create_real_market_router(market: RealMarket) -> APIRouter:
     router = APIRouter(prefix="/market")
 
-    @router.get("/trends")
+    @router.get("/trends", deprecated=True, description=DEPRECATED)
     def trends(
         country: Country | None = None, region: Region | None = None, limit: Limit = 20
     ) -> RealMarketTrends:
         return market.trends(country.upper() if country else None, region, limit)
 
-    @router.get("/opportunities")
+    @router.get("/opportunities", deprecated=True, description=DEPRECATED)
     def opportunities(
         country: Country | None = None,
         region: Region | None = None,
@@ -39,7 +48,7 @@ def create_real_market_router(market: RealMarket) -> APIRouter:
             offset=offset,
         )
 
-    @router.get("/niche/{artist_id}")
+    @router.get("/niche/{artist_id}", deprecated=True, description=DEPRECATED)
     def niche_fit(
         artist_id: DiscoveredArtistId, country: Country | None = None, region: Region | None = None
     ) -> RealNicheMarketFit:

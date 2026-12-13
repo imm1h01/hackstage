@@ -110,22 +110,6 @@ export function normalizeRankings(value) {
   });
 }
 
-export function normalizeTrends(value) {
-  return (records(value, "trends", "genres") ?? []).flatMap((row) => {
-    const genre = text(row?.cohort ?? row?.genre ?? row?.name);
-    const id = stableId(row?.trend_id ?? row?.id) ?? genre;
-    if (!id) return [];
-    return [{
-      id, genre: genre ?? id, name: text(row.name) ?? genre ?? id,
-      stage: text(row.lifecycle_stage ?? row.stage)?.toLowerCase(),
-      momentum: score(row.median_momentum), acceleration: score(row.median_acceleration),
-      saturation_risk: score(row.saturation_risk),
-      synthetic: row.synthetic === true || /synthetic|fictional/i.test(text(row.data_source) ?? ""),
-      history: [], description: text(row.description), market: row,
-    }];
-  });
-}
-
 export function normalizeNotes(value, ...keys) {
   return (records(value, ...keys) ?? []).flatMap((entry) => {
     if (typeof entry === "string") return [{ title: entry }];

@@ -47,6 +47,10 @@ SearchOffset = Annotated[int, Query(ge=0, le=20_000)]
 PageLimit = Annotated[int, Query(ge=1, le=50)]
 HistoryLimit = Annotated[int, Query(ge=1, le=180)]
 FilterText = Annotated[str, Query(max_length=100)]
+# Repeat `genre` to match artists with any of the listed catalog genres.
+GenreFilter = Annotated[
+    list[Annotated[str, StringConstraints(max_length=100)]] | None, Query(max_length=200)
+]
 NOT_FOUND = {404: {"description": "Real artist identity not found", "model": ErrorResponse}}
 BUSY = {503: {"description": "Local forecast workers are busy", "model": ErrorResponse}}
 
@@ -89,7 +93,7 @@ def create_real_router(
         q: FilterText = "",
         region: FilterText = "",
         country: FilterText = "",
-        genre: FilterText = "",
+        genre: GenreFilter = None,
         tier: NicheTier | Literal[""] = "",
         platform: Literal[
             "", "spotify", "instagram", "youtube", "bandcamp", "soundcloud", "website"
@@ -109,7 +113,7 @@ def create_real_router(
             q=q.strip(),
             region=region,
             country=country,
-            genre=genre,
+            genre=[value for value in genre or [] if value],
             tier=tier,
             platform=platform,
             history=history,
@@ -135,6 +139,7 @@ def create_real_router(
                     id=row.artist.artist_id,
                     name=row.artist.name,
                     genre=row.artist.genre or (row.genres[0] if row.genres else None),
+                    genres=row.genres,
                     country=row.artist.country,
                     dataMode="real_public_interest" if row.observed_days else "real_metadata",
                     verifiedReleases=sum(release.music_verified for release in row.releases),

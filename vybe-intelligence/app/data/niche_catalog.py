@@ -139,7 +139,7 @@ class NicheCatalog:
         q: str = "",
         region: str = "",
         country: str = "",
-        genre: str = "",
+        genre: str | list[str] = "",
         tier: str = "",
         platform: str = "",
         history: bool = False,
@@ -154,12 +154,20 @@ class NicheCatalog:
             ("json_extract(payload,'$.region') = ?", region),
             ("json_extract(payload,'$.artist.country') = ?", country),
             ("json_extract(payload,'$.visibility.tier') = ?", tier),
-            ("EXISTS (SELECT 1 FROM json_each(payload,'$.genres') WHERE value = ?)", genre),
             ("json_extract(payload, ?) IS NOT NULL", f"$.platforms.{platform}" if platform else ""),
         ):
             if value:
                 clauses.append(expression)
                 params.append(value)
+        # Several genres match artists listing any of them.
+        genres = list(dict.fromkeys([genre] if isinstance(genre, str) else genre))
+        genres = [value for value in genres if value]
+        if genres:
+            marks = ",".join("?" * len(genres))
+            clauses.append(
+                f"EXISTS (SELECT 1 FROM json_each(payload,'$.genres') WHERE value IN ({marks}))"
+            )
+            params.extend(genres)
         if q:
             clauses.append("""
                 (instr(fold(json_extract(payload,'$.artist.name')), ?) > 0 OR instr(mbid, ?) > 0

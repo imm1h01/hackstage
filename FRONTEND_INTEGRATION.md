@@ -5,11 +5,12 @@ The [root startup guide](README.md) runs the consolidated source tree. Use the [
 | Route | Current behavior |
 | --- | --- |
 | `/` | Public VYBE presentation |
-| `/dashboard` | Breakout overview, momentum charts, artists to watch |
-| `/discover` | Search, combined filters, sorting, local watchlist |
-| `/discover/[id]` | Artist metrics, momentum history, analysis, and direct links to that artist in Studio, Recruitment and Simulator |
-| `/radar?trend=<id>` | Trend lifecycle filters, charts, risk comparison and related artists |
-| `/rankings`, `/compare`, `/forecast`, `/market`, `/recommendations` | Breakout analysis tools |
+| `/dashboard` | Live chart leaders, Romanian risers and niche artists ranked by chart fit |
+| `/discover` | Search, combined filters including the VYBE genre categories, sorting, local watchlist |
+| `/discover/[id]` | Artist metrics, momentum history, chart fit, analysis, and direct links to that artist in Studio, Recruitment and Simulator |
+| `/radar?scope=<scope>` | Live genre trends, emerging and breakout rankings, niche alerts, chart leaders and source status |
+| `/market?scope=<scope>` | Current Apple Music, Deezer and YouTube charts and their leaders |
+| `/rankings`, `/compare`, `/forecast`, `/recommendations` | Breakout analysis tools |
 | `/lab` | Lab overview |
 | `/label` | Label Simulator with roster, plan comparisons, weekly campaigns, finances and seasons |
 | `/studio` | Campaign strategy, concepts, content, release calendar, trend insights, evaluation and simulator handoff |
@@ -25,15 +26,20 @@ Follow the [shared startup guide](README.md) to start the services. The Next.js 
 
 | View | Intelligence API requests |
 | --- | --- |
-| Overview | `/catalog/overview`, optional breakout, market and lifecycle sections, `/market/trends`, `/system/capabilities` |
+| Overview | Live chart rankings, `/real/niche/catalog-summary` for chart fit, `/real/niche/artists` |
 | Synthetic Discover | `/artists`, `/features/summary`, `/rankings/breakout`, `/lifecycle/summary` |
 | Synthetic artist | `/artists/{id}/intelligence` and `/history`, with signals and similarity available on demand |
 | Real artist | `/real/artists/search`, `/real/artists/{id}`, public-interest history, intelligence and forecast, plus authorized streaming routes when enabled |
 | Rankings / Compare | `/rankings/breakout`, `/rankings/momentum`, 14-day `/rankings/predictive-breakout`, `/artists/compare`, `/similarity/map` |
-| Market / Trend Radar | `/market/genres`, `/market/genres/{genre}`, `/market/opportunities`, `/market/trends`, `/market/countries` |
 | Forecast / Recommendations | `/artists/{id}/history`, `/artists/{id}/forecast`, `/artists/{id}/recommendations` |
 
 Synthetic observations come from the fictional Intelligence catalog. Real public-interest views come from Wikimedia Analytics and carry article, period and license provenance. Real streaming views depend on the artist's authorized metrics. Forecasts are experimental, and interval bands render only for supplied bounds.
+
+## Live chart data
+
+Trend Radar, the market charts, the dashboard, chart fit and the AI Studio trend evidence read the charts that the Next.js app collects from Apple Music, Deezer and YouTube. `src/lib/music-charts/` holds the adapters, storage and scoring, and `src/components/live-charts.js` renders them. `/api/v1/music/{source}/{region}`, `/api/intelligence/global-leaders`, `/api/intelligence/romania-emerging` and `/api/intelligence/chart-trends` serve the same data to signed-in users and to services with `CRON_SECRET`. See the [collection guide](vybe-intelligence/DATA_COLLECTION.md).
+
+Chart genres and catalog genres use one set of VYBE genre categories from `src/lib/music-charts/genres.js`. The dashboard, `/rankings`, `/discover/[id]` and `/recommendations` rank niche catalog artists by chart fit: the share of the chosen scope's chart weight that lies in the artist's genre categories. `src/lib/chart-fit.js` combines the scope summary with `/real/niche/catalog-summary`. Chart pages open on the scope in `?scope=`, or on the primary market of the user's profile when VYBE collects charts there. The Discover genre filter lists the same categories and sends each category's catalog genres as repeated `genre` parameters. AI Studio adds the artist's catalog genre to the trend of its category, so its genre match uses the same categories. The app no longer calls the deprecated `/real/market` routes.
 
 The watchlist is stored in the browser. The workspace shares the selected artist and analysis cutoff through supported navigation. Studio drafts are scoped to the signed-in account in that browser.
 

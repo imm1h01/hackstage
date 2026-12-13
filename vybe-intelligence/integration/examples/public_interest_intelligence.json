@@ -46,6 +46,8 @@
   "momentum_pct": 11.742424242424242,
   "acceleration_pct_of_median_per_day": 1.656020818547433,
   "consistency": 0.25433783724968206,
+  "positive_interval_fraction": 0.3333333333333333,
+  "daily_log_change_volatility": 0.11587964189718801,
   "anomaly_eligible_days": 30,
   "anomalies": [
     {
@@ -71,6 +73,14 @@
       "reason": null
     },
     "consistency": {
+      "status": "available",
+      "reason": null
+    },
+    "persistence": {
+      "status": "available",
+      "reason": null
+    },
+    "volatility": {
       "status": "available",
       "reason": null
     },

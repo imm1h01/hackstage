@@ -4609,7 +4609,9 @@
           "Real Artist Intelligence"
         ],
         "summary": "Trends",
+        "description": "Deprecated. The VYBE app now measures chart fit against the Apple Music and Deezer charts it collects, with VYBE genre categories. This route keeps the ListenBrainz community benchmark for existing clients.",
         "operationId": "trends_api_v1_intelligence_real_market_trends_get",
+        "deprecated": true,
         "parameters": [
           {
             "name": "country",
@@ -4689,7 +4691,9 @@
           "Real Artist Intelligence"
         ],
         "summary": "Opportunities",
+        "description": "Deprecated. The VYBE app now measures chart fit against the Apple Music and Deezer charts it collects, with VYBE genre categories. This route keeps the ListenBrainz community benchmark for existing clients.",
         "operationId": "opportunities_api_v1_intelligence_real_market_opportunities_get",
+        "deprecated": true,
         "parameters": [
           {
             "name": "country",
@@ -4815,7 +4819,9 @@
           "Real Artist Intelligence"
         ],
         "summary": "Niche Fit",
+        "description": "Deprecated. The VYBE app now measures chart fit against the Apple Music and Deezer charts it collects, with VYBE genre categories. This route keeps the ListenBrainz community benchmark for existing clients.",
         "operationId": "niche_fit_api_v1_intelligence_real_market_niche__artist_id__get",
+        "deprecated": true,
         "parameters": [
           {
             "name": "artist_id",
@@ -5085,9 +5091,19 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string",
-              "maxLength": 100,
-              "default": "",
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 100
+                  },
+                  "maxItems": 200
+                },
+                {
+                  "type": "null"
+                }
+              ],
               "title": "Genre"
             }
           },
@@ -14340,6 +14356,13 @@
               }
             ],
             "title": "Genre"
+          },
+          "genres": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Genres"
           },
           "country": {
             "anyOf": [

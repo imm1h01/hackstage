@@ -1,6 +1,6 @@
 import { createApiHandler } from "@/features/ai-studio/http";
 import { InputError, isObject } from "@/features/ai-studio/input";
-import { asStudioArtist, studioArtist, studioTrends } from "@/lib/lab-catalog";
+import { asStudioArtist, studioArtist, studioTrends, withArtistGenre } from "@/lib/lab-catalog";
 import { studioEvidence } from "@/lib/intelligence-handoff";
 import { preferredMarket } from "@/lib/market-preference";
 import { platformSessionFromRequest } from "@/lib/require-session";
@@ -16,8 +16,9 @@ const post = createApiHandler({
     if (!artist) {
       throw new InputError("Artist evidence is unavailable. Reopen the profile and try again.");
     }
+    const studio = asStudioArtist(artist);
     return {
-      artist: asStudioArtist(artist), trends,
+      artist: studio, trends: withArtistGenre(trends, studio.genre),
       source_evidence: { ...studioEvidence(artist), marketEvidence },
       campaign: body.campaign, constraints: body.constraints, platforms: body.platforms,
       selected_concept: body.selected_concept, strategy: body.strategy, section: body.section,

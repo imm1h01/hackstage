@@ -83,6 +83,7 @@ class NicheCatalogSummaryArtist(DatasetRecord):
     id: DiscoveredArtistId
     name: str
     genre: str | None
+    genres: list[str] = Field(default_factory=list)
     country: str | None
     source: Literal["real"] = "real"
     dataMode: Literal["real_public_interest", "real_metadata"]

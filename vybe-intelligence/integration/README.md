@@ -329,10 +329,12 @@ Render by `capabilities[...].status` and `reason`, never by guessing from missin
 
 | GET path | Response |
 | --- | --- |
-| `/real/market/trends?country=RO&limit=20` | `RealMarketTrends` |
-| `/real/market/opportunities?country=RO&artist_country=RO&limit=24&offset=0` | `RealMarketOpportunities` |
-| `/real/market/niche/{artist_id}?country=RO` | `RealNicheMarketFit` |
+| `/real/market/trends?country=RO&limit=20` | `RealMarketTrends` (deprecated) |
+| `/real/market/opportunities?country=RO&artist_country=RO&limit=24&offset=0` | `RealMarketOpportunities` (deprecated) |
+| `/real/market/niche/{artist_id}?country=RO` | `RealNicheMarketFit` (deprecated) |
 | `/real/niche/catalog-summary` | `NicheCatalogSummary` |
+
+The three `/real/market` routes are deprecated in OpenAPI. The VYBE app no longer calls them: it compares niche artists with the Apple Music and Deezer charts that the Next.js app collects, using one set of VYBE genre categories for charts and catalog artists. The routes keep their documented contract for existing clients. `NicheCatalogSummary` items carry every catalog genre in `genres`, and `genre` keeps the first one.
 
 The popularity benchmark uses the latest completed monthly ListenBrainz chart, capped at 1,000 artist entries, and supplements it with recognized MusicBrainz genre tags and artist areas. Counts are listens submitted by the worldwide ListenBrainz community. Artist rows keep their original chart rank after filtering or removing explicitly spoken-audio entries. Assign the underlying listen count to each recognized genre independently. Genre totals overlap and represent listens attributed through artist tags rather than a recording-level genre census. Show the observed period, source, and available genre coverage beside the rankings. [ListenBrainz statistics](https://listenbrainz.readthedocs.io/en/latest/users/api/statistics.html#get--1-stats-sitewide-artists) · [MusicBrainz metadata](https://listenbrainz.readthedocs.io/en/latest/users/api/metadata.html#get--1-metadata-artist-)
 
@@ -346,7 +348,7 @@ Search exposes provider statuses in `providers`. The legacy `provider_status` fi
 
 ## Public interest (Wikipedia pageviews)
 
-The underground scouting catalog is available at `GET /api/v1/intelligence/real/niche/artists`. It accepts `q`, `region`, `country`, `genre`, `tier`, `platform`, `history`, `forecast`, `breakout`, `sort=observed_growth`, `offset` and `limit`. Retrieve full discovery metadata from `GET /api/v1/intelligence/real/niche/artists/{artist_id}`. The resulting MusicBrainz IDs open the normal real profile and supported historic routes.
+The underground scouting catalog is available at `GET /api/v1/intelligence/real/niche/artists`. It accepts `q`, `region`, `country`, `genre`, `tier`, `platform`, `history`, `forecast`, `breakout`, `sort=observed_growth`, `offset` and `limit`. Repeat `genre` (up to 200 values) to match artists listing any of the given catalog genres. Retrieve full discovery metadata from `GET /api/v1/intelligence/real/niche/artists/{artist_id}`. The resulting MusicBrainz IDs open the normal real profile and supported historic routes.
 
 Real daily human pageviews of each roster artist's English Wikipedia article, licensed CC0, under metric `public_interest_views`. This is not listening: never label it as streams, listeners or plays.
 

@@ -261,3 +261,10 @@
   .filter { min-width: min(100%, 144px); }
   .periods button { min-width: 44px; min-height: 44px; }
 }
+.leadArtist {
+  text-transform: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

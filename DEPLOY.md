@@ -51,6 +51,20 @@ Salvările Simulatorului se află în volumul `simulator_data`. Păstrează volu
 
 Auditul a rulat procesele Next.js și Python direct pe Windows. Configurația containerelor și deploy-ul pe domeniul public trebuie validate pe serverul țintă.
 
+## Colectarea topurilor muzicale
+
+Trend Radar, topurile pe piețe, dashboardul și potrivirea artiștilor de nișă cu topurile folosesc topurile Apple Music, Deezer și YouTube colectate de aplicație. Genurile din topuri și cele din catalogul de nișă folosesc aceleași categorii VYBE. Sursele, scorurile și limitele sunt descrise în [ghidul de colectare](vybe-intelligence/DATA_COLLECTION.md).
+
+1. Generează un secret cu `openssl rand -hex 32` și setează-l ca `CRON_SECRET`. Pentru YouTube, setează opțional `YOUTUBE_API_KEY`. Lasă `VYBE_YOUTUBE_DERIVED_METRICS` gol dacă Google nu a aprobat proiectul pentru metrici derivate.
+2. Cu Docker Compose, serverul colectează la fiecare 12 ore, conform `VYBE_CHARTS_SCHEDULE_HOURS`, și păstrează datele în volumul `charts_data`. Include volumul în backup.
+3. Pe Vercel, setează `CRON_SECRET` în Production și configurează stocarea Firebase. Creează un cont de serviciu cu rolul **Firebase Realtime Database Admin**, setează cheia JSON ca secret `VYBE_CHARTS_FIREBASE_CREDENTIALS` pentru `app` și aplică regulile din `database.rules.json`. Dacă ai aplicat regulile înaintea acestei versiuni, aplică-le din nou: colectorul scrie acum și documentul `catalog/deezer-albums`, cu genurile albumelor Deezer. `vercel.json` programează colectarea la 06:00 și 18:00 UTC. După primul deploy în Production, verifică în setările Cron Jobs ale proiectului că ambele joburi apar și că rulările răspund cu 200.
+
+Comanda următoare rulează o colectare și afișează raportul. Creșterea artiștilor apare după a doua colectare, la cel puțin 6 ore după prima. O colectare caută genurile a cel mult 200 de albume Deezer noi, așa că primele două colectări completează genurile topurilor Deezer.
+
+```bash
+curl -fsS -H "Authorization: Bearer $CRON_SECRET" "https://DOMENIUL_TAU/api/cron/collect-charts"
+```
+
 ## Vercel Services
 
 `vercel.json` definește un singur proiect. Ruta publică `/(.*)` ajunge la `app`, inclusiv rutele Next.js `/api/*`. Serviciile `label-simulator` și `vybe-intelligence` sunt interne. Intelligence rulează FastAPI în containerul repo-ului pentru a include `libgomp` și dependențele native de analiză. [Vercel Services](https://vercel.com/docs/services) · [Container runtime](https://vercel.com/docs/functions/runtimes/container)

@@ -1768,6 +1768,7 @@ export interface NicheArtist {
   observed_days: number;
   forecast_horizons: (7 | 14 | 30)[];
   analytics: string[];
+  active: boolean;
   capabilities: Record<string, RealCapability>;
   observed_growth: {
     metric: "public_interest_views";
@@ -1950,4 +1951,103 @@ export interface PublicInterestCoverage {
   observed_artist_days: number;
   expected_artist_days: number;
   limitations: string[];
+}
+
+export interface MarketBenchmark {
+  status: "available" | "unavailable";
+  reason: string | null;
+  market: string | null;
+  requested_region: string | null;
+  source: "ListenBrainz";
+  source_url: string;
+  metadata_source: "MusicBrainz";
+  observed_at: string | null;
+  period_start: string | null;
+  period_end: string | null;
+  benchmark_scope: "global" | "region" | "country";
+  benchmark_country: string | null;
+  benchmark_region: string | null;
+  benchmark_size: number;
+  tagged_artist_count: number;
+  tagged_listen_count: number;
+  geography: "artist_origin";
+  listening_scope: "global_listenbrainz_community";
+}
+
+export interface PopularArtist {
+  name: string;
+  rank: number;
+  listen_count: number;
+  url: string | null;
+  country: string | null;
+  area: string | null;
+  genres: string[];
+}
+
+/** @deprecated The VYBE app measures chart fit against its collected Apple Music and Deezer charts. */
+export interface RealMarketTrends extends MarketBenchmark {
+  artists: PopularArtist[];
+  genres: { name: string; artist_count: number; listen_count: number }[];
+}
+
+export interface NicheMarketFit {
+  artist: RealIdentity;
+  genres: string[];
+  matched_genres: string[];
+  score: number | null;
+  reason: string | null;
+  matching_artist_count: number;
+  matching_listen_count: number;
+  visibility: {
+    source: "ListenBrainz";
+    measured_at: string | null;
+    total_listens: number | null;
+    unique_listeners: number | null;
+    tier: "ultra_niche" | "micro_niche" | "emerging" | "visibility_unverified";
+    methodology: "listenbrainz-cumulative-v1";
+  };
+  observed_growth: {
+    metric: "public_interest_views";
+    recent_median_daily_views: number;
+    previous_median_daily_views: number;
+    gain_daily_views: number;
+    momentum_pct: number;
+    acceleration_pct_of_median_per_day: number;
+    consistency: number;
+    anomalies: number;
+    as_of: ISODate;
+  } | null;
+  platform_count: number;
+  release_count: number;
+}
+
+/** @deprecated The VYBE app measures chart fit against its collected Apple Music and Deezer charts. */
+export interface RealMarketOpportunities extends MarketBenchmark {
+  methodology: "genre-listen-share-v1";
+  total: number;
+  evaluated_count: number;
+  matched_count: number;
+  next_offset: number | null;
+  items: NicheMarketFit[];
+}
+
+/** @deprecated The VYBE app measures chart fit against its collected Apple Music and Deezer charts. */
+export interface RealNicheMarketFit extends MarketBenchmark {
+  methodology: "genre-listen-share-v1";
+  item: NicheMarketFit;
+}
+
+export interface NicheCatalogSummary {
+  items: {
+    id: string;
+    name: string;
+    genre: string | null;
+    genres: string[];
+    country: string | null;
+    source: "real";
+    dataMode: "real_public_interest" | "real_metadata";
+    verifiedReleases: number;
+    listeners: number | null;
+    pageviewGrowth: number | null;
+  }[];
 }

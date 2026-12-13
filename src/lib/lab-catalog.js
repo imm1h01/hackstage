@@ -4,6 +4,9 @@ import { asOfDate, getRealModule } from "./intelligence";
 import { intelligenceRequest, normalizeArtist } from "./intelligence-api";
 import { realId } from "./intelligence-http";
 import { METRICS } from "../features/ai-studio/contracts";
+import { SOURCES, chartScope } from "./music-charts/config";
+import { categoryLabel, labelCategory } from "./music-charts/genres";
+import { getScopeSummary } from "./music-charts/server";
 
 export function artistId(value) {
   return typeof value === "string" && value.trim() === value && value.length > 0 && value.length <= 120 ? value : null;
@@ -85,15 +88,39 @@ export function asStudioArtist(artist) {
   };
 }
 
+// Live chart genre trends for the campaign's target market, or the global mix when VYBE does not chart that market.
 export async function studioTrends(country, signal) {
-  const { data } = await intelligenceRequest("/real/market/trends", { country }, { signal });
-  if (data?.status !== "available") return { trends: [], marketEvidence: null };
-  const genres = data.benchmark_genres?.length ? data.benchmark_genres : data.genres;
+  signal?.throwIfAborted();
+  const scope = chartScope(country?.toLowerCase(), "global");
+  const summary = await getScopeSummary(scope);
+  if (summary.status !== "available" || !summary.genres.items.length) return { trends: [], marketEvidence: null };
+  const genres = summary.genres.items.slice(0, 12);
+  const scored = summary.scoredSources ?? ["apple", "deezer"];
+  const artists = (items) => items.slice(0, 5).map(({ artistName, leaderScore, growthScore, emergingScore, signals }) =>
+    ({ name: artistName, leader_score: leaderScore, growth_score: growthScore, emerging_score: emergingScore, signals }));
   return {
-    trends: (genres ?? []).slice(0, 12).map(({ name }) => ({ name, related_genres: [name], metrics: {} })),
+    trends: genres.map(({ name }) => ({ name, related_genres: [name], markets: [summary.label], metrics: {} })),
     marketEvidence: {
-      source: data.source, source_url: data.source_url, market: data.market, scope: data.benchmark_scope,
-      period_start: data.period_start, period_end: data.period_end, genres: (genres ?? []).slice(0, 12),
+      source: `${scored.map((id) => SOURCES[id]?.label ?? id).join(", ")} charts collected by VYBE`,
+      scope: summary.scope, market: summary.label, as_of: summary.asOf, scoring_version: summary.scoringVersion,
+      charts: summary.sources.filter((item) => item.fetchedAt && item.scored !== false).map(({ sourceLabel, regionLabel, status, fetchedAt }) =>
+        ({ chart: `${sourceLabel} ${regionLabel}`, status, fetched_at: fetchedAt })),
+      genres: genres.map(({ name, share, shareChange, artistCount }) =>
+        ({ name, chart_weight_share_pct: share, share_change_pp: shareChange, artist_count: artistCount })),
+      leaders: artists(summary.leaders),
+      emerging: artists(summary.emerging),
+      scope_note: "Observed chart positions. Genre shares are position-weighted VYBE genre categories from Apple Music song genres and Deezer album genres. Scores are VYBE heuristics, not forecasts.",
     },
   };
+}
+
+/**
+ * Trends are VYBE genre categories, while the artist keeps its catalog genre. The genre joins the trend of its category,
+ * so AI Studio's genre match uses the same categories as Trend Radar and chart fit.
+ */
+export function withArtistGenre(trends, genre) {
+  const label = categoryLabel(labelCategory(genre));
+  if (!label) return trends;
+  return trends.map((trend) => trend.name === label && !trend.related_genres.includes(genre)
+    ? { ...trend, related_genres: [...trend.related_genres, genre] } : trend);
 }

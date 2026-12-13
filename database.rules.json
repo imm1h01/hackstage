@@ -11,6 +11,19 @@
         }
       }
     },
+    "musicCharts": {
+      "$environment": {
+        ".read": "auth != null && auth.uid == 'vybe-music-charts-' + $environment",
+        ".write": "auth != null && auth.uid == 'vybe-music-charts-' + $environment",
+        "meta": { ".validate": "newData.isString()" },
+        "runs": { ".validate": "newData.isString()" },
+        "latest": { "$target": { ".validate": "newData.isString() && $target.matches(/^[a-z]+-[a-z]+$/)" } },
+        "history": { "$target": { ".validate": "newData.isString() && $target.matches(/^[a-z]+-[a-z]+$/)" } },
+        "scopes": { "$scope": { ".validate": "newData.isString() && $scope.matches(/^[a-z]+$/)" } },
+        "catalog": { "$document": { ".validate": "newData.isString() && $document.matches(/^deezer-albums$/)" } },
+        "$other": { ".validate": false }
+      }
+    },
     "profiles": {
       "$uid": {
         ".read": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider != 'anonymous'",

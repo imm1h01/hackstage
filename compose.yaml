@@ -20,6 +20,12 @@ services:
       LABEL_SIMULATOR_TOKEN: ${LABEL_SIMULATOR_TOKEN:?Generate a simulator token}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CRON_SECRET: ${CRON_SECRET:-}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+      VYBE_YOUTUBE_DERIVED_METRICS: ${VYBE_YOUTUBE_DERIVED_METRICS:-}
+      VYBE_CHARTS_SCHEDULE_HOURS: "12"
+    volumes:
+      - charts_data:/app/.vybe-data
     depends_on:
       intelligence:
         condition: service_healthy
@@ -75,6 +81,7 @@ services:
     restart: unless-stopped
 
 volumes:
+  charts_data:
   simulator_data:
   caddy_data:
   caddy_config:

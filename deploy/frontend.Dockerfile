@@ -11,7 +11,7 @@ ARG NEXT_PUBLIC_FIREBASE_PROJECT_ID
 ARG NEXT_PUBLIC_FIREBASE_APP_ID
 ARG NEXT_PUBLIC_FIREBASE_DATABASE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npm run build && chown -R node:node .next
+RUN npm run build && chown -R node:node .next && mkdir -p .vybe-data && chown node:node .vybe-data
 
 ENV NODE_ENV=production
 USER node

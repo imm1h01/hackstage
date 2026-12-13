@@ -2,10 +2,11 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArtistProfile } from "@/components/intelligence";
-import { ArtistMarketFit, marketHref, marketParameters, marketQuery } from "@/components/market-intelligence";
+import { ArtistMarketFit, marketHref, marketQuery } from "@/components/market-intelligence";
 import { NicheProfile } from "@/components/niche-catalog";
 import { SelectedArtist } from "@/components/artist-selection";
 import { DataState, ForecastEvidence } from "@/components/analysis-details";
+import { getArtistChartFit } from "@/lib/chart-fit";
 import { intelligenceRequest, normalizeArtist } from "@/lib/intelligence-api";
 import { realId } from "@/lib/intelligence-http";
 import { asOfDate, getRealHistory, getRealModule, horizonDays } from "@/lib/intelligence";
@@ -46,8 +47,8 @@ async function ListeningStats({ id }) {
 }
 
 async function RealArtist({ id, query }) {
-  const { country, region } = marketQuery(query);
-  const market = { country, region };
+  const { scope } = marketQuery(query);
+  const market = typeof query.scope === "string" ? { scope } : {};
   const [result, nicheResult] = await Promise.all([
     getRealModule(id, ""),
     intelligenceRequest(`/real/niche/artists/${encodeURIComponent(id)}`),
@@ -73,7 +74,7 @@ async function RealArtist({ id, query }) {
     able ? getRealModule(id, prefix + "intelligence", { as_of: cutoff }) : null,
     query.horizon && able && profile.capabilities[forecastKey]?.status === "available"
       ? getRealModule(id, prefix + "forecast", { as_of: cutoff, horizon_days: horizon }, { forecast: true }) : null,
-    niche ? intelligenceRequest(`/real/market/niche/${encodeURIComponent(id)}`, marketParameters(market)) : null,
+    niche ? getArtistChartFit(scope, niche) : null,
   ]);
   const matchingForecast = forecast?.data && cutoff && forecast.data.as_of !== cutoff
     ? { status: "unavailable", reason: "Forecast returned a different historical cutoff. Retry the analysis." } : forecast;
@@ -87,7 +88,7 @@ async function RealArtist({ id, query }) {
   const series = chartPoints(history?.data?.items ?? [], predictions, { cutoff, metric, provenance });
   const trends = streaming ? trend?.data?.trend : trend?.data;
   const view = (params = {}) => `/discover/${id}?${new URLSearchParams({ mode: dataMode, ...(cutoff ? { asOf: cutoff } : {}),
-    ...(offset ? { offset: String(offset) } : {}), ...(country ? { country } : {}), ...(region ? { region } : {}), ...params })}`;
+    ...(offset ? { offset: String(offset) } : {}), ...market, ...params })}`;
   const { musicbrainz, wikidata } = profile.artist.provider_ids;
   const metadata = [profile.artist.artist_type, profile.artist.disambiguation].filter(Boolean).join(" · ");
   return <ArtistProfile artist={artist}>
@@ -107,7 +108,7 @@ async function RealArtist({ id, query }) {
       {niche && <Link className="secondary-button" prefetch={false}
         href={`/label?artist=${encodeURIComponent(id)}`}>Simulate a hypothetical campaign</Link>}
     </nav>
-    {niche && <ArtistMarketFit result={fit} id={id} country={country} region={region} />}
+    {niche && <ArtistMarketFit result={fit} id={id} scope={scope} query={{ mode: query.mode === "real_streaming" ? "real_streaming" : undefined }} />}
     {niche && <NicheProfile record={niche} />}
     {(musicbrainz || wikidata) && <Suspense fallback={<p role="status">Loading ListenBrainz statistics…</p>}>
       <ListeningStats id={id} />

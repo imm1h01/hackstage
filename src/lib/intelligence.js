@@ -1,6 +1,6 @@
 import { artistPath, readPages, readSection, realId } from "./intelligence-http.js";
 import {
-  intelligenceRequest, normalizeArtist, normalizeRankings, normalizeTrends,
+  intelligenceRequest, normalizeArtist, normalizeRankings,
 } from "./intelligence-api.js";
 
 export { demoMode } from "./intelligence-api.js";
@@ -71,22 +71,6 @@ export async function overviewSections(asOf, include) {
 
 export const getCapabilities = () => intelligenceRequest("/system/capabilities");
 
-export async function getTrends() {
-  const list = await intelligenceRequest("/market/genres");
-  const trends = normalizeTrends(list.data);
-  const details = await Promise.all(trends.map(({ genre }) => Promise.all([
-    intelligenceRequest("/market/trends", { genre, as_of: list.data.as_of, window_days: 90 }),
-    intelligenceRequest("/lifecycle/summary", { genre, as_of: list.data.as_of, limit: 1 }, { timeoutMs: 40000 }),
-  ])));
-  const datasetId = list.data?.provenance.dataset_id;
-  return { status: list.status, trends: trends.map((trend, index) => ({
-    ...trend, synthetic: true,
-    history: (details[index][0].data?.provenance.dataset_id === datasetId ? details[index][0].data.points : [])
-      .map((point) => ({ date: point.date, value: point.observed_streams })),
-    lifecycle: details[index][1].data?.provenance.dataset_id === datasetId ? details[index][1].data.counts : null,
-  })) };
-}
-
 export const syntheticProfile = (id, query, options) => intelligenceRequest(artistPath(id, "intelligence"), query, options);
 
 /** @param {import("./contracts/intelligence").ArtistIntelligence} bundle */
@@ -112,15 +96,6 @@ export async function getCompare(ids) {
     ...normalizeArtist({ ...row, as_of: result.data.as_of, window_days: result.data.window_days }),
     metrics: Object.fromEntries(row.features.map(({ name, score }) => [name, score])),
   })) };
-}
-
-export async function getMarket(genre) {
-  const [genres, trends, opportunities, countries, detail] = await Promise.all([
-    intelligenceRequest("/market/genres"), intelligenceRequest("/market/trends", { genre }),
-    intelligenceRequest("/market/opportunities"), intelligenceRequest("/market/countries"),
-    genre ? intelligenceRequest(`/market/genres/${encodeURIComponent(genre)}`) : null,
-  ]);
-  return { genres, trends, opportunities, countries, detail };
 }
 
 export const getArtistModule = (id, section, query, options) => intelligenceRequest(artistPath(id, section), query, options);

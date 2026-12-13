@@ -126,6 +126,18 @@ def test_catalog_is_paginated_filtered_and_resolves_through_existing_profiles(
         assert client.get("/real/niche/artists?country=RO").json()["total"] == 1
         assert client.get("/real/niche/artists?history=true").json()["total"] == 0
         assert client.get("/real/niche/artists?breakout=true").json()["total"] == 0
+        # Repeated genres match artists listing any of them; an unknown genre alone matches none.
+        assert client.get("/real/niche/artists?genre=jazz").json()["total"] == 0
+        assert client.get("/real/niche/artists?genre=jazz&genre=metal").json()["total"] == 2
+        assert client.get("/real/niche/artists?genre=").json()["total"] == 2
+        assert client.get("/real/niche/artists?" + "&".join(["genre=x"] * 201)).status_code == 422
+        summary = client.get("/real/niche/catalog-summary").json()["items"]
+        assert {row["genre"] for row in summary} == {"metal"}
+        assert all(row["genres"] == ["metal"] for row in summary)
+        schema = client.get("/openapi.json").json()["paths"]
+        market_routes = ("trends", "opportunities", "niche/{artist_id}")
+        assert all(schema[f"/real/market/{path}"]["get"]["deprecated"] for path in market_routes)
+        assert "deprecated" not in schema["/real/niche/artists"]["get"]
         profile = client.get(f"/real/artists/{item['artist_id']}")
         assert profile.status_code == 200 and profile.json()["artist"] == item
 

@@ -6,43 +6,26 @@ import { ArrowDownRightIcon, ArrowUpRightIcon, MinusIcon } from "@phosphor-icons
 import { ActivityChart } from "./activity-chart";
 import { DataState } from "./analysis-details";
 import { chartSegments } from "@/lib/forecast-chart";
-import { displayValue, stages } from "@/lib/intelligence-values";
+import { displayValue } from "@/lib/intelligence-values";
 import styles from "./trend-radar.module.css";
 
-const periods = [7, 14, 30, 60, 90];
-const previewSize = 5;
+const previewSize = 6;
 const day = 86_400_000;
-const growth = (trend) => trend.market?.aggregate_growth_pct;
 
-function rankTrends(trends) {
-  return [...trends].sort((a, b) => {
-    const first = Number.isFinite(growth(a)) ? growth(a) : -Infinity;
-    const second = Number.isFinite(growth(b)) ? growth(b) : -Infinity;
-    return second - first || a.name.localeCompare(b.name);
-  });
-}
-
-function historyWindow(history, days) {
-  const end = Date.parse(history.at(-1)?.date);
-  return history.filter(({ date }) => Date.parse(date) > end - days * day)
-    .map(({ date, value }) => ({ date, actual: value, predicted: null, lowerBound: null, upperBound: null }));
-}
-
-function strongestStage(lifecycle) {
-  return stages.reduce((leading, stage) =>
-    (lifecycle?.[stage] ?? 0) > (lifecycle?.[leading] ?? 0) ? stage : leading, "");
+function points(history) {
+  return history.map(({ date, value }) => ({ date, actual: value, predicted: null, lowerBound: null, upperBound: null }));
 }
 
 function Sparkline({ history }) {
-  const points = historyWindow(history, 30);
-  const values = points.map(({ actual }) => actual).filter(Number.isFinite);
-  if (values.length < 2) return <span className={styles.noHistory}>No history</span>;
-  const first = Date.parse(points[0].date);
-  const span = Date.parse(points.at(-1).date) - first || day;
+  const series = points(history);
+  const values = series.map(({ actual }) => actual).filter(Number.isFinite);
+  if (values.length < 2) return <span className={styles.noHistory}>Builds after a second day</span>;
+  const first = Date.parse(series[0].date);
+  const span = Date.parse(series.at(-1).date) - first || day;
   const min = Math.min(...values);
-  const magnitude = Math.max(1, Math.max(...values) - min);
+  const magnitude = Math.max(0.5, Math.max(...values) - min);
   return <svg className={styles.sparkline} viewBox="0 0 84 26" aria-hidden="true">
-    {chartSegments(points, "actual").map((segment) => {
+    {chartSegments(series, "actual").map((segment) => {
       const positions = segment.map(({ date, actual }) => `${2 + 80 * (Date.parse(date) - first) / span},${23 - 20 * (actual - min) / magnitude}`);
       return segment.length > 1
         ? <polyline key={segment[0].date} points={positions.join(" ")} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -51,103 +34,76 @@ function Sparkline({ history }) {
   </svg>;
 }
 
-function TrendGrowth({ value }) {
-  if (!Number.isFinite(value)) return <strong aria-label="Growth unavailable">N/A</strong>;
+function ShareChange({ value }) {
+  if (!Number.isFinite(value)) return <strong aria-label="Change unavailable">New</strong>;
   const Icon = value > 0 ? ArrowUpRightIcon : value < 0 ? ArrowDownRightIcon : MinusIcon;
   return <strong className={styles.growth} data-direction={Math.sign(value)}>
-    <Icon size={16} weight="bold" aria-hidden="true" />{value > 0 ? "+" : ""}{displayValue(value, "%")}
+    <Icon size={16} weight="bold" aria-hidden="true" />{value > 0 ? "+" : ""}{displayValue(value, " pp")}
   </strong>;
 }
 
-function TrendProfile({ trend, range, setRange, artists }) {
-  const related = artists.filter((artist) => artist.genre === trend.genre);
-  const lifecycle = Object.entries(trend.lifecycle ?? {}).filter(([, count]) => count > 0);
+function discoverHref(name) {
+  return `/discover?mode=real&q=${encodeURIComponent(name)}`;
+}
+
+function GenreProfile({ genre, scopeLabel }) {
   return <div className={styles.detailGrid} id="radar-trend-detail">
     <section className="panel" aria-labelledby="radar-chart-title">
       <header className={styles.panelHeading}>
-        <div><h2 id="radar-chart-title">{trend.name}</h2><p>Observed synthetic streams per day</p></div>
-        <div className={styles.periods} role="group" aria-label="Chart period">
-          {periods.map((days) => <button key={days} type="button" aria-label={`Last ${days} days`} aria-pressed={range === days} onClick={() => setRange(days)}>{days}D</button>)}
-        </div>
+        <div><h2 id="radar-chart-title">{genre.name}</h2><p>Share of the {scopeLabel} chart weight in this VYBE genre category, per day</p></div>
       </header>
-      <ActivityChart fillObserved points={historyWindow(trend.history, range)} title={`Observed ${trend.name} streams over the last ${range} days`} />
+      <ActivityChart fillObserved points={points(genre.history)} title={`${genre.name} share of chart weight`} source="Apple Music song genres and Deezer album genres · % of position-weighted chart entries" />
     </section>
-    <section className="panel" aria-labelledby="radar-lifecycle-title">
-      <h2 id="radar-lifecycle-title">Trend profile</h2>
+    <section className="panel" aria-labelledby="radar-genre-metrics">
+      <h2 id="radar-genre-metrics">Genre profile</h2>
       <dl className={styles.metrics}>
-        <div><dt>Median momentum</dt><dd>{displayValue(trend.momentum)}</dd></div>
-        <div><dt>Median acceleration</dt><dd>{displayValue(trend.acceleration)}</dd></div>
-        <div><dt>Aggregate growth</dt><dd><TrendGrowth value={growth(trend)} /></dd></div>
+        <div><dt>Chart share</dt><dd>{displayValue(genre.share, "%")}</dd></div>
+        <div><dt>Change</dt><dd><ShareChange value={genre.shareChange} /></dd></div>
+        <div><dt>Artists</dt><dd>{displayValue(genre.artistCount)}</dd></div>
       </dl>
-      <h3>Artist lifecycle distribution</h3>
-      {lifecycle.length ? <ul className={styles.stages} aria-label="Artist counts by stage">
-        {lifecycle.map(([stage, count]) => <li key={stage}><span>{stage.replaceAll("_", " ")}</span><strong>{count}</strong></li>)}
-      </ul> : <DataState empty="No confirmed lifecycle stages for this genre." />}
+      <p className={styles.noHistory}>Each track counts once, in one category, weighted by its chart position. The categories add up to 100%.</p>
     </section>
     <section className={`panel ${styles.related}`} aria-labelledby="related-artists-title">
       <header className={styles.panelHeading}>
-        <h2 id="related-artists-title">Related artists</h2>
-        <Link className="text-link" href={`/market?genre=${encodeURIComponent(trend.genre)}`}>Explore this market <ArrowUpRightIcon size={14} aria-hidden="true" /></Link>
+        <h2 id="related-artists-title">Top artists in {genre.name}</h2>
       </header>
-      {related.length ? <ul className={styles.artistList}>{related.map((artist) => <li key={artist.id}>
-        <Link href={`/discover/${encodeURIComponent(artist.id)}`}>{artist.name}</Link>
-        <span>{displayValue(artist.country)}</span>
-      </li>)}</ul> : <DataState empty="No matching artists." />}
+      {genre.topArtists.length ? <ul className={styles.artistList}>{genre.topArtists.map((artist) => <li key={artist.artistId}>
+        <Link href={discoverHref(artist.artistName)}>{artist.artistName}</Link>
+        <span>Best position #{artist.bestPosition}</span>
+      </li>)}</ul> : <DataState empty="No charting artists carry this genre." />}
     </section>
   </div>;
 }
 
-export default function TrendRadar({ trends, selectedId, status, artists }) {
-  const [stage, setStage] = useState("");
-  const [range, setRange] = useState(30);
-  const [selected, setSelected] = useState(selectedId);
+/** VYBE genre category trends from the live Apple Music and Deezer charts. */
+export default function TrendRadar({ genres, scopeLabel }) {
+  const [selected, setSelected] = useState(genres[0]?.id);
   const [showAll, setShowAll] = useState(false);
-  const ordered = rankTrends(trends);
-  const visible = stage ? ordered.filter((trend) => trend.lifecycle?.[stage] > 0) : ordered;
-  const active = visible.find((trend) => trend.id === selected) ?? visible[0];
-  const availableStages = stages.filter((item) => trends.some((trend) => trend.lifecycle?.[item] > 0));
-  const activeIndex = visible.findIndex(({ id }) => id === active?.id);
-  const firstId = visible[0]?.id;
+  const active = genres.find((genre) => genre.id === selected) ?? genres[0];
+  const activeIndex = genres.findIndex(({ id }) => id === active?.id);
   const expanded = showAll || activeIndex >= previewSize;
-  const shown = expanded ? visible : visible.slice(0, previewSize);
-
-  return <div className={styles.radar}>
-    <header className={styles.intro}>
-      <h1>Trend Radar</h1>
-      <div className={styles.context}><span className="demo-label"><i /> Synthetic catalog</span><p>Compare genre growth and artist lifecycle stages.</p></div>
-    </header>
-    {active ? <>
-      <section className="panel" aria-labelledby="ranked-trends">
-        <header className={styles.panelHeading}>
-          <div><h2 id="ranked-trends">Genre trends</h2><p>Ranked by aggregate growth. Each chart shows 30 days of streams.</p></div>
-          {!!availableStages.length && <label className={styles.filter}>Artist lifecycle
-            <select value={stage} onChange={(event) => { setStage(event.target.value); setShowAll(false); }}>
-              <option value="">All stages</option>{availableStages.map((item) =>
-                <option key={item} value={item}>{item.replaceAll("_", " ")}</option>)}
-            </select>
-          </label>}
-        </header>
-        <div className={styles.trackHead} aria-hidden="true"><span>Genre</span><span>Recent streams</span><span>Growth</span><span>Most common stage</span></div>
-        <ul className={styles.trendList} aria-label="Select a genre">{shown.map((trend) => {
-          const dominant = strongestStage(trend.lifecycle);
-          return <li key={trend.id}><button className={styles.trend} type="button" aria-pressed={active.id === trend.id}
-            aria-controls="radar-trend-detail" onClick={() => setSelected(trend.id)}>
-            <span className={styles.genre}><strong>{trend.name}</strong><small>{displayValue(trend.market?.artist_count, " artists")}</small></span>
-            <span className={styles.sparkSlot}><Sparkline history={trend.history} /></span>
-            <span className={styles.growthSlot}><TrendGrowth value={growth(trend)} /><span className="sr-only"> aggregate growth</span></span>
-            <span className={styles.phase} data-stage={dominant || undefined}><i aria-hidden="true" />{dominant || "Unknown stage"}</span>
-          </button></li>;
-        })}</ul>
-        {visible.length > previewSize && <button className="secondary-button" type="button" aria-expanded={expanded}
-          onClick={() => {
-            if (expanded && activeIndex >= previewSize) setSelected(firstId);
-            setShowAll(!expanded);
-          }}>{expanded ? "Show fewer genres" : `Show all ${visible.length} genres`}</button>}
-      </section>
-      <TrendProfile trend={active} range={range} setRange={setRange} artists={artists} />
-    </> : <section className="panel">
-      <DataState result={{ status, reason: status === "error" ? "The market API is unavailable right now." : "Trend data is unavailable." }}
-        href="/radar" empty="No trends returned." />
-    </section>}
-  </div>;
+  const shown = expanded ? genres : genres.slice(0, previewSize);
+  if (!active) return <section className="panel"><h2>Genre trends</h2><DataState empty="No genre-tagged charts are stored for this market yet." /></section>;
+  return <>
+    <section className="panel" aria-labelledby="ranked-trends">
+      <header className={styles.panelHeading}>
+        <div><h2 id="ranked-trends">Genre trends</h2><p>Ranked by share of chart entries. Change compares with the previous collection day.</p></div>
+      </header>
+      <div className={styles.trackHead} aria-hidden="true"><span>Genre</span><span>Daily share</span><span>Change</span><span>Leading artist</span></div>
+      <ul className={styles.trendList} aria-label="Select a genre">{shown.map((genre) => <li key={genre.id}>
+        <button className={styles.trend} type="button" aria-pressed={active.id === genre.id} aria-controls="radar-trend-detail" onClick={() => setSelected(genre.id)}>
+          <span className={styles.genre}><strong>{genre.name}</strong><small>{displayValue(genre.share, "% of chart weight")}</small></span>
+          <span className={styles.sparkSlot}><Sparkline history={genre.history} /></span>
+          <span className={styles.growthSlot}><ShareChange value={genre.shareChange} /><span className="sr-only"> share change</span></span>
+          <span className={`${styles.phase} ${styles.leadArtist}`}><i aria-hidden="true" />{genre.topArtists[0]?.artistName ?? "—"}</span>
+        </button>
+      </li>)}</ul>
+      {genres.length > previewSize && <button className="secondary-button" type="button" aria-expanded={expanded}
+        onClick={() => {
+          if (expanded && activeIndex >= previewSize) setSelected(genres[0].id);
+          setShowAll(!expanded);
+        }}>{expanded ? "Show fewer genres" : `Show all ${genres.length} genres`}</button>}
+    </section>
+    <GenreProfile genre={active} scopeLabel={scopeLabel} />
+  </>;
 }

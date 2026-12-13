@@ -5,10 +5,9 @@ import { asOfDate, getRealHistory, getRealModule, horizonDays } from "@/lib/inte
 import { chartPoints, publicInterestPredictions, realStreamingPredictions } from "@/lib/forecast-chart";
 import { displayValue } from "@/lib/intelligence-values";
 import { marketName, marketOptions } from "@/lib/market-preference";
+import { getArtistChartFit, getChartFitRanking } from "@/lib/chart-fit";
 import { DataState, ForecastEvidence } from "./analysis-details";
-import {
-  ArtistMarketFit, ArtistOpportunities, MarketIntro, marketHref, marketParameters, marketQuery,
-} from "./market-intelligence";
+import { ArtistMarketFit, ArtistOpportunities, MarketIntro, marketHref, marketQuery } from "./market-intelligence";
 import styles from "./market-intelligence.module.css";
 
 function artistIds(value) {
@@ -19,7 +18,7 @@ function CountryOption({ code, name }) {
   return <option value={code}>{name}</option>;
 }
 
-async function ArtistForm({ path, ids, country, region, children, compare = false }) {
+async function ArtistForm({ path, ids, scope, children, compare = false }) {
   const request = await intelligenceRequest("/real/niche/artists", { limit: 50 });
   const catalog = request.data?.items.map((record) => record.artist) ?? [];
   const visible = new Set(catalog.map(({ artist_id: id }) => id));
@@ -28,9 +27,8 @@ async function ArtistForm({ path, ids, country, region, children, compare = fals
     return result.data?.artist ?? { artist_id: id, name: "Selected artist" };
   }));
   const options = [...selected, ...catalog];
-  return <form className={"panel tool-form " + styles.artistForm} action={path} key={JSON.stringify([ids, country, region])}>
-    {country && <input type="hidden" name="country" value={country} />}
-    {region && <input type="hidden" name="region" value={region} />}
+  return <form className={"panel tool-form " + styles.artistForm} action={path} key={JSON.stringify([ids, scope])}>
+    {scope && <input type="hidden" name="scope" value={scope} />}
     {Array.from({ length: compare ? 5 : 1 }, (_, index) => <label key={index}>{compare ? "Artist " + (index + 1) : "Artist"}
       <select name="artist" defaultValue={ids[index] ?? ""} required={index < (compare ? 2 : 1)}>
         <option value="">{index < (compare ? 2 : 1) ? "Select an artist" : "Optional"}</option>
@@ -47,14 +45,13 @@ async function ArtistForm({ path, ids, country, region, children, compare = fals
 
 export async function NicheRankings({ query }) {
   const filters = marketQuery(query);
-  const result = await intelligenceRequest("/real/market/opportunities", { ...marketParameters(filters), limit: 24 });
+  const result = await getChartFitRanking({ scope: filters.scope, artistCountry: filters.artist_country, limit: 24, offset: filters.offset });
   return <div className={styles.page}>
-    <MarketIntro title="Artist rankings" country={result.data?.market ?? filters.country}>
-      Rank underground artists by genre overlap with popular artists.
+    <MarketIntro title="Artist rankings" path="/rankings" scope={filters.scope} query={{ artist_country: filters.artist_country }}>
+      Rank underground artists by genre overlap with the Apple Music and Deezer charts VYBE collects.
     </MarketIntro>
     <form className={"panel tool-form " + styles.artistForm} action="/rankings" key={JSON.stringify(filters)}>
-      {filters.country && <input type="hidden" name="country" value={filters.country} />}
-      {filters.region && <input type="hidden" name="region" value={filters.region} />}
+      <input type="hidden" name="scope" value={filters.scope} />
       <label>Niche artist’s country <select name="artist_country" defaultValue={filters.artist_country ?? ""}>
         <option value="">All countries</option>
         {marketOptions.map((option) => <CountryOption key={option.code} {...option} />)}
@@ -76,7 +73,7 @@ export async function ArtistComparison({ query }) {
   })) : [];
   const rows = selected.filter(Boolean);
   return <div className={styles.page}>
-    <MarketIntro title="Compare artists" chooseMarket={false}>Compare verified genres, release evidence and listening from the same source.</MarketIntro>
+    <MarketIntro title="Compare artists">Compare verified genres, release evidence and listening from the same source.</MarketIntro>
     <ArtistForm path="/compare" ids={ids} compare />
     <section className="panel"><h2>Artist comparison</h2>
       {rows.length >= 2 ? <div className="tool-table" tabIndex={0}><table>
@@ -118,7 +115,7 @@ export async function ArtistForecast({ query }) {
   const path = marketHref("/forecast", { artist: id, metric, horizon, asOf });
   const source = streaming ? "Authorized daily streams" : "English Wikipedia daily pageviews";
   return <div className={styles.page}>
-    <MarketIntro title="Forecast explorer" chooseMarket={false}>Review observed history and conditional forecasts for a verified artist.</MarketIntro>
+    <MarketIntro title="Forecast explorer">Review observed history and conditional forecasts for a verified artist.</MarketIntro>
     <ArtistForm path="/forecast" ids={ids}>
       <label>Metric <select name="metric" defaultValue={metric}><option value="public_interest_views">Wikipedia pageviews</option><option value="streams">Authorized streams</option></select></label>
       <label>Horizon <select name="horizon" defaultValue={horizon}>{[7, 14, 30].map((days) => <option value={days} key={days}>{days} days</option>)}</select></label>
@@ -144,11 +141,15 @@ export async function ArtistForecast({ query }) {
 export async function ArtistRecommendations({ query }) {
   const ids = artistIds(query.artist).slice(0, 1);
   const [id] = ids;
-  const { country, region } = marketQuery(query);
-  const result = id ? await intelligenceRequest("/real/market/niche/" + encodeURIComponent(id), marketParameters({ country, region })) : null;
+  const { scope } = marketQuery(query);
+  const record = id ? await intelligenceRequest("/real/niche/artists/" + encodeURIComponent(id)) : null;
+  const result = !record ? null : record.data ? await getArtistChartFit(scope, record.data)
+    : { status: "unavailable", reason: record.code === 404 ? "This artist is not in the underground catalog, so chart fit is unavailable." : record.reason };
   return <div className={styles.page}>
-    <MarketIntro title="Recommendations" country={result?.data?.market ?? country}>Review real chart fit before choosing comparable releases.</MarketIntro>
-    <ArtistForm path="/recommendations" ids={ids} country={country} region={region} />
-    {id && <ArtistMarketFit result={result} id={id} country={country} recommendations />}
+    <MarketIntro title="Recommendations" path="/recommendations" scope={scope} query={{ artist: id }}>
+      Review chart fit with the Apple Music and Deezer charts VYBE collects before choosing comparable releases.
+    </MarketIntro>
+    <ArtistForm path="/recommendations" ids={ids} scope={scope} />
+    {id && <ArtistMarketFit result={result} id={id} scope={scope} recommendations />}
   </div>;
 }

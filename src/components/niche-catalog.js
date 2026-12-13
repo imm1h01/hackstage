@@ -3,6 +3,7 @@ import {
   ArrowUpRightIcon, InstagramLogoIcon, MagnifyingGlassIcon, SpotifyLogoIcon, YoutubeLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { displayValue } from "@/lib/intelligence-values";
+import { categoriesOf, categoryLabel, categoryOptions } from "@/lib/music-charts/genres";
 
 const tiers = {
   ultra_niche: "Ultra-niche", micro_niche: "Micro-niche", emerging: "Emerging",
@@ -34,10 +35,13 @@ function Visibility({ visibility }) {
   </>;
 }
 
+const genreCategories = (genres) => categoriesOf(genres).map(categoryLabel);
+
 export function NicheProfile({ record }) {
   return <section className="panel">
     <h2>Underground catalog</h2>
-    <p>{[record.area, record.region, ...record.genres].filter(Boolean).join(" · ")}</p>
+    <p>{[record.area, record.region, ...genreCategories(record.genres)].filter(Boolean).join(" · ")}</p>
+    {record.genres.length > 0 && <p className="tool-note">Catalog genres · {record.genres.join(" · ")}</p>}
     <Visibility visibility={record.visibility} />
     {record.visibility.measured_at && <p className="tool-note">Community counts retrieved {record.visibility.measured_at.slice(0, 10)}.</p>}
     <NichePlatforms platforms={record.platforms} />
@@ -71,7 +75,7 @@ function NicheCard({ row, growth = false }) {
     <header>
       {row.artist.artist_type && <p className="eyebrow">{row.artist.artist_type}</p>}
       <h2>{row.artist.name}</h2>
-      <p>{[country, ...row.genres].filter(Boolean).join(" · ")}</p>
+      <p>{[country, ...genreCategories(row.genres)].filter(Boolean).join(" · ")}</p>
     </header>
     <Visibility visibility={row.visibility} />
     {row.releases[0]?.date && <p>Latest listed release {row.releases[0].date}</p>}
@@ -89,7 +93,8 @@ export default function NicheCatalog({ page, filters, error }) {
   const choices = {
     country: Object.fromEntries((page?.countries ?? []).map((country) => [country, regions.of(country)])),
     region: Object.fromEntries((page?.regions ?? []).map((region) => [region, region])),
-    genre: Object.fromEntries((page?.genres ?? []).map((genre) => [genre, genre])),
+    // VYBE genre categories, the same ones Trend Radar and chart fit use.
+    genre: Object.fromEntries(categoryOptions(page?.genres ?? []).map(({ id, label }) => [id, label])),
   };
   const link = (offset) => `/discover?${new URLSearchParams(Object.entries({ ...filters, offset })
     .filter(([, value]) => value))}`;

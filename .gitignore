@@ -49,3 +49,6 @@ services/label-simulator/.venv/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Live chart collection (local file store)
+/.vybe-data/

@@ -29,6 +29,10 @@ Optional warm-up from `vybe-intelligence` after the API starts.
 uv run --locked python -m scripts.warmup_demo --base-url http://127.0.0.1:8000/api/v1/intelligence
 ```
 
+## Live chart data
+
+Trend Radar, the market charts, the dashboard and the chart fit of niche artists use Apple Music, Deezer and YouTube charts collected by the app, with one set of VYBE genre categories for chart and catalog genres. Run `npm.cmd run charts:collect` to store the first charts. Growth appears after another collection at least 6 hours later. Set `YOUTUBE_API_KEY` to add YouTube. The [collection guide](vybe-intelligence/DATA_COLLECTION.md) covers sources, scheduling, storage and scores.
+
 ## Verify
 
 ```powershell
@@ -40,4 +44,4 @@ npm run build
 
 See the [final audit](FINAL_AUDIT_REPORT.md), [demo checklist](DEMO_CHECKLIST.md) and [deployment guide](DEPLOY.md).
 
-Run `node scripts/verify-intelligence.mjs` to check the live contract and sample journeys. Set `VYBE_VERIFY_SIMULATOR=1` and provide the simulator token in the environment to also sign an artist and schedule a campaign in an isolated test save. Set `VYBE_VERIFY_WIKIDATA=1` to check the live identity provider.
+Run `node scripts/verify-intelligence.mjs` to check the live contract and sample journeys. Set `VYBE_VERIFY_SIMULATOR=1` and provide the simulator token in the environment to also sign an artist and schedule a campaign in an isolated test save. Set `VYBE_VERIFY_WIKIDATA=1` to check the live identity provider. Set `VYBE_LIVE_CHART_TESTS=1` and run `node --test test/music-charts-live.test.js` to check the live chart sources.
