@@ -15,7 +15,7 @@ const signalLabels = {
 // How the chart scores work, worded for the product. The API returns the full methodology with its sources.
 const methodology = [
   ["Leader score", "Average over the market's charts of 100 × (1 − ln(best position) / ln(chart size + 1)). A chart where the artist is absent counts as 0."],
-  ["Growth score", "100 × (M_now − M_base) / M_now, clipped to 0–100 and normalized to 24 hours, where M is the play proxy 1 / position. A new entry climbs from chart size + 1. The artist's value is the mean over charts with a measurable change."],
+  ["Growth score", "100 × (M_now − M_base) / M_now, clipped to 0–100, where M is the play proxy 1 / position and the baseline is the collection closest to 24 hours earlier, at least 1 hour old. Changes over less than a day are not extrapolated. A new entry climbs from chart size + 1. The artist's value is the mean over charts with a measurable change."],
   ["Emerging score", "Growth score × (1 − leader score / 200). Established chart leaders keep at most half of their growth, so rising artists rank ahead of superstars with similar movement."],
   ["Breakout index", "0.6 × leader score + 0.4 × growth score. A heuristic index of observed chart strength and movement. It is not a forecast."],
   ["Niche emergent", "Charting only in this market, absent from the worldwide chart and other markets' charts, and showing a new entry, a climb of at least 10 places or a growth score of at least 50."],
@@ -145,9 +145,9 @@ export async function LiveTrendRadar({ scope, source = null }) {
       <div className={styles.grid}>
         <section className="panel" aria-labelledby="emerging-title">
           <header className={styles.heading}><div><h2 id="emerging-title"><SparkleIcon size={18} aria-hidden="true" /> Emerging artists</h2>
-            <p>Chart movement since about 24 hours earlier, discounted for artists who already lead the charts.</p></div></header>
+            <p>Chart movement since an earlier collection, ideally 24 hours before, discounted for artists who already lead the charts.</p></div></header>
           <ArtistScores items={summary.emerging.slice(0, 12)} ranking="emerging"
-            empty="Growth needs a second collection at least 6 hours after the first." />
+            empty="Growth needs a second collection at least 1 hour after the first." />
         </section>
         <section className="panel" aria-labelledby="breakout-title">
           <header className={styles.heading}><div><h2 id="breakout-title">Breakout index</h2>
@@ -215,7 +215,7 @@ export async function LiveChartsOverview() {
         <header className={styles.heading}><div><h2 id="overview-emerging">Emerging in Romania</h2><p>Fastest risers in the Romanian charts.</p></div>
           <Link className="text-link" href="/radar?scope=ro">See Romania <ArrowUpRightIcon size={14} aria-hidden="true" /></Link></header>
         <ArtistScores items={romania.emerging.slice(0, 5)} ranking="emerging"
-          empty="Growth needs a second collection at least 6 hours after the first." />
+          empty="Growth needs a second collection at least 1 hour after the first." />
       </section>
     </div>
     <p className={styles.note}>Latest collection {global.asOf ? <Time value={global.asOf} /> : "unavailable"}.</p>

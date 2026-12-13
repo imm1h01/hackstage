@@ -1,6 +1,6 @@
 import "server-only";
 
-import { COLLECTION, REGIONS, SCHEMA_VERSION, SCOPES, SOURCES, scoredSources, sourceRegion, supportedTargets, targetKey } from "./config.js";
+import { COLLECTION, REGIONS, SCHEMA_VERSION, SCOPES, SCORING, SOURCES, scoredSources, sourceRegion, supportedTargets, targetKey } from "./config.js";
 import { buildScopeSummary, chartArtistIndex, collectCharts, computeScopeSummaries, loadTargetStates } from "./collector.js";
 import { fetchTarget } from "./adapters/index.js";
 import { applyAlbumGenres, readAlbumCache } from "./enrich.js";
@@ -60,7 +60,8 @@ export async function getScopeSummary(scope, source = null) {
     } else {
       summary = await store.read(storeKey("scopes", scope));
       const age = Date.now() - Date.parse(summary?.generatedAt);
-      if (!summary || summary.schemaVersion !== SCHEMA_VERSION || !(age <= STORED_SUMMARY_MS)) {
+      // Summaries stored by an earlier scoring version are recomputed from the stored snapshots.
+      if (!summary || summary.schemaVersion !== SCHEMA_VERSION || summary.scoringVersion !== SCORING.version || !(age <= STORED_SUMMARY_MS)) {
         summary = (await computeScopeSummaries(store, { scopes: [scope], scored }))[scope];
       }
     }

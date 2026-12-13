@@ -194,7 +194,7 @@ Each collection run applies the pending steps before it writes anything.
 
 ## Scores
 
-The scoring version is `vybe-chart-scores-1`. Weights and thresholds are in `SCORING` in `config.js`. Change `SCORING_VERSION` with any change to them. Every response carries the version and the methodology text.
+The scoring version is `vybe-chart-scores-2`. Weights and thresholds are in `SCORING` in `config.js`. Change `SCORING_VERSION` with any change to them. Every response carries the version and the methodology text.
 
 A scope groups the charts one ranking combines. `ro`, `us`, `gb`, `de` and `fr` use the Apple Music, Deezer and YouTube charts of that country. `global` uses Deezer Top Worldwide with the Apple and YouTube charts of the US, UK, Germany and France, because Apple and YouTube publish no worldwide chart. YouTube charts count only when derived metrics are approved.
 
@@ -202,11 +202,13 @@ A scope groups the charts one ranking combines. `ro`, `us`, `gb`, `de` and `fr` 
 | --- | --- |
 | Position score | `100 × (1 − ln(position) / ln(size + 1))`. #1 scores 100 and the last place is close to 0. |
 | Leader score | Mean position score over the scope's available charts, using the artist's best position in each. A chart without the artist counts as 0. |
-| Growth score | `100 × clip(1 − (M_base / M_now)^(24 / h), 0, 1)`, where `h` is the hours since the baseline and `M` is the play proxy `1 / position`, or YouTube views when approved. Over 24 hours this is `(previous position − current position) / previous position`. A new entry climbs from `size + 1`. The artist's value is the mean over charts with a measured change. |
+| Growth score | `100 × clip(1 − (M_base / M_now)^e, 0, 1)`, where `M` is the play proxy `1 / position`, or YouTube views when approved, and `e = 24 / h` for a baseline `h` hours old when `h` is over 24, otherwise 1. Over a day or less this is `(previous position − current position) / previous position`. A new entry climbs from `size + 1`. The artist's value is the mean over charts with a measured change. |
 | Emerging score | `growth × (1 − 0.5 × leader / 100)` |
 | Breakout index | `0.6 × leader + 0.4 × growth` |
 
-The baseline is the stored observation closest to 24 hours before the latest one, between 6 and 72 hours old. Until a second collection at least 6 hours after the first exists, nothing is measured, and the emerging and breakout rankings are empty with the reason `growth_needs_baseline`.
+The baseline is the stored observation closest to 24 hours before the latest one, between 1 and 72 hours old. Until a second collection at least 1 hour after the first exists, nothing is measured, and the emerging and breakout rankings are empty with the reason `growth_needs_baseline`.
+
+Version 1 required a baseline at least 6 hours old and extrapolated every interval to 24 hours, which turned a one-place climb within an hour into a near-maximal score. Version 2 accepts baselines from 1 hour, because charts change within the hour: on 2026-12-13, 74 of the 100 Apple Music Romania positions changed between two collections 40 minutes apart, while the Deezer playlists did not change. It no longer extrapolates intervals shorter than a day, so growth over a few hours shows only the movement observed in them. A collection 4 hours after the previous one measured growth for all 132 artists of the `ro` charts. Pages recompute summaries stored by an earlier scoring version from the stored snapshots.
 
 The design document proposed `100 − 10 × (rank − 1)` for leaders and `100 × min(max((now − yesterday) / yesterday, 0), 1)` for growth, to be finalized after experiments. VYBE keeps both scores and the 0.6/0.4 breakout weights, with two changes.
 
@@ -217,7 +219,7 @@ Signals:
 
 - `new_entry`: absent from the baseline chart.
 - `rank_climb`: up at least 10 places, or a growth score of at least 50 from an observed earlier position.
-- `view_surge`: YouTube views growing at least 25% a day, only when approved.
+- `view_surge`: YouTube views growing at least 25% since the baseline, scaled to a day for baselines older than a day, only when approved.
 - `multi_source`: in the charts of at least two sources.
 - `local_only`: in a country scope and absent from the worldwide chart and from every other market's charts.
 

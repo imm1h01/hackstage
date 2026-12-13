@@ -323,10 +323,12 @@ test("snapshots renumber positions, hash their content and dedupe repeated runs 
   assert.deepEqual(history.points[1].tracks, [["apple:ana-exemplu", 1, "ana-exemplu", null, null]]);
 });
 
-test("the growth baseline is the observation closest to 24 hours earlier within 6 to 72 hours", () => {
+test("the growth baseline is the observation closest to 24 hours earlier within 1 to 72 hours", () => {
   const points = (offsets) => ({ points: offsets.map((offset) => ({ fetchedAt: iso(T0 - offset * hour), tracks: [] })) });
   assert.equal(findBaseline(points([30, 23, 5]), iso(T0)).fetchedAt, iso(T0 - 23 * hour));
-  assert.equal(findBaseline(points([80, 5, 2]), iso(T0)), null);
+  assert.equal(findBaseline(points([80, 5, 2]), iso(T0)).fetchedAt, iso(T0 - 5 * hour));
+  assert.equal(findBaseline(points([1.5]), iso(T0)).fetchedAt, iso(T0 - 1.5 * hour));
+  assert.equal(findBaseline(points([80, 0.5]), iso(T0)), null);
   assert.equal(findBaseline(points([70]), iso(T0)).fetchedAt, iso(T0 - 70 * hour));
   assert.equal(upgradeSnapshot(null), null);
   const upgraded = upgradeSnapshot({ schemaVersion: 0, entries: [{ trackId: "apple:1", artistKey: "a" }] });
@@ -341,7 +343,10 @@ test("position and growth scores follow the documented formulas", () => {
   assert.equal(positionScore(0, 100), null);
   assert.equal(growthFraction(2, 1, 24), 0.5);
   assert.equal(growthFraction(1, 2, 24), 0);
-  assert.equal(growthFraction(2, 1, 12), 0.75);
+  // Shorter intervals are not extrapolated to a day; longer ones are scaled down to a daily rate.
+  assert.equal(growthFraction(2, 1, 12), 0.5);
+  assert.equal(growthFraction(2, 1, 1), 0.5);
+  assert.equal(growthFraction(4, 1, 48), 0.5);
   assert.equal(growthFraction(0, 1, 24), null);
 });
 
@@ -367,10 +372,10 @@ test("YouTube view counts drive growth when two observations exist", () => {
   const after = chart("youtube", "ro", [["Sara Model", { viewCount: 400 }], ["Vlad Fictiv", { viewCount: 1100 }]], T0 + 12 * hour);
   const [sara, vlad] = entryMovements(after, appendHistory(null, before)).entries;
   assert.equal(sara.growthBasis, "views");
-  near(sara.viewGrowthPct, 1500, 0.01);
-  near(sara.growthScore, 93.75, 0.01);
-  near(vlad.viewGrowthPct, 21, 0.01);
-  near(vlad.growthScore, 100 * (1 - 1 / 1.21), 0.01);
+  near(sara.viewGrowthPct, 300, 0.01);
+  near(sara.growthScore, 75, 0.01);
+  near(vlad.viewGrowthPct, 10, 0.01);
+  near(vlad.growthScore, 100 * (1 - 1 / 1.1), 0.01);
 });
 
 test("without a baseline nothing is measured, even for tracks Deezer added recently", () => {

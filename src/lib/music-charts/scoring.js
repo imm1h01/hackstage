@@ -9,10 +9,10 @@ const clip = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 export const METHODOLOGY = Object.freeze({
   version: SCORING.version,
   leaderScore: "Average over the scope's available charts of 100 × (1 − ln(best position) / ln(chart size + 1)). A chart where the artist is absent counts as 0. The log scale follows the Zipf-like distribution of chart plays.",
-  growthScore: "100 × (M_now − M_base) / M_now, clipped to 0–100 and normalized to 24 hours, where M is YouTube views when two view counts exist and otherwise the Zipf play proxy 1 / position. For positions this equals (previous rank − current rank) / previous rank. A new entry climbs from chart size + 1. The artist's value is the mean over charts with a measurable change.",
+  growthScore: "100 × (M_now − M_base) / M_now, clipped to 0–100, where M is YouTube views when two view counts exist and otherwise the Zipf play proxy 1 / position, and the baseline is the collection closest to 24 hours earlier, at least 1 hour old. A baseline older than 24 hours is scaled to a daily rate; a shorter interval is not extrapolated. For positions this equals (previous rank − current rank) / previous rank. A new entry climbs from chart size + 1. The artist's value is the mean over charts with a measurable change.",
   emergingScore: "Growth score × (1 − leader score / 200). Established chart leaders keep at most half of their growth, so rising artists rank ahead of superstars with similar movement.",
   breakoutScore: "0.6 × leader score + 0.4 × growth score. A heuristic index of observed chart strength and movement. It is not a forecast.",
-  nicheEmergent: "Charting only in this market: absent from the worldwide chart and from every other market's charts, and showing a new entry, a climb of at least 10 places, a growth score of at least 50 or YouTube views growing at least 25% per day.",
+  nicheEmergent: "Charting only in this market: absent from the worldwide chart and from every other market's charts, and showing a new entry, a climb of at least 10 places, a growth score of at least 50 or YouTube views growing at least 25% since the baseline (per day for baselines older than a day).",
   identity: "Tracks are credited to the primary artist named by the source. Artists are matched across sources by their accent- and punctuation-free name.",
   genres: "Apple Music song genres and Deezer album genres are mapped to VYBE genre categories (" + TAXONOMY_VERSION + "), the same categories VYBE gives catalog artists. A track without a genre label takes its artist's most frequent category in the other charts. A category's share is its part of the chart's position weight, 100 × (1 − ln(position) / ln(chart size + 1)), averaged over the scope's charts.",
   youtube: "YouTube charts are shown as published and kept for at most 30 days. YouTube's API policies forbid derived metrics without Google's approval, so YouTube data feeds these scores only in deployments approved for derived metrics.",
@@ -24,11 +24,17 @@ export function positionScore(position, size) {
   return round(100 * (1 - Math.log(position) / Math.log(size + 1)), 2);
 }
 
-/** Share of current activity gained since the baseline, normalized to 24 hours. */
+/**
+ * Share of current activity gained since the baseline. A baseline older than 24 hours is scaled to a daily rate.
+ * A shorter interval is not extrapolated, so movement within a few hours is never inflated to a full day.
+ */
+export function dailyExponent(intervalHours) {
+  return intervalHours > 24 ? 24 / intervalHours : 1;
+}
+
 export function growthFraction(now, base, intervalHours) {
   if (!(now > 0) || !(base > 0) || !(intervalHours > 0)) return null;
-  const daily = (now / base) ** (24 / intervalHours);
-  return clip(1 - 1 / daily);
+  return clip(1 - (base / now) ** dailyExponent(intervalHours));
 }
 
 function baselineIndex(point) {
@@ -56,7 +62,7 @@ export function entryMovements(snapshot, history, scoring = SCORING) {
     let viewGrowthPct = null;
     let basis = null;
     if (before && Number.isFinite(entry.viewCount) && Number.isFinite(before.views) && before.views > 0 && interval > 0) {
-      viewGrowthPct = round(100 * ((entry.viewCount / before.views) ** (24 / interval) - 1), 2);
+      viewGrowthPct = round(100 * ((entry.viewCount / before.views) ** dailyExponent(interval) - 1), 2);
       growth = growthFraction(entry.viewCount, before.views, interval);
       basis = "views";
     } else if (before && interval > 0) {

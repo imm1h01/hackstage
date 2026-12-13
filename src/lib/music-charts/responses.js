@@ -1,5 +1,5 @@
 const reasons = {
-  emerging: "Growth needs a second collection at least 6 hours after the first.",
+  emerging: "Growth needs a second collection at least 1 hour after the first.",
   breakout: "The breakout index needs a measured growth score.",
 };
 

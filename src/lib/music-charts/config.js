@@ -1,7 +1,7 @@
 // Live chart collection settings. Every value here is documented in vybe-intelligence/DATA_COLLECTION.md.
 
 export const SCHEMA_VERSION = 1;
-export const SCORING_VERSION = "vybe-chart-scores-1";
+export const SCORING_VERSION = "vybe-chart-scores-2";
 
 export const SOURCES = Object.freeze({
   apple: Object.freeze({
@@ -82,7 +82,8 @@ export const SCORING = Object.freeze({
   breakoutWeights: Object.freeze({ leader: 0.6, growth: 0.4 }),
   establishedDiscount: 0.5,
   baselineTargetHours: 24,
-  baselineMinHours: 6,
+  // Charts change within the hour, so a collection one hour after another already measures movement.
+  baselineMinHours: 1,
   baselineMaxHours: 72,
   signals: Object.freeze({ rankClimbPositions: 10, growthScore: 50, viewSurgePct: 25 }),
 });
