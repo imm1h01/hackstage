@@ -4,6 +4,7 @@ import { chartSources, getScopeSummary } from "@/lib/music-charts/server";
 import { positionScore } from "@/lib/music-charts/scoring";
 import { displayValue, readable } from "@/lib/intelligence-values";
 import { DataState } from "./analysis-details";
+import MathEquation from "./math-equation";
 import { ScopeSelector } from "./market-preference";
 import TrendRadar from "./trend-radar";
 import styles from "./live-charts.module.css";
@@ -12,14 +13,14 @@ const timeFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyl
 const signalLabels = {
   new_entry: "New entry", rank_climb: "Climbing", view_surge: "View surge", multi_source: "On several charts", local_only: "Local only",
 };
-// How the chart scores work, worded for the product. The API returns the full methodology with its sources.
+const breakoutFormula = String.raw`B=0.6L+0.4G`;
 const methodology = [
-  ["Leader score", "Average over the market's charts of 100 × (1 − ln(best position) / ln(chart size + 1)). A chart where the artist is absent counts as 0."],
-  ["Growth score", "100 × (M_now − M_base) / M_now, clipped to 0–100, where M is the play proxy 1 / position and the baseline is the collection closest to 24 hours earlier, at least 1 hour old. Changes over less than a day are not extrapolated. A new entry climbs from chart size + 1. The artist's value is the mean over charts with a measurable change."],
-  ["Emerging score", "Growth score × (1 − leader score / 200). Established chart leaders keep at most half of their growth, so rising artists rank ahead of superstars with similar movement."],
-  ["Breakout index", "0.6 × leader score + 0.4 × growth score. A heuristic index of observed chart strength and movement. It is not a forecast."],
-  ["Niche emergent", "Charting only in this market, absent from the worldwide chart and other markets' charts, and showing a new entry, a climb of at least 10 places or a growth score of at least 50."],
-  ["Genre categories", "Track and album genres are mapped to VYBE genre categories, the same ones VYBE gives catalog artists. A track without a genre takes its artist's most frequent category in the other charts. A category's share is its part of the chart's position weight, averaged over the market's charts."],
+  ["Leader score", String.raw`W(p,N)=100\left(1-\frac{\ln p}{\ln(N+1)}\right)`, "The leader score L averages position weights across available charts. Here p is the artist’s best rank and N is the chart size. An absent artist gets zero for that chart."],
+  ["Growth score", String.raw`G=\operatorname{mean}\left[100\cdot\operatorname{clip}_{[0,1]}\!\left(1-\left(\frac{M_{\mathrm{base}}}{M_{\mathrm{now}}}\right)^{\min(1,24/h)}\right)\right]`, "Each measurable chart contributes once. M is inverse rank, or views when approved and available. The comparison uses a baseline at least one hour old, ideally 24 hours old. h is the number of hours between collections."],
+  ["Emerging score", String.raw`E=G\left(1-\frac{L}{200}\right)`, "The score discounts growth for established chart leaders."],
+  ["Breakout index", breakoutFormula, "The index summarizes observed chart strength and movement."],
+  ["Niche emergent", null, "A local chart entry absent from the worldwide and other market charts must also meet the movement threshold."],
+  ["Genre categories", null, "Each genre’s share is its portion of the chart position weight, averaged over charts."],
 ];
 
 function Time({ value }) {
@@ -104,7 +105,8 @@ function TopTracks({ summary, limit = 20 }) {
 
 function Methodology() {
   return <details className={styles.details}><summary>How the scores work</summary>
-    <dl>{methodology.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+    <dl>{methodology.map(([term, latex, explanation]) => <div key={term}><dt>{term}</dt>
+      <dd>{latex && <MathEquation latex={latex} />}{explanation}</dd></div>)}</dl>
   </details>;
 }
 
@@ -151,7 +153,7 @@ export async function LiveTrendRadar({ scope, source = null }) {
         </section>
         <section className="panel" aria-labelledby="breakout-title">
           <header className={styles.heading}><div><h2 id="breakout-title">Breakout index</h2>
-            <p>0.6 × leader score + 0.4 × growth score. A heuristic of observed strength and movement, not a forecast.</p></div></header>
+            <p>Combines chart position and recent movement.</p></div></header>
           <ArtistScores items={summary.breakout.slice(0, 12)} ranking="breakout" empty="The breakout index needs a measured growth score." />
         </section>
       </div>

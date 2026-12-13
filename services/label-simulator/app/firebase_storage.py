@@ -15,7 +15,7 @@ def firebase_saves(database_url, key_json, environment):
         name
         for name, value in (
             ("NEXT_PUBLIC_FIREBASE_DATABASE_URL (or VYBE_SIMULATOR_FIREBASE_DATABASE_URL)", database_url),
-            ("VYBE_SIMULATOR_FIREBASE_CREDENTIALS", key_json),
+            ("VYBE_SIMULATOR_FIREBASE_CREDENTIALS or VYBE_CHARTS_FIREBASE_CREDENTIALS", key_json),
         )
         if not value
     ]
@@ -38,7 +38,7 @@ def firebase_saves(database_url, key_json, environment):
             {
                 "databaseURL": database_url,
                 "databaseAuthVariableOverride": {"uid": f"vybe-label-simulator-{environment}"},
-                "httpTimeout": 4,
+                "httpTimeout": 7,
             },
             name=f"label-simulator-{uuid4().hex}",
         )
@@ -64,6 +64,8 @@ class FirebaseLabelStore:
     def read(self):
         try:
             return _decode(self.reference.get())
+        except (exceptions.PermissionDeniedError, exceptions.UnauthenticatedError) as exc:
+            raise StorageError("Firebase denied access to Label Simulator saves. Publish the labelSimulator rules in the configured database and verify the service account.") from exc
         except (exceptions.FirebaseError, GoogleAuthError) as exc:
             raise StorageError("Could not read the Label Simulator save from Firebase.") from exc
 
@@ -85,6 +87,8 @@ class FirebaseLabelStore:
             self.reference.transaction(apply)
         except db.TransactionAbortedError as exc:
             raise StorageError("The saved game changed too often. Refresh the game and retry.") from exc
+        except (exceptions.PermissionDeniedError, exceptions.UnauthenticatedError) as exc:
+            raise StorageError("Firebase denied access to Label Simulator saves. Publish the labelSimulator rules in the configured database and verify the service account.") from exc
         except (exceptions.FirebaseError, GoogleAuthError) as exc:
             raise StorageError("Could not save to Firebase. Refresh the game before retrying.") from exc
         return result

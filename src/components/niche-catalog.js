@@ -2,8 +2,9 @@ import Link from "next/link";
 import {
   ArrowUpRightIcon, InstagramLogoIcon, MagnifyingGlassIcon, SpotifyLogoIcon, YoutubeLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import { displayValue, exclusionLabels } from "@/lib/intelligence-values";
+import { displayValue } from "@/lib/intelligence-values";
 import { categoriesOf, categoryLabel, categoryOptions } from "@/lib/music-charts/genres";
+import styles from "./artist-brief.module.css";
 
 const platformLabels = {
   spotify: "Spotify", instagram: "Instagram", youtube: "YouTube",
@@ -13,51 +14,52 @@ const icons = { spotify: SpotifyLogoIcon, instagram: InstagramLogoIcon, youtube:
 const regions = new Intl.DisplayNames(["en"], { type: "region" });
 
 export function NichePlatforms({ platforms }) {
-  const links = Object.entries(platforms).filter(([, value]) => value);
+  const links = Object.entries(platforms ?? {}).filter(([, value]) => value?.url);
   if (!links.length) return null;
   return <div className="profile-actions" aria-label="Artist profiles">
     {links.map(([platform, item]) => {
       const Icon = icons[platform] ?? ArrowUpRightIcon;
       return <a className="text-link" key={platform} href={item.url} target="_blank" rel="noopener noreferrer">
-        <Icon size={16} aria-hidden="true" /> {platformLabels[platform]}</a>;
+        <Icon size={16} aria-hidden="true" /> {platformLabels[platform] ?? "Artist page"}</a>;
     })}
   </div>;
 }
 
 /** Catalog genres and the genres of the artist's newest streaming releases, as VYBE categories. */
 const genreCategories = (record) => categoriesOf([...record.genres, ...(record.streaming?.genres ?? [])]).map(categoryLabel);
-const latestRelease = (record) => record.streaming?.latest_release ?? record.releases[0]?.date ?? null;
+const latestRelease = (record) => record.streaming?.latest_release ?? record.releases?.[0]?.date ?? null;
 
 function LocalNiche({ record }) {
   const local = record.local_visibility;
   if (!local) return null;
-  return <p>Local niche {displayValue(local.niche_score, "/100")} · {displayValue(local.followers)} followers</p>;
+  return <p>{!local.reference_fallback && <>Local niche {displayValue(local.niche_score, "/100")} · </>}
+    {displayValue(local.followers)} recorded followers</p>;
 }
 
 export function NicheProfile({ record }) {
   const local = record.local_visibility;
-  const eligibility = record.eligibility;
-  const country = record.artist.country && regions.of(record.artist.country);
+  const genres = genreCategories(record);
+  const releases = record.releases?.filter((release) => release.music_verified) ?? [];
+  const entries = [
+    ["Verified releases", releases.length ? displayValue(releases.length) : null],
+    ["Latest known release", latestRelease(record)],
+    ["Recorded followers", Number.isFinite(local?.followers) ? displayValue(local.followers) : null],
+  ].filter(([, value]) => value != null);
   return <section className="panel">
-    <h2>Underground profile</h2>
-    <p>{[record.area, record.region, ...genreCategories(record)].filter(Boolean).join(" · ")}</p>
-    <LocalNiche record={record} />
-    {local && <p className="tool-note">{local.reference_fallback
-      ? `VYBE has no chart for ${country ?? "this country"}, so the reference is the median of the countries it charts: ${displayValue(local.reference_followers)} followers.`
-      : `Reference for ${country ?? "this country"}: ${displayValue(local.reference_followers)} followers, where the least-followed quarter of the artists in its chart begins.`}</p>}
-    {eligibility && eligibility.status !== "eligible" && <>
-      <p>VYBE does not evaluate this artist.</p>
-      <ul className="analysis-list">{(eligibility.reasons.length ? eligibility.reasons : ["no_streaming_profile"]).map((reason) => <li key={reason}>
-        {exclusionLabels[reason] ?? reason}{reason === "signed" && eligibility.signed_label ? ` · ${eligibility.signed_label}` : ""}
-      </li>)}</ul>
-    </>}
-    {latestRelease(record) && <p className="tool-note">Latest release {latestRelease(record)}</p>}
-    {record.genres.length > 0 && <p className="tool-note">Genres · {record.genres.join(" · ")}</p>}
+    <h2>At a glance</h2>
+    {genres.length > 0 && <p className={styles.subtle}>{genres.slice(0, 4).join(" · ")}</p>}
+    {entries.length ? <dl className={styles.metrics}>{entries.map(([label, value]) => <div key={label}>
+      <dt>{label}</dt><dd>{value}</dd></div>)}</dl> : <p className={styles.subtle}>Release and audience information is limited.</p>}
     <NichePlatforms platforms={record.platforms} />
-    <h3>Verified releases</h3>
-    <ul className="analysis-list">{record.releases.map((release) => <li key={release.mbid}>
-      {release.title}{release.date && <> · {release.date}</>}
-    </li>)}</ul>
+    {(releases.length > 0 || record.genres?.length > 0 || local) && <details className={styles.evidence}>
+      <summary>Catalog evidence</summary>
+      {record.genres?.length > 0 && <p>Recorded genres · {record.genres.join(", ")}</p>}
+      {local && <p>{local.reference_fallback ? "No local follower benchmark is available for this country."
+        : `Local follower reference · ${displayValue(local.reference_followers)}`}</p>}
+      {releases.length > 0 && <ul className="analysis-list">{releases.slice(0, 10).map((release) => <li key={release.mbid}>
+        {release.title}{release.date && <> · {release.date}</>}
+      </li>)}</ul>}
+    </details>}
   </section>;
 }
 

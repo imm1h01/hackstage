@@ -154,6 +154,9 @@ def create_real_router(
                     eligibility=row.eligibility.status if row.eligibility else None,
                     followers=row.local_visibility.followers if row.local_visibility else None,
                     localNiche=row.local_visibility.niche_score if row.local_visibility else None,
+                    localReferenceFallback=(
+                        row.local_visibility.reference_fallback if row.local_visibility else None
+                    ),
                     streamingGenres=row.streaming.genres if row.streaming else [],
                     latestRelease=row.streaming.latest_release if row.streaming else None,
                 )

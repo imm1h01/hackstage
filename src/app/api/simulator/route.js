@@ -31,8 +31,11 @@ export async function GET(request) {
   try {
     const id = artistId(request.nextUrl.searchParams.get("artist"));
     const [label, artists, profile] = await Promise.all([
-      simulatorRequest(session.uid, "/api/label"), sharedLabCatalog(24, labelCountryFromRequest(request)), realId(id) && getRealProfile(id),
+      simulatorRequest(session.uid, "/api/label"),
+      sharedLabCatalog(24, labelCountryFromRequest(request)).catch(() => []),
+      realId(id) ? getRealProfile(id).catch(() => null) : null,
     ]);
+    if (!Array.isArray(label.signed_artists)) throw new SimulatorError("The Label Simulator service returned an invalid game response.");
     const signed = label.signed_artists.find((artist) => artist.id === `scenario-${id}`);
     const hypothetical = profile?.artist.match_status === "verified_identity" ? { id, name: profile.artist.name } : null;
     return reply({

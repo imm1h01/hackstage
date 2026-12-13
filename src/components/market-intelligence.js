@@ -4,6 +4,7 @@ import { chartScope } from "@/lib/music-charts/config";
 import { displayValue, exclusionLabels, readable } from "@/lib/intelligence-values";
 import { marketCode, marketName } from "@/lib/market-preference";
 import { DataState } from "./analysis-details";
+import MathEquation from "./math-equation";
 import { ScopeSelector } from "./market-preference";
 import styles from "./market-intelligence.module.css";
 
@@ -68,7 +69,10 @@ function ArtistFit({ item, scope, compact }) {
 function FitMethodology({ fit }) {
   if (!fit?.method) return null;
   return <details className={styles.details}><summary>Scoring method</summary>
-    <p>{fit.method}</p>
+    <MathEquation latex={String.raw`\mathrm{VYBE}=\frac{\text{chart fit}\times\text{local niche}}{100}`} />
+    <p>Chart fit measures the weight of the artist’s genres in the selected charts.</p>
+    <MathEquation latex={String.raw`\text{local niche}=100\max\!\left(0,\ 1-\frac{\ln(1+F)}{\ln(1+R)}\right)\quad(R>0)`} />
+    <p>F is the artist’s recorded follower count and R is the local follower reference. The score needs a reference from the artist’s own country.</p>
     {fit.categories?.length > 0 && <p>{fit.label} charts · {fit.categories.slice(0, 8)
       .map(({ label, share }) => `${label} ${displayValue(share, "%")}`).join(" · ")}</p>}
     <p className={styles.muted}>{fit.methodology} · {fit.taxonomyVersion}{fit.date && <> · Category shares for <time dateTime={fit.date}>{fit.date.length > 10 ? fit.date.slice(0, 16).replace("T", " ") + " UTC" : fit.date}</time></>}</p>
@@ -112,12 +116,24 @@ function NotEvaluated({ item }) {
 }
 
 /** One underground artist's VYBE score, on its Discover profile or in Recommendations. */
-export function ArtistMarketFit({ result, id, scope, query = {}, recommendations = false }) {
+export function ArtistMarketFit({ result, id, scope, query = {}, recommendations = false, profile = false }) {
   const fit = result;
   const item = fit?.item;
   const path = recommendations ? "/recommendations" : `/discover/${encodeURIComponent(id)}`;
   const href = marketHref(path, { ...query, scope, ...(recommendations ? { artist: id } : {}) });
   const matched = item?.matchedCategories?.length > 0;
+  if (profile) return <section className={"panel " + styles.panelBody}>
+    <h2>Chart fit · {fit?.label ?? "Selected market"}</h2>
+    {Number.isFinite(item?.score) ? <>
+      <p><strong className={styles.score}>{displayValue(item.score, "/100")}</strong> · {matched
+        ? item.matchedCategories.map(({ label }) => label).join(", ") : "No recorded genre overlap"}</p>
+      <ChartFitSource fit={fit} />
+    </> : <p className={styles.muted}>{item?.reason === "not_evaluated"
+      ? exclusionLabels[item.exclusions?.[0]] ?? "This profile does not meet the scoring criteria."
+      : item?.reason === "artist_genres_unavailable" || item?.reason === "artist_genres_uncategorized"
+        ? "There is too little genre evidence for a comparison." : "A score is unavailable for this market."}</p>}
+    <FitMethodology fit={fit} />
+  </section>;
   return <section className="panel">
     <header className={styles.heading}><div><h2>{recommendations ? "What to review" : "Fit with today’s charts"}</h2>
       <p>Compare the artist’s genres with the {fit?.label ?? "collected"} charts.</p></div>

@@ -71,7 +71,7 @@ def test_vercel_firebase_persistence_and_concurrent_campaigns(monkeypatch, tmp_p
     private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048).private_bytes(
         serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption(),
     )
-    monkeypatch.setenv("VYBE_SIMULATOR_FIREBASE_CREDENTIALS", json.dumps({
+    monkeypatch.setenv("VYBE_CHARTS_FIREBASE_CREDENTIALS", json.dumps({
         "type": "service_account", "project_id": namespace, "private_key": private_key.decode(),
         "client_email": f"simulator@{namespace}.iam.gserviceaccount.com", "token_uri": "https://oauth2.googleapis.com/token",
     }))

@@ -1,0 +1,11 @@
+.equation {
+  margin-block: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel-raised);
+  color: var(--ink);
+  font-size: clamp(14px, 1.6vw, 18px);
+}
+.equation math { margin-inline: auto; }

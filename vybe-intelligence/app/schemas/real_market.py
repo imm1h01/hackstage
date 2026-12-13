@@ -94,6 +94,7 @@ class NicheCatalogSummaryArtist(DatasetRecord):
     eligibility: Literal["eligible", "excluded", "unverified"] | None = None
     followers: int | None = None
     localNiche: float | None = None
+    localReferenceFallback: bool | None = None
     streamingGenres: list[str] = Field(default_factory=list)
     latestRelease: date | None = None
 

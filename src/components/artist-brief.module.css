@@ -1,0 +1,21 @@
+.page { display: grid; min-width: 0; gap: var(--section-gap, 20px); }
+.page :global(.profile-actions) { margin: 0; }
+.subtle { color: var(--muted); font-size: .875rem; }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 10px;
+  margin-block: 12px;
+}
+.metrics > div { min-width: 0; background: var(--panel-raised); padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.metrics dt, .minor { color: var(--muted); font-size: .8125rem; }
+.metrics dd { margin-top: 3px; font-size: 1.125rem; font-weight: 680; overflow-wrap: anywhere; }
+.evidence { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 9px; }
+.evidence summary { min-height: 36px; width: fit-content; color: var(--link-color); font-weight: 650; cursor: pointer; }
+.evidence p + p { margin-top: 7px; }
+.comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 12px; margin-block: 14px; }
+.comparison article { min-width: 0; border: 1px solid var(--line); border-radius: 12px; padding: 14px; overflow-wrap: anywhere; }
+.comparison h3 { font-weight: 690; margin-bottom: 4px; }
+.comparison dl { display: grid; margin-top: 9px; }
+.comparison dl div { display: grid; gap: 3px; padding-block: 8px; border-top: 1px solid var(--line); }
+.comparison dt { color: var(--muted); font-size: .8125rem; }

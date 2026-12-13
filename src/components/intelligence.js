@@ -130,7 +130,7 @@ function Filter({ label, value, onChange, options }) {
   return <label>{label}<select value={value} onChange={(event) => onChange(event.target.value)}><option value="">All</option>{options.map((option) => <option key={option} value={option}>{option}</option>)}</select></label>;
 }
 
-export function ArtistProfile({ artist, children }) {
+export function ArtistProfile({ artist, actions, children }) {
   const saved = useWatchlist();
   const isSaved = saved.includes(artist.id);
   const [notice, setNotice] = useState("");
@@ -148,10 +148,8 @@ export function ArtistProfile({ artist, children }) {
     <Link className="text-link back-link" href={synthetic ? "/discover?mode=synthetic" : "/discover"}><ArrowLeftIcon size={16} /> Back to Discover</Link>
     <div className="profile-hero tone-lilac">
       <Avatar artist={artist} large />
-      <div><p className="eyebrow">{[artist.genre, artist.country].filter(Boolean).join(" · ") || "ARTIST PROFILE"}</p><h1>{artist.name}</h1>
-        <Badge stage={artist.trend_stage} /> {synthetic ? <DemoLabel demo /> : <span className="demo-label">
-          {artist.dataMode === "real_streaming" ? "Authorized Streaming Intelligence" : "Real Artist Intelligence"}
-        </span>}</div>
+      <div><p className="eyebrow">{[artist.artistType, artist.country, artist.genre].filter(Boolean).join(" · ") || "ARTIST PROFILE"}</p><h1>{artist.name}</h1>
+        <Badge stage={artist.trend_stage} /> {synthetic && <DemoLabel demo />}</div>
       {synthetic && <div className="profile-score"><strong>{displayValue(artist.breakout_score)}</strong><small>Breakout heuristic /100</small></div>}
     </div>
     <div className="profile-actions">
@@ -164,6 +162,7 @@ export function ArtistProfile({ artist, children }) {
         <Link className="secondary-button" prefetch={false} href={`/recruitment?artist=${id}`}>Review for recruitment <ArrowUpRightIcon size={16} /></Link>
         <Link className="secondary-button" prefetch={false} href={`/label?artist=${id}${suffix}`}>Open in Label Simulator <ArrowUpRightIcon size={16} /></Link>
       </>}
+      {actions}
       <span role="status">{notice}</span>
     </div>
     {children}

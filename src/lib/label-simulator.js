@@ -28,14 +28,20 @@ export async function simulatorRequest(uid, path, body) {
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(20000),
     });
   } catch {
-    throw new SimulatorError("Label Simulator is offline. Start the service and try again.");
+    throw new SimulatorError(process.env.VERCEL === "1"
+      ? "The Label Simulator service did not respond. Check the label-simulator runtime logs, then retry."
+      : "Label Simulator is offline. Start the service and try again.");
   }
 
   const data = await response.json().catch(() => null);
   if (response.ok && data) return data;
+  if (response.status === 401) throw new SimulatorError("The Label Simulator service rejected the gateway token. Verify that LABEL_SIMULATOR_TOKEN matches across both services.");
+  if (response.status === 404 || (response.ok && !data)) {
+    throw new SimulatorError("The Label Simulator API route was not served. Check that the app binding points to label-simulator.");
+  }
   if (response.status === 503 && typeof data?.detail === "string") throw new SimulatorError(data.detail);
   if (response.status === 400 || response.status === 409 || response.status === 422) {
     const detail = typeof data?.detail === "string" ? data.detail

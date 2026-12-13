@@ -6,6 +6,9 @@ import { getScopeSummary } from "./music-charts/server";
 
 /** Underground catalog artists ranked by genre overlap with the scope's collected charts. */
 export async function getChartFitRanking({ scope, artistCountry = null, limit = 24, offset = 0 }) {
+  if (!artistCountry) {
+    return { status: "unavailable", reason: "Choose an artist country to rank artists with a shared local market.", items: [] };
+  }
   const [summary, catalog] = await Promise.all([getScopeSummary(scope), intelligenceRequest("/real/niche/catalog-summary")]);
   const benchmark = fitBenchmark(summary);
   const rows = catalog?.data?.items;

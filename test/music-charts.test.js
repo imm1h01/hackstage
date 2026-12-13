@@ -600,7 +600,10 @@ test("the VYBE score weights chart fit by local niche and ranks only eligible ar
     eligibility: { status: "eligible", reasons: [], signed_label: null }, releases: [{ music_verified: true }, { music_verified: false }],
   };
   assert.deepEqual(fitArtist(record), { id: "mb-1", name: "Eva Pilot", country: "RO", genres: ["trap", "hip hop", "Pop"],
-    followers: 120, localNiche: 80, eligibility: "eligible", exclusions: [], signedLabel: null, latestRelease: "2026-10-01", verifiedReleases: 1 });
+    followers: 120, localNiche: 80, localReferenceFallback: false, eligibility: "eligible", exclusions: [], signedLabel: null, latestRelease: "2026-10-01", verifiedReleases: 1 });
+  const fallback = fitArtist({ ...record, local_visibility: { ...record.local_visibility, reference_fallback: true } });
+  assert.equal(scoreFit(fallback, benchmark).reason, "local_niche_unavailable");
+  assert.equal(scoreFit(fallback, benchmark).score, null);
   const unavailable = fitBenchmark({ status: "unavailable", reason: "no_chart_snapshots", genres: { items: [] } });
   assert.deepEqual(scoreFit(fitArtist(record), unavailable).reason, "no_chart_snapshots");
   assert.equal(fitBenchmark({ status: "available", genres: { items: [] } }).reason, "chart_genres_unavailable");

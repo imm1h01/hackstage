@@ -7,11 +7,10 @@ import { displayValue } from "@/lib/intelligence-values";
 import { marketName, marketOptions } from "@/lib/market-preference";
 import { getArtistChartFit, getChartFitRanking } from "@/lib/chart-fit";
 import { labelCountry } from "@/lib/label-country";
-import { DataState, ForecastEvidence } from "./analysis-details";
-import { ActivityChart } from "./activity-chart";
-import { simulateStreams } from "@/lib/simulated-streams";
+import { ForecastEvidence } from "./analysis-details";
 import { ArtistMarketFit, ArtistOpportunities, MarketIntro, marketHref, marketQuery } from "./market-intelligence";
 import styles from "./market-intelligence.module.css";
+import briefStyles from "./artist-brief.module.css";
 
 function artistIds(value) {
   return [...new Set((Array.isArray(value) ? value : [value]).filter(realId))].slice(0, 5);
@@ -30,8 +29,12 @@ export function LabelMarketNote({ country }) {
 
 async function ArtistForm({ path, ids, scope, children, compare = false }) {
   const country = await labelCountry();
-  const request = await intelligenceRequest("/real/niche/artists", country ? { limit: 50, country } : { limit: 50 });
-  const catalog = request.data?.items.map((record) => record.artist) ?? [];
+  const request = compare ? await intelligenceRequest("/real/niche/catalog-summary")
+    : await intelligenceRequest("/real/niche/artists", country ? { limit: 50, country } : { limit: 50 });
+  const catalog = compare
+    ? (request.data?.items ?? []).filter((row) => !country || row.country === country)
+      .map(({ id, name, country }) => ({ artist_id: id, name, country })).sort((a, b) => a.name.localeCompare(b.name, "en"))
+    : request.data?.items.map((record) => record.artist) ?? [];
   const visible = new Set(catalog.map(({ artist_id: id }) => id));
   const selected = await Promise.all(ids.filter((id) => !visible.has(id)).map(async (id) => {
     const result = await getRealModule(id, "");
@@ -40,7 +43,7 @@ async function ArtistForm({ path, ids, scope, children, compare = false }) {
   const options = [...selected, ...catalog];
   return <form className={"panel tool-form " + styles.artistForm} action={path} key={JSON.stringify([ids, scope])}>
     {scope && <input type="hidden" name="scope" value={scope} />}
-    {Array.from({ length: compare ? 5 : 1 }, (_, index) => <label key={index}>{compare ? "Artist " + (index + 1) : "Artist"}
+    {Array.from({ length: compare ? Math.max(ids.length, 3) : 1 }, (_, index) => <label key={index}>{compare ? "Artist " + (index + 1) : "Artist"}
       <select name="artist" defaultValue={ids[index] ?? ""} required={index < (compare ? 2 : 1)}>
         <option value="">{index < (compare ? 2 : 1) ? "Select an artist" : "Optional"}</option>
         {options.map((artist) => <option value={artist.artist_id} key={artist.artist_id}>
@@ -49,7 +52,7 @@ async function ArtistForm({ path, ids, scope, children, compare = false }) {
       </select>
     </label>)}
     {children}
-    <button className="primary-button">Show data</button>
+    <button className="primary-button">{compare ? "Compare" : "Show data"}</button>
     <p className={styles.muted}><Link className="text-link" href="/discover">Find another artist in Discover</Link></p>
   </form>;
 }
@@ -82,27 +85,39 @@ export async function ArtistComparison({ query }) {
     const [profile, record] = await Promise.all([
       getRealModule(id, ""), intelligenceRequest("/real/niche/artists/" + encodeURIComponent(id)),
     ]);
-    if (!profile.data) return null;
-    return { artist: profile.data.artist, record: record.data };
+    const artist = profile.data?.artist ?? record.data?.artist;
+    return artist?.match_status === "verified_identity" ? { artist, record: record.data } : null;
   })) : [];
   const rows = selected.filter(Boolean);
+  const country = rows[0]?.artist.country;
+  const comparable = Boolean(country && rows.length >= 2 && rows.every(({ artist }) => artist.country === country));
+  const reference = rows.find(({ record }) => record?.local_visibility && !record.local_visibility.reference_fallback)
+    ?.record.local_visibility.reference_followers;
   return <div className={styles.page}>
-    <MarketIntro title="Compare artists">Compare genres, releases, followers and how niche each artist is in their own country.</MarketIntro>
+    <MarketIntro title="Compare artists">Review releases, genres and known audience signals side by side.</MarketIntro>
     <ArtistForm path="/compare" ids={ids} compare />
     <section className="panel"><h2>Artist comparison</h2>
-      {rows.length >= 2 ? <div className="tool-table" tabIndex={0}><table>
-        <thead><tr><th scope="col">Artist</th><th scope="col">Country</th><th scope="col">Recorded genres</th>
-          <th scope="col">Verified releases</th><th scope="col">Followers</th><th scope="col">Local niche</th><th scope="col">Latest release</th></tr></thead>
-        <tbody>{rows.map(({ artist, record }) => <tr key={artist.artist_id}>
-          <th scope="row"><Link className="text-link" href={"/discover/" + encodeURIComponent(artist.artist_id)}>{artist.name}</Link></th>
-          <td>{marketName(artist.country) || "Unavailable"}</td>
-          <td>{(record?.genres?.length ? record.genres.join(" · ") : artist.genre) || "Unavailable"}</td>
-          <td>{displayValue(record?.releases.length)}</td>
-          <td>{displayValue(record?.local_visibility?.followers)}</td><td>{displayValue(record?.local_visibility?.niche_score, "/100")}</td>
-          <td>{record?.streaming?.latest_release ?? "Unavailable"}</td>
-        </tr>)}</tbody>
-      </table></div> : <p className="empty">Select at least two distinct artists with verified profiles.</p>}
-      {rows.length >= 2 && <p className={styles.muted}>Local niche is 100 without followers and 0 at the followers of the artists charting in the artist’s own country. An unavailable value is not a zero.</p>}
+      {selected.some((entry) => !entry) && <p className={briefStyles.subtle} role="status">Some selected profiles could not be verified.</p>}
+      {rows.length >= 2 ? <>
+        <p className={briefStyles.subtle}>{comparable && Number.isFinite(reference)
+          ? `Local visibility uses the same ${marketName(country)} reference where it is available.`
+          : "These profiles have no shared local audience benchmark. Compare the recorded facts below."}</p>
+        <div className={briefStyles.comparison}>{rows.map(({ artist, record }) => {
+          const local = record?.local_visibility;
+          const genres = record?.genres?.length ? record.genres.slice(0, 4).join(", ") : artist.genre;
+          return <article key={artist.artist_id}>
+            <h3><Link className="text-link" href={"/discover/" + encodeURIComponent(artist.artist_id)}>{artist.name}</Link></h3>
+            <p className={briefStyles.subtle}>{[marketName(artist.country), artist.artist_type].filter(Boolean).join(" · ") || "Origin unavailable"}</p>
+            <dl>
+              <div><dt>Recorded genres</dt><dd>{genres || "Unavailable"}</dd></div>
+              <div><dt>Verified releases</dt><dd>{displayValue(record?.releases?.filter((release) => release.music_verified).length)}</dd></div>
+              <div><dt>Recorded followers</dt><dd>{displayValue(local?.followers)}</dd></div>
+              {comparable && Number.isFinite(reference) && <div><dt>Local niche</dt>
+                <dd>{!local?.reference_fallback && local?.reference_followers === reference ? displayValue(local.niche_score, "/100") : "Unavailable"}</dd></div>}
+            </dl>
+          </article>;
+        })}</div>
+      </> : <p className="empty">Select two distinct artists with verified profiles.</p>}
     </section>
   </div>;
 }
@@ -126,29 +141,20 @@ export async function ArtistForecast({ query }) {
   const points = chartPoints(history?.data?.items ?? [], predictions, { cutoff, metric, provenance });
   const path = marketHref("/forecast", { artist: id, metric, horizon, asOf });
   const source = "Authorized daily streams";
-  // Without a supplied export, show a clearly labelled simulated scenario instead of an empty page.
   const observed = history?.data?.availability?.status === "available";
-  const record = id && !observed ? await intelligenceRequest("/real/niche/artists/" + encodeURIComponent(id)) : null;
-  const simulation = id && !observed ? simulateStreams(id, {
-    followers: record?.data?.local_visibility?.followers ?? null,
-    end: asOf ?? new Date().toISOString().slice(0, 10), horizon,
-  }) : null;
-  const simulatedPoints = simulation ? chartPoints(simulation.history, simulation.predictions, { cutoff: null, metric, provenance: { source: "simulated", version: simulation.version } }) : [];
   return <div className={styles.page}>
     <MarketIntro title="Forecast explorer">Review observed history and conditional forecasts for a verified artist.</MarketIntro>
     <ArtistForm path="/forecast" ids={ids}>
       <label>Horizon <select name="horizon" defaultValue={horizon}>{[7, 14, 30].map((days) => <option value={days} key={days}>{days} days</option>)}</select></label>
       <label>Historical cutoff <input name="asOf" type="date" defaultValue={asOf ?? ""} /></label>
     </ArtistForm>
-    {simulation && <section className={"panel " + styles.panelBody}>
-      <h2>Daily streams · {horizon}-day forecast</h2>
-      {}
-      <ActivityChart points={simulatedPoints} title="Daily streams" source="Modelled estimate" />
+    {id && !observed && <section className={"panel " + styles.panelBody}>
+      <h2>Daily stream history unavailable</h2>
+      <p className={styles.muted}>A listening forecast requires an authorized daily stream export for this artist.</p>
+      <Link className="text-link" href={"/discover/" + encodeURIComponent(id)}>View artist profile</Link>
     </section>}
     {id && observed && <section className={"panel " + styles.panelBody}>
       <h2>{source}</h2>
-      <p className={styles.muted}>Forecasts need this artist’s past daily streams. No public source publishes them for underground artists and VYBE does not estimate them, so a forecast appears only for an artist whose own daily stream export has been supplied.</p>
-      {history?.data?.availability?.status !== "available" && <DataState result={history?.data?.availability ?? history} />}
       <ForecastEvidence result={aligned} series={points} cutoff={cutoff} source={source} href={path} brief>
         {points.length > 0 && <div className="tool-table" tabIndex={0}><table>
           <thead><tr><th scope="col">Date</th><th scope="col">Observed</th><th scope="col">Projected</th></tr></thead>

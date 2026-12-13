@@ -54,6 +54,7 @@ export function fitArtist(row) {
     genres: [...new Set([...listed, ...(single ? [single] : []), ...(Array.isArray(streaming) ? streaming.filter((genre) => text(genre)) : [])])],
     followers: count(record ? row.local_visibility?.followers : row.followers),
     localNiche: count(record ? row.local_visibility?.niche_score : row.localNiche),
+    localReferenceFallback: (record ? row.local_visibility?.reference_fallback : row.localReferenceFallback) === true,
     eligibility: text(record ? row.eligibility?.status : row.eligibility),
     exclusions: record && Array.isArray(row.eligibility?.reasons) ? row.eligibility.reasons : [],
     signedLabel: record ? text(row.eligibility?.signed_label) : null,
@@ -68,7 +69,7 @@ export function scoreFit(artist, benchmark) {
     : benchmark.status !== "available" ? benchmark.reason
       : !artist.genres.length ? "artist_genres_unavailable"
         : !categories.length ? "artist_genres_uncategorized"
-          : artist.localNiche === null ? "local_niche_unavailable" : null;
+          : artist.localNiche === null || artist.localReferenceFallback ? "local_niche_unavailable" : null;
   const matched = reason ? [] : categories.filter((id) => benchmark.shares.has(id));
   const fit = reason ? null : round(matched.reduce((total, id) => total + benchmark.shares.get(id), 0));
   return {
