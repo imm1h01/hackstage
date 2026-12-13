@@ -85,7 +85,7 @@ export function ProfileForm({ values, submit, onSaved, onCancel, action }) {
         <option value="" disabled>Select a role</option>
         {Object.entries(profileRoles).map(([value, name]) => <option value={value} key={value}>{name}</option>)}
       </select></label>
-      <label>Organization<input name="organization" autoComplete="organization" required
+      <label>Label or organization<input name="organization" autoComplete="organization" required
         defaultValue={values.organization ?? ""} maxLength={profileLimits.organization} /></label>
       <label>Primary market<input name="primaryMarket" placeholder="e.g. Romania" required
         defaultValue={values.primaryMarket ?? ""} maxLength={profileLimits.primaryMarket} /></label>

@@ -107,7 +107,7 @@
   width: min(100%, 108px);
   height: auto;
   padding: 4px;
-  background: #222536;
+  background: var(--info-bg);
   border-radius: 6px;
 }
 .growth {

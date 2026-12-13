@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import TypeAdapter
 
+from app.firebase_storage import FirebaseLabelStore, firebase_saves
 from app.game import (
     advance_week,
     compare_campaigns,
@@ -36,7 +37,7 @@ from app.models import (
     SignResponse,
 )
 from app.simulator import create_label
-from app.storage import LabelStore, PostgresLabelStore, StorageError
+from app.storage import LabelStore, StorageError
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -52,8 +53,21 @@ def create_app(
     cors_origins: list[str] | None = None,
 ):
     gateway_token = os.environ.get("LABEL_SIMULATOR_TOKEN", "").strip()
-    database_url = os.environ.get("VYBE_SIMULATOR_DATABASE_URL", "").strip() or os.environ.get("DATABASE_URL", "").strip()
     player_saves = Path(os.environ.get("VYBE_SIMULATOR_DATA_DIR") or BASE_DIR / ".progress")
+    vercel = os.environ.get("VERCEL") == "1"
+    environment = os.environ.get("VERCEL_ENV", "") if vercel else "development"
+    if environment not in {"development", "preview", "production"}:
+        environment = "production"
+    firebase_key = os.environ.get("VYBE_SIMULATOR_FIREBASE_CREDENTIALS", "").strip()
+    firebase_url = os.environ.get("VYBE_SIMULATOR_FIREBASE_DATABASE_URL", "").strip()
+    firebase_root = None
+    storage_problem = None
+    if state_path is None and (firebase_key or firebase_url or (vercel and environment != "development")):
+        database_url = firebase_url or os.environ.get("NEXT_PUBLIC_FIREBASE_DATABASE_URL", "").strip()
+        try:
+            firebase_root = firebase_saves(database_url, firebase_key, environment)
+        except StorageError as exc:
+            storage_problem = str(exc)
 
     def get_store(request: Request):
         if state_path is not None:
@@ -66,10 +80,10 @@ def create_app(
         player = request.headers.get("x-vybe-player", "")
         if not re.fullmatch(r"[a-f0-9]{64}", player):
             raise HTTPException(400, "A valid player scope is required")
-        if database_url:
-            return PostgresLabelStore(database_url, player)
-        if os.environ.get("VERCEL") == "1" and os.environ.get("VERCEL_ENV") != "development":
-            raise HTTPException(503, "Set VYBE_SIMULATOR_DATABASE_URL or DATABASE_URL to a PostgreSQL connection URL")
+        if storage_problem:
+            raise StorageError(storage_problem)
+        if firebase_root is not None:
+            return FirebaseLabelStore(firebase_root.child(player))
         return LabelStore(player_saves / f"{player}.json")
     catalog_path = (artists_path or Path(os.environ.get("VYBE_ARTISTS_FILE") or ARTISTS_FILE)).resolve()
     catalog_source = "fictional_demo" if catalog_path == ARTISTS_FILE else "external_catalog"
@@ -153,21 +167,23 @@ def create_app(
         return label_view(store.read())
 
     def sign_snapshot(artist, store):
-        with store.edit() as label:
+        artist = {**artist, "signing_listeners": artist["monthly_listeners"]}
+
+        def sign(label):
             if any(entry["id"] == artist["id"] for entry in label["signed_artists"]):
                 raise HTTPException(400, "Artist already signed")
             cost = artist["signing_cost"]
             if cost > label["available_budget"]:
                 raise HTTPException(400, "Insufficient budget")
 
-            artist["signing_listeners"] = artist["monthly_listeners"]
             label["available_budget"] -= cost
             label["total_expenses"] += cost
             label["signed_artists"].append(artist)
             label["season_listeners"][artist["id"]] = artist["monthly_listeners"]
             update_totals(label)
+            return {"message": "Artist signed successfully", "artist": artist, "label": label_view(label)}
 
-        return {"message": "Artist signed successfully", "artist": artist, "label": label_view(label)}
+        return store.update(sign)
 
     @api.post(
         "/api/label/sign", response_model=SignResponse, response_model_exclude_unset=True,
@@ -217,36 +233,41 @@ def create_app(
         dependencies=write_dependencies,
     )
     def schedule(request: CampaignRequest, store: LabelStore = Depends(get_store)):
-        with store.edit() as label:
+        def apply(label):
             artist = eligible_artist(label, request)
             campaign = schedule_campaign(label, artist, request)
-        return {"message": "Campaign scheduled", "campaign": campaign, "label": label_view(label)}
+            return {"message": "Campaign scheduled", "campaign": campaign, "label": label_view(label)}
+
+        return store.update(apply)
 
     @api.post(
         "/api/game/advance", response_model=AdvanceWeekResponse, response_model_exclude_unset=True,
         dependencies=write_dependencies,
     )
     def advance(request: AdvanceWeekRequest, store: LabelStore = Depends(get_store)):
-        with store.edit() as label:
+        def apply(label):
             if request.expected_week != label["game_week"]:
                 raise HTTPException(409, "The game week has changed. Refresh before advancing.")
             outcome = advance_week(label)
-        return {"message": "Game week completed", **outcome, "label": label_view(label)}
+            return {"message": "Game week completed", **outcome, "label": label_view(label)}
+
+        return store.update(apply)
 
     @api.post(
         "/api/campaigns/launch", response_model=LaunchResponse, response_model_exclude_unset=True,
         dependencies=write_dependencies,
     )
     def launch_campaign(request: CampaignRequest, store: LabelStore = Depends(get_store)):
-        with store.edit() as label:
+        def apply(label):
             artist = eligible_artist(label, request)
             result = prepare_campaign(label, artist, request)
             credit_revenue(label, result["total_revenue"])
             artist["monthly_listeners"] = result["final_listeners"]
             finish_campaign(label, result)
             update_totals(label)
+            return {"message": "Campaign completed successfully", "result": result, "label": label_view(label)}
 
-        return {"message": "Campaign completed successfully", "result": result, "label": label_view(label)}
+        return store.update(apply)
 
     @api.get(
         "/api/campaigns/history",
@@ -273,10 +294,12 @@ def create_app(
         "/api/label/reset", response_model=LabelResponse, dependencies=write_dependencies,
     )
     def reset_label(store: LabelStore = Depends(get_store)):
-        with store.edit() as label:
+        def apply(label):
             label.clear()
             label.update(create_label())
-        return {"message": "Game reset successfully", "label": label_view(label)}
+            return {"message": "Game reset successfully", "label": label_view(label)}
+
+        return store.update(apply)
 
     return api
 

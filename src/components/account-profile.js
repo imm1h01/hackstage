@@ -28,7 +28,7 @@ function SavedProfile({ profile, save }) {
     <dl className={styles.details}>
       <div><dt>Display name</dt><dd>{profile.displayName}</dd></div>
       <div><dt>Industry role</dt><dd>{profileRoles[profile.workspaceRole]}</dd></div>
-      <div><dt>Organization</dt><dd>{profile.organization || "—"}</dd></div>
+      <div><dt>Label or organization</dt><dd>{profile.organization || "—"}</dd></div>
       <div><dt>Primary market</dt><dd>{profile.primaryMarket || "—"}</dd></div>
     </dl>
     {notice && <p className="auth-notice" role="status">{notice}</p>}

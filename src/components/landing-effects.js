@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
-import HeroGeometric from "./hero-geometric";
+import SilkAurora from "./landing-aurora";
 import styles from "./landing.module.css";
 
 const MotionContext = createContext(true);
@@ -32,6 +32,13 @@ export function LandingMotion({ children }) {
       </button>}
     </div>
   </MotionContext.Provider>;
+}
+
+export function HeroAurora() {
+  const enabled = useContext(MotionContext);
+  return <div className={styles.aurora} aria-hidden="true">
+    <SilkAurora className={styles.auroraCanvas} animate={enabled} />
+  </div>;
 }
 
 const trackNames = ["Artist Discovery", "Trend Radar", "AI Studio", "Label Simulator", "Recruitment"];
@@ -194,7 +201,6 @@ export function RecordEffects({ children }) {
   }, [enabled]);
 
   return <div className={styles.recordSurface} ref={frame}>
-    <HeroGeometric className={styles.chrome} animate={enabled} />
     {children}
     <div className={styles.shine} />
     <canvas className={styles.particles} aria-hidden="true" ref={canvas} />

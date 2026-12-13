@@ -72,6 +72,8 @@ def test_campaign_charges_once_and_survives_restart(tmp_path, audit_catalog):
 
 def test_gateway_isolates_label_saves(tmp_path, monkeypatch, audit_catalog):
     catalog, artist_id = audit_catalog
+    for key in ("VERCEL", "VYBE_SIMULATOR_FIREBASE_CREDENTIALS", "VYBE_SIMULATOR_FIREBASE_DATABASE_URL"):
+        monkeypatch.delenv(key, raising=False)
     monkeypatch.setenv("LABEL_SIMULATOR_TOKEN", "test-token")
     monkeypatch.setenv("VYBE_SIMULATOR_DATA_DIR", str(tmp_path / "saves"))
     with TestClient(create_app(artists_path=catalog)) as client:

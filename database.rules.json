@@ -2,6 +2,15 @@
   "rules": {
     ".read": false,
     ".write": false,
+    "labelSimulator": {
+      "$environment": {
+        "$player": {
+          ".read": "auth != null && auth.uid == 'vybe-label-simulator-' + $environment && $player.matches(/^[a-f0-9]{64}$/)",
+          ".write": "auth != null && auth.uid == 'vybe-label-simulator-' + $environment && $player.matches(/^[a-f0-9]{64}$/) && newData.exists()",
+          ".validate": "newData.isString()"
+        }
+      }
+    },
     "profiles": {
       "$uid": {
         ".read": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider != 'anonymous'",

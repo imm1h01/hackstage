@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowDownRightIcon, ArrowUpRightIcon, ChartLineUpIcon, LightningIcon, UsersThreeIcon, WaveformIcon } from "@phosphor-icons/react/ssr";
 import { ActivityChart } from "@/components/activity-chart";
 import { DataState } from "@/components/analysis-details";
-import { ThemeToggle } from "@/components/workspace-theme";
 import { intelligenceRequest } from "@/lib/intelligence-api";
 import { getOverview, getCapabilities, overviewSections, readSection } from "@/lib/intelligence";
 import { displayValue, percent, readable } from "@/lib/intelligence-values";
@@ -25,10 +24,7 @@ function DashboardHeader({ overview }) {
         {asOf && <p>{windowDays}-day analysis ending <time dateTime={asOf}>{date.format(new Date(asOf))}</time></p>}
       </div>
     </div>
-    <div className={styles.actions}>
-      <ThemeToggle />
-      <Link className="primary-button" href="/discover">Explore artists <ArrowUpRightIcon size={16} aria-hidden="true" /></Link>
-    </div>
+    <Link className="primary-button" href="/discover">Explore artists <ArrowUpRightIcon size={16} aria-hidden="true" /></Link>
   </header>;
 }
 

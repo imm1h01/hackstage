@@ -25,6 +25,28 @@ const modules = [
     description: "Compare artists and record conversations and offers in one place." },
 ];
 
+const releaseStages = [
+  { title: "Scout", description: "Find emerging artists and record who belongs on your shortlist.", icon: CompassIcon, tone: "violet" },
+  { title: "Evaluate", description: "Compare growth and momentum before reaching out.", icon: TargetIcon, tone: "lime" },
+  { title: "Release", description: "Build a campaign, test the budget, and choose where to invest.", icon: SparkleIcon, tone: "rose" },
+];
+
+function ScrollSplitCards() {
+  return <ol className={styles.releaseCards} aria-label="Release workflow" style={{ "--release-image": "url('/vybe-vinyl.webp')" }}>
+    {releaseStages.map(({ title, description, icon: Icon, tone }) => (
+      <li key={title} className={styles.releaseCard} data-tone={tone}>
+        <div className={styles.releaseFlip}>
+          <div className={styles.releaseArtwork} aria-hidden="true" />
+          <div className={styles.releaseContent}>
+            <Icon size={34} weight="duotone" aria-hidden="true" />
+            <div><h3>{title}</h3><p>{description}</p></div>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>;
+}
+
 export default function ModuleShowcase() {
   const [active, setActive] = useState(0);
   const tabList = useRef(null);
@@ -45,6 +67,7 @@ export default function ModuleShowcase() {
         <h2 id="features-title">From discovery to release.</h2>
         <p>Tools for scouting artists, tracking trends, and planning releases.</p>
       </header>
+      <ScrollSplitCards />
       <div className={styles.moduleTabs} role="tablist" aria-label="VYBE tools" ref={tabList}>
         {modules.map(({ label, icon: Icon }, index) => <button key={label} type="button" role="tab" id={`${id}-tab-${index}`}
           aria-selected={active === index} aria-controls={`${id}-panel-${index}`} tabIndex={active === index ? 0 : -1}

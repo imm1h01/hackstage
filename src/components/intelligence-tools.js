@@ -4,6 +4,7 @@ import { displayValue, percent, readable } from "@/lib/intelligence-values";
 import { ActivityChart } from "./activity-chart";
 import { DataState, ForecastEvidence, RecommendationDetails } from "./analysis-details";
 import { SelectedArtist } from "./artist-selection";
+import styles from "./manager-insights.module.css";
 
 export function ToolHeader({ title, description, demo, label }) {
   return <header className="page-intro"><div><p className="eyebrow">{label ?? "BREAKOUT INTELLIGENCE"}</p><h1>{title}</h1><p>{description}</p></div>
@@ -84,7 +85,7 @@ export function Market({ data }) {
   </>;
 }
 
-function ChooseArtist({ artists, action, selected, children }) {
+function ChooseArtist({ artists, action, selected, submitLabel, children }) {
   return <form action={action} className="panel tool-form artist-tool-form">
     <label className="artist-tool-choice">Select an artist
     <select name="artist" id="tool-artist" required defaultValue={selected ?? ""}>
@@ -92,7 +93,7 @@ function ChooseArtist({ artists, action, selected, children }) {
       {artists.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
     </select></label>
     {children}
-    <button className="primary-button" type="submit">Show data</button>
+    <button className="primary-button" type="submit">{submitLabel}</button>
     {!artists.length && <DataState result={{ status: "unavailable", reason: "The artist catalog could not be loaded." }} href={action} />}
   </form>;
 }
@@ -137,7 +138,7 @@ export function Compare({ artists, selected, rows, result, map, demo }) {
           <figure className="activity-figure"><svg viewBox="0 0 640 330" role="group" aria-label="Behavioral PCA scatter plot">
             <path d="M30 165H610M320 25V305" stroke="currentColor" opacity=".25" />
             {coordinates.map((point) => <a key={point.artist.artist_id} href={`/discover/${point.artist.artist_id}`} aria-label={point.artist.name}>
-              <circle cx={320 + 285 * point.x / x} cy={165 - 138 * point.y / y} r={selected.includes(point.artist.artist_id) ? 7 : 4} fill="#9867dc">
+              <circle cx={320 + 285 * point.x / x} cy={165 - 138 * point.y / y} r={selected.includes(point.artist.artist_id) ? 7 : 4} fill="var(--chart-observed)">
                 <title>{point.artist.name}</title></circle></a>)}
           </svg></figure>
         </> : <DataState result={map} href="/compare?map=1" empty={readable(plot?.unavailable_reason) || "No eligible map points."} />}
@@ -146,43 +147,48 @@ export function Compare({ artists, selected, rows, result, map, demo }) {
 }
 
 export function Forecast({ artists, selected, history, forecast, points, cutoff, horizon, interval, context }) {
+  const name = artists.find(({ id }) => id === selected)?.name;
   const href = `/forecast?${new URLSearchParams({ artist: selected ?? "", horizon, interval, ...(cutoff ? { asOf: cutoff } : {}) })}`;
   return <>
-    <ToolHeader title="Forecast explorer" description="Inspect historical observations and experimental forecasts from the Intelligence API." demo />
+    <ToolHeader title="Forecast explorer" description="Compare an artist’s recent streams with projected activity over the next 7, 14 or 30 days." demo />
     {context && <SelectedArtist context={context} />}
-    <ChooseArtist artists={artists} selected={selected} action="/forecast">
-      <label>Horizon <select name="horizon" defaultValue={horizon}>{[7, 14, 30].map((days) => <option key={days} value={days}>{days} days</option>)}</select></label>
-      <label>Interval <select name="interval" defaultValue={interval}><option value="80">80%</option><option value="95">95%</option></select></label>
-      <label>Historical cutoff <input type="date" name="asOf" defaultValue={cutoff ?? ""} /></label>
+    <ChooseArtist artists={artists} selected={selected} action="/forecast" submitLabel="View forecast">
+      <label>Forecast period <select name="horizon" defaultValue={horizon}>{[7, 14, 30].map((days) => <option key={days} value={days}>{days} days</option>)}</select></label>
+      <label>Prediction range <select name="interval" defaultValue={interval}><option value="80">80% (narrower)</option><option value="95">95% (wider)</option></select></label>
+      <label>Include data through <input type="date" name="asOf" defaultValue={cutoff ?? ""} /></label>
     </ChooseArtist>
-    {selected && <section className="panel tool-result">
-      <h2>Observations and experimental forecast</h2>
-      {history?.status !== "ready" && <DataState result={history} href={href} />}
-      <ForecastEvidence result={forecast} series={points} cutoff={cutoff} source="Synthetic streams per day" href={href} />
-      {!!points.length && <details className="data-details"><summary>Daily values</summary>
-        <Table headers={["Date", "Observed", "Prediction", "Lower bound", "Upper bound"]}>
-          {points.map((row) => <tr key={row.date}><td>{row.date}</td><td>{displayValue(row.actual)}</td><td>{displayValue(row.predicted)}</td>
+    {selected && <section className={`panel tool-result ${styles.results}`} aria-labelledby="outlook-title">
+      <header className={styles.resultHeader}>
+        <h2 id="outlook-title">{horizon}-day outlook{name && ` · ${name}`}</h2>
+        <Link className="text-link" href={`/discover/${selected}${cutoff ? `?asOf=${cutoff}` : ""}`}>Artist profile <ArrowUpRightIcon size={16} aria-hidden="true" /></Link>
+      </header>
+      {history && history.status !== "ready" && <DataState result={history} href={href} />}
+      <ForecastEvidence result={forecast} series={points} cutoff={cutoff} source="Synthetic streams per day" href={href} brief>
+        {!!points.length && <Table headers={["Date", "Observed", "Projected", "Range low", "Range high"]}>
+          {points.map((row) => <tr key={row.date}><th scope="row">{row.date}</th><td>{displayValue(row.actual)}</td><td>{displayValue(row.predicted)}</td>
             <td>{displayValue(row.lowerBound)}</td><td>{displayValue(row.upperBound)}</td></tr>)}
-        </Table>
-      </details>}
-      <Link className="text-link" href={`/discover/${selected}${cutoff ? `?asOf=${cutoff}` : ""}`}>Artist profile</Link>
+        </Table>}
+      </ForecastEvidence>
     </section>}
   </>;
 }
 
 export function Recommendations({ artists, selected, result, context, priority }) {
+  const name = artists.find(({ id }) => id === selected)?.name;
   const href = `/recommendations?${new URLSearchParams({ artist: selected ?? "", ...(priority ? { priority } : {}),
     ...(context?.asOf ? { asOf: context.asOf } : {}) })}`;
   return <>
-    <ToolHeader title="Recommendations" description="Review suggested actions, priorities and supporting context for an artist." demo />
+    <ToolHeader title="Recommendations" description="See what to review first for an artist and which signals need a closer look." demo />
     {context && <SelectedArtist context={context} />}
-    <ChooseArtist artists={artists} selected={selected} action="/recommendations">
+    <ChooseArtist artists={artists} selected={selected} action="/recommendations" submitLabel="View actions">
       {context?.asOf && <input type="hidden" name="asOf" value={context.asOf} />}
       <label>Priority <select name="priority" defaultValue={priority ?? ""}>
         <option value="">All priorities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
     </ChooseArtist>
-    {selected && <section className="panel tool-result"><h2>Suggested actions</h2><RecommendationDetails result={result} href={href} />
-      <Link className="primary-button" prefetch={false} href={`/studio?artist=${selected}${context?.asOf ? `&asOf=${context.asOf}` : ""}`}>Build an AI Studio strategy</Link>
+    {selected && <section className={`panel tool-result ${styles.results}`} aria-labelledby="actions-title">
+      <h2 id="actions-title">Suggested actions{name && ` · ${name}`}</h2>
+      <RecommendationDetails result={result} href={href} />
+      <div><Link className="secondary-button" prefetch={false} href={`/studio?artist=${selected}${context?.asOf ? `&asOf=${context.asOf}` : ""}`}>Open artist in AI Studio <ArrowUpRightIcon size={16} aria-hidden="true" /></Link></div>
     </section>}
   </>;
 }

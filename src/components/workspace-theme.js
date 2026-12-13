@@ -39,13 +39,15 @@ export function ThemeToggle() {
     const theme = light ? "dark" : "light";
     try {
       window.localStorage.setItem(storageKey, theme);
+      sessionTheme = undefined;
     } catch {
       sessionTheme = theme;
     }
     window.dispatchEvent(new Event(themeEvent));
   }
   const Icon = light ? MoonIcon : SunIcon;
-  return <button type="button" className="secondary-button" onClick={toggle}>
-    <Icon size={17} aria-hidden="true" /> {light ? "Dark mode" : "Light mode"}
+  const label = light ? "Switch to dark mode" : "Switch to light mode";
+  return <button type="button" className="icon-btn workspace-theme-toggle" aria-label={label} title={label} onClick={toggle}>
+    <Icon size={20} weight="duotone" aria-hidden="true" />
   </button>;
 }

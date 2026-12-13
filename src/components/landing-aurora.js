@@ -14,49 +14,49 @@ void main() {
 const fragmentSource = `#version 300 es
 precision highp float;
 uniform float uTime;
+uniform float uAspect;
 in vec2 vUv;
 out vec4 outColor;
 
-vec3 permute(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
-
-float snoise(vec2 v) {
-  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
-  vec2 i = floor(v + dot(v, C.yy));
-  vec2 x0 = v - i + dot(i, C.xx);
-  vec2 i1 = x0.x > x0.y ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-  vec4 x12 = x0.xyxy + C.xxzz;
-  x12.xy -= i1;
-  i = mod(i, 289.0);
-  vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
-  vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
-  m = m * m;
-  m = m * m;
-  vec3 x = 2.0 * fract(p * C.www) - 1.0;
-  vec3 h = abs(x) - 0.5;
-  vec3 a0 = x - floor(x + 0.5);
-  m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
-  vec3 g;
-  g.x = a0.x * x0.x + h.x * x0.y;
-  g.yz = a0.yz * x12.xz + h.yz * x12.yw;
-  return 130.0 * dot(m, g);
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(41.93, 289.17))) * 43758.5453);
 }
 
-float bayerDither4x4(vec2 coord) {
-  const int matrix[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
-  ivec2 texel = ivec2(mod(coord, 4.0));
-  return float(matrix[texel.y * 4 + texel.x]) / 16.0;
+float noise(vec2 p) {
+  vec2 cell = floor(p);
+  vec2 f = fract(p);
+  vec2 blend = f * f * (3.0 - 2.0 * f);
+  float bottom = mix(hash(cell), hash(cell + vec2(1.0, 0.0)), blend.x);
+  float top = mix(hash(cell + vec2(0.0, 1.0)), hash(cell + vec2(1.0)), blend.x);
+  return mix(bottom, top, blend.y);
+}
+
+float ribbon(vec2 p, float phase, float width, float feather) {
+  float fold = p.y + sin(p.x * 2.0 + phase) * 0.21;
+  fold += sin(p.x * 4.4 - phase * 0.7) * 0.046;
+  return 1.0 - smoothstep(width, width + feather, abs(fold));
 }
 
 void main() {
-  float noise = snoise(vUv * 2.4 + vec2(uTime * 0.055, uTime * 0.026)) * 0.19;
-  float diagonal = mix(vUv.x, 1.0 - vUv.y, 0.42);
-  float bands = floor(clamp((diagonal + noise) * 8.0 + bayerDither4x4(gl_FragCoord.xy), 0.0, 8.0)) / 8.0;
-  vec3 night = vec3(0.088, 0.055, 0.135);
-  vec3 violet = vec3(0.40, 0.27, 0.64);
-  float vignette = smoothstep(0.15, 0.72, distance(vUv, vec2(0.56, 0.54)));
-  vec3 color = mix(night, violet, bands * (1.0 - vignette * 0.7));
+  float time = uTime * 0.24;
+  vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);
+  p.y -= p.x * 0.18;
+  float drift = noise(p * 2.5 + vec2(time * 0.4, -time * 0.22));
+  p += vec2(drift * 0.10, drift * 0.13);
+
+  float violet = ribbon(p + vec2(0.0, -0.13), time, 0.016, 0.19);
+  float mint = ribbon(p * vec2(0.86, 1.22) + vec2(0.1, 0.08), -time * 1.2 + 1.2, 0.008, 0.13);
+  float pearl = ribbon(p + vec2(-0.2, 0.20), time * 0.75 - 1.1, 0.01, 0.14);
+  float sheen = pow(max(0.0, sin(p.y * 22.0 + drift * 3.2 - time)), 4.0);
+  vec3 shade = vec3(0.048, 0.043, 0.064);
+  vec3 color = shade + violet * vec3(0.30, 0.18, 0.48);
+  color += mint * vec3(0.06, 0.23, 0.21);
+  color += pearl * vec3(0.21, 0.13, 0.17);
+  color += sheen * (violet + mint) * vec3(0.055, 0.064, 0.084);
+  color += (hash(gl_FragCoord.xy) - 0.5) * 0.035;
   outColor = vec4(color, 1.0);
-}`;
+}
+`;
 
 function compile(gl, type, source) {
   const shader = gl.createShader(type);
@@ -95,16 +95,20 @@ function prepare(gl) {
   const position = gl.getAttribLocation(program, "aPosition");
   gl.enableVertexAttribArray(position);
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-  return { program, geometry, time: gl.getUniformLocation(program, "uTime") };
+  return {
+    program, geometry,
+    time: gl.getUniformLocation(program, "uTime"),
+    aspect: gl.getUniformLocation(program, "uAspect"),
+  };
 }
 
-export default function HeroGeometric({ className, animate = true }) {
+export default function SilkAurora({ className, animate }) {
   const surface = useRef(null);
 
   useEffect(() => {
     if (!animate || !window.matchMedia("(min-width: 760px)").matches) return;
     const canvas = surface.current;
-    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power" });
+    const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, powerPreference: "low-power", failIfMajorPerformanceCaveat: true });
     if (!gl) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -122,10 +126,11 @@ export default function HeroGeometric({ className, animate = true }) {
 
     function resize() {
       const { width, height } = canvas.getBoundingClientRect();
-      const ratio = Math.min(1, 560 / Math.max(width, 1));
+      const ratio = Math.min(1, 720 / Math.max(width, 1));
       canvas.width = Math.max(1, Math.round(width * ratio));
       canvas.height = Math.max(1, Math.round(height * ratio));
       gl.viewport(0, 0, canvas.width, canvas.height);
+      if (scene) gl.uniform1f(scene.aspect, Math.min(2.5, width / Math.max(height, 1)));
       render(reducedMotion.matches ? 0 : lastFrame / 1000);
     }
 

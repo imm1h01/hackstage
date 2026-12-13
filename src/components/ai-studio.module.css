@@ -68,7 +68,7 @@
 
 .steps li[aria-current="step"] > span, .steps li[data-complete] > span {
   background: var(--accent-solid, #8b75e8);
-  color: #09090d;
+  color: var(--button-ink);
 }
 
 .progress {
@@ -158,10 +158,10 @@
 .studio .resultHeader h2 { margin-top: 4px; font-size: clamp(22px, 4vw, 33px); }
 .resultsGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-grid); align-items: start; }
 .studio .section { border-left: 3px solid var(--section-mark, var(--line)); }
-.section[data-section="identity"], .section[data-section="creative_direction"] { --section-mark: #9c87ff; }
-.section[data-section="audience"], .section[data-section="artist_analysis"] { --section-mark: #78a7ff; }
-.section[data-section="channel_strategy"] { --section-mark: #67d5ab; }
-.section[data-section="budget"] { --section-mark: #afb0c1; }
+.section[data-section="identity"], .section[data-section="creative_direction"] { --section-mark: var(--accent); }
+.section[data-section="audience"], .section[data-section="artist_analysis"] { --section-mark: var(--link-color); }
+.section[data-section="channel_strategy"] { --section-mark: var(--success); }
+.section[data-section="budget"] { --section-mark: var(--control-line); }
 .studio .section summary { min-height: 44px; font-size: 15px; }
 .studio .section summary:hover, .studio .section[open] summary { background: var(--panel-raised); }
 .studio .section summary svg { color: var(--accent); }

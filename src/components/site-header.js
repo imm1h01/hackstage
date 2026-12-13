@@ -10,6 +10,8 @@ import {
 } from "@phosphor-icons/react";
 import { useAuth } from "./auth-provider";
 import { useArtistSelection } from "./artist-selection";
+import { useWorkspaceProfile } from "./profile-provider";
+import { ThemeToggle } from "./workspace-theme";
 import { selectedArtistHref } from "@/lib/intelligence-values";
 import { endSession } from "@/lib/auth-session-client";
 
@@ -141,7 +143,7 @@ export function SiteHeader() {
       }
     }}>
       <nav className="site-nav workspace-nav" aria-label="Main navigation">
-        <Link href="/" className="site-nav__brand" aria-label="VYBE home"><Brand /></Link>
+        <Link href="/dashboard" className="site-nav__brand" aria-label="VYBE dashboard" onClick={() => setOpen(false)}><Brand /></Link>
         <div className="site-nav__dock workspace-switch" aria-label="Workspaces">
           <Link href="/dashboard" onClick={() => setOpen(false)} aria-current={workspace === "breakout" ? "true" : undefined}>
             <TrendUpIcon size={17} weight="bold" aria-hidden="true" /> Breakout
@@ -152,6 +154,7 @@ export function SiteHeader() {
         </div>
         <div className="site-nav__actions">
           <WorkspaceSearch />
+          <ThemeToggle />
           {status === "loading" ? <span className="account-slot" aria-hidden="true" /> : user ? (
             <button type="button" className="site-nav__auth" aria-label="Log out" onClick={logout} disabled={signingOut}>
               <SignOutIcon size={17} weight="duotone" aria-hidden="true" /><span>{signingOut ? "Logging out…" : "Log out"}</span>
@@ -177,6 +180,7 @@ export function Sidebar() {
   const pathname = usePathname();
   const workspace = workspaceFor(pathname);
   const { user } = useAuth();
+  const { profile } = useWorkspaceProfile();
   const [collapsed, setCollapsed] = useState(false);
   const items = workspace === "lab" ? lab : breakout;
   return (
@@ -191,7 +195,10 @@ export function Sidebar() {
       </nav>
       <Link href="/cont" className="side-account" aria-label="My account" aria-current={pathname === "/cont" ? "page" : undefined}>
         <UserCircleIcon size={28} weight="duotone" aria-hidden="true" />
-        <span><strong>{user?.displayName || user?.email || "VYBE"}</strong><small>My account</small></span>
+        <span>
+          <strong>{profile?.displayName || user?.displayName || user?.email || "My Account"}</strong>
+          {profile?.organization && <small title={profile.organization}>{profile.organization}</small>}
+        </span>
       </Link>
     </aside>
   );

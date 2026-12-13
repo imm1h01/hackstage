@@ -10,7 +10,7 @@
   flex-wrap: wrap;
   padding: 4px 0 6px;
 }
-.context, .actions {
+.context {
   display: flex;
   align-items: center;
   gap: 10px;

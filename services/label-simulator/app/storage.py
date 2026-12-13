@@ -1,13 +1,9 @@
 import json
 import os
 from contextlib import contextmanager
-from functools import lru_cache
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import RLock
-
-import psycopg
-from psycopg.types.json import Jsonb
 
 from app.game import SEASON_WEEKS, active_campaign_revenue
 from app.models import SavedLabel
@@ -106,63 +102,6 @@ def _read_saved_label(label):
     return label
 
 
-@lru_cache(maxsize=1)
-def _ensure_postgres_table(dsn):
-    with psycopg.connect(dsn, connect_timeout=5, prepare_threshold=None) as conn:
-        conn.execute("SELECT pg_advisory_xact_lock(183782133, 1)")
-        conn.execute("""
-            CREATE TABLE IF NOT EXISTS vybe_label_saves (
-                player_id text PRIMARY KEY,
-                state jsonb NOT NULL
-            )
-        """)
-
-
-class PostgresLabelStore:
-    def __init__(self, dsn: str, player: str):
-        self.dsn = dsn
-        self.player = player
-
-    @contextmanager
-    def _connection(self):
-        try:
-            _ensure_postgres_table(self.dsn)
-            with psycopg.connect(self.dsn, connect_timeout=5, prepare_threshold=None) as conn:
-                yield conn
-        except psycopg.Error as exc:
-            raise StorageError("Could not access saved games. Try again or check the database connection.") from exc
-
-    def read(self):
-        with self._connection() as conn:
-            row = conn.execute(
-                "SELECT state FROM vybe_label_saves WHERE player_id = %s", (self.player,)
-            ).fetchone()
-            return _read_saved_label(row[0]) if row else create_label()
-
-    @contextmanager
-    def edit(self):
-        with self._connection() as conn:
-            conn.execute(
-                "INSERT INTO vybe_label_saves (player_id, state) VALUES (%s, %s) "
-                "ON CONFLICT (player_id) DO NOTHING",
-                (self.player, Jsonb(create_label())),
-            )
-            row = conn.execute(
-                "SELECT state FROM vybe_label_saves WHERE player_id = %s FOR UPDATE",
-                (self.player,),
-            ).fetchone()
-            label = _read_saved_label(row[0])
-            yield label
-            try:
-                _validate_label(label)
-                conn.execute(
-                    "UPDATE vybe_label_saves SET state = %s WHERE player_id = %s",
-                    (Jsonb(label), self.player),
-                )
-            except (ValueError, TypeError, RecursionError) as exc:
-                raise StorageError("Could not save the game. Your previous save is intact.") from exc
-
-
 class LabelStore:
     def __init__(self, path: Path):
         # Resolve aliases so that instances using the same save also use the same lock.
@@ -191,12 +130,12 @@ class LabelStore:
         with self._locked():
             return self._load()
 
-    @contextmanager
-    def edit(self):
+    def update(self, change):
         with self._locked():
             label = self._load()
-            yield label
+            result = change(label)
             self._save(label)
+            return result
 
     def _load(self):
         try:
