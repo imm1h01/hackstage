@@ -85,12 +85,12 @@ export function Market({ data }) {
 }
 
 function ChooseArtist({ artists, action, selected, children }) {
-  return <form action={action} className="panel tool-form">
-    <label htmlFor="tool-artist">Select an artist</label>
+  return <form action={action} className="panel tool-form artist-tool-form">
+    <label className="artist-tool-choice">Select an artist
     <select name="artist" id="tool-artist" required defaultValue={selected ?? ""}>
       <option value="" disabled>Choose an artist</option>
       {artists.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
-    </select>
+    </select></label>
     {children}
     <button className="primary-button" type="submit">Show data</button>
     {!artists.length && <DataState result={{ status: "unavailable", reason: "The artist catalog could not be loaded." }} href={action} />}

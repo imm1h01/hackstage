@@ -9,10 +9,6 @@ import {
 import { displayValue } from "@/lib/intelligence-values";
 
 
-function initials(name) {
-  return name.split(/\s+/).slice(0, 2).map((part) => part[0]).join("");
-}
-
 function Badge({ stage }) {
   return <span className={`stage${stage ? ` stage--${stage}` : ""}`}>{displayValue(stage)}</span>;
 }
@@ -22,13 +18,10 @@ function DemoLabel({ demo }) {
 }
 
 export function Avatar({ artist, large = false }) {
-  return (
-    <span className={`artist-avatar artist-avatar--${artist.color || "lilac"}${large ? " artist-avatar--large" : ""}`} aria-hidden="true">
-      {artist.image_url
-        ? <Image src={artist.image_url} alt="" fill sizes={large ? "160px" : "72px"} unoptimized />
-        : <span>{initials(artist.name)}</span>}
-    </span>
-  );
+  if (!artist.image_url) return null;
+  return <span className={`artist-avatar${large ? " artist-avatar--large" : ""}`} aria-hidden="true">
+    <Image src={artist.image_url} alt="" fill sizes={large ? "160px" : "72px"} unoptimized />
+  </span>;
 }
 
 const WATCHLIST = "vybe-watchlist";

@@ -22,7 +22,6 @@ from app.game import (
 from app.models import (
     AdvanceWeekRequest,
     AdvanceWeekResponse,
-    ArenaEntry,
     Artist,
     CompareCampaignsRequest,
     ComparisonResponse,
@@ -44,11 +43,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 ARTISTS_FILE = BASE_DIR / "data" / "artists.json"
 VERSION = "3.2.0"
 ARTIST_LIST = TypeAdapter(list[Artist])
-ARENA_BENCHMARKS = (
-    {"name": "Basement Tapes", "score": 20, "reputation": 54, "profit": -9_000, "signed_artists": 1},
-    {"name": "Northline Records", "score": 40, "reputation": 72, "profit": -3_000, "signed_artists": 2},
-    {"name": "Afterhours Audio", "score": 65, "reputation": 87, "profit": 12_000, "signed_artists": 2},
-)
 
 
 def create_app(
@@ -57,8 +51,8 @@ def create_app(
     artists_path: Path | None = None,
     cors_origins: list[str] | None = None,
 ):
-    gateway_token = os.environ.get("LABEL_SIMULATOR_TOKEN", "")
-    database_url = (os.environ.get("VYBE_SIMULATOR_DATABASE_URL") or os.environ.get("DATABASE_URL") or "").strip()
+    gateway_token = os.environ.get("LABEL_SIMULATOR_TOKEN", "").strip()
+    database_url = os.environ.get("VYBE_SIMULATOR_DATABASE_URL", "").strip() or os.environ.get("DATABASE_URL", "").strip()
     player_saves = Path(os.environ.get("VYBE_SIMULATOR_DATA_DIR") or BASE_DIR / ".progress")
 
     def get_store(request: Request):
@@ -274,13 +268,6 @@ def create_app(
                 "signed_artists": len(label["signed_artists"]),
             }
         ]
-
-    @api.get("/api/arena", response_model=list[ArenaEntry])
-    def arena(store: LabelStore = Depends(get_store)):
-        player = {**leaderboard(store)[0], "simulated": False}
-        competitors = [{**entry, "simulated": True} for entry in ARENA_BENCHMARKS]
-        entries = sorted([player, *competitors], key=lambda entry: (entry["score"], entry["profit"]), reverse=True)
-        return [{"rank": rank, **entry} for rank, entry in enumerate(entries, start=1)]
 
     @api.post(
         "/api/label/reset", response_model=LabelResponse, dependencies=write_dependencies,

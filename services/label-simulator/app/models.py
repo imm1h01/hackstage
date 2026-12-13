@@ -241,8 +241,3 @@ class LeaderboardEntry(BaseModel):
     reputation: int
     profit: int
     signed_artists: int
-
-
-class ArenaEntry(LeaderboardEntry):
-    rank: int
-    simulated: bool

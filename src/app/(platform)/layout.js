@@ -3,6 +3,7 @@ import { AuthProvider } from "@/components/auth-provider";
 import { ArtistSelectionProvider } from "@/components/artist-selection";
 import WorkspaceProfileProvider from "@/components/profile-provider";
 import { SiteHeader, Sidebar } from "@/components/site-header";
+import { WorkspaceTheme } from "@/components/workspace-theme";
 import { requirePlatformSession } from "@/lib/require-session";
 import Loading from "./loading";
 
@@ -25,7 +26,7 @@ async function VerifiedWorkspace({ children }) {
 }
 
 export default function PlatformLayout({ children }) {
-  return <div className="workspace-theme">
+  return <WorkspaceTheme>
     <Suspense fallback={<div className="site-frame"><Loading /></div>}><VerifiedWorkspace>{children}</VerifiedWorkspace></Suspense>
-  </div>;
+  </WorkspaceTheme>;
 }

@@ -6,6 +6,9 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  async redirects() {
+    return [{ source: "/arena", destination: "/recruitment", permanent: false }];
+  },
   turbopack: {
     rules: {
       "*.css": {

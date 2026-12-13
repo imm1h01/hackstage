@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowDownRightIcon, ArrowUpRightIcon, ChartLineUpIcon, LightningIcon, MusicNotesIcon, UsersThreeIcon, WaveformIcon } from "@phosphor-icons/react/ssr";
+import { ArrowDownRightIcon, ArrowUpRightIcon, ChartLineUpIcon, LightningIcon, UsersThreeIcon, WaveformIcon } from "@phosphor-icons/react/ssr";
 import { ActivityChart } from "@/components/activity-chart";
 import { DataState } from "@/components/analysis-details";
-import { UndergroundSpotlight } from "@/components/niche-catalog";
+import { ThemeToggle } from "@/components/workspace-theme";
 import { intelligenceRequest } from "@/lib/intelligence-api";
 import { getOverview, getCapabilities, overviewSections, readSection } from "@/lib/intelligence";
 import { displayValue, percent, readable } from "@/lib/intelligence-values";
@@ -25,7 +25,10 @@ function DashboardHeader({ overview }) {
         {asOf && <p>{windowDays}-day analysis ending <time dateTime={asOf}>{date.format(new Date(asOf))}</time></p>}
       </div>
     </div>
-    <Link className="primary-button" href="/discover">Explore artists <ArrowUpRightIcon size={16} aria-hidden="true" /></Link>
+    <div className={styles.actions}>
+      <ThemeToggle />
+      <Link className="primary-button" href="/discover">Explore artists <ArrowUpRightIcon size={16} aria-hidden="true" /></Link>
+    </div>
   </header>;
 }
 
@@ -72,7 +75,7 @@ async function DashboardSignals({ overview }) {
           const growth = row.aggregate_growth_pct;
           const GrowthIcon = growth > 0 ? ArrowUpRightIcon : ArrowDownRightIcon;
           return <li key={row.cohort}>
-            <Link href={`/market?genre=${encodeURIComponent(row.cohort)}`}><span className={styles.genreIcon}><MusicNotesIcon size={16} aria-hidden="true" /></span>{row.cohort}</Link>
+            <Link href={`/market?genre=${encodeURIComponent(row.cohort)}`}>{row.cohort}</Link>
             <div className={styles.signalValues}>
               <span><strong>{displayValue(row.opportunity_score?.final_score, "/100")}</strong><small>Opportunity</small></span>
               <span><strong data-direction={Number.isFinite(growth) ? Math.sign(growth) : undefined}>
@@ -86,7 +89,7 @@ async function DashboardSignals({ overview }) {
     <section className="panel" aria-labelledby="artists-to-watch">
       <header className={styles.panelHeading}><h2 id="artists-to-watch">Artists to watch</h2><Link className="text-link" href="/rankings">View rankings <ArrowUpRightIcon size={14} aria-hidden="true" /></Link></header>
       {leaders?.length ? <ul className={styles.signalList}>{leaders.slice(0, 5).map(({ artist, final_score }) => <li key={artist.artist_id}>
-        <Link href={`/discover/${encodeURIComponent(artist.artist_id)}`}><span className={styles.artistIcon} aria-hidden="true">{Array.from(artist.name)[0]}</span>
+        <Link href={`/discover/${encodeURIComponent(artist.artist_id)}`}>
           <span>{artist.name}<small>{artist.genre}</small></span></Link>
         <span className={styles.artistScore}><strong>{displayValue(final_score, "/100")}</strong><small>Breakout</small></span>
       </li>)}</ul> : <DataState result={match?.breakout ?? { status: "unavailable" }} href="/dashboard" />}
@@ -115,12 +118,9 @@ async function CatalogCapabilities({ overview }) {
 
 async function DashboardData() {
   await requirePlatformSession();
-  const [result, niche] = await Promise.all([
-    getOverview(), intelligenceRequest("/real/niche/artists", { limit: 6 }),
-  ]);
+  const result = await getOverview();
   const overview = result.data;
   return <div className={styles.dashboard}>
-    <UndergroundSpotlight page={niche.data} />
     <DashboardHeader overview={overview} />
     {overview ? <>
       <div className={styles.top}>

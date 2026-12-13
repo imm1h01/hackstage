@@ -7,9 +7,9 @@ import PublicHeader from "./public-header";
 import styles from "./landing.module.css";
 
 const workflow = [
-  { title: "Descoperă", detail: "Pornește de la artiști, genuri și piețe ca să găsești semnale relevante.", icon: MagnifyingGlassIcon },
-  { title: "Analizează", detail: "Pune scorurile în context cu istoricul activității și tendințele pieței.", icon: ChartLineUpIcon },
-  { title: "Planifică", detail: "Transformă observațiile într-un brief și testează alocarea bugetului în simulator.", icon: FlaskIcon },
+  { title: "Discover", detail: "Explore artists, genres, and markets to find the signals that matter.", icon: MagnifyingGlassIcon },
+  { title: "Analyze", detail: "Put scores in context with activity history and market trends.", icon: ChartLineUpIcon },
+  { title: "Plan", detail: "Turn insights into a campaign brief and test the budget in the simulator.", icon: FlaskIcon },
 ];
 
 function Cascade({ text }) {
@@ -21,26 +21,26 @@ function Hero() {
   return <section className={styles.hero} aria-labelledby="landing-title">
     <div className={styles.heroCopy}>
       <p className={styles.kicker}><WaveformIcon size={19} weight="bold" aria-hidden="true" /> The Breakout Lab</p>
-      <h1 id="landing-title" aria-label="Auzi ce urmează.">
-        <Cascade text="Auzi ce" />
+      <h1 id="landing-title" aria-label="Hear what’s next.">
+        <Cascade text="Hear what’s" />
         <span className={styles.annotated} aria-hidden="true">
-          <Cascade text="urmează." />
+          <Cascade text="next." />
           <svg viewBox="0 0 475 25" preserveAspectRatio="none" aria-hidden="true">
             <path pathLength="1" d="M3 19C95 4 222 3 322 7c59 2 103 4 149 2M29 22C160 10 313 13 401 15" />
           </svg>
         </span>
       </h1>
-      <p className={styles.lede}>Descoperă artiști în ascensiune, urmărește schimbările din muzică și planifică următoarea lansare cu date la îndemână.</p>
+      <p className={styles.lede}>Discover emerging artists, track shifts in music, and plan your next release with data at your fingertips.</p>
       <div className={styles.heroActions}>
-        <a className={styles.primary} href={authHref()}>Intră în platformă <ArrowUpRightIcon size={19} weight="bold" aria-hidden="true" /></a>
-        <a className={styles.inlineLink} href="#module">Explorează modulele <ArrowDownIcon size={16} aria-hidden="true" /></a>
+        <a className={styles.primary} href={authHref()}>Enter platform <ArrowUpRightIcon size={19} weight="bold" aria-hidden="true" /></a>
+        <a className={styles.inlineLink} href="#module">Explore the tools <ArrowDownIcon size={16} aria-hidden="true" /></a>
       </div>
     </div>
     <figure className={styles.record} aria-hidden="true">
       <RecordEffects>
         <Image src="/vybe-vinyl.webp" width={1200} height={1200}
           sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1440px) 48vw, 650px"
-          alt="" preload className={styles.vinyl} />
+          alt="" preload unoptimized className={styles.vinyl} />
         <span className={styles.spindleMark}>vybe.</span>
       </RecordEffects>
       <div className={styles.recordMark}><DotMatrix /></div>
@@ -53,8 +53,8 @@ function Hero() {
 function Workflow() {
   return <section id="flux" className={styles.workflow} aria-labelledby="workflow-title">
     <header className={styles.workflowHead}>
-      <h2 id="workflow-title">Din date, decizii.</h2>
-      <p>Un flux de lucru pentru echipe A&amp;R, manageri și artiști.</p>
+      <h2 id="workflow-title">Make decisions with data.</h2>
+      <p>A workflow for A&amp;R teams, managers, and artists.</p>
     </header>
     <div className={styles.workflowDeck}>
       <MorphDisplay>
@@ -75,18 +75,18 @@ function Workflow() {
 
 export default function Landing() {
   return <LandingMotion>
-    <a className={styles.skip} href="#prezentare">Sari la conținut</a>
+    <a className={styles.skip} href="#introduction">Skip to content</a>
     <PublicHeader />
-    <main id="prezentare" tabIndex={-1}>
+    <main id="introduction" tabIndex={-1}>
       <Hero />
       <ScrollBasedVelocity />
       <ModuleShowcase />
       <Workflow />
     </main>
     <footer className={styles.footer}>
-      <a href="#prezentare" aria-label="VYBE, înapoi la început"><RepelWordmark /></a>
+      <a href="#introduction" aria-label="VYBE, back to top"><RepelWordmark /></a>
       <div><p>VYBE · The Breakout Lab</p>
-        <a className={styles.inlineLink} href={authHref()}>Intră în platformă <ArrowUpRightIcon size={17} aria-hidden="true" /></a></div>
+        <a className={styles.inlineLink} href={authHref()}>Enter platform <ArrowUpRightIcon size={17} aria-hidden="true" /></a></div>
     </footer>
   </LandingMotion>;
 }

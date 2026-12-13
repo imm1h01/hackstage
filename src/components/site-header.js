@@ -29,7 +29,6 @@ const lab = [
   { href: "/label", label: "Label Simulator", icon: BuildingsIcon },
   { href: "/studio", label: "AI Studio", icon: SparkleIcon },
   { href: "/recruitment", label: "Recruitment", icon: UsersThreeIcon },
-  { href: "/arena", label: "A&R Arena", icon: TrophyIcon },
 ];
 
 const account = { href: "/cont", label: "My Account", icon: UserCircleIcon };
@@ -191,7 +190,7 @@ export function Sidebar() {
         {items.map((item) => <div className="side-group" key={item.href}><WorkspaceLink item={item} pathname={pathname} /></div>)}
       </nav>
       <Link href="/cont" className="side-account" aria-label="My account" aria-current={pathname === "/cont" ? "page" : undefined}>
-        <span className="side-avatar">{user?.email?.slice(0, 2).toUpperCase() ?? "V"}</span>
+        <UserCircleIcon size={28} weight="duotone" aria-hidden="true" />
         <span><strong>{user?.displayName || user?.email || "VYBE"}</strong><small>My account</small></span>
       </Link>
     </aside>

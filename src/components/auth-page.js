@@ -1,65 +1,65 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRightIcon, EnvelopeSimpleIcon, EyeIcon, EyeSlashIcon, GoogleLogoIcon,
-  LockKeyIcon, SignOutIcon, SparkleIcon, TargetIcon, UserCircleIcon, WaveformIcon,
+  LockKeyIcon, SparkleIcon, TargetIcon, WaveformIcon,
 } from "@phosphor-icons/react";
 import {
   createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup,
 } from "firebase/auth";
 import { createGoogleProvider } from "@/lib/firebase";
 import { authHref, platformDestination } from "@/lib/auth-routes";
-import { endSession, setServerSession } from "@/lib/auth-session-client";
+import { setServerSession } from "@/lib/auth-session-client";
 import { useAuth } from "./auth-provider";
 
-const resetSent = "Dacă există un cont pentru această adresă, vei primi un link de resetare.";
+const resetSent = "If an account exists for this address, you’ll receive a password reset link.";
 const copy = {
   login: {
-    title: "Bine ai revenit.",
-    description: "Autentifică-te în contul tău VYBE.",
-    action: "Autentifică-te",
-    switchText: "Nu ai cont?",
-    switchAction: "Înregistrează-te",
+    title: "Welcome back.",
+    description: "Sign in to VYBE.",
+    action: "Sign in",
+    switchText: "New to VYBE?",
+    switchAction: "Create an account",
     switchMode: "register",
   },
   register: {
-    title: "Creează-ți contul.",
-    description: "Înregistrează-te cu e-mail sau cu un cont Google.",
-    action: "Creează contul",
-    switchText: "Ai deja un cont?",
-    switchAction: "Autentifică-te",
+    title: "Create your account.",
+    description: "Sign up with email or Google.",
+    action: "Create account",
+    switchText: "Already have an account?",
+    switchAction: "Sign in",
     switchMode: "login",
   },
   reset: {
-    title: "Ai uitat parola?",
-    description: "Introdu e-mailul contului pentru a primi un link de resetare.",
-    action: "Trimite linkul",
-    switchText: "Ți-ai amintit parola?",
-    switchAction: "Înapoi la autentificare",
+    title: "Forgot password?",
+    description: "Enter your email to receive a password reset link.",
+    action: "Send reset link",
+    switchText: "Remember your password?",
+    switchAction: "Back to sign in",
     switchMode: "login",
   },
 };
 
 const errors = {
-  "auth/invalid-email": "Adresa de e-mail nu este validă.",
-  "auth/invalid-credential": "Adresa de e-mail sau parola este incorectă.",
-  "auth/user-not-found": "Adresa de e-mail sau parola este incorectă.",
-  "auth/wrong-password": "Adresa de e-mail sau parola este incorectă.",
-  "auth/email-already-in-use": "Există deja un cont cu această adresă de e-mail.",
-  "auth/weak-password": "Alege o parolă de cel puțin 6 caractere.",
-  "auth/password-does-not-meet-requirements": "Parola nu îndeplinește cerințele de securitate ale contului.",
-  "auth/too-many-requests": "Prea multe încercări. Încearcă din nou mai târziu.",
-  "auth/user-disabled": "Contul este dezactivat.",
-  "auth/network-request-failed": "Conexiunea cu Firebase a eșuat. Verifică internetul și încearcă din nou.",
-  "auth/popup-closed-by-user": "Fereastra Google a fost închisă.",
-  "auth/popup-blocked": "Permite ferestrele pop-up în browser și încearcă din nou.",
-  "auth/cancelled-popup-request": "Autentificarea cu Google a fost anulată.",
-  "auth/unauthorized-domain": "Domeniul aplicației trebuie autorizat în Firebase pentru conectarea cu Google.",
-  "auth/operation-not-allowed": "Metoda de autentificare trebuie activată în Firebase.",
-  "auth/configuration-not-found": "Proiectul Firebase nu are autentificarea configurată.",
-  "auth/account-exists-with-different-credential": "Adresa folosește deja altă metodă de autentificare.",
+  "auth/invalid-email": "Enter a valid email address.",
+  "auth/invalid-credential": "The email or password is incorrect.",
+  "auth/user-not-found": "The email or password is incorrect.",
+  "auth/wrong-password": "The email or password is incorrect.",
+  "auth/email-already-in-use": "An account with this email already exists.",
+  "auth/weak-password": "Use at least six characters.",
+  "auth/password-does-not-meet-requirements": "Your password does not meet the security requirements.",
+  "auth/too-many-requests": "Too many attempts. Try again later.",
+  "auth/user-disabled": "This account is disabled.",
+  "auth/network-request-failed": "Could not connect. Check your internet connection and try again.",
+  "auth/popup-closed-by-user": "The Google sign-in window was closed.",
+  "auth/popup-blocked": "Allow pop-ups in your browser and try again.",
+  "auth/cancelled-popup-request": "Google sign-in was canceled.",
+  "auth/unauthorized-domain": "Google sign-in is unavailable on this domain.",
+  "auth/operation-not-allowed": "This sign-in method is unavailable.",
+  "auth/configuration-not-found": "Sign-in is currently unavailable.",
+  "auth/account-exists-with-different-credential": "This email uses another sign-in method.",
 };
 
 function PasswordField({ name, label, register }) {
@@ -71,12 +71,15 @@ function PasswordField({ name, label, register }) {
       <div className="auth-input">
         <LockKeyIcon size={18} weight="duotone" aria-hidden="true" />
         <input id={name} name={name} required type={visible ? "text" : "password"}
-          autoComplete={register ? "new-password" : "current-password"} minLength={register ? 6 : undefined} />
+          autoComplete={register ? "new-password" : "current-password"} minLength={register ? 6 : undefined}
+          placeholder={name === "confirmPassword" ? "Re-enter your password" : register ? "At least 6 characters" : "Enter your password"}
+          aria-describedby={name === "password" && register ? "password-hint" : undefined} />
         <button type="button" className="icon-btn" onClick={() => setVisible(!visible)}
-          aria-label={visible ? `Ascunde ${label.toLowerCase()}` : `Arată ${label.toLowerCase()}`} aria-pressed={visible}>
+          aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`} aria-pressed={visible}>
           <Icon size={19} aria-hidden="true" />
         </button>
       </div>
+      {name === "password" && register && <small className="auth-hint" id="password-hint">Use at least 6 characters.</small>}
     </div>
   );
 }
@@ -85,8 +88,8 @@ function AccountArtwork() {
   return <aside className="account-art">
     <div className="account-art__copy">
       <p><WaveformIcon size={18} weight="bold" aria-hidden="true" /> THE BREAKOUT LAB</p>
-      <h2>Descoperă ce se aude <em>mâine.</em></h2>
-      <span>Găsește artiști în ascensiune și testează următoarea lansare în Lab.</span>
+      <h2>Hear what’s <em>next.</em></h2>
+      <span>Find emerging artists and test your next release in Lab.</span>
     </div>
     <div className="account-art__scene" aria-hidden="true">
       <div className="account-art__orbit" />
@@ -101,14 +104,29 @@ function AccountArtwork() {
   </aside>;
 }
 
-export default function AuthPage({ mode, next, entry = false }) {
+export default function AuthPage({ mode, next }) {
   const { auth, status, user } = useAuth();
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState(null);
   const submitting = useRef(false);
+  const [attempt, setAttempt] = useState(0);
+  const destination = platformDestination(next);
   const content = copy[mode];
   const isRegister = mode === "register";
   const isReset = mode === "reset";
+
+  useEffect(() => {
+    if (!user || isReset || submitting.current) return;
+    let active = true;
+    user.getIdToken().then(async (token) => {
+      if (!active || auth.currentUser?.uid !== user.uid) return;
+      await setServerSession(token);
+      if (active && auth.currentUser?.uid === user.uid) window.location.replace(destination);
+    }).catch(() => {
+      if (active) setNotice({ error: true, message: "Could not open your VYBE session. Try again." });
+    });
+    return () => { active = false; };
+  }, [auth, user, isReset, destination, attempt]);
 
   async function run(operation, { enterPlatform = false } = {}) {
     if (!auth || submitting.current) return;
@@ -121,16 +139,16 @@ export default function AuthPage({ mode, next, entry = false }) {
         const signedInUser = result?.user ?? user;
         if (!signedInUser) throw new Error("session/unavailable");
         await setServerSession(await signedInUser.getIdToken());
-        window.location.replace(platformDestination(next));
+        window.location.replace(destination);
         return;
       }
-      if (isReset && !user) setNotice({ message: resetSent });
+      if (isReset) setNotice({ message: resetSent });
     } catch (error) {
       if (isReset && error?.code === "auth/user-not-found") {
         setNotice({ message: resetSent });
       } else {
-        const message = error?.message === "session/unavailable" ? "Nu am putut deschide sesiunea VYBE. Încearcă din nou." : errors[error?.code];
-        setNotice({ error: true, message: message ?? "Nu am putut finaliza cererea. Încearcă din nou." });
+        const message = error?.message === "session/unavailable" ? "Could not open your VYBE session. Try again." : errors[error?.code];
+        setNotice({ error: true, message: message ?? "Could not complete the request. Try again." });
       }
     } finally {
       submitting.current = false;
@@ -145,7 +163,7 @@ export default function AuthPage({ mode, next, entry = false }) {
     const password = String(data.get("password") ?? "");
 
     if (isRegister && password !== data.get("confirmPassword")) {
-      setNotice({ error: true, message: "Parolele nu coincid." });
+      setNotice({ error: true, message: "The passwords do not match." });
       return;
     }
     if (isReset) {
@@ -157,53 +175,44 @@ export default function AuthPage({ mode, next, entry = false }) {
   }
 
   return (
-    <section className={entry ? "auth-shell auth-shell--entry" : "auth-shell"} aria-labelledby="auth-title" lang="ro">
-      {entry && <AccountArtwork />}
+    <section className="auth-shell auth-shell--entry" aria-labelledby="auth-title" lang="en">
+      <AccountArtwork />
       <div className="auth-panel">
         <header className="auth-heading">
-          <h1 id="auth-title">{user ? "Contul meu" : content.title}</h1>
-          <p>{user ? user.email || user.displayName : content.description}</p>
+          <h1 id="auth-title">{user && !isReset ? "Opening VYBE…" : content.title}</h1>
+          <p>{(!user || isReset) && content.description}</p>
         </header>
-        {status === "loading" && <p role="status" className="auth-notice">Se verifică sesiunea…</p>}
-        {status === "unavailable" && <p role="alert" className="auth-notice auth-notice--error">Autentificarea Firebase este indisponibilă. Verifică setările aplicației și reîncarcă pagina.</p>}
-        {user ? (
-          <div className="auth-account-actions">
-            {entry
-              ? <button type="button" className="primary-button" disabled={pending} onClick={() => run(() => ({ user }), { enterPlatform: true })}>
-                <UserCircleIcon size={19} aria-hidden="true" /> Continuă în platformă
-              </button>
-              : <Link href="/dashboard" className="primary-button"><UserCircleIcon size={19} aria-hidden="true" /> Mergi la dashboard</Link>}
-            <button type="button" className="secondary-button" disabled={pending} onClick={() => run(async () => {
-              await endSession(auth);
-              window.location.replace(authHref());
-            })}>
-              <SignOutIcon size={18} aria-hidden="true" /> Deconectează-te
-            </button>
-          </div>
+        {status === "loading" && <p role="status" className="auth-notice">Checking your session…</p>}
+        {status === "unavailable" && <p role="alert" className="auth-notice auth-notice--error">Sign-in is temporarily unavailable. Reload the page to try again.</p>}
+        {user && !isReset ? (
+          notice?.error && <button type="button" className="secondary-button" onClick={() => {
+            setNotice(null);
+            setAttempt((value) => value + 1);
+          }}>Try again</button>
         ) : (
           <>
             <form className="auth-form" onSubmit={submit} aria-busy={pending}>
               <fieldset disabled={status !== "ready" || pending}>
                 <div className="auth-field">
-                  <label htmlFor="email">Adresă de e-mail</label>
+                  <label htmlFor="email">Email address</label>
                   <div className="auth-input">
                     <EnvelopeSimpleIcon size={18} weight="duotone" aria-hidden="true" />
-                    <input type="email" name="email" id="email" autoComplete="email" required placeholder="nume@exemplu.ro" />
+                    <input type="email" name="email" id="email" autoComplete="email" required placeholder="name@example.com" />
                   </div>
                 </div>
-                {!isReset && <PasswordField name="password" label="Parolă" register={isRegister} />}
-                {isRegister && <PasswordField name="confirmPassword" label="Confirmă parola" register />}
-                {mode === "login" && <Link className="text-link auth-forgot" href={authHref({ mode: "reset", next })}>Ai uitat parola?</Link>}
+                {!isReset && <PasswordField name="password" label="Password" register={isRegister} />}
+                {isRegister && <PasswordField name="confirmPassword" label="Confirm password" register />}
+                {mode === "login" && <Link className="text-link auth-forgot" href={authHref({ mode: "reset", next })}>Forgot password?</Link>}
                 <button type="submit" className="primary-button auth-submit">
-                  {pending ? "Se procesează…" : content.action} <ArrowRightIcon size={17} aria-hidden="true" />
+                  {pending ? "Working…" : content.action} <ArrowRightIcon size={17} aria-hidden="true" />
                 </button>
               </fieldset>
             </form>
             {!isReset && <>
-              <div className="auth-divider" aria-hidden="true">sau</div>
+              <div className="auth-divider" aria-hidden="true">or</div>
               <button type="button" className="secondary-button auth-google" disabled={status !== "ready" || pending}
                 onClick={() => run(() => signInWithPopup(auth, createGoogleProvider()), { enterPlatform: true })}>
-                <GoogleLogoIcon size={19} weight="bold" aria-hidden="true" /> Continuă cu Google
+                <GoogleLogoIcon size={19} weight="bold" aria-hidden="true" /> Continue with Google
               </button>
             </>}
             <p className="auth-switch">{content.switchText} <Link href={authHref({ mode: content.switchMode, next })} className="text-link">{content.switchAction}</Link></p>

@@ -10,7 +10,7 @@
   flex-wrap: wrap;
   padding: 4px 0 6px;
 }
-.context {
+.context, .actions {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -61,9 +61,9 @@
   --metric-ink: var(--accent);
   --metric-wash: var(--brand-soft);
 }
-.metric[data-tone="blue"] { --metric-ink: var(--link-color); --metric-wash: #1d2b45; }
-.metric[data-tone="green"] { --metric-ink: var(--positive); --metric-wash: #1b312a; }
-.metric[data-tone="gold"] { --metric-ink: var(--warning); --metric-wash: #342b1e; }
+.metric[data-tone="blue"] { --metric-ink: var(--link-color); --metric-wash: var(--info-bg); }
+.metric[data-tone="green"] { --metric-ink: var(--positive); --metric-wash: var(--success-bg); }
+.metric[data-tone="gold"] { --metric-ink: var(--warning); --metric-wash: var(--warning-bg); }
 .metric dt {
   display: flex;
   align-items: center;
@@ -72,7 +72,7 @@
   font-weight: 650;
   line-height: 1.35;
 }
-.metricIcon, .genreIcon, .artistIcon {
+.metricIcon {
   display: grid;
   flex: none;
   place-items: center;
@@ -94,7 +94,7 @@
   letter-spacing: -.045em;
   overflow-wrap: anywhere;
 }
-.metric span {
+.metric dd span {
   color: var(--muted);
   font-size: .75rem;
   line-height: 1.45;
@@ -155,10 +155,7 @@
   gap: 3px;
   font-variant-numeric: tabular-nums;
 }
-.artistIcon { font-size: .875rem; }
 .artistScore { text-align: right; white-space: nowrap; }
-.signalList li:nth-child(3n + 2) :is(.genreIcon, .artistIcon) { --metric-ink: var(--link-color); --metric-wash: #1d2b45; }
-.signalList li:nth-child(3n) :is(.genreIcon, .artistIcon) { --metric-ink: var(--positive); --metric-wash: #1b312a; }
 .signalList small {
   display: block;
   color: var(--muted);
@@ -246,5 +243,4 @@
 }
 @container workspace (max-width: 340px) {
   .signalList li { padding-inline: 5px; }
-  .genreIcon { display: none; }
 }

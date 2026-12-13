@@ -1,8 +1,7 @@
 import Link from "next/link";
 import {
-  ArrowUpRightIcon, InstagramLogoIcon, SpotifyLogoIcon, YoutubeLogoIcon,
+  ArrowUpRightIcon, InstagramLogoIcon, MagnifyingGlassIcon, SpotifyLogoIcon, YoutubeLogoIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import { Avatar } from "@/components/intelligence";
 import { displayValue } from "@/lib/intelligence-values";
 
 const tiers = {
@@ -68,13 +67,14 @@ function Filter({ label, name, value, options }) {
 
 function NicheCard({ row, growth = false }) {
   const country = row.artist.country && regions.of(row.artist.country);
-  return <article className="panel artist-card">
-    <div className="artist-card-top"><Avatar artist={row.artist} /><div>
+  return <article className="panel artist-card niche-card">
+    <header>
+      {row.artist.artist_type && <p className="eyebrow">{row.artist.artist_type}</p>}
       <h2>{row.artist.name}</h2>
-      <p>{[country, row.artist.artist_type, ...row.genres].filter(Boolean).join(" · ")}</p>
-    </div></div>
+      <p>{[country, ...row.genres].filter(Boolean).join(" · ")}</p>
+    </header>
     <Visibility visibility={row.visibility} />
-    {row.releases[0].date && <p className="tool-note">Latest listed release {row.releases[0].date}</p>}
+    {row.releases[0]?.date && <p>Latest listed release {row.releases[0].date}</p>}
     <NichePlatforms platforms={row.platforms} />
     <p className="tool-note">{row.forecast_horizons.length ? "Wikipedia pageview forecast available"
       : row.observed_days ? "Wikipedia history available" : "Verified release metadata"}</p>
@@ -83,15 +83,6 @@ function NicheCard({ row, growth = false }) {
     </p>}
     <Link className="text-link" prefetch={false} href={`/discover/${encodeURIComponent(row.artist.artist_id)}`}>View profile</Link>
   </article>;
-}
-
-export function UndergroundSpotlight({ page }) {
-  if (!page?.items.length) return null;
-  return <section aria-labelledby="underground-spotlight">
-    <header className="panel-heading"><h2 id="underground-spotlight">Real underground artists</h2>
-      <Link className="text-link" href="/discover?mode=niche">All {displayValue(page.catalog_total)} verified artists</Link></header>
-    <div className="artist-grid">{page.items.map((row) => <NicheCard key={row.artist.artist_id} row={row} />)}</div>
-  </section>;
 }
 
 export default function NicheCatalog({ page, filters, error }) {
@@ -107,10 +98,16 @@ export default function NicheCatalog({ page, filters, error }) {
       <h1>Discover underground artists.</h1>
       <p>Explore verified releases, artist profiles and available listening or public-interest evidence.</p>
     </div></header>
-    <form className="panel tool-form tool-form--wide" action="/discover" key={JSON.stringify(filters)}>
+    <form className="panel filter-panel discover-controls" action="/discover" key={JSON.stringify(filters)}>
       <input type="hidden" name="mode" value="niche" />
-      <label className="search-field">Artist name<input id="artist-search" type="search" name="q" maxLength={100}
-        defaultValue={filters.q} placeholder="Search by name or alias" /></label>
+      <div className="discover-search-row">
+        <label className="search-field"><MagnifyingGlassIcon size={20} aria-hidden="true" /><input id="artist-search" type="search" name="q" maxLength={100}
+          aria-label="Search by name or alias" defaultValue={filters.q} placeholder="Search by name or alias" /></label>
+        <button className="primary-button">Search</button>
+        <Link className="text-link" href="/discover?mode=niche">Reset filters</Link>
+      </div>
+      <details className="data-details niche-filters" open={Object.entries(filters).some(([key, value]) => key !== "q" && key !== "offset" && !!value) || undefined}>
+      <summary>Filters</summary><div className="filters">
       <Filter label="Country" name="country" value={filters.country} options={choices.country} />
       <Filter label="Region" name="region" value={filters.region} options={choices.region} />
       <Filter label="Genre" name="genre" value={filters.genre} options={choices.genre} />
@@ -122,12 +119,11 @@ export default function NicheCatalog({ page, filters, error }) {
       <label>Order<select name="sort" defaultValue={filters.sort}>
         <option value="">Niche tier</option><option value="observed_growth">Observed Wikipedia growth</option>
       </select></label>
-      <button className="primary-button">Apply filters</button>
-      <Link className="text-link" href="/discover?mode=niche">Reset</Link>
+      </div><button className="secondary-button">Apply filters</button></details>
     </form>
-    {error ? <p className="empty" role="status">{error}</p> : <>
+    {!page ? <p className="empty" role="status">{error || "The underground catalog is temporarily unavailable."}</p> : <>
       <p className="results-count" role="status">{page.total} of {page.catalog_total} verified artists</p>
-      {page.items.length ? <div className="artist-grid">{page.items.map((row) =>
+      {page.items.length ? <div className="artist-grid discover-grid">{page.items.map((row) =>
         <NicheCard key={row.artist.artist_id} row={row} growth={filters.sort === "observed_growth"} />)}</div> : <p className="empty">No underground catalog matches. <Link href={`/discover?mode=real&q=${encodeURIComponent(filters.q ?? "")}`}>Try live artist search</Link>.</p>}
       {(filters.offset > 0 || page.next_offset != null) && <nav className="profile-actions" aria-label="Catalog pages">
         {filters.offset > 0 && <Link className="secondary-button" href={link(Math.max(0, filters.offset - 24))}>Previous artists</Link>}

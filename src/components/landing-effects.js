@@ -24,17 +24,17 @@ export function LandingMotion({ children }) {
   const [paused, setPaused] = useState(false);
   const enabled = !reduced && !paused;
   return <MotionContext.Provider value={enabled}>
-    <div className={styles.landing} lang="ro" data-motion={enabled ? "playing" : "paused"}>
+    <div className={styles.landing} lang="en" data-motion={enabled ? "playing" : "paused"}>
       {children}
       {!reduced && <button className={styles.motionToggle} type="button" onClick={() => setPaused(!paused)}
-        aria-label={paused ? "Reia animațiile" : "Oprește animațiile"} title={paused ? "Reia animațiile" : "Oprește animațiile"}>
+        aria-label={paused ? "Resume animations" : "Pause animations"} title={paused ? "Resume animations" : "Pause animations"}>
         {paused ? <PlayIcon size={17} weight="fill" aria-hidden="true" /> : <PauseIcon size={17} weight="fill" aria-hidden="true" />}
       </button>}
     </div>
   </MotionContext.Provider>;
 }
 
-const trackNames = ["Artist Discovery", "Trend Radar", "AI Studio", "Label Simulator", "A&R Arena"];
+const trackNames = ["Artist Discovery", "Trend Radar", "AI Studio", "Label Simulator", "Recruitment"];
 const wrap = (value, limit) => ((value % limit) + limit) % limit;
 
 export function ScrollBasedVelocity() {

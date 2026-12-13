@@ -1,6 +1,6 @@
 const platformRoots = new Set([
   "dashboard", "discover", "radar", "rankings", "compare", "forecast", "market",
-  "recommendations", "lab", "label", "studio", "recruitment", "arena", "cont",
+  "recommendations", "lab", "label", "studio", "recruitment", "cont",
 ]);
 
 export function isPlatformPath(pathname) {
