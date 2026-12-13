@@ -10,6 +10,7 @@ import {
 import styles from "./label-simulator.module.css";
 import { handoffKey, readHandoff } from "@/lib/lab-transfer";
 import { marketName } from "@/lib/market-preference";
+import { useWorkspaceProfile } from "./profile-provider";
 
 const money = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const quantity = new Intl.NumberFormat("en-IE");
@@ -105,12 +106,12 @@ function SimulatorStatus({ error, loading, reload }) {
   </div>;
 }
 
-function Hero({ label, busy, onAdvance, onPlan }) {
+function Hero({ label, organization, busy, onAdvance, onPlan }) {
   return <header className={styles.hero}>
     <div className={styles.record} aria-hidden="true"><div><WaveformIcon size={40} weight="duotone" /></div></div>
     <div className={styles.heroCopy}>
       <h1>Label Simulator</h1>
-      <p>{label ? label.name : "Sign artists and plan releases with virtual funds."}</p>
+      <p>{organization || "Sign artists and plan releases with virtual funds."}</p>
       {label && <div className={styles.heroActions}>
         <button className="primary-button" type="button" disabled={!!busy} onClick={onAdvance}>
           <FastForwardIcon size={18} weight="fill" /> {busy === "advance" ? "Playing week…" : `Play week ${label.game_week}`}
@@ -480,6 +481,7 @@ const emptyHandoff = () => "";
 const simulatorViews = [["market", "Artist market"], ["roster", "Roster"], ["campaigns", "Campaigns"], ["seasons", "Seasons"]];
 
 export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid }) {
+  const { profile } = useWorkspaceProfile();
   const rawHandoff = useSyncExternalStore(subscribeHandoff, () => {
     try { return fromStudio ? sessionStorage.getItem(handoffKey(uid)) ?? "" : ""; } catch { return ""; }
   }, emptyHandoff);
@@ -528,7 +530,7 @@ export default function LabelSimulator({ preferredArtist, asOf, fromStudio, uid 
   }
 
   return <div className={styles.simulator}>
-    <Hero label={label} busy={game.busy || game.loading} onPlan={showCampaigns}
+    <Hero label={label} organization={profile?.organization} busy={game.busy || game.loading} onPlan={showCampaigns}
       onAdvance={week === undefined ? undefined : () => game.act("advance", { expected_week: week })} />
     {!label ? <SimulatorStatus {...game} /> : <>
       <MetricRow label={label} />

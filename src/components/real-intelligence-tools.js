@@ -7,6 +7,8 @@ import { displayValue } from "@/lib/intelligence-values";
 import { marketName, marketOptions } from "@/lib/market-preference";
 import { getArtistChartFit, getChartFitRanking } from "@/lib/chart-fit";
 import { labelCountry } from "@/lib/label-country";
+import { simulateStreams } from "@/lib/simulated-streams";
+import { ActivityChart } from "./activity-chart";
 import { ForecastEvidence } from "./analysis-details";
 import { ArtistMarketFit, ArtistOpportunities, MarketIntro, marketHref, marketQuery } from "./market-intelligence";
 import styles from "./market-intelligence.module.css";
@@ -127,13 +129,12 @@ export async function ArtistForecast({ query }) {
   const [id] = ids;
   const horizon = horizonDays(query.horizon);
   const asOf = asOfDate(query.asOf);
-  // Forecasts use authorized daily streams only.
   const metric = "streams";
-  const [history, forecast] = id ? await Promise.all([
-    getRealHistory(id, "real_streaming", asOf),
-    getRealModule(id, "forecast", { as_of: asOf, horizon_days: horizon, metric }, { forecast: true }),
-  ]) : [null, null];
+  const history = id ? await getRealHistory(id, "real_streaming", asOf) : null;
   const cutoff = history?.data?.as_of ?? asOf;
+  const observed = history?.data?.availability?.status === "available" && history.data.metrics?.streams?.descriptive;
+  const forecast = observed
+    ? await getRealModule(id, "forecast", { as_of: cutoff, horizon_days: horizon, metric }, { forecast: true }) : null;
   const aligned = forecast?.data && cutoff && forecast.data.as_of !== cutoff
     ? { status: "unavailable", reason: "Forecast returned a different historical cutoff." } : forecast;
   const predictions = realStreamingPredictions(aligned?.data);
@@ -141,16 +142,30 @@ export async function ArtistForecast({ query }) {
   const points = chartPoints(history?.data?.items ?? [], predictions, { cutoff, metric, provenance });
   const path = marketHref("/forecast", { artist: id, metric, horizon, asOf });
   const source = "Authorized daily streams";
-  const observed = history?.data?.availability?.status === "available";
+  const missingStreams = history?.data?.availability?.reason === "no_authorized_descriptive_history_at_cutoff"
+    || (history?.data?.availability?.status === "available" && !history.data.metrics?.streams?.descriptive);
+  const record = missingStreams ? await intelligenceRequest("/real/niche/artists/" + encodeURIComponent(id), {}, { timeoutMs: 1800 }) : null;
+  const scenarioEnd = cutoff ?? new Date().toISOString().slice(0, 10);
+  const simulation = missingStreams ? simulateStreams(id, {
+    followers: record?.data?.local_visibility?.followers ?? null, end: scenarioEnd, horizon,
+  }) : null;
   return <div className={styles.page}>
-    <MarketIntro title="Forecast explorer">Review observed history and conditional forecasts for a verified artist.</MarketIntro>
+    <MarketIntro title="Forecast explorer">Select an artist to see recorded streams or a labelled modelled scenario.</MarketIntro>
     <ArtistForm path="/forecast" ids={ids}>
       <label>Horizon <select name="horizon" defaultValue={horizon}>{[7, 14, 30].map((days) => <option value={days} key={days}>{days} days</option>)}</select></label>
       <label>Historical cutoff <input name="asOf" type="date" defaultValue={asOf ?? ""} /></label>
     </ArtistForm>
-    {id && !observed && <section className={"panel " + styles.panelBody}>
+    {simulation && <section className={"panel " + styles.panelBody}>
+      <h2>Modelled stream estimate</h2>
+      <p className={styles.muted}>This illustrative scenario uses simulated daily streams. The interval describes the scenario, and actual listening may differ.</p>
+      <ActivityChart points={chartPoints(simulation.history, simulation.predictions, {
+        cutoff: scenarioEnd, metric, provenance: { source: "simulated", version: simulation.version },
+      })} cutoff={scenarioEnd} title="Simulated daily streams" source="Modelled estimate" modelled />
+    </section>}
+    {id && !observed && !simulation && <section className={"panel " + styles.panelBody}>
       <h2>Daily stream history unavailable</h2>
-      <p className={styles.muted}>A listening forecast requires an authorized daily stream export for this artist.</p>
+      <p className={styles.muted}>{history?.code === 404 ? "This artist could not be found in the catalog."
+        : "The artist’s stream history could not be checked. Try again shortly."}</p>
       <Link className="text-link" href={"/discover/" + encodeURIComponent(id)}>View artist profile</Link>
     </section>}
     {id && observed && <section className={"panel " + styles.panelBody}>

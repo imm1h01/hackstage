@@ -30,7 +30,7 @@
 .heroCopy { position: relative; z-index: 1; }
 .kicker { color: var(--sim-accent); font-size: 12px; font-weight: 650; letter-spacing: .08em; }
 .hero h1 { font-size: var(--page-title); line-height: 1.1; letter-spacing: -.055em; font-weight: 700; }
-.heroCopy > p { margin-top: 6px; max-width: 43ch; color: var(--sim-muted); font-size: 15px; line-height: 1.55; }
+.heroCopy > p { margin-top: 6px; max-width: 43ch; color: var(--sim-muted); font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
 .heroActions { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
 .heroActions > span {
   display: inline-flex; gap: 6px; padding: 8px 11px; align-items: center;

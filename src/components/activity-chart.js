@@ -9,7 +9,7 @@ const timeFormat = new Intl.DateTimeFormat("en", { month: "short", day: "numeric
 // Daily series carry dates; series with one point per collection carry full timestamps and show the time.
 const chartDate = { format: (value) => (new Date(value).getUTCHours() || new Date(value).getUTCMinutes() ? timeFormat : dayFormat).format(value) };
 
-export function ActivityChart({ points, cutoff, title, source, fillObserved = false }) {
+export function ActivityChart({ points, cutoff, title, source, fillObserved = false, modelled = false }) {
   const fillId = useId();
   const values = points.flatMap(({ actual, predicted, upperBound }) => [actual, predicted, upperBound]).filter(Number.isFinite);
   if (!values.length) return <p className="empty" role="status">No measured values are available for this period.</p>;
@@ -30,7 +30,7 @@ export function ActivityChart({ points, cutoff, title, source, fillObserved = fa
   const last = points.findLast((point) => Number.isFinite(point.actual));
   const firstObserved = points.find((point) => Number.isFinite(point.actual));
   const trend = firstObserved && firstObserved !== last
-    ? ` Observed values went from ${quantity.format(firstObserved.actual)} to ${quantity.format(last.actual)}.` : "";
+    ? ` ${modelled ? "Modelled" : "Observed"} values went from ${quantity.format(firstObserved.actual)} to ${quantity.format(last.actual)}.` : "";
   const showCutoff = cutoff && Date.parse(cutoff) >= first && Date.parse(cutoff) < times.at(-1);
   return <figure className={styles.figure}>
     <div className={styles.chart}>
@@ -57,9 +57,9 @@ export function ActivityChart({ points, cutoff, title, source, fillObserved = fa
     </div>
     <figcaption className={styles.caption}>
       {source && <span>{source}</span>}
-      {last && <span className={styles.observedKey}>Observed <strong>{quantity.format(last.actual)}</strong> on <time dateTime={last.date}>{chartDate.format(Date.parse(last.date))}</time></span>}
-      {forecast && <span className={styles.forecastKey}>Experimental forecast (dashed)</span>}
-      {bands.length > 0 && <span className={styles.bandKey}>Prediction interval (shaded)</span>}
+      {last && <span className={styles.observedKey}>{modelled ? "Modelled baseline" : "Observed"} <strong>{quantity.format(last.actual)}</strong> on <time dateTime={last.date}>{chartDate.format(Date.parse(last.date))}</time></span>}
+      {forecast && <span className={styles.forecastKey}>{modelled ? "Scenario projection (dashed)" : "Experimental forecast (dashed)"}</span>}
+      {bands.length > 0 && <span className={styles.bandKey}>{modelled ? "Scenario interval (shaded)" : "Prediction interval (shaded)"}</span>}
       {cutoff && <span>Cutoff <time dateTime={cutoff}>{cutoff}</time></span>}
     </figcaption>
   </figure>;
