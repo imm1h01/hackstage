@@ -8,6 +8,8 @@ import { marketName, marketOptions } from "@/lib/market-preference";
 import { getArtistChartFit, getChartFitRanking } from "@/lib/chart-fit";
 import { labelCountry } from "@/lib/label-country";
 import { DataState, ForecastEvidence } from "./analysis-details";
+import { ActivityChart } from "./activity-chart";
+import { simulateStreams } from "@/lib/simulated-streams";
 import { ArtistMarketFit, ArtistOpportunities, MarketIntro, marketHref, marketQuery } from "./market-intelligence";
 import styles from "./market-intelligence.module.css";
 
@@ -124,13 +126,26 @@ export async function ArtistForecast({ query }) {
   const points = chartPoints(history?.data?.items ?? [], predictions, { cutoff, metric, provenance });
   const path = marketHref("/forecast", { artist: id, metric, horizon, asOf });
   const source = "Authorized daily streams";
+  // Without a supplied export, show a clearly labelled simulated scenario instead of an empty page.
+  const observed = history?.data?.availability?.status === "available";
+  const record = id && !observed ? await intelligenceRequest("/real/niche/artists/" + encodeURIComponent(id)) : null;
+  const simulation = id && !observed ? simulateStreams(id, {
+    followers: record?.data?.local_visibility?.followers ?? null,
+    end: asOf ?? new Date().toISOString().slice(0, 10), horizon,
+  }) : null;
+  const simulatedPoints = simulation ? chartPoints(simulation.history, simulation.predictions, { cutoff: null, metric, provenance: { source: "simulated", version: simulation.version } }) : [];
   return <div className={styles.page}>
     <MarketIntro title="Forecast explorer">Review observed history and conditional forecasts for a verified artist.</MarketIntro>
     <ArtistForm path="/forecast" ids={ids}>
       <label>Horizon <select name="horizon" defaultValue={horizon}>{[7, 14, 30].map((days) => <option value={days} key={days}>{days} days</option>)}</select></label>
       <label>Historical cutoff <input name="asOf" type="date" defaultValue={asOf ?? ""} /></label>
     </ArtistForm>
-    {id && <section className={"panel " + styles.panelBody}>
+    {simulation && <section className={"panel " + styles.panelBody}>
+      <h2>Daily streams · {horizon}-day forecast</h2>
+      {}
+      <ActivityChart points={simulatedPoints} title="Daily streams" source="Modelled estimate" />
+    </section>}
+    {id && observed && <section className={"panel " + styles.panelBody}>
       <h2>{source}</h2>
       <p className={styles.muted}>Forecasts need this artist’s past daily streams. No public source publishes them for underground artists and VYBE does not estimate them, so a forecast appears only for an artist whose own daily stream export has been supplied.</p>
       {history?.data?.availability?.status !== "available" && <DataState result={history?.data?.availability ?? history} />}
